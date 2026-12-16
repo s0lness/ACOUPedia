@@ -1,0 +1,22 @@
+[
+  { "slug": "fremen-mirage", "title": "The Fremen Mirage", "match": "Fremen Mirage" },
+  { "slug": "sparta", "title": "Sparta and the helots", "match": "\\bSpart(a|an|ans|iates?)\\b|\\bhelots?\\b" },
+  { "slug": "western-way-of-war", "title": "The “Western Way of War”", "match": "Western Way of War|Victor Davis Hanson|Hanson’s" },
+  { "slug": "logistics", "title": "Logistics and foraging", "match": "logistic|\\bforag|supply train|baggage train" },
+  { "slug": "subsistence-farming", "title": "Subsistence farmers and the peasant household", "match": "subsistence farm|peasant household|farming household|agrarian household|smallhold|small farmers?\\b" },
+  { "slug": "warrior-aristocracy", "title": "Warrior aristocracies", "match": "warrior[- ]aristocra|military aristocra|aristocratic warrior" },
+  { "slug": "citizen-soldiers", "title": "Citizen soldiers and civic militarism", "match": "citizen[- ]soldier|civic militar|citizen militia|citizen army|citizen armies" },
+  { "slug": "socii", "title": "The socii, Rome’s Italian allies", "match": "\\bsocii\\b|Italian allies" },
+  { "slug": "marian-reforms", "title": "The “Marian reforms”", "match": "Marian reform|\\bMarius\\b" },
+  { "slug": "state-capacity", "title": "State capacity", "match": "state capacity" },
+  { "slug": "modern-system", "title": "The modern system of force employment", "match": "modern system|\\bBiddle" },
+  { "slug": "steppe-nomads", "title": "Steppe nomads and horse archers", "match": "steppe nomad|horse archer|\\bsteppe\\b" },
+  { "slug": "dothraki", "title": "The Dothraki", "match": "Dothraki" },
+  { "slug": "siege-of-gondor", "title": "The Siege of Gondor", "match": "Siege of Gondor|Minas Tirith|Pelennor" },
+  { "slug": "strategy-games", "title": "Strategy games", "match": "Paradox\\b|Crusader Kings|Europa Universalis|Hearts of Iron|Total War: |Total War games?|Civilization (V|VI|games?)" },
+  { "slug": "grain", "title": "Grain and bread", "match": "\\bgrain\\b|\\bwheat\\b|\\bbarley\\b|thresh" },
+  { "slug": "iron", "title": "Iron and the bloomery", "match": "bloomer|\\bsmelt|wrought iron|\\bthe bloom\\b" },
+  { "slug": "textiles", "title": "Spinning, weaving and women’s work", "match": "\\bspinning\\b|\\bspindle|distaff|\\blooms?\\b|\\bweaving\\b" },
+  { "slug": "polybius", "title": "Polybius", "match": "Polybius|Polybian" },
+  { "slug": "clausewitz", "title": "Clausewitz", "match": "Clausewitz" }
+]

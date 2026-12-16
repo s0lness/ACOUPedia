@@ -1,0 +1,6 @@
+{
+  "name": "acoup-wiki",
+  "private": true,
+  "type": "module",
+  "scripts": { "mentions": "bun src/mentions.ts", "build": "bun src/build.ts" }
+}

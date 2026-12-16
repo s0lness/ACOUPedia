@@ -1,0 +1,21 @@
+export type Post = { id: number; date: string; link: string; title: string; paragraphs: string[] };
+export type Concept = { slug: string; title: string; match: string };
+export type Mention = { n: number; post: number; title: string; date: string; link: string; para: number; sentence: string; jump: string };
+
+const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+const fragment = (s: string) => encodeURIComponent(s).replace(/-/g, "%2D");
+
+export function sentenceAround(paragraph: string, at: number, length: number): string {
+  let index = 0;
+  for (const segment of [...segmenter.segment(paragraph)].flatMap((s) => s.segment.split(/(?<=[.?!][’”)]?\d{1,3} )(?=[A-Z‘“])/))) {
+    if (at >= index && at + length <= index + segment.length) return segment.trim();
+    index += segment.length;
+  }
+  return paragraph;
+}
+
+export function jumpLink(link: string, sentence: string): string {
+  const words = sentence.split(" ");
+  if (words.length <= 8) return `${link}#:~:text=${fragment(sentence)}`;
+  return `${link}#:~:text=${fragment(words.slice(0, 4).join(" "))},${fragment(words.slice(-4).join(" "))}`;
+}
