@@ -1,0 +1,33 @@
+---
+summary: The American wars in Vietnam, Iraq and Afghanistan, which Devereaux uses as case studies in insurgency, airpower and the modern system.
+---
+
+**Iraq, Afghanistan and Vietnam** are the modern American wars that recur in Devereaux's writing as comparisons for older and current conflicts. He uses them as case studies of the [[modern-system]], of protracted war and insurgency, and of the limits of [[air-power]]. He also wrote a 2021 essay against the "graveyard of empires" view of Afghanistan {{29}}.
+
+## Iraq and the modern system
+
+The 1991 Gulf War is the traditional case study of a modern-system army against one without it: the coalition took 292 killed against more than 25,000 Iraqi dead {{4}}. Devereaux argues that Iraq had the tools of the modern system but not the training or will to use them {{7}}, since modern weapons could be bought but not modern military competence {{10}}. The Iraqi army could not cope with rapid maneuver in 1991 or 2003 {{14}}. In the Iran-Iraq war, Iraq turned to [[chemical-weapons]] when its maneuver war failed {{9}}. The Second Battle of Fallujah in 2004 cost insurgents an estimated 37.5% of those engaged {{26}}. He recommends Joseph Stieb's account of the regime-change consensus that led to the 2003 war {{134}}{{137}}.
+
+## Afghanistan
+
+Devereaux calls the "graveyard of empires" line a poor take {{29}}, a phrase that only burst into use in 2001 {{30}}. Many states conquered and ruled Afghanistan, including [[alexander]], the Parthians, the [[mongols]] and the Timurids {{36}}{{37}}{{40}}, and the Afghans founded empires of their own {{49}}. He argues that Portuguese trade in the Indian Ocean in the 1500s rerouted trade away from the region {{53}}, making it some of the least valuable imperial real estate in the world {{55}}. Its low value makes it easy to push a foreign power to leave {{62}}. He recommends Wesley Morgan's *The Hardest Place* on the Pech Valley as a starting point for understanding the war {{76}}.
+
+## Vietnam and protracted war
+
+Vietnam is one of the most important cases of protracted war {{89}}. Its strategist, Võ Nguyên Giáp, adapted the framework because Vietnamese forces could never match French or American capability {{90}}{{92}}. Unlike the later insurgencies in Iraq and Afghanistan, North Vietnam always kept a conventional army and a sophisticated air defense {{167}}{{168}}{{169}}. The Taliban followed similar lines from mountain bases on the Pakistan border {{103}}. Their campaign of terror fell mostly on Afghan officials and security forces, which lost more than 65,000 killed {{175}}{{176}}. In his reading they won by persuading American voters the war was no longer worth the cost {{179}}.
+
+## Airpower
+
+Efforts to win from the air by breaking enemy will failed in Vietnam and Afghanistan {{19}}. Operation Rolling Thunder dropped some 643,000 tons of bombs on North Vietnam {{118}}, and Mark Clodfelter argues it harmed American objectives {{119}}. The Linebacker campaigns only delayed North Vietnam's plans {{131}}. In 1991 the air campaign was clearly effective {{126}}, but strategic paralysis was not achieved in 1991 or 2003 {{127}}.
+
+## As comparisons
+
+Early in the [[ukraine]], he judged that Russia faced a harder task than the United States had in Iraq and Afghanistan {{87}}{{140}}. In 2026 he compared Iran, 3.5 times larger than Iraq, to the half-million troops needed there {{185}}{{186}}. Opposition to the Vietnam War helped discredit [[military-history]] in the 1960s and 70s {{142}}.
+
+## Main posts
+
+- {{4}}
+- {{29}}
+- {{89}}
+- {{117}}
+- {{167}}

@@ -1,0 +1,29 @@
+---
+summary: Rome's second-century wars against the Antigonid and Seleucid kingdoms, which Devereaux uses to compare the legion with the Hellenistic military system.
+---
+
+**Rome's wars with the Hellenistic kingdoms** are the four Macedonian Wars against the Antigonid kingdom of Macedon and the war against the Seleucid kingdom, fought between 214 and 148 {{32}}{{58}}. Rome won every major pitched battle, most of them lopsidedly: the Aous, Cynoscephalae, Thermopylae, Magnesia and Pydna {{58}}{{136}}. Devereaux treats them at length in his series on the [[pike-phalanx]] and the [[roman-legion]] {{88}}.
+
+## The wars
+
+The First Macedonian War (214-205) began when Philip V backed [[hannibal]], a sub-theater of the [[second-punic-war]] with no major engagements {{66}}{{145}}. The Second (200-197) ended at Cynoscephalae and left Philip in power but pruned back to Macedon proper {{61}}{{64}}{{96}}. The Roman-Seleucid War (192-188) against Antiochus III was the largest, decided at Magnesia in 190 {{94}}. The Third (171-168) ended at Pydna, after which Rome for the first time abolished one of the successor states of [[alexander]] {{95}}{{112}}. Macedonia became a province in 147 after the Fourth Macedonian War (150-148) {{35}}.
+
+## Magnesia
+
+Antiochus III fielded some 62,000 infantry and 12,000 cavalry, a peak Seleucid mobilization {{83}}{{93}}. His army included many non-Macedonian troops, among them Galatian cavalry, Dahae horse archers and scythed chariots {{46}}{{47}}{{13}}. Pergamene light infantry routed the chariots {{14}}. Antiochus repeated his mistake at Raphia, pursuing with his cavalry while his line collapsed {{34}}{{1}}. His auxiliaries fell apart while the Roman [[socii]] held {{10}}. After the defeat he ceded Anatolia, gave up his navy and paid a crippling indemnity {{91}}.
+
+## Pydna
+
+Perseus held a blocking position at the last bottleneck before central Macedon {{106}}{{110}}. About 35,000 Romans faced perhaps 30,000 to 40,000 Macedonians and allies {{21}}. Aemilius Paullus let his maniples advance or give ground independently, an uneven line the phalanx could not cope with {{28}}{{29}}. The battle was decided in about an hour {{26}}, and Livy reports about 100 Roman dead against twenty thousand Macedonians {{7}}. Devereaux relies on the reconstruction by Paul Johstono and Michael Taylor {{108}}.
+
+## Explaining Roman victory
+
+Devereaux argues that rough ground was not decisive: the three pitched battles took place on ground that was not extremely rough {{113}}. Cynoscephalae and Pydna turned on the flexibility of maniples as independent units {{114}}{{115}}. Beyond the tactical edge, Rome's broader military system gave operational and strategic advantages {{77}}. In 190 Rome had armies in Greece, Italy, Gaul, Spain, Sicily and Sardinia at once {{56}}, and could absorb a defeat like Cannae, while Antiochus had no second army {{90}}{{93}}. After Pydna Rome never again faced peer opponents in the East {{117}}.
+
+## Main posts
+
+- {{64}}
+- {{83}}
+- {{95}}
+- {{117}}
+- {{24}}

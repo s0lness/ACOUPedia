@@ -1,5 +1,5 @@
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
-import { sentenceAround, jumpLink, type Post, type Concept, type Mention } from "./corpus";
+import { sentenceAround, jumpLink, guests, type Post, type Concept, type Mention } from "./corpus";
 
 const root = new URL("../", import.meta.url);
 const concepts: Concept[] = JSON.parse(await readFile(new URL("concepts.json", root), "utf8"));
@@ -29,7 +29,7 @@ for (const concept of concepts) {
         mentions.push({ n: mentions.length + 1, post: post.id, title: post.title, date: post.date, link: post.link, para, sentence, jump: jumpLink(post.link, sentence) });
       }
     });
-    if (hits.length) brief.push(`### ${post.title.replace(/\s+/g, " ")} (${post.date})\n${hits.join("\n")}`);
+    if (hits.length) brief.push(`### ${post.title.replace(/\s+/g, " ")} (${post.date})${guests[post.id] ? ` [guest post by ${guests[post.id]}, not Devereaux]` : ""}\n${hits.join("\n")}`);
   }
   await writeFile(new URL(`mentions/${concept.slug}.json`, root), JSON.stringify(mentions, null, 1));
   await writeFile(new URL(`mentions/${concept.slug}.txt`, root), `# ${concept.title}\n\n${brief.join("\n\n")}\n`);

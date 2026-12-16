@@ -1,12 +1,13 @@
 # acoup-wiki
 
-Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 400 billets. Privé tant que Bret n'a pas donné son accord : chaque page cite ses phrases, son texte reste le sien.
+Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 400 billets. En ligne sur https://acoup.sylve.org, fermé par Cloudflare Access (Sylve seul) tant que Bret n'a pas donné son accord : chaque page cite ses phrases, son texte reste le sien.
 
 ## Lancer
 
 - `bun src/mentions.ts` : pour chaque sujet de `concepts.json`, trouve toutes les phrases qui le citent et écrit `mentions/<slug>.json` (pour le site) et `mentions/<slug>.txt` (pour l'agent rédacteur, phrases numérotées `{{n}}`).
 - Rédaction : un agent Opus par lot de sujets suit `writing.md` et écrit `pages/<slug>.md`.
 - `bun src/build.ts` : rend `site/` (HTML statique, ouvrir `site/index.html`). Signale toute citation `{{n}}` ou lien `[[slug]]` inconnu.
+- Déployer : commiter `site/` et pousser sur main. Projet Pages `acoup-wiki` (sans build, sortie `site/`), app Access `acoup-wiki` (domaine, `acoup-wiki.pages.dev` et son joker).
 
 ## Pièces
 
@@ -15,6 +16,9 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - Design : sylve-studio (papier crème, chrome monospace, corps en serif de lecture, clair et sombre). Repli sur place : `▸`/`▾` du catalogue de gestes.
 
 ## Pièges
+
+- Billets invités (Michael Taylor et d'autres) : listés dans `guests` de `src/corpus.ts`, signalés au rédacteur et dans « Every mention ». Une phrase qui les cite doit nommer l'auteur invité. Un nouveau billet invité = une ligne là.
+- Les numéros `{{n}}` dépendent de l'ordre des billets et des phrases : relancer `mentions.ts` après un nouveau fetch renumérote, et les pages existantes pointent alors à côté.
 
 - Une expression trop large ramène des phrases hors sujet dans « Every mention » (le rédacteur les ignore, la liste non).
 - Les liens de saut sont des text fragments : Chrome, Edge, Safari.
