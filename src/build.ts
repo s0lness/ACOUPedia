@@ -1,5 +1,5 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
-import type { Concept, Mention, Post } from "./corpus";
+import { guests, type Concept, type Mention, type Post } from "./corpus";
 
 const root = new URL("../", import.meta.url);
 const read = async (path: string) => readFile(new URL(path, root), "utf8");
@@ -10,6 +10,7 @@ const problems: string[] = [];
 
 function inline(text: string, slug: string, mentions: Map<number, Mention>): string {
   return esc(text)
+    .replace(/\*\*\*([^*]+)\*\*\*/g, "<b><em>$1</em></b>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/\[\[([a-z-]+)\]\]/g, (_, s) => {
@@ -54,7 +55,7 @@ function allMentions(mentions: Mention[]): string {
     .map((ms) => {
       const [first] = ms;
       const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a> ${esc(m.sentence)}</li>`).join("");
-      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false>▸ <a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
+      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false>▸ <a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
 }

@@ -19,3 +19,13 @@ export function jumpLink(link: string, sentence: string): string {
   if (words.length <= 8) return `${link}#:~:text=${fragment(sentence)}`;
   return `${link}#:~:text=${fragment(words.slice(0, 4).join(" "))},${fragment(words.slice(-4).join(" "))}`;
 }
+
+export const guests: Record<number, string> = {
+  7418: "Robin S. Reich",
+  9163: "Michael Taylor",
+  16352: "James Baillie",
+  18080: "Michael Taylor",
+  18966: "Michael Taylor",
+  20787: "Michael Taylor",
+  38311: "Michael Taylor",
+};

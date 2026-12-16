@@ -1,0 +1,21 @@
+---
+summary: George Lucas's science-fantasy franchise, discussed by Devereaux for its internal rules of space combat, its dialogue and its imagined polities.
+---
+
+**Star Wars** is a science-fantasy film franchise, a merger of science fiction and fantasy {{11}}. In Devereaux's writing it appears in a long critique of *The Last Jedi* {{6}}, in essays on starship design {{2}}{{4}}, and as a point of comparison for ancient and imagined politics {{90}}{{92}}. He describes himself as a former Star Wars nerd {{14}}{{49}}.
+
+## The Last Jedi
+
+Devereaux holds that the film's world-building is awful {{9}}, failing by breaking the setting's rules and by leaving serious questions unanswered {{13}}. Star Wars fleets are modeled on fleets of the [[second-world-war]] {{7}}. Ships exist in two states, shields up or destroyed, with almost no armor {{18}}{{19}}, while in *The Last Jedi* they burn and are picked apart {{20}}. Its bombers break from the torpedo bombers of earlier films {{22}}{{23}}. He calls *Rogue One* the best of the new films for its handling of these rules {{24}}{{38}}.
+
+He argues that the film's dialogue does not sound like Star Wars {{42}}{{43}}. Characters in the series talk like characters in a Kurosawa film {{44}}, and their speech rises to fit the occasion {{48}}. *The Last Jedi* instead uses short, choppy "Whedon-dialogue" {{45}}, which draws humor from bathos, the opposite of the series' grandiosity {{47}}. Its plot dwells on technical detail, while the original trilogy kept such matters simple {{64}}{{67}} and gave pride of place to the Force {{66}}. He warns that franchises risk keeping the branding while losing the magic {{78}}{{79}}.
+
+## Polities and armies
+
+Devereaux contrasts the deadlocks of the Late Roman Republic with the Galactic Senate {{86}}. The normal expectation for Greek tyranny resembles the Empire of *A New Hope*, abolishing the Senate and appointing cronies {{90}}. Neither the Republics nor the Empire built anything like a modern administrative state across the galaxy {{88}}. He reads the Clone Wars as a civil war between the princes of the Rim and those of the core, who ruled the Senate {{94}}. The Clone Army appears entirely air mobile, implying a massive fleet to fuel, repair and operate {{87}}. Imperial Star Destroyers have poor firing angles {{2}}.
+
+## Main posts
+
+- {{6}}
+- {{4}}
+- {{91}}

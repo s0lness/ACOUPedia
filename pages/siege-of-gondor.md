@@ -1,0 +1,30 @@
+---
+summary: Devereaux's first and most popular series, a military historian's reading of the siege of Minas Tirith in Jackson's Return of the King and Tolkien's book.
+---
+
+The **Siege of Gondor** is a six-part series by Bret Devereaux taking a military historian's look at the siege of Minas Tirith in Peter Jackson's *Return of the King* {{1}}. It was the blog's first long series and set the mold for later ones {{131}}, and it remains his most read, alongside the [[helms-deep]] series {{98}}{{134}}{{146}}. He chose it because he expected to have positive things to say {{132}}, and closes by calling the film one of the most successful book adaptations, and the best fantasy adaptation {{125}}.
+
+## Logistics and operations
+
+Sauron's strategic goal is the destruction of Gondor through the capture of Minas Tirith, which holds most of its army and all of its leadership {{2}}{{4}}. Ithilien is unpopulated, so the army can expect no supplies on the march {{8}}, which Devereaux argues explains the Witch King's move straight to an assault {{10}}. The series shows that making fantasy armies obey the rules of [[logistics]] is not too limiting for a story {{92}}. Gondor's defense is layered: rangers in Ithilien, the Anduin line, the Pelennor and the city {{16}}. In the books, the corsair fleet of Umbar aims to pin Gondor's southern forces, not to join the siege {{66}}{{68}}{{77}}.
+
+## The assault
+
+Seven walled rings make Minas Tirith more fortified than any real city Devereaux knows {{18}}. The film shows the Pelennor as empty grassland, a "Pelennor Steppe" {{90}}{{133}}, whereas Tolkien describes rich farmland and the evacuation of its people {{40}}{{91}}. In the books, the Witch King circumvallates the city with trenches of fire to protect his engines {{164}}. Devereaux reads Jackson's siege as about might, an alternating contest of machines and weapon systems, and Tolkien's as about courage and despair {{47}}{{82}}. In his reading, battles in Middle Earth turn on [[morale]], not weapons {{118}}. He links the dread of the waiting defenders to the [[first-world-war]] Western Front, where [[tolkien]] served {{93}}{{176}}.
+
+## Relief
+
+The [[rohirrim]] leave Dunharrow, nearly 200 miles away, on the day the enemy reaches the Pelennor, giving them about 48 hours in the film against five days in the books {{49}}{{50}}{{51}}{{53}}. Aragorn must defeat the corsairs fast enough to bring reinforcements by ship {{78}}. Devereaux judges the Witch King's campaign masterful, and its defeat a back-and-forth in which the heroes dismantle his contingency plans one by one {{106}}{{158}}.
+
+## Later use
+
+The series is the benchmark for his Helm's Deep series {{99}}{{97}}, where Saruman's failure contrasts with the competent Witch King {{123}}. It serves again in his critique of [[rings-of-power]], whose siege of Eregion runs almost twice as long as the whole film siege {{147}}{{166}}{{168}}. He also uses Gondor's mustering to describe it as a frayed state with autonomous vassals {{178}}{{180}}.
+
+## Main posts
+
+- {{1}}
+- {{15}}
+- {{36}}
+- {{48}}
+- {{59}}
+- {{63}}
