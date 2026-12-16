@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile, copyFile } from "node:fs/promises";
+import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import type { Concept, Mention, Post } from "./corpus";
 
 const root = new URL("../", import.meta.url);
@@ -10,6 +10,7 @@ const problems: string[] = [];
 
 function inline(text: string, slug: string, mentions: Map<number, Mention>): string {
   return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/\[\[([a-z-]+)\]\]/g, (_, s) => {
       if (!titles.has(s)) problems.push(`${slug}: unknown page [[${s}]]`);
@@ -34,7 +35,11 @@ function render(body: string, slug: string, mentions: Map<number, Mention>): str
   const out: string[] = [];
   for (const block of body.trim().split(/\n\s*\n/)) {
     const lines = block.split("\n");
-    if (lines.every((l) => l.startsWith("- "))) {
+    if (lines.every((l) => /^- \{\{\d+\}\}$/.test(l.trim()))) {
+      const ms = lines.map((l) => mentions.get(+l.replace(/\D/g, "")));
+      if (ms.some((m) => !m)) problems.push(`${slug}: unknown main post`);
+      out.push(`<ul class=main>${ms.filter(Boolean).map((m) => `<li><a href="${esc(m!.link)}">${esc(m!.title.replace(/\s+/g, " "))}</a> <span class=meta>${m!.date.slice(0, 4)}</span></li>`).join("")}</ul>`);
+    } else if (lines.every((l) => l.startsWith("- "))) {
       out.push(`<ul>${lines.map((l) => `<li>${inline(l.slice(2), slug, mentions)}</li>`).join("")}</ul>`);
     } else if (block.startsWith("## ")) out.push(`<h2>${inline(block.slice(3), slug, mentions)}</h2>`);
     else if (block.startsWith("> ")) out.push(`<blockquote>${inline(lines.map((l) => l.replace(/^> ?/, "")).join(" "), slug, mentions)}</blockquote>`);
@@ -63,10 +68,11 @@ const shell = (title: string, main: string) => `<!doctype html>
 </body></html>
 `;
 
+await rm(new URL("site/", root), { recursive: true, force: true });
 await mkdir(new URL("site/", root), { recursive: true });
 await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
 
-const index: string[] = [];
+const index = new Map<string, string[]>();
 for (const c of concepts) {
   let page: string;
   try {
@@ -79,7 +85,8 @@ for (const c of concepts) {
   const mentions = new Map(mentionList.map((m) => [m.n, m]));
   const [, summary = "", body = page] = page.match(/^---\nsummary: (.*)\n---\n([\s\S]*)$/) ?? [];
   const posts = new Set(mentionList.map((m) => m.post)).size;
-  index.push(`<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${posts} posts</span><p>${esc(summary)}</p></li>`);
+  if (!index.has(c.group)) index.set(c.group, []);
+  index.get(c.group)!.push(`<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${posts} posts</span><p>${esc(summary)}</p></li>`);
   await writeFile(
     new URL(`site/${c.slug}.html`, root),
     shell(
@@ -108,9 +115,9 @@ await writeFile(
   shell(
     "acoup wiki",
     `<h1>acoup wiki</h1><p class=summary>Bret Devereaux’s recurring ideas on <a href="https://acoup.blog">acoup.blog</a>, gathered across ${posts.length} posts. Every claim links to the sentence it comes from.</p>
-<h2>Subjects</h2><ul class=pages>${index.join("")}</ul><h2>Series</h2>${seriesHtml}`,
+${[...index].map(([g, items]) => `<h2>${esc(g)}</h2><ul class=pages>${items.join("")}</ul>`).join("")}<h2>Series</h2>${seriesHtml}`,
   ),
 );
 
-console.log(`${index.length} pages, ${series.size} series`);
+console.log(`${[...index.values()].flat().length} pages, ${series.size} series`);
 for (const p of problems) console.log("  " + p);

@@ -39,3 +39,4 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .post li { padding: 0.25rem 0; }
 .post li .cite { vertical-align: baseline; font-size: 0.75rem; margin-right: 0.4rem; }
 .sep { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); }
+article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 0.15rem 0; }

@@ -1,5 +1,5 @@
 export type Post = { id: number; date: string; link: string; title: string; paragraphs: string[] };
-export type Concept = { slug: string; title: string; match: string };
+export type Concept = { slug: string; title: string; group: string; match: string };
 export type Mention = { n: number; post: number; title: string; date: string; link: string; para: number; sentence: string; jump: string };
 
 const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });

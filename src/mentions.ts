@@ -25,11 +25,11 @@ for (const concept of concepts) {
         const sentence = sentenceAround(paragraph, m.index!, m[0].length);
         if (seen.has(sentence)) continue;
         seen.add(sentence);
+        hits.push(`{{${mentions.length + 1}}} ${sentence}`);
         mentions.push({ n: mentions.length + 1, post: post.id, title: post.title, date: post.date, link: post.link, para, sentence, jump: jumpLink(post.link, sentence) });
       }
-      if (seen.size) hits.push(`[p${para}] ${paragraph}\n` + [...seen].map((s) => `  {{${mentions.find((x) => x.post === post.id && x.para === para && x.sentence === s)!.n}}} ${s}`).join("\n"));
     });
-    if (hits.length) brief.push(`### ${post.title} (${post.date}) ${post.link}\n${hits.join("\n\n")}`);
+    if (hits.length) brief.push(`### ${post.title.replace(/\s+/g, " ")} (${post.date})\n${hits.join("\n")}`);
   }
   await writeFile(new URL(`mentions/${concept.slug}.json`, root), JSON.stringify(mentions, null, 1));
   await writeFile(new URL(`mentions/${concept.slug}.txt`, root), `# ${concept.title}\n\n${brief.join("\n\n")}\n`);
