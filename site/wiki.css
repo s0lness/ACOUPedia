@@ -16,7 +16,7 @@ a { color: inherit; }
 .bar .spacer { flex: 1; }
 main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
 h1 { font: 600 2rem/1.2 var(--read); margin: 0 0 0.5rem; }
-h2 { font-size: 0.85rem; text-transform: lowercase; color: var(--muted); font-weight: 400; margin: 2.5rem 0 0.75rem; letter-spacing: 0.02em; }
+h2 { font-size: 0.85rem; color: var(--muted); font-weight: 400; margin: 2.5rem 0 0.75rem; letter-spacing: 0.02em; }
 .summary { font: italic 1.1rem/1.5 var(--read); color: var(--muted); margin: 0 0 2rem; }
 article { font: 1.08rem/1.65 var(--read); }
 article h2 { font: 600 1.25rem/1.3 var(--read); color: var(--fg); text-transform: none; margin: 2rem 0 0.5rem; }
@@ -44,9 +44,9 @@ article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
 .home > .summary { max-width: 42rem; }
-.part a:hover { text-decoration: underline; }
-.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 2.5rem; margin-top: 1rem; }
-.part h3 { font: 600 1.25rem var(--read); margin: 0.6rem 0 0; }
-.part h4 { font-size: 0.75rem; color: var(--muted); font-weight: 400; margin: 1.1rem 0 0.3rem; text-transform: lowercase; }
-.part ul { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.5 var(--read); }
-.part a { text-decoration: none; }
+.parts a:hover { text-decoration: underline; }
+.parts { columns: 13rem 4; column-gap: 2.5rem; margin-top: 1.5rem; }
+.parts section { break-inside: avoid; padding-bottom: 1.4rem; }
+.parts h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 0 0 0.3rem; letter-spacing: 0; }
+.parts ul { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.5 var(--read); }
+.parts a { text-decoration: none; }
