@@ -231,13 +231,11 @@ ${sorter(views, "az")}`,
   ),
 );
 
-const topics = new Map<number, string[]>();
-for (const c of built) for (const id of c.postIds) topics.set(id, [...(topics.get(id) ?? []), c.title]);
 const excerpt = (p: Post) => {
   const t = (p.paragraphs.find((x) => x.length > 160) ?? p.paragraphs[0] ?? "").replace(/\s+/g, " ").trim();
   return t.length > 340 ? t.slice(0, t.lastIndexOf(" ", 330)) + "…" : t;
 };
-await writeFile(new URL("site/posts.json", root), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), (topics.get(p.id) ?? []).slice(0, 6).join(", "), [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · ")]]))));
+await writeFile(new URL("site/posts.json", root), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), "", [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · ")]]))));
 const inSeries = new Map(seriesList.flatMap(([name, ps]) => ps.map((p) => [p.id, name] as const)));
 const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
 const pos = (d: string) => {
