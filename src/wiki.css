@@ -256,3 +256,4 @@ a.d.read { opacity: 0.35; }
 .reflist .post li > .meta { padding-top: 0; font: 0.78rem var(--mono); }
 .gtog { margin-left: 0.5rem; vertical-align: top; }
 .segtog { vertical-align: top; }
+@media (min-width: 78rem) { main:has(.artside) .segtog.filt { display: none; } }
