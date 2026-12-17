@@ -67,3 +67,4 @@ main:has(.home) { max-width: 64rem; }
   .view section + section { margin-top: 2.5rem; }
 }
 .segtog .dir { display: inline-block; width: 0.8em; text-align: center; }
+.summary:has(+ .segtog) { margin-bottom: 1.25rem; }
