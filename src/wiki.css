@@ -80,7 +80,6 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .months { position: sticky; top: 2.6rem; z-index: 1; height: 1.4rem; background: var(--bg); border-bottom: 1px solid var(--line); }
 .months span { position: absolute; bottom: 0.2rem; padding-left: 4px; font: 0.7rem var(--mono); color: var(--muted); }
 .yr h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 1.6rem 0 0.4rem; }
-.yr h2 .meta { font-weight: 400; }
 .track { position: relative; height: calc(var(--lanes) * 1.15rem + 0.3rem); }
 .track > i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
 .ser { position: absolute; left: 0; right: 0; top: calc(var(--lane) * 1.15rem); height: 1.15rem; }
