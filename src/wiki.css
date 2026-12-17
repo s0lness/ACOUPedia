@@ -44,12 +44,8 @@ article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
 .home > .summary { max-width: 42rem; }
-.start { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2rem; border-top: 1px solid var(--line); }
-.card { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-.card a { font: 600 1.1rem var(--read); text-decoration: none; }
-.card a:hover, .part a:hover { text-decoration: underline; }
-.card p { margin: 0.2rem 0 0; font: 0.95rem/1.45 var(--read); color: var(--muted); }
-.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 2rem; border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.part a:hover { text-decoration: underline; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 2.5rem; margin-top: 1rem; }
 .part h3 { font: 600 1.25rem var(--read); margin: 0.6rem 0 0; }
 .part h4 { font-size: 0.75rem; color: var(--muted); font-weight: 400; margin: 1.1rem 0 0.3rem; text-transform: lowercase; }
 .part ul { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.5 var(--read); }
