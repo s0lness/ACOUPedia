@@ -74,9 +74,9 @@ main:has(.home) { max-width: 64rem; }
 .links a { text-decoration-color: var(--muted); text-underline-offset: 2px; }
 main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; }
 .wide h2 { font: 600 1.25rem/1.3 var(--read); color: var(--fg); margin: 2.5rem 0 0.75rem; }
-.legend { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 1.5rem; }
-.legend .d { position: static; margin-left: 0.8rem; }
-.legend .d:first-child { margin-left: 0; }
+.legend { display: flex; align-items: center; margin: 0 0 1.5rem; }
+.legend > span { margin-right: 0.8rem; }
+.legend .d { position: static; margin-right: 0.3rem; }
 .months { position: sticky; top: 2.6rem; z-index: 1; height: 1.4rem; background: var(--bg); border-bottom: 1px solid var(--line); }
 .months span { position: absolute; bottom: 0.2rem; padding-left: 4px; font: 0.7rem var(--mono); color: var(--muted); }
 .yr h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 1.6rem 0 0.4rem; }
@@ -115,3 +115,16 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .notes .src:hover { color: var(--fg); text-decoration: underline; }
 .notes li { scroll-margin-top: 4rem; border-radius: 4px; }
 .notes li:target { background: var(--hover); }
+@media (max-width: 40rem) {
+  .bar { padding: 0.6rem 3.4rem 0.6rem 1rem; font-size: 12.5px; white-space: nowrap; }
+  .bar .spacer ~ a { margin-left: 0.85rem; }
+  .bar .spacer ~ a[href="index.html"] { display: none; }
+  .theme { top: 0.3rem; bottom: auto; left: auto; right: 0.75rem; width: 30px; height: 30px; font-size: 14px; }
+  main { padding: 1.5rem 1.1rem 4rem; }
+  h1 { font-size: 1.7rem; }
+  main:has(.wide) { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .legend { flex-wrap: wrap; row-gap: 0.2rem; }
+  .frise { overflow-x: auto; margin-right: -1.1rem; padding-right: 1.1rem; }
+  .frise > * { min-width: 56rem; }
+  .months { position: relative; top: 0; }
+}
