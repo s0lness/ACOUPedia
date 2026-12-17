@@ -55,7 +55,7 @@ function allMentions(mentions: Mention[]): string {
     .map((ms) => {
       const [first] = ms;
       const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a> ${esc(m.sentence)}</li>`).join("");
-      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span> <a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
+      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span><a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
 }
@@ -116,7 +116,7 @@ const series = Map.groupBy(
 const seriesHtml = [...series]
   .filter(([, ps]) => ps.length > 1)
   .sort((a, b) => a[1][0].date.localeCompare(b[1][0].date))
-  .map(([name, ps]) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span> ${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
+  .map(([name, ps]) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
   .join("\n");
 
 const byGroup = Map.groupBy(built, (c) => c.group);
