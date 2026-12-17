@@ -104,3 +104,7 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .mentions li b, .preview.quote p b { font-weight: 700; color: var(--fg); }
 .preview.quote p b { font-style: normal; }
 .preview .date { margin-top: 0.15rem; }
+.summary:has(+ .lead) { margin-bottom: 0.75rem; }
+.lead { font: 1rem/1.65 var(--read); color: var(--soft); margin: 0 0 2.75rem; }
+.lead a { color: var(--soft); text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.lead a:hover { color: var(--fg); }
