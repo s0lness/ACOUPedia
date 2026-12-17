@@ -79,7 +79,6 @@ const parts: [string, string[]][] = [
   ["History", ["Rome", "Greece and the Hellenistic world", "Other peoples and places"]],
   ["Sources and fiction", ["Ancient and classic authors", "Fiction and games"]],
 ];
-const startHere = ["fremen-mirage", "subsistence-farming", "socii", "siege-of-gondor"];
 const sections = new Set(parts.flatMap(([, s]) => s));
 for (const c of concepts) if (!sections.has(c.group)) problems.push(`${c.slug}: group "${c.group}" is in no part`);
 
@@ -120,15 +119,7 @@ const seriesHtml = [...series]
   .map(([name, ps]) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false>▸ ${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
   .join("\n");
 
-const bySlug = new Map(built.map((c) => [c.slug, c]));
 const byGroup = Map.groupBy(built, (c) => c.group);
-const cards = startHere
-  .flatMap((s) => {
-    const c = bySlug.get(s);
-    if (!c) problems.push(`start here: no page ${s}`);
-    return c ? [`<div class=card><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></div>`] : [];
-  })
-  .join("");
 const contents = parts
   .map(([part, groups]) => `<div class=part><h3>${esc(part)}</h3>${groups.map((g) => `<h4>${esc(g)}</h4><ul>${(byGroup.get(g) ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a></li>`).join("")}</ul>`).join("")}</div>`)
   .join("");
@@ -138,7 +129,7 @@ await writeFile(
   shell(
     "acoup wiki",
     `<div class=home><h1>acoup wiki</h1><p class=summary>An encyclopedia of Bret Devereaux’s ideas on <a href="https://acoup.blog">acoup.blog</a>. An unofficial fan tribute, not affiliated with or endorsed by Bret Devereaux.</p>
-<div class=start>${cards}</div><h2>contents</h2><div class=parts>${contents}</div></div>`,
+<div class=parts>${contents}</div></div>`,
   ),
 );
 await writeFile(
