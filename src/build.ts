@@ -186,7 +186,7 @@ for (const c of built) {
       `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p>${mainLine(mainIds)}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(text, c.slug, mentions)}</article>
 <section class=related><h2>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
 ${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}${notes}</section>
-<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
+<section class=mentions><h2>Every mention</h2>${allMentions(c.mentionList, pattern(c))}</section>`,
     ),
   );
 }
