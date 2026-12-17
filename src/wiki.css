@@ -50,11 +50,11 @@ main:has(.home) { max-width: 64rem; }
 .parts h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 0 0 0.3rem; letter-spacing: 0; }
 .parts ul { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.5 var(--read); }
 .parts a { text-decoration: none; }
-.theme { position: fixed; left: 32px; bottom: 32px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #656565; font-size: 18px; line-height: 44px; padding: 0; cursor: pointer; z-index: 2; }
-:root[data-theme='dark'] .theme { background: #4f4f4f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme { background: #4f4f4f; } }
 .segtog { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0 0 1rem; }
 .segtog button { border: 0; background: var(--surface); color: var(--muted); padding: 4px 13px; cursor: pointer; font: 0.8rem var(--mono); }
 .segtog button + button { border-left: 1px solid var(--line); }
 .segtog button.active { background: var(--fg); color: var(--bg); }
 .view h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 2rem 0 0.25rem; }
+.theme { position: fixed; left: 32px; bottom: 32px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 44px; display: flex; align-items: center; justify-content: center; font: 18px/1 sans-serif; cursor: pointer; background: #555; box-shadow: inset 0 0 0 1px #b0b0b0; }
+:root[data-theme='dark'] .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; } }
