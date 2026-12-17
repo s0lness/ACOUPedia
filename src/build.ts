@@ -65,7 +65,7 @@ function allMentions(mentions: Mention[], re: RegExp): string {
   return [...byPost.values()]
     .map((ms) => {
       const [first] = ms;
-      const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a> ${bold(m.sentence, re)}</li>`).join("");
+      const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a><span>${bold(m.sentence, re)}</span></li>`).join("");
       return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span><a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
@@ -125,7 +125,6 @@ for (const c of concepts) {
 }
 
 const overlap = (a: Built, b: Built) => [...a.postIds].filter((id) => b.postIds.has(id)).length / Math.sqrt(a.posts * b.posts || 1);
-const linkItem = (c: Built) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.posts} posts</span><p>${esc(c.summary)}</p></li>`;
 
 await writeFile(new URL("site/previews.json", root), JSON.stringify(Object.fromEntries(built.map((c) => [c.slug, [c.title, c.summary, `${c.posts} posts · since ${c.since.slice(0, 4)}`]]))));
 for (const c of built) {
@@ -142,7 +141,7 @@ for (const c of built) {
     shell(
       c.title,
       `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p><article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(c.body, c.slug, mentions)}</article>
-<section class=related><h2>See also</h2><p class=meta>Subjects that come up in the same posts.</p><ul class=pages>${seeAlso.map(linkItem).join("")}</ul>
+<section class=related><h2>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
 ${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
 <section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
     ),
