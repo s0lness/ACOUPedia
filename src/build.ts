@@ -175,6 +175,9 @@ for (const c of built) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5)
     .map(([o]) => o);
+  const re = pattern(c);
+  const used = [...new Set([...text.matchAll(/\{\{(\d+)\}\}/g)].map(([, n]) => +n))].map((n) => mentions.get(n)).filter((m): m is Mention => !!m);
+  const notes = used.length ? `<h2>Notes</h2><ol class=notes>${used.map((m) => `<li id=n${m.n}><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
   const linkedFrom = built.filter((o) => o.links.has(c.slug)).sort((a, b) => a.title.localeCompare(b.title));
   await writeFile(
     new URL(`site/${c.slug}.html`, root),
@@ -182,7 +185,7 @@ for (const c of built) {
       c.title,
       `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p>${mainLine(mainIds)}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(text, c.slug, mentions)}</article>
 <section class=related><h2>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
-${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
+${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}${notes}</section>
 <section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
     ),
   );

@@ -92,7 +92,7 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .ser .lab { position: absolute; top: 0; padding: 0 0.5rem; font: 0.8rem/1.15rem var(--read); color: var(--soft); text-decoration: none; white-space: nowrap; }
 .ser .lab:hover { color: var(--fg); text-decoration: underline; }
 .preview { position: absolute; z-index: 3; width: 22rem; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
-.preview b { display: block; font: 600 1.05rem/1.3 var(--read); color: var(--fg); }
+.preview > b { display: block; font: 600 1.05rem/1.3 var(--read); color: var(--fg); }
 .preview p { margin: 0.35rem 0 0.4rem; font: 0.95rem/1.5 var(--read); color: var(--soft); }
 .preview.quote p { margin-top: 0; font-style: italic; color: var(--fg); }
 .preview .more { display: block; margin-top: 0.5rem; font: 0.8rem var(--mono); color: var(--fg); text-decoration: none; }
@@ -108,3 +108,9 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .lead a { color: var(--soft); text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .lead a:hover { color: var(--fg); }
 .mentions li b, .preview.quote p b { text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.notes { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.55 var(--read); }
+.notes li { display: grid; grid-template-columns: 2.6rem 1fr; padding: 0.3rem 0; }
+.notes li .meta { padding-top: 0.15rem; }
+.notes b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.notes .src { font: 0.78rem var(--mono); color: var(--muted); text-decoration: none; }
+.notes .src:hover { color: var(--fg); text-decoration: underline; }
