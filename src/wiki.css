@@ -251,3 +251,8 @@ a.d.read { opacity: 0.35; }
 .serli .sum { margin: 0.2rem 0 0; font: 0.95rem/1.5 var(--read); color: var(--muted); }
 .serli .arrow { display: inline-block; width: 1.1rem; margin-left: -1.1rem; }
 .reflist .rec { font: 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; vertical-align: 0.15em; }
+.reflist h3 { font: 600 0.8rem var(--mono); color: var(--soft); margin: 1.2rem 0 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.reflist .post li { align-items: baseline; }
+.reflist .post li > .meta { padding-top: 0; font: 0.78rem var(--mono); }
+.refside .rdesc { display: block; font: 0.85rem/1.45 var(--read); color: var(--muted); margin: 0.1rem 0 0.7rem; max-width: 13rem; }
+@media (min-width: 78rem) { .refintro { display: none; } }

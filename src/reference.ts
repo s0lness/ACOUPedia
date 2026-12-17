@@ -126,5 +126,15 @@ export async function loadReference(dir: URL) {
     if (!m.keep || to) termBy.delete(key);
   }
   const terms = [...termBy.values()];
+  const same = (x: string) => x.toLowerCase().replace(/^the /, "").replace(/s$/, "");
+  const termOf = new Map(terms.map((t) => [same(t.term), t]));
+  for (const n of names) {
+    const t = termOf.get(same(n.name));
+    if (!t) continue;
+    const seen = new Set(t.hits.map((h) => h.post + h.quote));
+    for (const h of n.hits) if (!seen.has(h.post + h.quote)) { seen.add(h.post + h.quote); t.hits.push(h); }
+    n.hits = t.hits;
+    n.desc = t.gloss;
+  }
   return { works, names, terms };
 }
