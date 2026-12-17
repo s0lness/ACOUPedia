@@ -64,7 +64,7 @@ const shell = (title: string, main: string) => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><link rel=stylesheet href=wiki.css>
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-</head><body><nav class=bar><a href=index.html>acoup wiki</a><span class=spacer></span><a href=index.html>contents</a><a href=series.html>series</a><a href=a-z.html>a–z</a></nav><main>${main}</main>
+</head><body><nav class=bar><a href=index.html>ACOUP Wiki</a><span class=spacer></span><a href=index.html>Contents</a><a href=series.html>Series</a><a href=a-z.html>A–Z</a></nav><main>${main}</main>
 <script>document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.firstChild.textContent=o?'▾ ':'▸ ';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 </body></html>
 `;
@@ -73,14 +73,13 @@ await rm(new URL("site/", root), { recursive: true, force: true });
 await mkdir(new URL("site/", root), { recursive: true });
 await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
 
-const parts: [string, string[]][] = [
-  ["Themes", ["Ideas and arguments", "Economy and society"]],
-  ["War", ["Kinds of army", "Troops and weapons", "Sieges and modern war", "Later wars"]],
-  ["History", ["Rome", "Greece and the Hellenistic world", "Other peoples and places"]],
-  ["Sources and fiction", ["Ancient and classic authors", "Fiction and games"]],
+const sections = [
+  "Ideas and arguments", "Economy and society",
+  "Kinds of army", "Troops and weapons", "Sieges and modern war", "Later wars",
+  "Rome", "Greece and the Hellenistic world", "Other peoples and places",
+  "Ancient and classic authors", "Fiction and games",
 ];
-const sections = new Set(parts.flatMap(([, s]) => s));
-for (const c of concepts) if (!sections.has(c.group)) problems.push(`${c.slug}: group "${c.group}" is in no part`);
+for (const c of concepts) if (!sections.includes(c.group)) problems.push(`${c.slug}: group "${c.group}" is not in sections`);
 
 const built: (Concept & { summary: string; posts: number })[] = [];
 for (const c of concepts) {
@@ -120,26 +119,26 @@ const seriesHtml = [...series]
   .join("\n");
 
 const byGroup = Map.groupBy(built, (c) => c.group);
-const contents = parts
-  .map(([part, groups]) => `<div class=part><h3>${esc(part)}</h3>${groups.map((g) => `<h4>${esc(g)}</h4><ul>${(byGroup.get(g) ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a></li>`).join("")}</ul>`).join("")}</div>`)
+const contents = sections
+  .map((g) => `<section><h2>${esc(g)}</h2><ul>${(byGroup.get(g) ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a></li>`).join("")}</ul></section>`)
   .join("");
 
 await writeFile(
   new URL("site/index.html", root),
   shell(
-    "acoup wiki",
-    `<div class=home><h1>acoup wiki</h1><p class=summary>An encyclopedia of Bret Devereaux’s ideas on <a href="https://acoup.blog">acoup.blog</a>. An unofficial fan tribute, not affiliated with or endorsed by Bret Devereaux.</p>
+    "ACOUP Wiki",
+    `<div class=home><h1>ACOUP Wiki</h1><p class=summary>An encyclopedia of Bret Devereaux’s ideas on <a href="https://acoup.blog">acoup.blog</a>. An unofficial fan tribute, not affiliated with or endorsed by Bret Devereaux.</p>
 <div class=parts>${contents}</div></div>`,
   ),
 );
 await writeFile(
   new URL("site/series.html", root),
-  shell("Series · acoup wiki", `<h1>Series</h1><p class=summary>Multi-part series on acoup.blog, oldest first.</p>${seriesHtml}`),
+  shell("Series · ACOUP Wiki", `<h1>Series</h1><p class=summary>Multi-part series on acoup.blog, oldest first.</p>${seriesHtml}`),
 );
 await writeFile(
   new URL("site/a-z.html", root),
   shell(
-    "A–Z · acoup wiki",
+    "A–Z · ACOUP Wiki",
     `<h1>A–Z</h1><p class=summary>Every article, with a one-line summary.</p><ul class=pages>${built
       .toSorted((a, b) => a.title.replace(/^\W+/, "").localeCompare(b.title.replace(/^\W+/, "")))
       .map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.posts} posts</span><p>${esc(c.summary)}</p></li>`)
