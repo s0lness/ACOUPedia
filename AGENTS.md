@@ -15,7 +15,7 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - `concepts.json` : slug, titre, expression régulière. Sensible à la casse dès qu'elle contient une majuscule.
 - Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Pages `series.html` et `articles.html`, triées par `sorter()` : boutons exclusifs, et Chronological bascule récent/ancien (flèche) quand on reclique.
 - Article : « See also » (5 sujets aux billets les plus partagés, cosinus, hors liens du texte) et « Linked from » (pages dont le texte fait `[[slug]]`).
-- `timeline.html` : une ligne par année, un point par billet (essai, billet court, épisode de série), les séries sur des couloirs avec leur nom (clic vers `series.html#slug`, qui déplie la série).
+- `timeline.html` : une ligne par année, un point par billet (essai, billet court, épisode de série ; survol = carte du billet depuis `posts.json` : titre, début, date, sujets), les séries sur des couloirs avec leur nom (clic vers `series.html#slug`, qui déplie la série).
 - Aperçus au survol (script de `shell`) : lien vers un article (`previews.json`, écrit par le build) et exposant de citation (phrase et billet, clic = carte, pas de saut ; lien « Read in context ›»).
 - Design : sylve-studio (papier crème, chrome monospace, corps en serif de lecture, clair et sombre). Repli sur place : `▸`/`▾` du catalogue de gestes.
 
