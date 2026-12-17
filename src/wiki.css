@@ -231,7 +231,7 @@ a.d.read { opacity: 0.35; }
 .refside > ul > li > a[aria-current] { color: var(--fg); }
 .refbar { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; margin-bottom: 0.9rem; }
 .refbar .psearch { flex: 1 1 18rem; margin: 0; }
-.refbar .rsort { margin: 0; }
+.refbar .segtog { margin: 0; }
 .also { margin: -0.3rem 0 0.9rem; }
 .reflist .catl { display: none; }
 .reflist[data-type=all] .catl { display: inline; }
@@ -254,5 +254,5 @@ a.d.read { opacity: 0.35; }
 .reflist h3 { font: 600 0.8rem var(--mono); color: var(--soft); margin: 1.2rem 0 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .reflist .post li { align-items: baseline; }
 .reflist .post li > .meta { padding-top: 0; font: 0.78rem var(--mono); }
-.refside .rdesc { display: block; font: 0.85rem/1.45 var(--read); color: var(--muted); margin: 0.1rem 0 0.7rem; max-width: 13rem; }
-@media (min-width: 78rem) { .refintro { display: none; } }
+.gtog { margin-left: 0.5rem; vertical-align: top; }
+.segtog { vertical-align: top; }
