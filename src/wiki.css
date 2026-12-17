@@ -1,11 +1,11 @@
 :root {
-  --fg: #1a1a1a; --muted: #8c8475; --line: #e3ddcc; --bg: #f3efe0; --surface: #faf7ec; --hover: #eae4d2; --scheme: light;
+  --fg: #1a1a1a; --muted: #8c8475; --line: #e3ddcc; --bg: #f3efe0; --surface: #faf7ec; --hover: #eae4d2; --soft: #6b6253; --scheme: light;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --read: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
 }
-:root[data-theme='dark'] { --fg: #ece7da; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --scheme: dark; }
+:root[data-theme='dark'] { --fg: #ece7da; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --soft: #a59d8c; --scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --fg: #ece7da; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --scheme: dark; }
+  :root:not([data-theme='light']) { --fg: #ece7da; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --soft: #a59d8c; --scheme: dark; }
 }
 * { box-sizing: border-box; }
 html { color-scheme: var(--scheme); }
@@ -31,25 +31,26 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .pages li > a { font: 600 1.1rem var(--read); text-decoration: none; margin-right: 0.6rem; }
 .pages li > a:hover { text-decoration: underline; }
 .pages p { margin: 0.2rem 0 0; font: 0.98rem/1.5 var(--read); color: var(--muted); }
-.post { padding: 0.5rem 0; line-height: 1.6; }
+.post { padding: 0.5rem 0 0.5rem 1.1rem; line-height: 1.6; }
+.post .arrow { display: inline-block; width: 1.1rem; margin-left: -1.1rem; }
 .voir { cursor: pointer; }
 .voir a { text-decoration: none; }
 .voir a:hover { text-decoration: underline; }
-.post ul { list-style: none; padding: 0.3rem 0 0.6rem 1.2rem; margin: 0; font: 0.95rem/1.5 var(--read); }
-.post li { padding: 0.25rem 0; }
-.post li .cite { vertical-align: baseline; font-size: 0.75rem; margin-right: 0.4rem; }
+.post ul { list-style: none; padding: 0.3rem 0 0.6rem 0; margin: 0; font: 0.95rem/1.5 var(--read); }
+.post li { padding: 0.25rem 0; display: grid; grid-template-columns: 2.6rem 1fr; }
+.post li .cite { vertical-align: baseline; font-size: 0.75rem; }
 .sep { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); }
 article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 0.15rem 0; }
 .bar .spacer ~ a { margin-left: 1.2rem; color: var(--muted); }
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
 .home > .summary { max-width: 42rem; }
-.parts a:hover { text-decoration: underline; }
+.parts a:hover { text-decoration: underline; color: var(--fg); }
 .parts { columns: 13rem 4; column-gap: 2.5rem; margin-top: 1.5rem; }
 .parts section { break-inside: avoid; padding-bottom: 1.4rem; }
 .parts h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 0 0 0.3rem; letter-spacing: 0; }
 .parts ul { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.5 var(--read); }
-.parts a { text-decoration: none; }
+.parts a { text-decoration: none; color: var(--soft); }
 .segtog { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0 0 1rem; }
 .segtog button { border: 0; background: var(--surface); color: var(--muted); padding: 4px 13px; cursor: pointer; font: 0.8rem var(--mono); }
 .segtog button + button { border-left: 1px solid var(--line); }
