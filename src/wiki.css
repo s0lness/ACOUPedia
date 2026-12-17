@@ -15,23 +15,23 @@ a { color: inherit; }
 .bar a { text-decoration: none; }
 .bar .spacer { flex: 1; }
 main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
-h1 { font: 600 2rem/1.2 var(--read); margin: 0 0 0.5rem; }
+h1 { font: 600 2rem/1.2 var(--read); margin: 0 0 1rem; }
 h2 { font-size: 0.85rem; color: var(--muted); font-weight: 400; margin: 2.5rem 0 0.75rem; letter-spacing: 0.02em; }
-.summary { font: italic 1.1rem/1.5 var(--read); color: var(--muted); margin: 0 0 2rem; }
-article { font: 1.08rem/1.65 var(--read); }
-article h2 { font: 600 1.25rem/1.3 var(--read); color: var(--fg); text-transform: none; margin: 2rem 0 0.5rem; }
+.summary { font: italic 1.1rem/1.6 var(--read); color: var(--muted); margin: 0 0 2.75rem; }
+article { font: 1.08rem/1.75 var(--read); }
+article h2 { font: 600 1.25rem/1.3 var(--read); color: var(--fg); margin: 2.75rem 0 0.75rem; }
 article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--line); font-style: italic; }
 article ul { padding-left: 1.2rem; }
 article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .cite { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); text-decoration: none; margin-left: 1px; padding: 0 1px; }
 .cite:hover { color: var(--fg); text-decoration: underline; }
-.meta { color: var(--muted); font-size: 0.8rem; }
+.meta { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 .pages { list-style: none; padding: 0; }
 .pages li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .pages li > a { font: 600 1.1rem var(--read); text-decoration: none; margin-right: 0.6rem; }
 .pages li > a:hover { text-decoration: underline; }
 .pages p { margin: 0.2rem 0 0; font: 0.98rem/1.5 var(--read); color: var(--muted); }
-.post { padding: 0.35rem 0; }
+.post { padding: 0.5rem 0; line-height: 1.6; }
 .voir { cursor: pointer; }
 .voir a { text-decoration: none; }
 .voir a:hover { text-decoration: underline; }
