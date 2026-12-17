@@ -1,13 +1,13 @@
 # acoup-wiki
 
-Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 400 billets. En ligne sur https://acoup.sylve.org, fermé par Cloudflare Access (Sylve seul) tant que Bret n'a pas donné son accord : chaque page cite ses phrases, son texte reste le sien.
+Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 400 billets. En ligne et public sur https://acoup.sylve.org (Access retiré le 17/12/2026 à la demande de Sylve) : chaque page cite les phrases de Bret, son texte reste le sien.
 
 ## Lancer
 
 - `bun src/mentions.ts` : pour chaque sujet de `concepts.json`, trouve toutes les phrases qui le citent et écrit `mentions/<slug>.json` (pour le site) et `mentions/<slug>.txt` (pour l'agent rédacteur, phrases numérotées `{{n}}`).
 - Rédaction : un agent Opus par lot de sujets suit `writing.md` et écrit `pages/<slug>.md`.
 - `bun src/build.ts` : rend `site/` (HTML statique, ouvrir `site/index.html`). Signale toute citation `{{n}}` ou lien `[[slug]]` inconnu.
-- Déployer : commiter `site/` et pousser sur main. Projet Pages `acoup-wiki` (sans build, sortie `site/`), app Access `acoup-wiki` (domaine, `acoup-wiki.pages.dev` et son joker).
+- Déployer : commiter `site/` et pousser sur main. Projet Pages `acoup-wiki` (sans build, sortie `site/`).
 
 ## Pièces
 
