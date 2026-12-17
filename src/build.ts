@@ -7,6 +7,7 @@ const concepts: Concept[] = JSON.parse(await read("concepts.json"));
 const titles = new Map(concepts.map((c) => [c.slug, c.title]));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const problems: string[] = [];
+let noteNo = new Map<number, number>();
 
 function inline(text: string, slug: string, mentions: Map<number, Mention>): string {
   return esc(text)
@@ -25,7 +26,7 @@ function inline(text: string, slug: string, mentions: Map<number, Mention>): str
             problems.push(`${slug}: unknown citation {{${n}}}`);
             return "";
           }
-          return `<a class=cite href="${esc(m.jump)}" data-s="${esc(m.sentence)}" data-p="${esc(`${m.title.replace(/\s+/g, " ")} · ${m.date.slice(0, 4)}`)}">${n}</a>`;
+          return `<a class=cite href="${esc(m.jump)}" data-s="${esc(m.sentence)}" data-p="${esc(`${m.title.replace(/\s+/g, " ")} · ${m.date.slice(0, 4)}`)}">${noteNo.get(+n) ?? n}</a>`;
         })
         .filter(Boolean)
         .join("<span class=sep>,</span>"),
@@ -177,7 +178,8 @@ for (const c of built) {
     .map(([o]) => o);
   const re = pattern(c);
   const used = [...new Set([...text.matchAll(/\{\{(\d+)\}\}/g)].map(([, n]) => +n))].map((n) => mentions.get(n)).filter((m): m is Mention => !!m);
-  const notes = used.length ? `<h2>Notes</h2><ol class=notes>${used.map((m) => `<li id=n${m.n}><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
+  noteNo = new Map(used.map((m, i) => [m.n, i + 1]));
+  const notes = used.length ? `<h2>Notes</h2><ol class=notes>${used.map((m, i) => `<li id=n${i + 1}><span class=meta>${i + 1}</span><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
   const linkedFrom = built.filter((o) => o.links.has(c.slug)).sort((a, b) => a.title.localeCompare(b.title));
   await writeFile(
     new URL(`site/${c.slug}.html`, root),
