@@ -104,7 +104,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-</head><body><nav class=bar><a class=brand href=index.html>ACOUP Wiki</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
+</head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 <script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
@@ -241,8 +241,8 @@ const contents = sections
 await writeFile(
   new URL("site/index.html", root),
   shell(
-    "ACOUP Wiki",
-    `<div class=home><h1>ACOUP Wiki</h1><p class=summary>An encyclopedia of ${bret}’s ideas on ${blog}. An unofficial fan tribute, not affiliated with or endorsed by ${bret}.<br>Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p>
+    "ACOUPedia",
+    `<div class=home><h1>ACOUPedia</h1><p class=summary>An encyclopedia of ${bret}’s ideas on ${blog}. An unofficial fan tribute, not affiliated with or endorsed by ${bret}.<br>Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p>
 <p class=start>New to the blog? <a href=start.html>Start here</a>.</p>
 <input class=search type=search placeholder="Search subjects and posts" aria-label="Search subjects and posts" autocomplete=off><div class=results hidden></div>
 <div class=parts>${contents}</div></div>`,
@@ -266,7 +266,7 @@ for (const [name, slug] of startHere) {
 await writeFile(
   new URL("site/start.html", root),
   shell(
-    "Start here · ACOUP Wiki",
+    "Start here · ACOUPedia",
     `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}: eight series that carry most of its big ideas.</p>
 <ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="series.html#${seriesId(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
     "start.html",
@@ -274,7 +274,7 @@ await writeFile(
 );
 await writeFile(
   new URL("site/series.html", root),
-  shell("Series · ACOUP Wiki", `<h1 class=sr>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
+  shell("Series · ACOUPedia", `<h1 class=sr>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
 );
 const subjectsOf = new Map<number, [Built, number][]>();
 for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
@@ -300,7 +300,7 @@ const views: Sort[] = [
 await writeFile(
   new URL("site/articles.html", root),
   shell(
-    "Article list · ACOUP Wiki",
+    "Article list · ACOUPedia",
     `<h1 class=sr>Article list</h1>
 <input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off>
 ${sorter(views, "chrono").replace("</span>\n", "</span>\n" + filter + "\n")}`,
@@ -365,7 +365,7 @@ const yearBlocks = years
 await writeFile(
   new URL("site/timeline.html", root),
   shell(
-    "Timeline · ACOUP Wiki",
+    "Timeline · ACOUPedia",
     `<div class=wide><h1 class=sr>Timeline</h1>
 <p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> short post</span><span><span class="d s"></span> series part</span></p>
 <div class=frise><div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
