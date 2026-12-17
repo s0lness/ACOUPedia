@@ -126,7 +126,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .notes li { scroll-margin-top: 1rem; border-radius: 4px; }
 .notes li:target { background: var(--hover); }
 @media (max-width: 40rem) {
-  .bar { display: grid; grid-template-columns: repeat(4, 1fr) 3rem; padding: 0; font-size: 13px; white-space: nowrap; }
+  .bar { display: grid; grid-template-columns: repeat(5, 1fr) 2.6rem; padding: 0; font-size: 12px; white-space: nowrap; }
   .bar .spacer, .bar .brand { display: none; }
   .bar .spacer ~ a { margin: 0 0 -1px; padding: 0.9rem 0 0.8rem; text-align: center; border-bottom: 2px solid transparent; }
   .bar .spacer ~ a[aria-current] { border-bottom-color: var(--fg); }
@@ -198,3 +198,16 @@ a.d.read { opacity: 0.35; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .post .sum { margin: 0.1rem 0 0; font: 0.95rem/1.5 var(--read); color: var(--muted); }
 .psearch { margin-bottom: 1rem; }
+.refnav { display: flex; gap: 1.2rem; margin: 0 0 0.6rem; font: 0.9rem var(--mono); }
+.refnav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.refnav a[aria-current] { color: var(--fg); border-bottom-color: var(--fg); }
+.refintro { font: 1rem/1.6 var(--read); color: var(--muted); margin: 0 0 1.2rem; }
+.reflist h2 { font: 600 1.1rem/1.3 var(--read); margin: 2rem 0 0.5rem; }
+.reflist .post { margin: 0.35rem 0; }
+.reflist .src { font: 0.78rem var(--mono); color: var(--muted); }
+.filt button { white-space: nowrap; }
+.rsort button { white-space: nowrap; }
+@media (max-width: 40rem) {
+  .rsort, .segtog.filt { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .rsort button { padding: 4px 9px; }
+}

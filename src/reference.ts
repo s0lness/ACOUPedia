@@ -7,11 +7,32 @@ export type Term = { term: string; lang: string; gloss: string; coined: boolean;
 
 const norm = (s: string | null) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const surname = (a: string | null) => (a ? norm(a.split(/,| and | & |\(/)[0]).split(" ").filter((w) => !/^(eds?|trans|jr)$/.test(w)).at(-1) ?? "" : "");
-const titleKey = (t: string, split: boolean) => norm(split ? t.split(/[:(]/)[0] : t).replace(/^(the|a|an|le|la|les|die|der) /, "");
+const workAlias: Record<string, string> = {
+  "bellum gallicum": "commentarii de bello gallico", "de bello gallico": "commentarii de bello gallico", "gallic war": "commentarii de bello gallico",
+  "bellum civile": "commentarii de bello civili", "bella civilia": "civil wars", "constitution of the lacedaemonians": "lacedaemonion politeia",
+  "divus augustus": "life of augustus", "divus julius": "life of julius caesar", "empire of honor": "empire of honour",
+};
+const titleKey = (t: string, split: boolean) => {
+  const k = norm((split ? t.split(/[:(]/)[0] : t.replace(/\s*\([^)]*\)\s*$/, "")).replace(/&/g, " and ")).replace(/^(the|a|an|le|la|les|die|der) /, "");
+  return workAlias[k] ?? k;
+};
 const family = (k: string) => (["book", "article", "document"].includes(k) ? "scholarship" : k);
 const top = (counts: Map<string, number>) => [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 const bump = (m: Map<string, number>, k: string | null | undefined, n = 1) => k && m.set(k, (m.get(k) ?? 0) + n);
-const alias: Record<string, string> = { "ollie oliver": "ollie", "oliver": "ollie" };
+const alias: Record<string, string> = {
+  "ollie oliver": "ollie", oliver: "ollie", "lucius cornelius sulla": "sulla", "hannibal barca": "hannibal", "napoleon bonaparte": "napoleon",
+  "seleucus i nicator": "seleucus i", "mithridates vi eupator": "mithridates vi", "cleopatra vii philopator": "cleopatra vii", "justinian i": "justinian",
+  "leonidas i": "leonidas", "agesilaus ii": "agesilaus", "lucius licinius lucullus": "lucullus", "livia drusilla": "livia", "marcus junius brutus": "brutus",
+  "greco persian wars": "persian wars", "global war on terror": "war on terror", "first gulf war": "gulf war", "pelennor fields": "pelennor",
+  "la tene culture": "la tene", "qing dynasty": "qing", "bagradas river": "bagradas", "dutch east india company voc": "dutch east india company",
+};
+const periodFix: Record<string, string> = { egypt: "near-east", "ancient-near-east": "near-east", china: "transhistorical", iberia: "roman-republic", byzantium: "medieval" };
+const nameKey = (type: string, name: string) => {
+  let k = norm(name.replace(/\s*\([^)]*\)\s*$/, "")).replace(/^the /, "").replace(/ the great$/, "");
+  if (type === "person") k = k.replace(/ of [a-z]+$/, "");
+  if (["battle", "war"].includes(type)) k = k.replace(/^(battle|siege|sack) of (the )?/, "");
+  return alias[k] ?? k;
+};
 
 export const postCount = (e: { hits: Hit[] }) => new Set(e.hits.map((h) => h.post)).size;
 
@@ -24,18 +45,17 @@ export async function loadReference(dir: URL) {
     const j = JSON.parse(await readFile(new URL(f, dir), "utf8"));
     for (const w of j.works) {
       if (!w.title) continue;
-      const k = family(w.kind) + "|" + surname(w.author) + "|" + titleKey(w.title, ["scholarship", "game"].includes(family(w.kind)));
+      const k = family(w.kind) + "|" + surname(w.author) + "|" + titleKey(w.title, family(w.kind) === "scholarship");
       const e = W.get(k) ?? W.set(k, { titles: new Map(), authors: new Map(), years: new Map(), periods: new Map(), topics: new Map(), kind: w.kind, hits: [] }).get(k)!;
-      bump(e.titles, w.title); bump(e.authors, w.author); bump(e.years, w.year ? String(w.year) : null); bump(e.periods, w.period);
+      bump(e.titles, w.title); bump(e.authors, w.author); bump(e.years, w.year ? String(w.year) : null); bump(e.periods, periodFix[w.period] ?? w.period);
       for (const t of w.topics ?? []) bump(e.topics, t);
       e.hits.push({ post: j.post, quote: w.quote, ref: w.ref, stance: w.stance });
     }
     for (const n of j.names) {
       const fic = ["character", "fictional-people"].includes(n.type);
-      const base = norm(n.name).replace(/^the /, "");
-      const k = (fic ? "fic" : n.type) + "|" + (alias[base] ?? base);
+      const k = (fic ? "fic" : ["battle", "war"].includes(n.type) ? "bat" : n.type) + "|" + nameKey(n.type, n.name);
       const e = N.get(k) ?? N.set(k, { names: new Map(), descs: new Map(), works: new Map(), periods: new Map(), type: n.type, hits: [] }).get(k)!;
-      bump(e.names, n.name); bump(e.descs, n.desc); bump(e.works, n.work); bump(e.periods, n.period);
+      bump(e.names, n.name); bump(e.descs, n.desc); bump(e.works, n.work); bump(e.periods, periodFix[n.period] ?? n.period);
       e.hits.push({ post: j.post, quote: n.quote, depth: n.depth });
     }
     for (const t of j.terms) {
