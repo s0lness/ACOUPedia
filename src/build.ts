@@ -7,6 +7,7 @@ const concepts: Concept[] = JSON.parse(await read("concepts.json"));
 const titles = new Map(concepts.map((c) => [c.slug, c.title]));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const problems: string[] = [];
+const cssVersion = Bun.hash(await read("src/wiki.css")).toString(36);
 let noteNo = new Map<number, number>();
 let citeSeen = new Map<number, number>();
 
@@ -81,7 +82,7 @@ const nav = [
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><link rel=stylesheet href=wiki.css>
+<title>${esc(title)}</title><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 </head><body><nav class=bar><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
