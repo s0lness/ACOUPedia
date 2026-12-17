@@ -37,7 +37,8 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .voir a { text-decoration: none; }
 .voir a:hover { text-decoration: underline; }
 .post ul { list-style: none; padding: 0.3rem 0 0.6rem 0; margin: 0; font: 0.95rem/1.5 var(--read); }
-.post li { padding: 0.25rem 0; display: grid; grid-template-columns: 2.6rem 1fr; }
+.post li { padding: 0.25rem 0; }
+.mentions .post li { display: grid; grid-template-columns: 2.6rem 1fr; }
 .post li .cite { vertical-align: baseline; font-size: 0.75rem; }
 .sep { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); }
 article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 0.15rem 0; }
@@ -59,3 +60,4 @@ main:has(.home) { max-width: 64rem; }
 .theme { position: fixed; left: 32px; bottom: 32px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 44px; display: flex; align-items: center; justify-content: center; font: 18px/1 sans-serif; cursor: pointer; background: #555; box-shadow: inset 0 0 0 1px #b0b0b0; }
 :root[data-theme='dark'] .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; } }
+.bar .spacer ~ a[aria-current] { color: var(--fg); }
