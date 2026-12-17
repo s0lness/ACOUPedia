@@ -18,7 +18,7 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - `timeline.html` : une ligne par année, un point par billet (essai, billet court, épisode de série ; survol = carte du billet depuis `posts.json` : titre, date, début), les séries sur des couloirs avec leur nom (clic vers `series.html#slug`, qui déplie la série).
 - Notes : en fin d’article, chaque citation du texte, renumérotée 1, 2, 3… dans l’ordre d’apparition (texte et Notes ; « Every mention » garde les numéros de `mentions/`), phrase avec le sujet en gras souligné, et le billet en lien.
 - Liens externes (acoup.blog) : nouvel onglet partout (`external()` dans `shell`).
-- Aperçus au survol (script de `shell`) : lien vers un article (`previews.json`, écrit par le build) et exposant de citation (phrase et billet, clic = saut à la note `#nK`, surlignée ; la carte reste au survol, avec « Read in context ›»).
+- Aperçus au survol (script de `shell`) : lien vers un article (`previews.json`, écrit par le build) et exposant de citation (phrase et billet, clic = saut à la note `#nK`, surlignée ; le numéro de la note ramène à l’exposant d’où l’on vient, `#cK-j` ; la carte reste au survol, avec « Read in context ›»).
 - Design : sylve-studio (papier crème, chrome monospace, corps en serif de lecture, clair et sombre). Repli sur place : `▸`/`▾` du catalogue de gestes.
 
 ## Pièges
