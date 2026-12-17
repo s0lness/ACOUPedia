@@ -13,7 +13,7 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 
 - `posts/` : copie de `~/projects/acoup-typos/posts` (récupérés par son `src/fetch.ts`), gitignorée.
 - `concepts.json` : slug, titre, expression régulière. Sensible à la casse dès qu'elle contient une majuscule.
-- Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Pages `series.html` et `articles.html` (trois tris : A–Z, chronologique par première mention, par rubrique).
+- Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Pages `series.html` et `articles.html`, triées par `sorter()` : boutons exclusifs, et Chronological bascule récent/ancien (flèche) quand on reclique.
 - Design : sylve-studio (papier crème, chrome monospace, corps en serif de lecture, clair et sombre). Repli sur place : `▸`/`▾` du catalogue de gestes.
 
 ## Pièges

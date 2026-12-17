@@ -66,3 +66,4 @@ main:has(.home) { max-width: 64rem; }
   .view section h2 { position: absolute; right: calc(100% + 2.5rem); top: 0.6rem; width: 13rem; margin: 0; text-align: right; font-size: 1.05rem; }
   .view section + section { margin-top: 2.5rem; }
 }
+.segtog .dir { display: inline-block; width: 0.8em; text-align: center; }
