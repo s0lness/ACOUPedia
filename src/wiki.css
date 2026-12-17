@@ -61,3 +61,8 @@ main:has(.home) { max-width: 64rem; }
 :root[data-theme='dark'] .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme { background: #9a9a9a; box-shadow: inset 0 0 0 1px #656565; } }
 .bar .spacer ~ a[aria-current] { color: var(--fg); }
+@media (min-width: 76rem) {
+  .view section { position: relative; }
+  .view section h2 { position: absolute; right: calc(100% + 2.5rem); top: 0.6rem; width: 13rem; margin: 0; text-align: right; font-size: 1.05rem; }
+  .view section + section { margin-top: 2.5rem; }
+}

@@ -150,7 +150,7 @@ const sortKey = (t: string) => t.replace(/^\W+/, "");
 const views = [
   ["az", "A–Z", `<ul class=pages>${built.toSorted((x, y) => sortKey(x.title).localeCompare(sortKey(y.title))).map(item).join("")}</ul>`],
   ["chrono", "Chronological", `<ul class=pages>${built.toSorted((x, y) => x.since.localeCompare(y.since)).map(item).join("")}</ul>`],
-  ["section", "By section", sections.map((g) => `<h2>${esc(g)}</h2><ul class=pages>${(byGroup.get(g) ?? []).map(item).join("")}</ul>`).join("")],
+  ["section", "By section", sections.map((g) => `<section><h2>${esc(g)}</h2><ul class=pages>${(byGroup.get(g) ?? []).map(item).join("")}</ul></section>`).join("")],
 ];
 await writeFile(
   new URL("site/articles.html", root),
