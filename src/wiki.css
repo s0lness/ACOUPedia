@@ -132,6 +132,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
   .bar .w { display: none; }
   .bar .m { display: inline; }
   .theme { position: absolute; top: 0.55rem; bottom: auto; left: auto; right: 0.6rem; width: 30px; height: 30px; font-size: 14px; }
+  html:root:root .theme { background: none; box-shadow: none; font-size: 18px; }
   .go { padding: 0.2rem 0.4rem; }
   main { padding: 1.5rem 1.1rem 4rem; }
   h1 { font-size: 1.7rem; }
