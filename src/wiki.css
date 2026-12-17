@@ -126,7 +126,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .notes li:target { background: var(--hover); }
 @media (max-width: 40rem) {
   .bar { display: grid; grid-template-columns: repeat(4, 1fr) 3rem; padding: 0; font-size: 13px; white-space: nowrap; }
-  .bar .spacer { display: none; }
+  .bar .spacer, .bar .brand { display: none; }
   .bar .spacer ~ a { margin: 0 0 -1px; padding: 0.9rem 0 0.8rem; text-align: center; border-bottom: 2px solid transparent; }
   .bar .spacer ~ a[aria-current] { border-bottom-color: var(--fg); }
   .bar .w { display: none; }
