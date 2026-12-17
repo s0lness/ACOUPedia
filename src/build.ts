@@ -84,6 +84,15 @@ function allMentions(mentions: Mention[], re: RegExp): string {
     .join("\n");
 }
 
+type Drink = { post: number; title: string; date: string; link: string; sentence: string; jump: string };
+const drinks: Drink[] = JSON.parse(await read("drinks.json"));
+const drinkSection = () => {
+  const [first] = drinks, last = drinks.at(-1)!;
+  const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
+  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)} <a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
+  return `<section class="mentions drinks"><h2 id="drinking-game">Drinking game</h2><p>Devereaux flags his references to Clausewitz with “(drink!)”, a drinking game for his readers. Played through the whole blog, it comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. He does not mark every one: of a glossary of military terms he wrote “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
+};
+
 const nav = [
   ["index.html", "Contents"],
   ["timeline.html", "Timeline"],
@@ -208,7 +217,7 @@ for (const c of built) {
     new URL(`site/${c.slug}.html`, root),
     shell(
       c.title,
-      `<h1>${esc(c.title)}</h1><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body)}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>
+      `<h1>${esc(c.title)}</h1><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz" ? drinkSection() : ""}
 <section class=related><h2 id=see-also>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
 ${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}${notes}</section>
 <section class=mentions><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList, pattern(c))}</section>`,

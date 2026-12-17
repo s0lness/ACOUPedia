@@ -39,6 +39,8 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .voir a:hover { text-decoration: underline; }
 .post ul { list-style: none; padding: 0.3rem 0 0.6rem 0; margin: 0; font: 0.95rem/1.5 var(--read); }
 .post li { padding: 0.25rem 0; }
+.drinks > p { font: 1.08rem/1.75 var(--read); margin: 0 0 1rem; }
+.drinks > p b { font-weight: 600; }
 .mentions .post li { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: 0.45rem; }
 .mentions .post li > .meta { padding-top: 0.1rem; text-align: right; }
 .go { font: 0.8rem var(--mono); color: var(--muted); text-decoration: none; padding: 0 0.2rem; }
