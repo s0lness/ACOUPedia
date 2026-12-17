@@ -103,3 +103,4 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .preview .meta { display: block; white-space: normal; }
 .mentions li b, .preview.quote p b { font-weight: 700; color: var(--fg); }
 .preview.quote p b { font-style: normal; }
+.preview .date { margin-top: 0.15rem; }
