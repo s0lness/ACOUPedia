@@ -87,7 +87,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 <script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
-<script>{let m,c,t,h,last;const card=document.createElement('div');card.className='preview';card.hidden=true;document.body.append(card);const hide=()=>{clearTimeout(t);h=setTimeout(()=>{card.hidden=true;c=null},200)};card.addEventListener('mouseenter',()=>clearTimeout(h));card.addEventListener('mouseleave',hide);const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};let pj;const data=async a=>{if(a.dataset.s)return null;if(a.dataset.id){pj??=fetch('posts.json').then(r=>r.json());return(await pj)[a.dataset.id]}m??=fetch('previews.json').then(r=>r.json());return(await m)[a.getAttribute('href').slice(0,-5)]};const show=(a,d)=>{c=a;clearTimeout(h);card.replaceChildren();card.classList.toggle('quote',!d);if(d)card.append(el('b','',d[0]),...(d[3]?[el('span','meta date',d[3])]:[]),el('p','',d[1]),...(d[2]?[el('span','meta',d[2])]:[]));else{const l=el('a','more','Read in context ›');l.href=a.href;l.target='_blank';l.rel='noopener';const q=el('p','','');const ar=a.closest('article');const re=new RegExp(ar.dataset.re,ar.dataset.fl);let i=0;for(const x of a.dataset.s.matchAll(re)){if(!x[0])continue;q.append(a.dataset.s.slice(i,x.index),el('b','',x[0]));i=x.index+x[0].length}q.append(a.dataset.s.slice(i));card.append(q,el('span','meta',a.dataset.p),l)}const r=a.getBoundingClientRect();card.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+innerWidth-360))+'px';card.style.top=r.bottom+scrollY+6+'px';card.hidden=false};const target=e=>{const a=e.target.closest?.('main a[href$=".html"],article a.cite,a.d[data-id]');return a&&!a.closest('.pages')?a:null};matchMedia('(hover:hover)').matches&&document.addEventListener('mouseover',async e=>{const a=target(e);if(!a||a===c)return;const d=await data(a);if(!d&&!a.dataset.s)return;clearTimeout(h);clearTimeout(t);t=setTimeout(()=>show(a,d),350);a.addEventListener('mouseleave',hide,{once:true})});document.addEventListener('click',e=>{const a=e.target.closest?.('article a.cite');if(a){e.preventDefault();clearTimeout(t);card.hidden=true;c=null;last=a;location.hash='n'+a.textContent}else if(e.target.closest?.('.notes .back')&&last?.textContent===e.target.textContent){e.preventDefault();location.hash=last.id}else if(!e.target.closest?.('.preview'))card.hidden=true,c=null})}</script>
+<script>{let m,pj,c,t,h,last;const touch=!matchMedia('(hover:hover)').matches;const card=document.createElement('div');card.className='preview';card.hidden=true;document.body.append(card);const close=()=>{clearTimeout(t);card.hidden=true;c=null};const hide=()=>{clearTimeout(t);h=setTimeout(close,200)};card.addEventListener('mouseenter',()=>clearTimeout(h));card.addEventListener('mouseleave',hide);const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};const link=(a,text)=>{const l=el('a','more',text);l.href=a.href;if(a.target)l.target='_blank',l.rel='noopener';return l};const data=async a=>{if(a.dataset.s)return null;if(a.dataset.id){pj??=fetch('posts.json').then(r=>r.json());return(await pj)[a.dataset.id]}m??=fetch('previews.json').then(r=>r.json());return(await m)[a.getAttribute('href').slice(0,-5)]};const show=(a,d)=>{if(c!==a)return;clearTimeout(h);card.replaceChildren();card.classList.toggle('quote',!d);if(d){card.append(el('b','',d[0]),...(d[3]?[el('span','meta date',d[3])]:[]),el('p','',d[1]),...(d[2]?[el('span','meta',d[2])]:[]));if(touch)card.append(link(a,'Open ›'))}else{const q=el('p','','');const ar=a.closest('article');const re=new RegExp(ar.dataset.re,ar.dataset.fl);let i=0;for(const x of a.dataset.s.matchAll(re)){if(!x[0])continue;q.append(a.dataset.s.slice(i,x.index),el('b','',x[0]));i=x.index+x[0].length}q.append(a.dataset.s.slice(i));card.append(q,el('span','meta',a.dataset.p),link(a,'Read in context ›'))}card.hidden=false;const r=a.getBoundingClientRect();card.style.left=Math.max(8,Math.min(r.left,innerWidth-card.offsetWidth-8))+scrollX+'px';card.style.top=r.bottom+scrollY+6+'px'};const target=e=>e.target.closest?.('main a[href$=".html"],article a.cite,main a[data-id]');if(!touch)document.addEventListener('mouseover',async e=>{const a=target(e);if(!a||a===c)return;clearTimeout(h);clearTimeout(t);const d=await data(a);if(!d&&!a.dataset.s)return;t=setTimeout(()=>{c=a;show(a,d)},350);a.addEventListener('mouseleave',hide,{once:true})});document.addEventListener('click',async e=>{const a=target(e);if(touch&&a&&a!==c){e.preventDefault();c=a;const d=await data(a);if(d||a.dataset.s)show(a,d);return}if(a?.matches('article a.cite')){e.preventDefault();close();last=a;location.hash='n'+a.textContent}else if(e.target.closest?.('.notes .back')&&last?.textContent===e.target.textContent){e.preventDefault();location.hash=last.id}else if(!e.target.closest?.('.preview'))close()})}</script>
 <script>document.querySelector('.segtog')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.dir&&b.classList.contains('active'))d.dir=d.dir==='0'?'1':'0';if(d.dir){b.querySelector('.dir').textContent=d.dir==='0'?'↓':'↑';b.title=d['t'+d.dir]}for(const x of document.querySelectorAll('.segtog button')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}const v=d.dir?d.sort+'-'+d.dir:d.sort;for(const w of document.querySelectorAll('.view'))w.hidden=w.dataset.view!==v})</script>
 </body></html>
 `;
@@ -223,21 +223,29 @@ await writeFile(
   new URL("site/series.html", root),
   shell("Series · ACOUP Wiki", `<h1>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
 );
-const item = (c: (typeof built)[number]) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.since.slice(0, 4)} · ${c.posts} posts</span><p>${esc(c.summary)}</p></li>`;
-const sortKey = (t: string) => t.replace(/^\W+/, "");
-const byTitle = built.toSorted((x, y) => sortKey(x.title).localeCompare(sortKey(y.title)));
-const byDate = built.toSorted((x, y) => x.since.localeCompare(y.since));
+const subjectsOf = new Map<number, [Built, number][]>();
+for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
+for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
+const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const postItem = (p: Post) => {
+  const subj = (subjectsOf.get(p.id) ?? []).slice(0, 4);
+  return `<li><a href="${esc(p.link)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</p>` : ""}</li>`;
+};
+const plist = (ps: Post[]) => `<ul class=plist>${ps.map(postItem).join("")}</ul>`;
+const byYear = (ys: string[], newest: boolean) => ys.map((y) => { const ps = posts.filter((p) => p.date.startsWith(y)); return `<section><h2>${y}</h2>${plist(newest ? ps.toReversed() : ps)}</section>`; }).join("");
+const byTitle = posts.toSorted((x, y) => plain(x.title).replace(/^\W+/, "").localeCompare(plain(y.title).replace(/^\W+/, "")));
+const topicOf = Map.groupBy(posts.toReversed(), (p) => subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other");
 const views: Sort[] = [
-  ["az", "A–Z", [[`<ul class=pages>${byTitle.map(item).join("")}</ul>`, "A to Z"], [`<ul class=pages>${byTitle.toReversed().map(item).join("")}</ul>`, "Z to A"]]],
-  ["chrono", "Chronological", [[`<ul class=pages>${byDate.toReversed().map(item).join("")}</ul>`, "Most recent first"], [`<ul class=pages>${byDate.map(item).join("")}</ul>`, "Oldest first"]]],
-  ["section", "By section", [[sections.map((g) => `<section><h2>${esc(g)}</h2><ul class=pages>${(byGroup.get(g) ?? []).map(item).join("")}</ul></section>`).join("")]]],
+  ["chrono", "Chronological", [[byYear(years.toReversed(), true), "Most recent first"], [byYear(years, false), "Oldest first"]]],
+  ["az", "A–Z", [[plist(byTitle), "A to Z"], [plist(byTitle.toReversed()), "Z to A"]]],
+  ["topic", "By topic", [[[...sections, "Other"].filter((g) => topicOf.has(g)).map((g) => `<section><h2>${esc(g)}</h2>${plist(topicOf.get(g)!)}</section>`).join("")]]],
 ];
 await writeFile(
   new URL("site/articles.html", root),
   shell(
     "Article list · ACOUP Wiki",
     `<h1>Article list</h1>
-${sorter(views, "az")}`,
+${sorter(views, "chrono")}`,
     "articles.html",
   ),
 );
@@ -256,6 +264,23 @@ const pos = (d: string) => {
 const dot = (p: Post, cls: string) => `<a class="${cls}" href="${esc(p.link)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}" style="left:${pos(p.date).toFixed(2)}%"></a>`;
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const grid = months.map((_, i) => `<i style="left:${((i / 12) * 100).toFixed(2)}%"></i>`).join("");
+const vdot = (p: Post) => `<a class="d${inSeries.has(p.id) ? " s" : short.test(p.title) ? " o" : ""}" href="${esc(p.link)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}"></a>`;
+const vertical = years
+  .toReversed()
+  .map((y) => {
+    const ps = posts.filter((p) => p.date.startsWith(y));
+    const starts = new Map(seriesList.map(([name, all]) => [all.find((p) => p.date.startsWith(y))?.id, name] as const).filter(([id]) => id != null));
+    const rows = months
+      .map((mo, i) => {
+        const mp = ps.filter((p) => +p.date.slice(5, 7) === i + 1);
+        if (!mp.length) return "";
+        const labs = mp.filter((p) => starts.has(p.id)).map((p) => `<a class=vlab href="series.html#${seriesId(starts.get(p.id)!)}">${esc(starts.get(p.id)!)}</a>`);
+        return `<div class=mo><span class=meta>${mo}</span><span class=dots>${mp.map(vdot).join("")}${labs.join("")}</span></div>`;
+      })
+      .join("");
+    return `<section class=yr><h2>${y}</h2>${rows}</section>`;
+  })
+  .join("");
 const yearBlocks = years
   .toReversed()
   .map((y) => {
@@ -286,7 +311,7 @@ await writeFile(
     `<div class=wide><h1>Timeline</h1>
 <p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> gap week, Fireside and other short posts</span><span><span class="d s"></span> series part</span></p>
 <div class=frise><div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
-${yearBlocks}</div></div>`,
+${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
     "timeline.html",
   ),
 );
