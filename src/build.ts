@@ -1,5 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
-import { guests, type Concept, type Mention, type Post } from "./corpus";
+import { guests, jumpLink, type Concept, type Mention, type Post } from "./corpus";
+import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
 const read = async (path: string) => readFile(new URL(path, root), "utf8");
@@ -98,13 +99,15 @@ const nav = [
   ["timeline.html", "Timeline"],
   ["series.html", "Series"],
   ["articles.html", "<span class=w>Article list</span><span class=m>Articles</span>"],
+  ["bibliography.html", "Index"],
 ];
+const refPages = ["bibliography.html", "names.html", "glossary.html"];
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-</head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
+</head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here || (href === "bibliography.html" && refPages.includes(here)) ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 <script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
@@ -373,6 +376,60 @@ ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
     "timeline.html",
   ),
 );
+
+const ref = await loadReference(new URL("extract/", root));
+const refPosts: Record<string, [string, string, string]> = JSON.parse(await read("extract/posts.json"));
+const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
+const periodOrder = Object.keys(periods);
+const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
+type RefEntry = { head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
+const refEntry = (e: RefEntry, i: number) => `<div class=post data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
+const refPage = async (file: string, title: string, intro: string, sorts: [string, string][], filters: [string, string, number][], entries: RefEntry[]) => {
+  const data = file.replace(".html", ".json");
+  const hits = entries.map((e) => byDate(e.hits).map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : ""]));
+  const used = [...new Set(hits.flat().map((h) => h[0] as number))];
+  await writeFile(new URL(`site/${data}`, root), JSON.stringify({ posts: Object.fromEntries(used.map((id) => [id, refPosts[id]])), hits }));
+  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1 class=sr>${title}</h1>
+<nav class=refnav>${refPages.map((p, i) => `<a href=${p}${p === file ? " aria-current=page" : ""}>${["Bibliography", "Names", "Glossary"][i]}</a>`).join("")}</nav>
+<p class=refintro>${intro}</p>
+<input class=psearch type=search placeholder="Search ${title.toLowerCase()}" aria-label="Search ${title.toLowerCase()}" autocomplete=off>
+<span class="segtog rsort">${sorts.map(([k, l], i) => `<button type=button data-sort=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l}</button>`).join("")}</span>
+<span class="segtog filt">${filters.map(([k, l, n], i) => `<button type=button data-type=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l} <span class=n>${n}</span></button>`).join("")}</span>
+<section class="mentions reflist">${entries.map(refEntry).join("\n")}</section>
+<script>{const L=document.querySelector('.reflist'),E=[...L.children],q=document.querySelector('.psearch'),P=${JSON.stringify(periods)},T=${JSON.stringify(Object.fromEntries(titles))};let sort=${JSON.stringify(sorts[0][0])},type='all';const nr=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const lab={p:k=>P[k]||'Other',o:k=>T[k]||'Other topics',g:k=>k};const render=()=>{const w=nr(q.value).split(' ').filter(Boolean);const keep=E.filter(e=>(type==='all'||e.dataset.t===type||(type==='rec'&&e.dataset.r==='1'))&&w.every(x=>e.dataset.s.includes(x)));const cmp={n:(a,b)=>b.dataset.n-a.dataset.n||a.dataset.a.localeCompare(b.dataset.a),a:(a,b)=>a.dataset.a.localeCompare(b.dataset.a),p:(a,b)=>a.dataset.po-b.dataset.po||b.dataset.n-a.dataset.n,o:(a,b)=>(T[a.dataset.o]||'~').localeCompare(T[b.dataset.o]||'~')||b.dataset.n-a.dataset.n,g:(a,b)=>a.dataset.g.localeCompare(b.dataset.g)||a.dataset.a.localeCompare(b.dataset.a)}[sort];keep.sort(cmp);const out=[];let last;const key={p:'p',o:'o',g:'gl'}[sort];for(const e of keep){if(key){const k=e.dataset[key]||'';if(k!==last){const h=document.createElement('h2');h.textContent=lab[sort](sort==='g'?k:e.dataset[sort]);out.push(h);last=k}}out.push(e)}if(!keep.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.push(p)}L.replaceChildren(...out)};document.querySelector('.rsort').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sort=b.dataset.sort;render()}});document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.type;render()}});q.addEventListener('input',render);let D;const fr=s=>encodeURIComponent(s).replace(/-/g,'%2D'),jump=(l,t)=>{const w=t.split(' ');return l+'#:~:text='+(w.length<=8?fr(t):fr(w.slice(0,4).join(' '))+','+fr(w.slice(-4).join(' ')))};L.addEventListener('click',async e=>{const v=e.target.closest('.voir');if(!v)return;const p=v.parentElement,u=p.querySelector('ul');if(u.childElementCount)return;D??=fetch(${JSON.stringify(data)}).then(r=>r.json());const d=await D;for(const [id,t,ref] of d.hits[p.dataset.i]){const [ti,da,li]=d.posts[id]||['','',''];const l=document.createElement('li'),m=document.createElement('span'),s=document.createElement('span'),a=document.createElement('a'),c=document.createElement('span');m.className='meta';m.textContent=da.slice(0,4);s.textContent='“'+t+'”'+(ref?' ':'');if(ref){const r=document.createElement('span');r.className='meta';r.textContent=ref;s.append(r)}a.className='go';a.href=jump(li,t);a.dataset.id=id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Read in context');c.className='src';c.textContent=ti.replace(/^Collections: /,'');s.append(' ',a,' ',c);l.append(m,s);u.append(l)}window.paintRead?.(u)});render()}</script>`, file));
+};
+const workFam = (k: string) => (["book", "article", "document", "other"].includes(k) ? "sch" : k === "ancient" ? "anc" : "fic");
+const byAuthor = Map.groupBy(ref.works, (w) => w.author ?? "");
+const works = ref.works.map((w) => {
+  const n = postCount(w), au = w.author ?? "";
+  const sur = au.split(/,| and | & |\(/)[0].trim().split(" ").at(-1) ?? "";
+  return { head: `<i>${esc(w.title)}</i>`, meta: [[au, w.year].filter(Boolean).join(", "), `${n} post${n > 1 ? "s" : ""}`, w.recommended ? "recommended" : ""].filter(Boolean).map(esc).join(" · "), hits: w.hits,
+    data: { n, a: norm(sur + " " + w.title), t: workFam(w.kind), r: w.recommended ? 1 : 0, p: w.period, po: periodOrder.indexOf(w.period) + 1 || 99, o: w.topic ?? "", g: au ? norm(sur + " " + au) : "~", gl: !au ? "Anonymous" : byAuthor.get(au)!.length > 1 ? au : (norm(sur)[0] ?? "").toUpperCase(), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
+});
+await refPage("bibliography.html", "Bibliography", `Every work ${bret} cites on ${blog}: modern scholarship, ancient and medieval sources, novels, films, shows and games. Unfold a work to read each passage.`,
+  [["n", "Most cited"], ["g", "By author"], ["p", "By period"], ["o", "By topic"]],
+  [["all", "All", works.length], ["rec", "Recommended", works.filter((w) => w.data.r).length], ["sch", "Scholarship", works.filter((w) => w.data.t === "sch").length], ["anc", "Ancient", works.filter((w) => w.data.t === "anc").length], ["fic", "Fiction", works.filter((w) => w.data.t === "fic").length]],
+  works);
+const nameFam = (t: string) => (t === "person" ? "per" : ["battle", "war"].includes(t) ? "bat" : ["place", "people", "institution"].includes(t) ? "pla" : ["character", "fictional-people"].includes(t) ? "fic" : "oth");
+const names = ref.names.map((e) => {
+  const n = postCount(e);
+  return { head: esc(e.name), meta: [e.desc + (e.work && !e.desc.includes(e.work) ? `, ${e.work}` : ""), `${n} post${n > 1 ? "s" : ""}`].map(esc).join(" · "), hits: e.hits,
+    data: { n, a: norm(e.name.replace(/^(the|battle of|siege of) /i, "")), t: nameFam(e.type), p: e.period, po: periodOrder.indexOf(e.period) + 1 || 99, s: norm(`${e.name} ${e.desc} ${e.work ?? ""}`) } };
+});
+await refPage("names.html", "Names", `The people, battles, wars, places, peoples and fictional characters ${bret} writes about, and his cats.`,
+  [["n", "Most cited"], ["a", "A–Z"], ["p", "By period"]],
+  [["all", "All", names.length], ["per", "People", names.filter((x) => x.data.t === "per").length], ["bat", "Battles", names.filter((x) => x.data.t === "bat").length], ["pla", "Places", names.filter((x) => x.data.t === "pla").length], ["fic", "Fiction", names.filter((x) => x.data.t === "fic").length], ["oth", "Other", names.filter((x) => x.data.t === "oth").length]],
+  names);
+const terms = ref.terms.map((e) => {
+  const n = postCount(e);
+  return { head: esc(e.term), meta: [e.gloss, e.lang !== "English" ? e.lang : "", e.coined ? "coined by Devereaux" : ""].filter(Boolean).map(esc).join(" · "), hits: e.hits,
+    data: { n, a: norm(e.term.replace(/^(the|a) /i, "")), t: e.coined ? "coi" : "ter", s: norm(`${e.term} ${e.gloss}`) } };
+});
+await refPage("glossary.html", "Glossary", `Technical and foreign terms ${bret} explains, and the expressions he coined.`,
+  [["a", "A–Z"], ["n", "Most used"]],
+  [["all", "All", terms.length], ["coi", "Coined by Devereaux", terms.filter((x) => x.data.t === "coi").length], ["ter", "Terms", terms.filter((x) => x.data.t === "ter").length]],
+  terms);
 
 console.log(`${built.length} pages, ${series.size} series`);
 for (const p of problems) console.log("  " + p);
