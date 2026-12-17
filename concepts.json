@@ -1,5 +1,6 @@
 [
   {"slug":"fremen-mirage","title":"Fremen Mirage","group":"Ideas and arguments","match":"Fremen Mirage"},
+  {"slug":"goku-model","title":"Goku Model of Imperialism","group":"Ideas and arguments","match":"Goku|I beat you|imposes a treaty of alliance|imposed treaties on them|relatively generous alliance system|the Romans took your stuff|must supply their soldiers to fight with Rome"},
   {"slug":"universal-warrior","title":"Universal warrior","group":"Ideas and arguments","match":"Universal Warrior|universal warrior"},
   {"slug":"cult-of-the-badass","title":"Cult of the badass","group":"Ideas and arguments","match":"[Cc]ult of the [Bb]adass"},
   {"slug":"hard-times","title":"“Hard times create strong men”","group":"Ideas and arguments","match":"[Hh]ard times|[Ss]trong men create|[Hh]ard men\\b"},
