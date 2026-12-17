@@ -246,3 +246,4 @@ a.d.read { opacity: 0.35; }
   .refnav, .refbar ~ .segtog.filt { display: none; }
 }
 .reflist[data-sort=y] .kindl { display: none; }
+.reflist .post li.more { display: block; padding-left: 0; margin-top: 0.4rem; }
