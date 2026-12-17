@@ -45,7 +45,8 @@ article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 
 .bar .spacer ~ a { margin-left: 1.2rem; color: var(--muted); }
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
-.home > .summary { max-width: 42rem; }
+.home > .summary { font-size: 1rem; }
+@media (min-width: 64rem) { .home > .summary { white-space: nowrap; } }
 .parts a:hover { text-decoration: underline; color: var(--fg); }
 .parts { columns: 13rem 4; column-gap: 2.5rem; margin-top: 1.5rem; }
 .parts section { break-inside: avoid; padding-bottom: 1.4rem; }
@@ -102,3 +103,5 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .ser { pointer-events: none; }
 .ser a { pointer-events: auto; }
 .preview .meta { display: block; white-space: normal; }
+.mentions li b, .preview.quote p b { font-weight: 700; color: var(--fg); }
+.preview.quote p b { font-style: normal; }
