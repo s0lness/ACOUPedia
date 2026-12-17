@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
-export type Work = { key: string; kind: string; title: string; author: string | null; by: string | null; year: number | null; period: string; topic: string | null; recommended: boolean; hits: Hit[] };
+export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; topic: string | null; recommended: boolean; hits: Hit[] };
 export type Name = { key: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; hits: Hit[] };
 export type Term = { key: string; term: string; lang: string; gloss: string; kind: string; hits: Hit[] };
 
@@ -73,10 +73,26 @@ export async function loadReference(dir: URL) {
   const creators = await readMap<{ by: string | null; year: number | null }>(new URL("creators.json", dir));
   const nameMap = await readMap<{ cat: string; merge: string | null; work: string | null; sub: string | null; drop: boolean }>(new URL("names-map.json", dir));
   const termMap = await readMap<{ keep: boolean; kind: string | null; merge: string | null; term: string | null }>(new URL("terms-map.json", dir));
+  const media = await readMap<{ medium: string }>(new URL("media.json", dir));
   const works: Work[] = [...W].map(([key, e]) => ({
-    key, kind: e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods), topic: top(e.topics) || null,
+    key, kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods), topic: top(e.topics) || null,
     recommended: e.hits.some((h) => h.stance === "recommends"), hits: e.hits,
   }));
+  const online = new Map<string, Work>();
+  for (const w of [...works]) {
+    if (!["blog", "podcast", "video", "website"].includes(w.medium)) continue;
+    const k = w.medium + "|" + titleKey(w.title.split(/[,(]/)[0], false).replace(/ (newsletter|podcast|blog|channel|issue|video|episode)\b.*$/, "");
+    const to = online.get(k);
+    if (!to) { online.set(k, w); continue; }
+    const [big, small] = postCount(to) >= postCount(w) ? [to, w] : [w, to];
+    big.hits.push(...small.hits);
+    big.title = big.title.split(/[,(]/)[0].replace(/ (newsletter|issue)\b.*$/i, "").trim();
+    if (big.by !== small.by) big.by = null;
+    if (big.year !== small.year) big.year = null;
+    big.recommended ||= small.recommended;
+    works.splice(works.indexOf(small), 1);
+    online.set(k, big);
+  }
   const kept = [...N].filter(([, e]) => e.type === "pet" || postCount(e) >= 3 || e.hits.some((h) => h.depth === "discussed"));
   const nameBy = new Map<string, Name>(kept.map(([key, e]) => {
     const m = nameMap[key];
