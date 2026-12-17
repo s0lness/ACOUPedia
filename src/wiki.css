@@ -11,7 +11,7 @@
 html { color-scheme: var(--scheme); }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--mono); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.bar { display: flex; padding: 0.75rem 1.5rem; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 1; }
+.bar { display: flex; padding: 0.75rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
 .bar a { text-decoration: none; }
 .bar .spacer { flex: 1; }
 main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
@@ -77,7 +77,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .legend { display: flex; align-items: center; margin: 0 0 1.5rem; }
 .legend > span { margin-right: 0.8rem; }
 .legend .d { position: static; margin-right: 0.3rem; }
-.months { position: sticky; top: 2.6rem; z-index: 1; height: 1.4rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.months { position: sticky; top: 0; z-index: 1; height: 1.4rem; background: var(--bg); border-bottom: 1px solid var(--line); }
 .months span { position: absolute; bottom: 0.2rem; padding-left: 4px; font: 0.7rem var(--mono); color: var(--muted); }
 .yr h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 1.6rem 0 0.4rem; }
 .track { position: relative; height: calc(var(--lanes) * 1.15rem + 0.3rem); }
@@ -108,18 +108,20 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .lead a:hover { color: var(--fg); }
 .mentions li b, .preview.quote p b { text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .notes { list-style: none; padding: 0; margin: 0; font: 0.95rem/1.55 var(--read); }
-.notes li { display: grid; grid-template-columns: 2.6rem 1fr; padding: 0.3rem 0; }
-.notes li .meta { padding-top: 0.15rem; }
+.notes li { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: 0.45rem; padding: 0.3rem 0; }
+.notes .back { padding-top: 0.15rem; text-align: right; font: 0.8rem var(--mono); color: var(--muted); text-decoration: none; }
+.notes .back:hover { color: var(--fg); text-decoration: underline; }
+.cite { scroll-margin-top: 40vh; }
+.cite:target { color: var(--fg); background: var(--hover); border-radius: 3px; }
 .notes b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .notes .src { font: 0.78rem var(--mono); color: var(--muted); text-decoration: none; }
 .notes .src:hover { color: var(--fg); text-decoration: underline; }
-.notes li { scroll-margin-top: 4rem; border-radius: 4px; }
+.notes li { scroll-margin-top: 1rem; border-radius: 4px; }
 .notes li:target { background: var(--hover); }
 @media (max-width: 40rem) {
   .bar { padding: 0.6rem 3.4rem 0.6rem 1rem; font-size: 12.5px; white-space: nowrap; }
   .bar .spacer ~ a { margin-left: 0.85rem; }
-  .bar .spacer ~ a[href="index.html"] { display: none; }
-  .theme { top: 0.3rem; bottom: auto; left: auto; right: 0.75rem; width: 30px; height: 30px; font-size: 14px; }
+  .theme { position: absolute; top: 0.3rem; bottom: auto; left: auto; right: 0.75rem; width: 30px; height: 30px; font-size: 14px; }
   main { padding: 1.5rem 1.1rem 4rem; }
   h1 { font-size: 1.7rem; }
   main:has(.wide) { padding-left: 1.1rem; padding-right: 1.1rem; }
