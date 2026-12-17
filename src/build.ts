@@ -104,7 +104,7 @@ const nav = [
 const refPages = ["bibliography.html", "names.html", "glossary.html"];
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 const shell = (title: string, main: string, here = "") => `<!doctype html>
-<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href=favicon.svg type="image/svg+xml">
 <title>${esc(title)}</title><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 </head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here || (href === "bibliography.html" && refPages.includes(here)) ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
@@ -123,6 +123,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 await rm(new URL("site/", root), { recursive: true, force: true });
 await mkdir(new URL("site/", root), { recursive: true });
 await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
+await copyFile(new URL("src/favicon.svg", root), new URL("site/favicon.svg", root));
 
 const sections = [
   "Ideas and arguments", "Economy and society",
@@ -245,8 +246,14 @@ await writeFile(
   new URL("site/index.html", root),
   shell(
     "ACOUPedia",
-    `<div class=home><h1>ACOUPedia</h1><p class=summary>An encyclopedia of ${bret}’s ideas on ${blog}. An unofficial fan tribute, not affiliated with or endorsed by ${bret}.<br>Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p>
-<p class=start>New to the blog? <a href=start.html>Start here</a>.</p>
+    `<div class=home><h1>ACOUPedia</h1><p class=summary>An encyclopedia of ${bret}’s ideas on ${blog}. An unofficial fan tribute, not affiliated with or endorsed by ${bret}. Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p>
+<nav class=cards>${[
+  ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
+  ["timeline.html", "Timeline", "Every post since 2019 on one chart, with each series laid out as it ran."],
+  ["series.html", "Series", `The ${series.size} multi-part series, each summed up in a line, parts in order.`],
+  ["articles.html", "Article list", `All ${posts.length} posts, to search by title, filter by type and sort.`],
+  ["bibliography.html", "Index", "Every work he cites, the people, battles and places he discusses, and the terms he explains."],
+].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <input class=search type=search placeholder="Search subjects and posts" aria-label="Search subjects and posts" autocomplete=off><div class=results hidden></div>
 <div class=parts>${contents}</div></div>`,
     "index.html",

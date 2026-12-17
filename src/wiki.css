@@ -211,3 +211,15 @@ a.d.read { opacity: 0.35; }
   .rsort, .segtog.filt { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .rsort button { padding: 4px 9px; }
 }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.75rem; margin: -1.5rem 0 2.25rem; }
+.cards a { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.95rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--fg); }
+.cards a:hover { background: var(--hover); }
+.cards a:first-child { border-color: var(--muted); }
+.cards b { font: 600 0.95rem var(--mono); }
+.cards span { font: 0.92rem/1.45 var(--read); color: var(--soft); }
+@media (max-width: 40rem) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .cards a { padding: 0.6rem 0.75rem; }
+  .cards a:first-child { grid-column: 1 / -1; }
+  .cards span { font-size: 0.85rem; line-height: 1.35; }
+}
