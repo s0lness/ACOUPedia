@@ -14,6 +14,7 @@ a { color: inherit; }
 .bar { display: flex; padding: 0.75rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
 .bar a { text-decoration: none; }
 .bar .spacer { flex: 1; }
+.bar .m { display: none; }
 main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
 h1 { font: 600 2rem/1.2 var(--read); margin: 0 0 1rem; }
 h2 { font-size: 0.85rem; color: var(--muted); font-weight: 400; margin: 2.5rem 0 0.75rem; letter-spacing: 0.02em; }
@@ -38,7 +39,10 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .voir a:hover { text-decoration: underline; }
 .post ul { list-style: none; padding: 0.3rem 0 0.6rem 0; margin: 0; font: 0.95rem/1.5 var(--read); }
 .post li { padding: 0.25rem 0; }
-.mentions .post li { display: grid; grid-template-columns: 2.6rem 1fr; }
+.mentions .post li { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: 0.45rem; }
+.mentions .post li > .meta { padding-top: 0.1rem; text-align: right; }
+.go { font: 0.8rem var(--mono); color: var(--muted); text-decoration: none; padding: 0 0.2rem; }
+.go:hover { color: var(--fg); }
 .post li .cite { vertical-align: baseline; font-size: 0.75rem; }
 .sep { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); }
 .bar .spacer ~ a { margin-left: 1.2rem; color: var(--muted); }
@@ -119,9 +123,14 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .notes li { scroll-margin-top: 1rem; border-radius: 4px; }
 .notes li:target { background: var(--hover); }
 @media (max-width: 40rem) {
-  .bar { padding: 0.6rem 3.4rem 0.6rem 1rem; font-size: 12.5px; white-space: nowrap; }
-  .bar .spacer ~ a { margin-left: 0.85rem; }
-  .theme { position: absolute; top: 0.3rem; bottom: auto; left: auto; right: 0.75rem; width: 30px; height: 30px; font-size: 14px; }
+  .bar { display: grid; grid-template-columns: repeat(4, 1fr) 3rem; padding: 0; font-size: 13px; white-space: nowrap; }
+  .bar .spacer { display: none; }
+  .bar .spacer ~ a { margin: 0 0 -1px; padding: 0.9rem 0 0.8rem; text-align: center; border-bottom: 2px solid transparent; }
+  .bar .spacer ~ a[aria-current] { border-bottom-color: var(--fg); }
+  .bar .w { display: none; }
+  .bar .m { display: inline; }
+  .theme { position: absolute; top: 0.55rem; bottom: auto; left: auto; right: 0.6rem; width: 30px; height: 30px; font-size: 14px; }
+  .go { font-size: 0.95rem; padding: 0.2rem 0.4rem; }
   main { padding: 1.5rem 1.1rem 4rem; }
   h1 { font-size: 1.7rem; }
   main:has(.wide) { padding-left: 1.1rem; padding-right: 1.1rem; }

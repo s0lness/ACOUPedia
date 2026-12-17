@@ -66,7 +66,7 @@ function allMentions(mentions: Mention[], re: RegExp): string {
   return [...byPost.values()]
     .map((ms) => {
       const [first] = ms;
-      const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a><span>${bold(m.sentence, re)}</span></li>`).join("");
+      const items = ms.map((m) => `<li><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=go href="${esc(m.jump)}" aria-label="Read in context">↗</a></span></li>`).join("");
       return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span><a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
@@ -76,7 +76,7 @@ const nav = [
   ["index.html", "Contents"],
   ["timeline.html", "Timeline"],
   ["series.html", "Series"],
-  ["articles.html", "Article list"],
+  ["articles.html", "<span class=w>Article list</span><span class=m>Articles</span>"],
 ];
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 const shell = (title: string, main: string, here = "") => `<!doctype html>
