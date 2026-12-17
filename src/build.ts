@@ -225,6 +225,7 @@ const dot = (p: Post, cls: string) => `<a class="${cls}" href="${esc(p.link)}" d
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const grid = months.map((_, i) => `<i style="left:${((i / 12) * 100).toFixed(2)}%"></i>`).join("");
 const yearBlocks = years
+  .toReversed()
   .map((y) => {
     const ps = posts.filter((p) => p.date.startsWith(y));
     const essays = ps.filter((p) => !inSeries.has(p.id) && !short.test(p.title));
