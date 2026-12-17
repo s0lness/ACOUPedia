@@ -62,6 +62,7 @@ function allMentions(mentions: Mention[]): string {
 
 const nav = [
   ["index.html", "Contents"],
+  ["timeline.html", "Timeline"],
   ["series.html", "Series"],
   ["articles.html", "Article list"],
 ];
@@ -72,6 +73,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 </head><body><nav class=bar><a href=index.html>ACOUP Wiki</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${main}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
+<script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
 <script>document.querySelector('.segtog')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.dir&&b.classList.contains('active'))d.dir=d.dir==='0'?'1':'0';if(d.dir){b.querySelector('.dir').textContent=d.dir==='0'?'↓':'↑';b.title=d['t'+d.dir]}for(const x of document.querySelectorAll('.segtog button')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}const v=d.dir?d.sort+'-'+d.dir:d.sort;for(const w of document.querySelectorAll('.view'))w.hidden=w.dataset.view!==v})</script>
 </body></html>
 `;
@@ -88,7 +90,13 @@ const sections = [
 ];
 for (const c of concepts) if (!sections.includes(c.group)) problems.push(`${c.slug}: group "${c.group}" is not in sections`);
 
-const built: (Concept & { summary: string; posts: number; since: string })[] = [];
+const posts: Post[] = (
+  await Promise.all((await readdir(new URL("posts/", root))).filter((f) => f.endsWith(".json")).map(async (f) => JSON.parse(await read(`posts/${f}`))))
+).sort((a: Post, b: Post) => a.date.localeCompare(b.date));
+const years = [...new Set(posts.map((p) => p.date.slice(0, 4)))];
+
+type Built = Concept & { summary: string; body: string; mentionList: Mention[]; postIds: Set<number>; posts: number; since: string; links: Set<string> };
+const built: Built[] = [];
 for (const c of concepts) {
   let page: string;
   try {
@@ -98,23 +106,43 @@ for (const c of concepts) {
     continue;
   }
   const mentionList: Mention[] = JSON.parse(await read(`mentions/${c.slug}.json`));
-  const mentions = new Map(mentionList.map((m) => [m.n, m]));
   const [, summary = "", body = page] = page.match(/^---\nsummary: (.*)\n---\n([\s\S]*)$/) ?? [];
-  const posts = new Set(mentionList.map((m) => m.post)).size;
-  built.push({ ...c, summary, posts, since: mentionList.map((m) => m.date).sort()[0] ?? "" });
+  const postIds = new Set(mentionList.map((m) => m.post));
+  const links = new Set([...body.matchAll(/\[\[([a-z-]+)\]\]/g)].map(([, s]) => s));
+  built.push({ ...c, summary, body, mentionList, postIds, posts: postIds.size, since: mentionList.map((m) => m.date).sort()[0] ?? "", links });
+}
+
+const postYear = new Map(posts.map((p) => [p.id, p.date.slice(0, 4)]));
+const spark = (c: Built) => {
+  const counts = years.map((y) => [...c.postIds].filter((id) => postYear.get(id) === y).length);
+  const max = Math.max(...counts, 1);
+  return `<div class=spark aria-label="Posts mentioning ${esc(c.title)} per year">${years
+    .map((y, i) => `<span title="${y}: ${counts[i]} post${counts[i] === 1 ? "" : "s"}"><i style="height:${counts[i] ? Math.max(8, Math.round((counts[i] / max) * 100)) : 0}%"></i><b>${y.slice(2)}</b></span>`)
+    .join("")}</div>`;
+};
+const overlap = (a: Built, b: Built) => [...a.postIds].filter((id) => b.postIds.has(id)).length / Math.sqrt(a.posts * b.posts || 1);
+const linkItem = (c: Built) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.posts} posts</span><p>${esc(c.summary)}</p></li>`;
+
+for (const c of built) {
+  const mentions = new Map(c.mentionList.map((m) => [m.n, m]));
+  const seeAlso = built
+    .filter((o) => o !== c && !c.links.has(o.slug))
+    .map((o) => [o, overlap(c, o)] as const)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([o]) => o);
+  const linkedFrom = built.filter((o) => o.links.has(c.slug)).sort((a, b) => a.title.localeCompare(b.title));
   await writeFile(
     new URL(`site/${c.slug}.html`, root),
     shell(
       c.title,
-      `<h1>${esc(c.title)}</h1><p class=summary>${esc(summary)}</p><article>${render(body, c.slug, mentions)}</article>
-<section class=mentions><h2>Every mention</h2><p class=meta>${mentionList.length} sentences in ${posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(mentionList)}</section>`,
+      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p>${spark(c)}<article>${render(c.body, c.slug, mentions)}</article>
+<section class=related><h2>See also</h2><p class=meta>Subjects that come up in the same posts.</p><ul class=pages>${seeAlso.map(linkItem).join("")}</ul>
+${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
+<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList)}</section>`,
     ),
   );
 }
-
-const posts: Post[] = await Promise.all(
-  (await readdir(new URL("posts/", root))).filter((f) => f.endsWith(".json")).map(async (f) => JSON.parse(await read(`posts/${f}`))),
-);
 const series = Map.groupBy(
   posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date)),
   (p) => p.title.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, ""),
@@ -130,9 +158,10 @@ const sorter = (sorts: Sort[], first: string) => {
   return `<span class=segtog>${buttons.join("")}</span>\n${views.join("")}`;
 };
 const seriesList = [...series].filter(([, ps]) => ps.length > 1);
+const seriesId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const seriesHtml = (list: typeof seriesList) =>
   list
-  .map(([name, ps]) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
+  .map(([name, ps]) => `<div class=post data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
   .join("");
 const seriesAz = seriesList.toSorted((a, b) => a[0].localeCompare(b[0]));
 const seriesByDate = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date));
@@ -171,6 +200,41 @@ await writeFile(
     `<h1>Article list</h1><p class=summary>Every article, with a one-line summary, the year the blog first discussed it and how many posts mention it.</p>
 ${sorter(views, "az")}`,
     "articles.html",
+  ),
+);
+
+const postConcepts = new Map<number, Built[]>();
+for (const c of built) for (const id of c.postIds) postConcepts.set(id, [...(postConcepts.get(id) ?? []), c]);
+const words = posts.reduce((n, p) => n + p.paragraphs.join(" ").split(/\s+/).filter(Boolean).length, 0);
+const perYear = years.map((y) => posts.filter((p) => p.date.startsWith(y)));
+const maxYear = Math.max(...perYear.map((ps) => ps.length));
+const t0 = Date.parse(`${years[0]}-01-01`);
+const t1 = Date.parse(`${+years.at(-1)! + 1}-01-01`);
+const at = (d: string) => ((Date.parse(d) - t0) / (t1 - t0)) * 100;
+const yearCols = years.map((y) => `<span style="left:${at(`${y}-01-01`)}%">${y}</span>`).join("");
+const frise = seriesByDate
+  .map(([name, ps]) => {
+    const left = at(ps[0].date);
+    const width = Math.max(at(ps.at(-1)!.date) - left, 0.6);
+    const label = `${esc(name)}, ${ps.length} parts, ${ps[0].date.slice(0, 7)} to ${ps.at(-1)!.date.slice(0, 7)}`;
+    return `<a class=row href="series.html#${seriesId(name)}" title="${label}"><i style="left:${left}%;width:${width}%"></i><span style="${left > 62 ? `right:${100 - left}%;text-align:right` : `left:${left + width}%`}">${esc(name)}</span></a>`;
+  })
+  .join("");
+const top = built.toSorted((a, b) => b.posts - a.posts).slice(0, 5);
+const archive = perYear
+  .map((ps, i) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${years[i]}</span> <span class=meta>${ps.length} posts</span><ul hidden>${ps
+    .map((p) => `<li><span class=meta>${p.date.slice(5)}</span> <a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a>${guests[p.id] ? ` <span class=meta>guest post by ${esc(guests[p.id])}</span>` : ""}${(postConcepts.get(p.id) ?? []).length ? `<span class=topics>${postConcepts.get(p.id)!.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</span>` : ""}</li>`)
+    .join("")}</ul></div>`)
+  .join("");
+await writeFile(
+  new URL("site/timeline.html", root),
+  shell(
+    "Timeline · ACOUP Wiki",
+    `<div class=wide><h1>Timeline</h1><p class=summary>${posts.length} posts from ${years[0]} to ${years.at(-1)}, about ${Math.round(words / 100000) / 10} million words, ${Object.keys(guests).length} guest posts, ${seriesList.length} series. Most discussed: ${top.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a> (${c.posts})`).join(", ")}.</p>
+<h2>Posts per year</h2><div class=peryear>${perYear.map((ps, i) => `<span title="${years[i]}: ${ps.length} posts" style="left:${at(`${years[i]}-01-01`)}%;width:${100 / years.length}%"><i style="height:${Math.round((ps.length / maxYear) * 100)}%"></i><b>${ps.length}</b></span>`).join("")}</div>
+<h2>Series</h2><div class=frise><div class=years>${yearCols}</div>${frise}</div>
+<h2>Archive</h2>${archive}</div>`,
+    "timeline.html",
   ),
 );
 
