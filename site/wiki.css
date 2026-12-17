@@ -240,15 +240,14 @@ a.d.read { opacity: 0.35; }
 .reflist .xl { color: var(--soft); }
 .reflist .post li .src { display: block; }
 .reflist .post li .q { display: block; margin: 0.1rem 0 0.25rem; }
-.reflist .more > .voir { font: 0.82rem var(--mono); color: var(--soft); }
 @media (min-width: 78rem) {
   .refside { display: block; }
   .refnav, .refbar ~ .segtog.filt { display: none; }
 }
 .reflist[data-sort=y] .kindl { display: none; }
-.reflist .post li.more { display: block; padding-left: 0; margin-top: 0.4rem; }
 .serli > .voir { font: 1.02rem/1.4 var(--read); }
 .serli > ul { list-style: none; padding: 0.3rem 0 0.2rem 1.1rem; margin: 0; }
 .plist .serli > ul li { border: 0; padding: 0.15rem 0; }
 .serli .sum { margin: 0.2rem 0 0; font: 0.95rem/1.5 var(--read); color: var(--muted); }
 .serli .arrow { display: inline-block; width: 1.1rem; margin-left: -1.1rem; }
+.reflist .rec { font: 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; vertical-align: 0.15em; }
