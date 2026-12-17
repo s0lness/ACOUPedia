@@ -64,7 +64,7 @@ const shell = (title: string, main: string) => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><link rel=stylesheet href=wiki.css>
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-</head><body><nav class=bar><a href=index.html>acoup wiki</a><span class=spacer></span></nav><main>${main}</main>
+</head><body><nav class=bar><a href=index.html>acoup wiki</a><span class=spacer></span><a href=index.html>contents</a><a href=series.html>series</a><a href=a-z.html>a–z</a></nav><main>${main}</main>
 <script>document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.firstChild.textContent=o?'▾ ':'▸ ';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 </body></html>
 `;
@@ -73,7 +73,17 @@ await rm(new URL("site/", root), { recursive: true, force: true });
 await mkdir(new URL("site/", root), { recursive: true });
 await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
 
-const index = new Map<string, string[]>();
+const parts: [string, string[]][] = [
+  ["Themes", ["Ideas and arguments", "Economy and society"]],
+  ["War", ["Kinds of army", "Troops and weapons", "Sieges and modern war", "Later wars"]],
+  ["History", ["Rome", "Greece and the Hellenistic world", "Other peoples and places"]],
+  ["Sources and fiction", ["Ancient and classic authors", "Fiction and games"]],
+];
+const startHere = ["fremen-mirage", "subsistence-farming", "socii", "siege-of-gondor"];
+const sections = new Set(parts.flatMap(([, s]) => s));
+for (const c of concepts) if (!sections.has(c.group)) problems.push(`${c.slug}: group "${c.group}" is in no part`);
+
+const built: (Concept & { summary: string; posts: number })[] = [];
 for (const c of concepts) {
   let page: string;
   try {
@@ -86,8 +96,7 @@ for (const c of concepts) {
   const mentions = new Map(mentionList.map((m) => [m.n, m]));
   const [, summary = "", body = page] = page.match(/^---\nsummary: (.*)\n---\n([\s\S]*)$/) ?? [];
   const posts = new Set(mentionList.map((m) => m.post)).size;
-  if (!index.has(c.group)) index.set(c.group, []);
-  index.get(c.group)!.push(`<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${posts} posts</span><p>${esc(summary)}</p></li>`);
+  built.push({ ...c, summary, posts });
   await writeFile(
     new URL(`site/${c.slug}.html`, root),
     shell(
@@ -111,14 +120,41 @@ const seriesHtml = [...series]
   .map(([name, ps]) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false>▸ ${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
   .join("\n");
 
+const bySlug = new Map(built.map((c) => [c.slug, c]));
+const byGroup = Map.groupBy(built, (c) => c.group);
+const cards = startHere
+  .flatMap((s) => {
+    const c = bySlug.get(s);
+    if (!c) problems.push(`start here: no page ${s}`);
+    return c ? [`<div class=card><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></div>`] : [];
+  })
+  .join("");
+const contents = parts
+  .map(([part, groups]) => `<div class=part><h3>${esc(part)}</h3>${groups.map((g) => `<h4>${esc(g)}</h4><ul>${(byGroup.get(g) ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a></li>`).join("")}</ul>`).join("")}</div>`)
+  .join("");
+
 await writeFile(
   new URL("site/index.html", root),
   shell(
     "acoup wiki",
-    `<h1>acoup wiki</h1><p class=summary>Bret Devereaux’s recurring ideas on <a href="https://acoup.blog">acoup.blog</a>, gathered across ${posts.length} posts. Every claim links to the sentence it comes from.</p>
-${[...index].map(([g, items]) => `<h2>${esc(g)}</h2><ul class=pages>${items.join("")}</ul>`).join("")}<h2>Series</h2>${seriesHtml}`,
+    `<div class=home><h1>acoup wiki</h1><p class=summary>An encyclopedia of Bret Devereaux’s ideas on <a href="https://acoup.blog">acoup.blog</a>. An unofficial fan tribute, not affiliated with or endorsed by Bret Devereaux.</p>
+<div class=start>${cards}</div><h2>contents</h2><div class=parts>${contents}</div></div>`,
+  ),
+);
+await writeFile(
+  new URL("site/series.html", root),
+  shell("Series · acoup wiki", `<h1>Series</h1><p class=summary>Multi-part series on acoup.blog, oldest first.</p>${seriesHtml}`),
+);
+await writeFile(
+  new URL("site/a-z.html", root),
+  shell(
+    "A–Z · acoup wiki",
+    `<h1>A–Z</h1><p class=summary>Every article, with a one-line summary.</p><ul class=pages>${built
+      .toSorted((a, b) => a.title.replace(/^\W+/, "").localeCompare(b.title.replace(/^\W+/, "")))
+      .map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.posts} posts</span><p>${esc(c.summary)}</p></li>`)
+      .join("")}</ul>`,
   ),
 );
 
-console.log(`${[...index.values()].flat().length} pages, ${series.size} series`);
+console.log(`${built.length} pages, ${series.size} series`);
 for (const p of problems) console.log("  " + p);
