@@ -36,11 +36,7 @@ function render(body: string, slug: string, mentions: Map<number, Mention>): str
   const out: string[] = [];
   for (const block of body.trim().split(/\n\s*\n/)) {
     const lines = block.split("\n");
-    if (lines.every((l) => /^- \{\{\d+\}\}$/.test(l.trim()))) {
-      const ms = lines.map((l) => mentions.get(+l.replace(/\D/g, "")));
-      if (ms.some((m) => !m)) problems.push(`${slug}: unknown main post`);
-      out.push(`<ul class=main>${ms.filter(Boolean).map((m) => `<li><a href="${esc(m!.link)}">${esc(m!.title.replace(/\s+/g, " "))}</a> <span class=meta>${m!.date.slice(0, 4)}</span></li>`).join("")}</ul>`);
-    } else if (lines.every((l) => l.startsWith("- "))) {
+    if (lines.every((l) => l.startsWith("- "))) {
       out.push(`<ul>${lines.map((l) => `<li>${inline(l.slice(2), slug, mentions)}</li>`).join("")}</ul>`);
     } else if (block.startsWith("## ")) out.push(`<h2>${inline(block.slice(3), slug, mentions)}</h2>`);
     else if (block.startsWith("> ")) out.push(`<blockquote>${inline(lines.map((l) => l.replace(/^> ?/, "")).join(" "), slug, mentions)}</blockquote>`);
@@ -126,27 +122,6 @@ for (const c of concepts) {
 
 const overlap = (a: Built, b: Built) => [...a.postIds].filter((id) => b.postIds.has(id)).length / Math.sqrt(a.posts * b.posts || 1);
 
-await writeFile(new URL("site/previews.json", root), JSON.stringify(Object.fromEntries(built.map((c) => [c.slug, [c.title, c.summary, `${c.posts} posts · since ${c.since.slice(0, 4)}`]]))));
-for (const c of built) {
-  const mentions = new Map(c.mentionList.map((m) => [m.n, m]));
-  const seeAlso = built
-    .filter((o) => o !== c && !c.links.has(o.slug))
-    .map((o) => [o, overlap(c, o)] as const)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([o]) => o);
-  const linkedFrom = built.filter((o) => o.links.has(c.slug)).sort((a, b) => a.title.localeCompare(b.title));
-  await writeFile(
-    new URL(`site/${c.slug}.html`, root),
-    shell(
-      c.title,
-      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p><article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(c.body, c.slug, mentions)}</article>
-<section class=related><h2>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
-${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
-<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
-    ),
-  );
-}
 const series = Map.groupBy(
   posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date)),
   (p) => p.title.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, ""),
@@ -161,8 +136,57 @@ const sorter = (sorts: Sort[], first: string) => {
   const views = sorts.flatMap(([k, , orders]) => orders.map(([html], i) => `<div class=view data-view=${k}${orders.length > 1 ? `-${i}` : ""}${k === first && i === 0 ? "" : " hidden"}>${html}</div>`));
   return `<span class=segtog>${buttons.join("")}</span>\n${views.join("")}`;
 };
+for (const p of posts) {
+  if (/,? Part [IVXL\d]+/i.test(p.title)) continue;
+  const t = p.title.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i, "").replace(/\s+/g, " ");
+  const name = [...series.keys()].find((n) => series.get(n)!.length > 1 && new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[,:.] `).test(t));
+  if (name) series.get(name)!.push(p), series.get(name)!.sort((x, y) => x.date.localeCompare(y.date));
+}
 const seriesList = [...series].filter(([, ps]) => ps.length > 1);
 const seriesId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const seriesOf = new Map(seriesList.flatMap(([name, ps]) => ps.map((p) => [p.id, name] as const)));
+const postById = new Map(posts.map((p) => [p.id, p]));
+const plain = (t: string) => t.replace(/\s+/g, " ").replace(/^(Collections?|Fireside|New Acquisitions|Miscellanea|Referenda ad Senatum):\s*/i, "");
+const part = (t: string, name: string) => t.match(/Part ([IVXL]+[a-z]?|\d+)/i)?.[1] ?? plain(t).slice(name.length).replace(/^[,:.]\s*/, "").split(":")[0];
+const mainLine = (ids: number[]) => {
+  const named = [...new Set(ids.map((id) => seriesOf.get(id)).filter(Boolean))] as string[];
+  const lone = ids.filter((id) => !seriesOf.has(id)).map((id) => postById.get(id)!);
+  const bits = [
+    ...named.map((name) => {
+      const ps = series.get(name)!;
+      return `the series <a href="series.html#${seriesId(name)}"><em>${esc(name)}</em></a> (${ps.map((p) => `<a href="${esc(p.link)}">${esc(part(p.title, name))}</a>`).join(", ")})`;
+    }),
+    ...lone.map((p) => `<a href="${esc(p.link)}"><em>${esc(plain(p.title))}</em></a> (${p.date.slice(0, 4)})`),
+  ];
+  if (!bits.length) return "";
+  const list = bits.length > 1 ? `${bits.slice(0, -1).join(", ")} and ${bits.at(-1)}` : bits[0];
+  return `<p class=lead>Treated at length in ${list}.</p>`;
+};
+
+await writeFile(new URL("site/previews.json", root), JSON.stringify(Object.fromEntries(built.map((c) => [c.slug, [c.title, c.summary, `${c.posts} posts · since ${c.since.slice(0, 4)}`]]))));
+for (const c of built) {
+  const mentions = new Map(c.mentionList.map((m) => [m.n, m]));
+  const [text, mainBlock = ""] = c.body.split(/\n## Main posts\s*\n/);
+  const mainIds = [...new Set([...mainBlock.matchAll(/\{\{(\d+)\}\}/g)].map(([, n]) => mentions.get(+n)?.post).filter((x): x is number => x != null))];
+  if (!mainBlock) problems.push(`${c.slug}: no Main posts`);
+  const seeAlso = built
+    .filter((o) => o !== c && !c.links.has(o.slug))
+    .map((o) => [o, overlap(c, o)] as const)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([o]) => o);
+  const linkedFrom = built.filter((o) => o.links.has(c.slug)).sort((a, b) => a.title.localeCompare(b.title));
+  await writeFile(
+    new URL(`site/${c.slug}.html`, root),
+    shell(
+      c.title,
+      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p>${mainLine(mainIds)}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(text, c.slug, mentions)}</article>
+<section class=related><h2>See also</h2><p class=links>${seeAlso.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>
+${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
+<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
+    ),
+  );
+}
 const seriesHtml = (list: typeof seriesList) =>
   list
   .map(([name, ps]) => `<div class=post data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span><ul hidden>${ps.map((p) => `<li><a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></div>`)
