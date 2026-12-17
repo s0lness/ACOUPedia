@@ -49,12 +49,23 @@ function render(body: string, slug: string, mentions: Map<number, Mention>): str
   return out.join("\n");
 }
 
-function allMentions(mentions: Mention[]): string {
+const pattern = (c: Concept) => new RegExp(`[\\w’'-]*(?:${c.match})[\\w-]*`, /[A-Z]/.test(c.match.replace(/\\[a-zA-Z]/g, "")) ? "g" : "gi");
+const bold = (text: string, re: RegExp) => {
+  let out = "", at = 0;
+  for (const m of text.matchAll(re)) {
+    if (!m[0]) continue;
+    out += esc(text.slice(at, m.index)) + `<b>${esc(m[0])}</b>`;
+    at = m.index + m[0].length;
+  }
+  return out + esc(text.slice(at));
+};
+
+function allMentions(mentions: Mention[], re: RegExp): string {
   const byPost = Map.groupBy(mentions, (m) => m.post);
   return [...byPost.values()]
     .map((ms) => {
       const [first] = ms;
-      const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a> ${esc(m.sentence)}</li>`).join("");
+      const items = ms.map((m) => `<li><a class=cite href="${esc(m.jump)}">${m.n}</a> ${bold(m.sentence, re)}</li>`).join("");
       return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span><a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
@@ -74,7 +85,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 <script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
-<script>{let m,c,t,h;const card=document.createElement('div');card.className='preview';card.hidden=true;document.body.append(card);const hide=()=>{clearTimeout(t);h=setTimeout(()=>{card.hidden=true;c=null},200)};card.addEventListener('mouseenter',()=>clearTimeout(h));card.addEventListener('mouseleave',hide);const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};const data=async a=>{if(a.dataset.s)return null;m??=fetch('previews.json').then(r=>r.json());return(await m)[a.getAttribute('href').slice(0,-5)]};const show=(a,d)=>{c=a;clearTimeout(h);card.replaceChildren();card.classList.toggle('quote',!d);if(d)card.append(el('b','',d[0]),el('p','',d[1]),el('span','meta',d[2]));else{const l=el('a','more','Read in context ›');l.href=a.href;card.append(el('p','',a.dataset.s),el('span','meta',a.dataset.p),l)}const r=a.getBoundingClientRect();card.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+innerWidth-360))+'px';card.style.top=r.bottom+scrollY+6+'px';card.hidden=false};const target=e=>{const a=e.target.closest?.('main a[href$=".html"],article a.cite');return a&&!a.closest('.pages')?a:null};document.addEventListener('mouseover',async e=>{const a=target(e);if(!a||a===c)return;const d=await data(a);if(!d&&!a.dataset.s)return;clearTimeout(h);clearTimeout(t);t=setTimeout(()=>show(a,d),350);a.addEventListener('mouseleave',hide,{once:true})});document.addEventListener('click',e=>{const a=e.target.closest?.('article a.cite');if(a){e.preventDefault();clearTimeout(t);show(a,null)}else if(!e.target.closest?.('.preview'))card.hidden=true,c=null})}</script>
+<script>{let m,c,t,h;const card=document.createElement('div');card.className='preview';card.hidden=true;document.body.append(card);const hide=()=>{clearTimeout(t);h=setTimeout(()=>{card.hidden=true;c=null},200)};card.addEventListener('mouseenter',()=>clearTimeout(h));card.addEventListener('mouseleave',hide);const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};const data=async a=>{if(a.dataset.s)return null;m??=fetch('previews.json').then(r=>r.json());return(await m)[a.getAttribute('href').slice(0,-5)]};const show=(a,d)=>{c=a;clearTimeout(h);card.replaceChildren();card.classList.toggle('quote',!d);if(d)card.append(el('b','',d[0]),el('p','',d[1]),el('span','meta',d[2]));else{const l=el('a','more','Read in context ›');l.href=a.href;const q=el('p','','');const ar=a.closest('article');const re=new RegExp(ar.dataset.re,ar.dataset.fl);let i=0;for(const x of a.dataset.s.matchAll(re)){if(!x[0])continue;q.append(a.dataset.s.slice(i,x.index),el('b','',x[0]));i=x.index+x[0].length}q.append(a.dataset.s.slice(i));card.append(q,el('span','meta',a.dataset.p),l)}const r=a.getBoundingClientRect();card.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+innerWidth-360))+'px';card.style.top=r.bottom+scrollY+6+'px';card.hidden=false};const target=e=>{const a=e.target.closest?.('main a[href$=".html"],article a.cite');return a&&!a.closest('.pages')?a:null};document.addEventListener('mouseover',async e=>{const a=target(e);if(!a||a===c)return;const d=await data(a);if(!d&&!a.dataset.s)return;clearTimeout(h);clearTimeout(t);t=setTimeout(()=>show(a,d),350);a.addEventListener('mouseleave',hide,{once:true})});document.addEventListener('click',e=>{const a=e.target.closest?.('article a.cite');if(a){e.preventDefault();clearTimeout(t);show(a,null)}else if(!e.target.closest?.('.preview'))card.hidden=true,c=null})}</script>
 <script>document.querySelector('.segtog')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.dir&&b.classList.contains('active'))d.dir=d.dir==='0'?'1':'0';if(d.dir){b.querySelector('.dir').textContent=d.dir==='0'?'↓':'↑';b.title=d['t'+d.dir]}for(const x of document.querySelectorAll('.segtog button')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}const v=d.dir?d.sort+'-'+d.dir:d.sort;for(const w of document.querySelectorAll('.view'))w.hidden=w.dataset.view!==v})</script>
 </body></html>
 `;
@@ -130,10 +141,10 @@ for (const c of built) {
     new URL(`site/${c.slug}.html`, root),
     shell(
       c.title,
-      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p><article>${render(c.body, c.slug, mentions)}</article>
+      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p><article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${render(c.body, c.slug, mentions)}</article>
 <section class=related><h2>See also</h2><p class=meta>Subjects that come up in the same posts.</p><ul class=pages>${seeAlso.map(linkItem).join("")}</ul>
 ${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
-<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList)}</section>`,
+<section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList, pattern(c))}</section>`,
     ),
   );
 }
