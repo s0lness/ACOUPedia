@@ -2,9 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
-export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; topic: string | null; recommended: boolean; hits: Hit[] };
+export type Work = { key: string; section: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[] };
 export type Name = { key: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; hits: Hit[] };
-export type Term = { key: string; term: string; lang: string; gloss: string; kind: string; hits: Hit[] };
+export type Term = { key: string; section: string; term: string; lang: string; gloss: string; kind: string; hits: Hit[] };
 
 const norm = (s: string | null) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const surname = (a: string | null) => (a ? norm(a.split(/,| and | & |\(/)[0]).split(" ").filter((w) => !/^(eds?|trans|jr)$/.test(w)).at(-1) ?? "" : "");
@@ -74,10 +74,12 @@ export async function loadReference(dir: URL) {
   const nameMap = await readMap<{ cat: string; merge: string | null; work: string | null; sub: string | null; drop: boolean }>(new URL("names-map.json", dir));
   const termMap = await readMap<{ keep: boolean; kind: string | null; merge: string | null; term: string | null }>(new URL("terms-map.json", dir));
   const media = await readMap<{ medium: string }>(new URL("media.json", dir));
+  const section = await readMap<string>(new URL("sections.json", dir));
   const works: Work[] = [...W].map(([key, e]) => ({
-    key, kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods), topic: top(e.topics) || null,
+    key, section: "", kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods),
     recommended: e.hits.some((h) => h.stance === "recommends"), hits: e.hits,
   }));
+  for (const w of works) w.section = section["w|" + w.key] ?? "Other";
   const online = new Map<string, Work>();
   for (const w of [...works]) {
     if (!["blog", "podcast", "video", "website"].includes(w.medium)) continue;
@@ -114,7 +116,7 @@ export async function loadReference(dir: URL) {
   const names = [...nameBy.values()];
   const termBy = new Map<string, Term>([...T].map(([key, e]) => {
     const m = termMap[key];
-    return [key, { key, term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), hits: e.hits }];
+    return [key, { key, section: section["t|" + key] ?? "Other", term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), hits: e.hits }];
   }));
   for (const [key, m] of Object.entries(termMap)) {
     const from = termBy.get(key);
