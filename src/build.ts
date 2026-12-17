@@ -208,8 +208,6 @@ ${sorter(views, "az")}`,
   ),
 );
 
-const words = posts.reduce((n, p) => n + p.paragraphs.join(" ").split(/\s+/).filter(Boolean).length, 0);
-const top = built.toSorted((x, y) => y.posts - x.posts).slice(0, 5);
 const inSeries = new Map(seriesList.flatMap(([name, ps]) => ps.map((p) => [p.id, name] as const)));
 const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
 const pos = (d: string) => {
@@ -245,7 +243,7 @@ await writeFile(
   new URL("site/timeline.html", root),
   shell(
     "Timeline · ACOUP Wiki",
-    `<div class=wide><h1>Timeline</h1><p class=summary>${posts.length} posts from ${years[0]} to ${years.at(-1)}, about ${Math.round(words / 100000) / 10} million words, ${seriesList.length} series. Most discussed: ${top.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a> (${c.posts})`).join(", ")}.</p>
+    `<div class=wide><h1>Timeline</h1>
 <p class="meta legend"><span class="d"></span> essay <span class="d o"></span> gap week, Fireside and other short posts <span class="d s"></span> series part</p>
 <div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
 ${yearBlocks}</div>`,
