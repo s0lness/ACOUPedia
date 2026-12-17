@@ -66,8 +66,8 @@ function allMentions(mentions: Mention[], re: RegExp): string {
   return [...byPost.values()]
     .map((ms) => {
       const [first] = ms;
-      const items = ms.map((m) => `<li><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=go href="${esc(m.jump)}" aria-label="Read in context">↗</a></span></li>`).join("");
-      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span> <a class=go href="${esc(first.link)}" data-id=${first.post} aria-label="Open the post">↗</a><ul hidden>${items}</ul></div>`;
+      const items = ms.map((m) => `<li><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=go href="${esc(m.jump)}" aria-label="Read in context"></a></span></li>`).join("");
+      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span> <a class=go href="${esc(first.link)}" data-id=${first.post} aria-label="Open the post"></a><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
 }
@@ -309,7 +309,7 @@ await writeFile(
   shell(
     "Timeline · ACOUP Wiki",
     `<div class=wide><h1>Timeline</h1>
-<p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> gap week, Fireside and other short posts</span><span><span class="d s"></span> series part</span></p>
+<p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> short post</span><span><span class="d s"></span> series part</span></p>
 <div class=frise><div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
 ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
     "timeline.html",
