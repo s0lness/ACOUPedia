@@ -67,7 +67,7 @@ function allMentions(mentions: Mention[], re: RegExp): string {
     .map((ms) => {
       const [first] = ms;
       const items = ms.map((m) => `<li><span class=meta>${m.n}</span><span>${bold(m.sentence, re)} <a class=go href="${esc(m.jump)}" aria-label="Read in context">↗</a></span></li>`).join("");
-      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span><a href="${esc(first.link)}">${esc(first.title.replace(/\s+/g, " "))}</a></span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span><ul hidden>${items}</ul></div>`;
+      return `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span> <a class=go href="${esc(first.link)}" data-id=${first.post} aria-label="Open the post">↗</a><ul hidden>${items}</ul></div>`;
     })
     .join("\n");
 }
