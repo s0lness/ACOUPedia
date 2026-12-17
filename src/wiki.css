@@ -114,3 +114,5 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .notes b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .notes .src { font: 0.78rem var(--mono); color: var(--muted); text-decoration: none; }
 .notes .src:hover { color: var(--fg); text-decoration: underline; }
+.notes li { scroll-margin-top: 4rem; border-radius: 4px; }
+.notes li:target { background: var(--hover); }
