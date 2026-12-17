@@ -41,7 +41,6 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .mentions .post li { display: grid; grid-template-columns: 2.6rem 1fr; }
 .post li .cite { vertical-align: baseline; font-size: 0.75rem; }
 .sep { font: 0.68rem var(--mono); vertical-align: super; color: var(--muted); }
-article ul.main { list-style: none; padding: 0; } article ul.main li { padding: 0.15rem 0; }
 .bar .spacer ~ a { margin-left: 1.2rem; color: var(--muted); }
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
