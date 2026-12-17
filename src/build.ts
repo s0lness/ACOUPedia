@@ -263,7 +263,7 @@ await writeFile(
 );
 await writeFile(
   new URL("site/series.html", root),
-  shell("Series · ACOUP Wiki", `<h1>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
+  shell("Series · ACOUP Wiki", `<h1 class=sr>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
 );
 const subjectsOf = new Map<number, [Built, number][]>();
 for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
@@ -290,7 +290,7 @@ await writeFile(
   new URL("site/articles.html", root),
   shell(
     "Article list · ACOUP Wiki",
-    `<h1>Article list</h1>
+    `<h1 class=sr>Article list</h1>
 ${sorter(views, "chrono").replace("</span>\n", "</span>\n" + filter + "\n")}`,
     "articles.html",
   ),
@@ -354,7 +354,7 @@ await writeFile(
   new URL("site/timeline.html", root),
   shell(
     "Timeline · ACOUP Wiki",
-    `<div class=wide><h1>Timeline</h1>
+    `<div class=wide><h1 class=sr>Timeline</h1>
 <p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> short post</span><span><span class="d s"></span> series part</span></p>
 <div class=frise><div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
 ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
