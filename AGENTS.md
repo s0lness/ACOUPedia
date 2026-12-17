@@ -12,6 +12,7 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 ## Pièces
 
 - `posts/` : copie de `~/projects/acoup-typos/posts` (récupérés par son `src/fetch.ts`), gitignorée.
+- `series.json` : une ligne de résumé par série (affichée sous le titre, page Series) ; le build signale une série sans résumé.
 - `concepts.json` : slug, titre, expression régulière. Sensible à la casse dès qu'elle contient une majuscule.
 - Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Pages `series.html` et `articles.html` (les ~400 billets du blog : chronologique par année, A–Z sans préfixe, par rubrique du sujet le plus cité ; chaque billet montre ses 4 sujets principaux ; filtre par type `.filt` : Essays, Series, Fireside, Short, Guest, voir `typeOf`), triées par `sorter()` : boutons exclusifs, et Chronological bascule récent/ancien (flèche) quand on reclique.
 - Article : la section `## Main posts` du `.md` devient la phrase « Treated at length in… » sous le résumé (une série y est listée en entier, chaque partie en lien). Une série regroupe les « Part N » et les billets dont le titre commence par son nom (Interlude, Retrospective). « See also » (5 sujets aux billets les plus partagés, cosinus, hors liens du texte) et « Linked from » (pages dont le texte fait `[[slug]]`).
