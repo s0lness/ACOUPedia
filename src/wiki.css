@@ -51,7 +51,6 @@ article a:not(.cite) { text-decoration-color: var(--muted); text-underline-offse
 .bar .spacer ~ a:hover { color: var(--fg); }
 main:has(.home) { max-width: 64rem; }
 .home > .summary { font-size: 1rem; }
-@media (min-width: 64rem) { .home > .summary { white-space: nowrap; } }
 .parts a:hover { text-decoration: underline; color: var(--fg); }
 .parts { columns: 13rem 4; column-gap: 2.5rem; margin-top: 1.5rem; }
 .parts section { break-inside: avoid; padding-bottom: 1.4rem; }
@@ -171,6 +170,8 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 .plist li.read > a { color: var(--muted); }
 .plist li.read > a::after { content: " ✓"; font-size: 0.85em; }
 a.d.read { opacity: 0.35; }
+.parts a.seen, .links a.seen { color: var(--muted); }
+.parts a.seen::after { content: " ✓"; font-size: 0.8em; }
 .start-list { padding-left: 1.4rem; margin: 0; font: 1rem/1.6 var(--read); }
 .start-list li { padding: 0.6rem 0; }
 .start-list .name { font-weight: 600; font-size: 1.08rem; text-decoration: none; }

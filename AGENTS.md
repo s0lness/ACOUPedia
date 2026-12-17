@@ -20,6 +20,8 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - Barre : non fixe ; « ACOUP Wiki » à gauche sur bureau seulement ; sur mobile, quatre onglets égaux (« Articles »), page courante soulignée, bouton thème au bout. « Every mention » : clic sur un titre = dépli ; ↗ en fin de ligne vers le billet, et après chaque phrase vers le billet à cette phrase.
 - Sommaire (`.toc`, articles à 3 sections ou plus) : fixe dans la marge gauche dès 78rem avec la section en cours, repliable au-dessus du texte sinon.
 - Recherche sur l’accueil : sujets (`previews.json`) et billets (`posts.json`, le lien en 5e champ), sans serveur.
+- Bret Devereaux : chaque mention dans le texte (`linkBret`) pointe vers son Bluesky ; le blog se nomme « A Collection of Unmitigated Pedantry » (`blog`), jamais « acoup.blog ».
+- Pages du wiki lues : ouvrir un article le note (`acoup-wiki:read-pages`), coche dans Contents, gris dans See also et la recherche.
 - Billets lus : un clic sur un lien de billet (`a[data-id]`) le note dans `localStorage` (`acoup-wiki:read`) ; coche dans « Article list », point estompé sur la frise.
 - `start.html` : ordre de lecture, liste `startHere` de `src/build.ts` (le build signale une série ou une page inconnue).
 - Liens externes (acoup.blog) : nouvel onglet partout (`external()` dans `shell`).
