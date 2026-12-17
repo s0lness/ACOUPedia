@@ -27,4 +27,5 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - Billets invités (Michael Taylor et d'autres) : listés dans `guests` de `src/corpus.ts`, signalés au rédacteur et dans « Every mention ». Une phrase qui les cite doit nommer l'auteur invité. Un nouveau billet invité = une ligne là.
 - Les numéros `{{n}}` dépendent de l'ordre des billets et des phrases : relancer `mentions.ts` après un nouveau fetch renumérote, et les pages existantes pointent alors à côté.
 - Une expression trop large ramène des phrases hors sujet dans « Every mention » (le rédacteur les ignore, la liste non).
+- `wiki.css` est servie avec un cache de 4 h : son URL porte une empreinte (`?v=`, calculée par le build), sinon un HTML neuf s’affiche avec une CSS périmée.
 - Les liens de saut sont des text fragments : Chrome, Edge, Safari.
