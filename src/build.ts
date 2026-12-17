@@ -97,7 +97,6 @@ const drinkSection = () => {
 const nav = [
   ["index.html", "Contents"],
   ["timeline.html", "Timeline"],
-  ["series.html", "Series"],
   ["articles.html", "<span class=w>Article list</span><span class=m>Articles</span>"],
   ["bibliography.html", "Index"],
 ];
@@ -110,8 +109,8 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 </head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a><span class=spacer></span>${nav.map(([href, label]) => `<a href=${href}${href === here || (href === "bibliography.html" && refPages.includes(here)) ? " aria-current=page" : ""}>${label}</a>`).join("")}</nav><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
-<script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
-<script>{const f=document.querySelector('.filt'),q=document.querySelector('.psearch');if(f||q){const norm=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();let t='all';const apply=()=>{const w=q?norm(q.value).split(' ').filter(Boolean):[];for(const li of document.querySelectorAll('.plist li')){const s=li._s??=norm(li.querySelector('a')?.textContent??'');li.hidden=(t!=='all'&&li.dataset.type!==t)||!w.every(x=>s.includes(x))}for(const sec of document.querySelectorAll('.view section'))sec.hidden=!sec.querySelector('.plist li:not([hidden])')};f?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentElement.children){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}t=b.dataset.type;apply()});q?.addEventListener('input',apply)}}</script>
+
+<script>{const f=document.querySelector('.filt'),q=document.querySelector('.psearch');if(f||q){const norm=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();let t='all';const ser=()=>t==='series'&&document.querySelector('.serblock');const apply=()=>{const w=q?norm(q.value).split(' ').filter(Boolean):[];const S=ser();for(const v of document.querySelectorAll('.view')){for(const x of v.children)if(!x.classList.contains('serblock'))x.hidden=!!S||x.hidden&&x.tagName==='SECTION';const b=v.querySelector('.serblock');if(b)b.hidden=!S}if(S){for(const p of document.querySelectorAll('.serblock .post')){const s=p._s??=norm(p.textContent);p.hidden=!w.every(x=>s.includes(x))}return}for(const li of document.querySelectorAll('.plist li')){const s=li._s??=norm(li.querySelector('a')?.textContent??'');li.hidden=(t!=='all'&&li.dataset.type!==t)||!w.every(x=>s.includes(x))}for(const sec of document.querySelectorAll('.view section'))sec.hidden=!sec.querySelector('.plist li:not([hidden])')};const pick=k=>{const b=f?.querySelector('[data-type='+k+']');if(!b)return;for(const x of b.parentElement.children){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}t=k;apply()};f?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.type)});q?.addEventListener('input',apply);const h=decodeURIComponent(location.hash.slice(1)),hp=h&&document.querySelector('.serblock [data-series="'+h+'"]');if(hp||new URLSearchParams(location.search).get('type')==='series')pick('series');if(hp){const p=[...document.querySelectorAll('.view:not([hidden]) .serblock [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}}}</script>
 <script>{const toc=document.querySelector('.toc');if(toc){const ls=[...toc.querySelectorAll('a')],hs=ls.map(a=>document.getElementById(a.hash.slice(1)));let f=0;const mark=()=>{f=0;let i=-1;hs.forEach((h,j)=>{if(h&&h.getBoundingClientRect().top<innerHeight*0.3)i=j});ls.forEach((a,j)=>a.toggleAttribute('aria-current',j===i))};addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(mark)},{passive:true});mark()}}</script>
 <script>{const K='acoup-wiki:read';let read;try{read=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch{read=new Set}let seen;try{seen=new Set(JSON.parse(localStorage.getItem(K+'-pages')||'[]'))}catch{seen=new Set}if(document.querySelector('article[data-re]')){seen.add(location.pathname.split('/').pop().replace(/[.]html$/,''));try{localStorage.setItem(K+'-pages',JSON.stringify([...seen]))}catch{}}const paint=r=>{for(const a of r.querySelectorAll('a[data-id]'))if(read.has(a.dataset.id)){a.classList.add('read');a.closest('.plist li')?.classList.add('read')}for(const a of r.querySelectorAll('.parts a,.links a,.results a,.start-list p a,.lead a'))if(seen.has(a.getAttribute('href').replace(/[.]html$/,''))){a.classList.add('seen');a.closest('.results li')?.classList.add('read')}};paint(document);document.addEventListener('click',e=>{const a=e.target.closest?.('a[data-id]');if(!a||e.defaultPrevented)return;read.add(a.dataset.id);try{localStorage.setItem(K,JSON.stringify([...read]))}catch{}for(const x of document.querySelectorAll('a[data-id="'+a.dataset.id+'"]')){x.classList.add('read');x.closest('.plist li')?.classList.add('read')}});window.paintRead=paint}</script>
 <script>{const q=document.querySelector('.search');if(q){const out=document.querySelector('.results'),parts=document.querySelector('.parts');let idx;const norm=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const load=()=>idx??=Promise.all([fetch('previews.json').then(r=>r.json()),fetch('posts.json').then(r=>r.json())]).then(([pv,po])=>({subj:Object.entries(pv).map(([slug,d])=>({slug,d,t:norm(d[0]),s:norm(d[1])})),posts:Object.entries(po).reverse().map(([id,d])=>({id,d,t:norm(d[0])}))}));const li=(href,title,meta,text,id)=>{const l=document.createElement('li'),a=document.createElement('a');a.href=href;a.textContent=title;if(id){a.dataset.id=id;a.target='_blank';a.rel='noopener'}l.append(a);if(meta){const m=document.createElement('span');m.className='meta';m.textContent=' '+meta;l.append(' ',m)}if(text){const p=document.createElement('p');p.textContent=text;l.append(p)}return l};const head=t=>{const h=document.createElement('h2');h.textContent=t;return h};q.addEventListener('focus',load,{once:true});q.addEventListener('input',async()=>{const w=norm(q.value).split(' ').filter(Boolean);if(!w.length){out.hidden=true;parts.hidden=false;return}const {subj,posts}=await load();const has=t=>w.every(x=>t.includes(x));const S=subj.filter(x=>has(x.t)).concat(subj.filter(x=>!has(x.t)&&has(x.s))),P=posts.filter(x=>has(x.t));out.replaceChildren();if(S.length){const u=document.createElement('ul');u.className='plist';u.append(...S.map(x=>li(x.slug+'.html',x.d[0],x.d[2],x.d[1])));out.append(head('Subjects'),u)}if(P.length){const u=document.createElement('ul');u.className='plist';u.append(...P.slice(0,80).map(x=>li(x.d[4],x.d[0],x.d[3],'',x.id)));out.append(head('Posts'+(P.length>80?' (first 80 of '+P.length+')':'')),u)}if(!S.length&&!P.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.append(p)}window.paintRead?.(out);out.hidden=false;parts.hidden=true})}}</script>
@@ -189,7 +188,7 @@ const mainLine = (ids: number[]) => {
   const bits = [
     ...named.map((name) => {
       const ps = series.get(name)!;
-      return `the series <a href="series.html#${seriesId(name)}"><em>${esc(name)}</em></a> (${ps.map((p) => `<a href="${esc(p.link)}">${esc(part(p.title, name))}</a>`).join(", ")})`;
+      return `the series <a href="articles.html#${seriesId(name)}"><em>${esc(name)}</em></a> (${ps.map((p) => `<a href="${esc(p.link)}">${esc(part(p.title, name))}</a>`).join(", ")})`;
     }),
     ...lone.map((p) => `<a href="${esc(p.link)}"><em>${esc(plain(p.title))}</em></a> (${p.date.slice(0, 4)})`),
   ];
@@ -250,8 +249,7 @@ await writeFile(
 <nav class=cards>${[
   ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
   ["timeline.html", "Timeline", "Every post since 2019 on one chart, with each series laid out as it ran."],
-  ["series.html", "Series", `The ${series.size} multi-part series, each summed up in a line, parts in order.`],
-  ["articles.html", "Article list", `All ${posts.length} posts, to search by title, filter by type and sort.`],
+  ["articles.html", "Article list", `All ${posts.length} posts, and the ${seriesList.length} multi-part series summed up in a line each.`],
   ["bibliography.html", "Index", "Every work he cites, the people, battles and places he discusses, and the terms he explains."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <input class=search type=search placeholder="Search subjects and posts" aria-label="Search subjects and posts" autocomplete=off><div class=results hidden></div>
@@ -278,14 +276,11 @@ await writeFile(
   shell(
     "Start here · ACOUPedia",
     `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}: eight series that carry most of its big ideas.</p>
-<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="series.html#${seriesId(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
+<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="articles.html#${seriesId(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
     "start.html",
   ),
 );
-await writeFile(
-  new URL("site/series.html", root),
-  shell("Series · ACOUPedia", `<h1 class=sr>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
-);
+await writeFile(new URL("site/_redirects", root), "/series /articles?type=series 301\n/series.html /articles?type=series 301\n");
 const subjectsOf = new Map<number, [Built, number][]>();
 for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
 for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
@@ -293,19 +288,20 @@ const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numer
 const types = [["all", "All"], ["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
 const typeOf = (p: Post) => guests[p.id] ? "guest" : seriesOf.has(p.id) ? "series" : /^Fireside/i.test(p.title) ? "fireside" : /^(Gap Week|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission|Things You Might)|Hiatus/i.test(p.title.trim()) ? "short" : "essay";
 const typeCount = Map.groupBy(posts, typeOf);
-const filter = `<span class="segtog filt">${types.map(([k, label]) => `<button type=button data-type=${k} aria-pressed=${k === "all"}${k === "all" ? " class=active" : ""}>${label} <span class=n>${k === "all" ? posts.length : typeCount.get(k)?.length ?? 0}</span></button>`).join("")}</span>`;
+const filter = `<span class="segtog filt">${types.map(([k, label]) => `<button type=button data-type=${k} aria-pressed=${k === "all"}${k === "all" ? " class=active" : ""}>${label} <span class=n>${k === "all" ? posts.length : k === "series" ? seriesList.length : typeCount.get(k)?.length ?? 0}</span></button>`).join("")}</span>`;
 const postItem = (p: Post) => {
   const subj = (subjectsOf.get(p.id) ?? []).slice(0, 4);
   return `<li data-type=${typeOf(p)}><a href="${esc(p.link)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</p>` : ""}</li>`;
 };
 const plist = (ps: Post[]) => `<ul class=plist>${ps.map(postItem).join("")}</ul>`;
-const byYear = (ys: string[], newest: boolean) => ys.map((y) => { const ps = posts.filter((p) => p.date.startsWith(y)); return `<section><h2>${y}</h2>${plist(newest ? ps.toReversed() : ps)}</section>`; }).join("");
+const serBlock = (list: typeof seriesList) => `<div class=serblock hidden>${seriesHtml(list)}</div>`;
+const byYear = (ys: string[], newest: boolean) => ys.map((y) => { const ps = posts.filter((p) => p.date.startsWith(y)); return `<section><h2>${y}</h2>${plist(newest ? ps.toReversed() : ps)}</section>`; }).join("") + serBlock(newest ? seriesByDate.toReversed() : seriesByDate);
 const byTitle = posts.toSorted((x, y) => plain(x.title).replace(/^\W+/, "").localeCompare(plain(y.title).replace(/^\W+/, "")));
 const topicOf = Map.groupBy(posts.toReversed(), (p) => subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other");
 const views: Sort[] = [
   ["chrono", "Chronological", [[byYear(years.toReversed(), true), "Most recent first"], [byYear(years, false), "Oldest first"]]],
-  ["az", "A–Z", [[plist(byTitle), "A to Z"], [plist(byTitle.toReversed()), "Z to A"]]],
-  ["topic", "By topic", [[[...sections, "Other"].filter((g) => topicOf.has(g)).map((g) => `<section><h2>${esc(g)}</h2>${plist(topicOf.get(g)!)}</section>`).join("")]]],
+  ["az", "A–Z", [[plist(byTitle) + serBlock(seriesAz), "A to Z"], [plist(byTitle.toReversed()) + serBlock(seriesAz.toReversed()), "Z to A"]]],
+  ["topic", "By topic", [[[...sections, "Other"].filter((g) => topicOf.has(g)).map((g) => `<section><h2>${esc(g)}</h2>${plist(topicOf.get(g)!)}</section>`).join("") + serBlock(seriesByDate.toReversed())]]],
 ];
 await writeFile(
   new URL("site/articles.html", root),
@@ -342,7 +338,7 @@ const vertical = years
       .map((mo, i) => {
         const mp = ps.filter((p) => +p.date.slice(5, 7) === i + 1);
         if (!mp.length) return "";
-        const labs = mp.filter((p) => starts.has(p.id)).map((p) => `<a class=vlab href="series.html#${seriesId(starts.get(p.id)!)}">${esc(starts.get(p.id)!)}</a>`);
+        const labs = mp.filter((p) => starts.has(p.id)).map((p) => `<a class=vlab href="articles.html#${seriesId(starts.get(p.id)!)}">${esc(starts.get(p.id)!)}</a>`);
         return `<div class=mo><span class=meta>${mo}</span><span class=dots>${mp.map(vdot).join("")}${labs.join("")}</span></div>`;
       })
       .join("");
@@ -366,7 +362,7 @@ const yearBlocks = years
         let lane = lanes.findIndex((l) => l.every((x, i) => i % 2 || span[1] < x || span[0] > l[i + 1]));
         if (lane < 0) lane = lanes.push([]) - 1;
         lanes[lane].push(span[0], span[1]);
-        return `<div class=ser style="--lane:${lane + 2}"><i class=span style="left:${start.toFixed(2)}%;width:${(end - start).toFixed(2)}%"></i>${sp.map((p) => dot(p, "d s")).join("")}<a class=lab href="series.html#${seriesId(name)}" style="${right ? `left:${end.toFixed(2)}%` : `right:${(100 - start).toFixed(2)}%`}">${esc(name)}</a></div>`;
+        return `<div class=ser style="--lane:${lane + 2}"><i class=span style="left:${start.toFixed(2)}%;width:${(end - start).toFixed(2)}%"></i>${sp.map((p) => dot(p, "d s")).join("")}<a class=lab href="articles.html#${seriesId(name)}" style="${right ? `left:${end.toFixed(2)}%` : `right:${(100 - start).toFixed(2)}%`}">${esc(name)}</a></div>`;
       })
       .join("");
     return `<section class=yr><h2>${y}</h2><div class=track style="--lanes:${lanes.length + 2}">${grid}<div class=ser style="--lane:0">${essays.map((p) => dot(p, "d")).join("")}</div><div class=ser style="--lane:1">${shorts.map((p) => dot(p, "d o")).join("")}</div>${rows}</div></section>`;
@@ -389,54 +385,70 @@ const refPosts: Record<string, [string, string, string]> = JSON.parse(await read
 const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
 const periodOrder = Object.keys(periods);
 const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const slugify = (t: string) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
-type RefEntry = { head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
-const refEntry = (e: RefEntry, i: number) => `<div class=post data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
-const refPage = async (file: string, title: string, intro: string, sorts: [string, string][], filters: [string, string, number][], entries: RefEntry[]) => {
-  const data = file.replace(".html", ".json");
+const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const pageOf = new Map<string, string>();
+for (const c of built) pageOf.set(slugify(c.title), c.slug);
+const conceptFor = (name: string) => pageOf.get(slugify(name)) ?? pageOf.get(slugify(name.replace(/^(the |battle of |siege of )/i, "")));
+type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
+type RefCat = [string, string];
+const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
+const refLabels = ["Bibliography", "Names", "Glossary"];
+const refClient = String.raw`const L=document.querySelector('.reflist'),E=[...L.children],q=document.querySelector('.psearch'),also=document.querySelector('.also');let sort=C.sorts[0],type='all';const nr=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const head=(t,link)=>{const h=document.createElement('h2');h.textContent=t;if(link){const a=document.createElement('a');a.className='xl';a.href=link;a.textContent='in Bibliography ›';h.append(' ',a)}return h};const cmp={n:(a,b)=>b.dataset.n-a.dataset.n||a.dataset.a.localeCompare(b.dataset.a),a:(a,b)=>a.dataset.a.localeCompare(b.dataset.a),p:(a,b)=>a.dataset.po-b.dataset.po||b.dataset.n-a.dataset.n,o:(a,b)=>(C.topics[a.dataset.o]||'~').localeCompare(C.topics[b.dataset.o]||'~')||b.dataset.n-a.dataset.n,g:(a,b)=>a.dataset.g.localeCompare(b.dataset.g)||a.dataset.a.localeCompare(b.dataset.a)};const render=()=>{const w=nr(q.value).split(' ').filter(Boolean);L.dataset.type=type;const keep=E.filter(e=>(type==='all'||e.dataset.t===type||(type==='rec'&&e.dataset.r==='1'))&&w.every(x=>e.dataset.s.includes(x)));const out=[];if(type==='fic'&&C.worlds){const g=Map.groupBy(keep,e=>e.dataset.w);for(const [k,es] of [...g].sort((a,b)=>b[1].reduce((s,e)=>s+ +e.dataset.n,0)-a[1].reduce((s,e)=>s+ +e.dataset.n,0))){out.push(head(k,'bibliography.html?q='+encodeURIComponent(k)));out.push(...es.sort(cmp[sort]))}}else{keep.sort(cmp[sort]);const key={p:'po',o:'o',g:'gl'}[sort];let last;for(const e of keep){if(key){const k=e.dataset[key]||'';if(k!==last){out.push(head(sort==='p'?C.periods[e.dataset.p]||'Other':sort==='o'?C.topics[k]||'Other topics':k));last=k}}out.push(e)}}if(!keep.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.push(p)}L.replaceChildren(...out);elsewhere(w)};const pick=t=>{type=t;for(const b of document.querySelectorAll('[data-type]')){const on=b.dataset.type===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)}render()};for(const g of document.querySelectorAll('.filt,.refside'))g.addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(b)pick(b.dataset.type)});document.querySelector('.rsort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sort=b.dataset.sort;for(const x of b.parentElement.children){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}render()});let X;const loadX=()=>X??=fetch('refsearch.json').then(r=>r.json());const elsewhere=async w=>{if(!w.length){also.hidden=true;return}const x=await loadX();if(nr(q.value).split(' ').filter(Boolean).join(' ')!==w.join(' '))return;const parts=[];x.forEach((list,i)=>{if(i===C.page)return;const n=list.filter(s=>w.every(t=>s.includes(t))).length;if(n){const a=document.createElement('a');a.href=C.files[i]+'?q='+encodeURIComponent(q.value);a.textContent=C.labels[i]+' ('+n+')';parts.push(a)}});also.replaceChildren();if(parts.length){also.append('Also in ');parts.forEach((a,i)=>{if(i)also.append(', ');also.append(a)});also.hidden=false}else also.hidden=true};q.addEventListener('input',render);q.addEventListener('focus',loadX,{once:true});let D;const load=()=>D??=fetch(C.data).then(r=>r.json());for(const ev of ['pointerover','touchstart','focusin'])L.addEventListener(ev,load,{once:true,passive:true});q.addEventListener('focus',load,{once:true});const fr=s=>encodeURIComponent(s).replace(/-/g,'%2D'),jump=(l,t)=>{const w=t.split(' ');return l+'#:~:text='+(w.length<=8?fr(t):fr(w.slice(0,4).join(' '))+','+fr(w.slice(-4).join(' ')))};const item=(d,id,qs)=>{const [ti,da,li]=d.posts[id]||['','',''];const l=document.createElement('li'),m=document.createElement('span'),s=document.createElement('span'),c=document.createElement('span');m.className='meta';m.textContent=da.slice(0,4);c.className='src';c.textContent=ti.replace(/^Collections: /,'');s.append(c);for(const [t,ref] of qs){const b=document.createElement('span'),a=document.createElement('a');b.className='q';b.textContent='“'+t+'”'+(ref?' ':'');if(ref){const r=document.createElement('span');r.className='meta';r.textContent=ref;b.append(r)}a.className='go';a.href=jump(li,t);a.dataset.id=id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Read in context');b.append(' ',a);s.append(b)}l.append(m,s);return l};L.addEventListener('click',async e=>{const v=e.target.closest('.post > .voir');if(!v)return;const p=v.parentElement,u=p.querySelector('ul');if(u.childElementCount)return;const d=await load();const groups=[];for(const [id,t,ref] of d.hits[p.dataset.i]){const g=groups.at(-1);if(g&&g[0]===id)g[1].push([t,ref]);else groups.push([id,[[t,ref]]])}let shown=0,i=0;for(;i<groups.length&&shown<15;i++){u.append(item(d,...groups[i]));shown+=groups[i][1].length}if(i<groups.length){const rest=groups.slice(i),n=rest.reduce((s,g)=>s+g[1].length,0),li=document.createElement('li'),v2=document.createElement('span'),ar=document.createElement('span'),ul=document.createElement('ul');li.className='more';v2.className='voir';v2.setAttribute('role','button');v2.tabIndex=0;v2.setAttribute('aria-expanded','false');ar.className='arrow';ar.textContent='▸';v2.append(ar,n+' more passage'+(n>1?'s':''));ul.hidden=true;for(const g of rest)ul.append(item(d,...g));li.append(v2,ul);u.append(li)}window.paintRead?.(u)});const qp=new URLSearchParams(location.search).get('q');if(qp)q.value=qp;render();addEventListener('DOMContentLoaded',()=>{const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t){q.value='';pick('all');t.querySelector('.voir').click();t.scrollIntoView({block:'center'})}})`;
+const refPage = async (page: number, intro: string, sorts: [string, string][], cats: RefCat[], entries: RefEntry[], extra: Record<string, unknown> = {}) => {
+  const file = refPages[page], title = refLabels[page], data = file.replace(".html", ".json");
   const hits = entries.map((e) => byDate(e.hits).map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : ""]));
   const used = [...new Set(hits.flat().map((h) => h[0] as number))];
   await writeFile(new URL(`site/${data}`, root), JSON.stringify({ posts: Object.fromEntries(used.map((id) => [id, refPosts[id]])), hits }));
-  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1 class=sr>${title}</h1>
-<nav class=refnav>${refPages.map((p, i) => `<a href=${p}${p === file ? " aria-current=page" : ""}>${["Bibliography", "Names", "Glossary"][i]}</a>`).join("")}</nav>
+  const count = (k: string) => (k === "all" ? entries.length : k === "rec" ? entries.filter((e) => e.data.r === 1).length : entries.filter((e) => e.data.t === k).length);
+  const catBtn = ([k, l]: RefCat, i: number) => `<button type=button data-type=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l} <span class=n>${count(k).toLocaleString("en")}</span></button>`;
+  const side = `<nav class="toc refside" aria-label="Index"><ul>${refPages.map((p, i) => `<li><a href=${p}${i === page ? " aria-current=page" : ""}>${refLabels[i]}</a>${i === page ? `<ul class=cats>${cats.map(catBtn).join("")}</ul>` : ""}</li>`).join("")}</ul></nav>`;
+  const cfg = { page, files: refPages, labels: refLabels, data, sorts: sorts.map(([k]) => k), periods, topics: Object.fromEntries(titles), ...extra };
+  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1 class=sr>${title}</h1>${side}
+<nav class=refnav>${refPages.map((p, i) => `<a href=${p}${i === page ? " aria-current=page" : ""}>${refLabels[i]}</a>`).join("")}</nav>
 <p class=refintro>${intro}</p>
-<input class=psearch type=search placeholder="Search ${title.toLowerCase()}" aria-label="Search ${title.toLowerCase()}" autocomplete=off>
-<span class="segtog rsort">${sorts.map(([k, l], i) => `<button type=button data-sort=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l}</button>`).join("")}</span>
-<span class="segtog filt">${filters.map(([k, l, n], i) => `<button type=button data-type=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l} <span class=n>${n}</span></button>`).join("")}</span>
-<section class="mentions reflist">${entries.map(refEntry).join("\n")}</section>
-<script>{const L=document.querySelector('.reflist'),E=[...L.children],q=document.querySelector('.psearch'),P=${JSON.stringify(periods)},T=${JSON.stringify(Object.fromEntries(titles))};let sort=${JSON.stringify(sorts[0][0])},type='all';const nr=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const lab={p:k=>P[k]||'Other',o:k=>T[k]||'Other topics',g:k=>k};const render=()=>{const w=nr(q.value).split(' ').filter(Boolean);const keep=E.filter(e=>(type==='all'||e.dataset.t===type||(type==='rec'&&e.dataset.r==='1'))&&w.every(x=>e.dataset.s.includes(x)));const cmp={n:(a,b)=>b.dataset.n-a.dataset.n||a.dataset.a.localeCompare(b.dataset.a),a:(a,b)=>a.dataset.a.localeCompare(b.dataset.a),p:(a,b)=>a.dataset.po-b.dataset.po||b.dataset.n-a.dataset.n,o:(a,b)=>(T[a.dataset.o]||'~').localeCompare(T[b.dataset.o]||'~')||b.dataset.n-a.dataset.n,g:(a,b)=>a.dataset.g.localeCompare(b.dataset.g)||a.dataset.a.localeCompare(b.dataset.a)}[sort];keep.sort(cmp);const out=[];let last;const key={p:'p',o:'o',g:'gl'}[sort];for(const e of keep){if(key){const k=e.dataset[key]||'';if(k!==last){const h=document.createElement('h2');h.textContent=lab[sort](sort==='g'?k:e.dataset[sort]);out.push(h);last=k}}out.push(e)}if(!keep.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.push(p)}L.replaceChildren(...out)};document.querySelector('.rsort').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sort=b.dataset.sort;render()}});document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.type;render()}});q.addEventListener('input',render);let D;const fr=s=>encodeURIComponent(s).replace(/-/g,'%2D'),jump=(l,t)=>{const w=t.split(' ');return l+'#:~:text='+(w.length<=8?fr(t):fr(w.slice(0,4).join(' '))+','+fr(w.slice(-4).join(' ')))};L.addEventListener('click',async e=>{const v=e.target.closest('.voir');if(!v)return;const p=v.parentElement,u=p.querySelector('ul');if(u.childElementCount)return;D??=fetch(${JSON.stringify(data)}).then(r=>r.json());const d=await D;for(const [id,t,ref] of d.hits[p.dataset.i]){const [ti,da,li]=d.posts[id]||['','',''];const l=document.createElement('li'),m=document.createElement('span'),s=document.createElement('span'),a=document.createElement('a'),c=document.createElement('span');m.className='meta';m.textContent=da.slice(0,4);s.textContent='“'+t+'”'+(ref?' ':'');if(ref){const r=document.createElement('span');r.className='meta';r.textContent=ref;s.append(r)}a.className='go';a.href=jump(li,t);a.dataset.id=id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Read in context');c.className='src';c.textContent=ti.replace(/^Collections: /,'');s.append(' ',a,' ',c);l.append(m,s);u.append(l)}window.paintRead?.(u)});render()}</script>`, file));
+<div class=refbar><input class=psearch type=search placeholder="Search the index" aria-label="Search the index" autocomplete=off><span class="segtog rsort">${sorts.map(([k, l], i) => `<button type=button data-sort=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l}</button>`).join("")}</span></div>
+<p class="meta also" hidden></p>
+<span class="segtog filt">${cats.map(catBtn).join("")}</span>
+<section class="mentions reflist" data-type=all>${entries.map(refEntry).join("\n")}</section>
+<script>{const C=${JSON.stringify(cfg)};${refClient}}</script>`, file));
 };
 const workFam = (k: string) => (["book", "article", "document", "other"].includes(k) ? "sch" : k === "ancient" ? "anc" : "fic");
 const byAuthor = Map.groupBy(ref.works, (w) => w.author ?? "");
-const works = ref.works.map((w) => {
-  const n = postCount(w), au = w.author ?? "";
+const works: RefEntry[] = ref.works.map((w) => {
+  const n = postCount(w), au = w.by ?? "";
   const sur = au.split(/,| and | & |\(/)[0].trim().split(" ").at(-1) ?? "";
-  return { head: `<i>${esc(w.title)}</i>`, meta: [[au, w.year].filter(Boolean).join(", "), `${n} post${n > 1 ? "s" : ""}`, w.recommended ? "recommended" : ""].filter(Boolean).map(esc).join(" · "), hits: w.hits,
-    data: { n, a: norm(sur + " " + w.title), t: workFam(w.kind), r: w.recommended ? 1 : 0, p: w.period, po: periodOrder.indexOf(w.period) + 1 || 99, o: w.topic ?? "", g: au ? norm(sur + " " + au) : "~", gl: !au ? "Anonymous" : byAuthor.get(au)!.length > 1 ? au : (norm(sur)[0] ?? "").toUpperCase(), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
+  const ap = conceptFor(au);
+  return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
+    meta: [[ap ? `<a href=${ap}.html>${esc(au)}</a>` : esc(au), w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : ""].filter(Boolean).join(" · "),
+    data: { n, a: norm(sur + " " + w.title), t: workFam(w.kind), r: w.recommended ? 1 : 0, p: w.period, po: periodOrder.indexOf(w.period) + 1 || 99, o: w.topic ?? "", g: au ? norm(sur + " " + au) : "~", gl: !au ? "Anonymous" : (byAuthor.get(w.author ?? "")?.length ?? 0) > 1 ? au : (norm(sur)[0] ?? "").toUpperCase(), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
-await refPage("bibliography.html", "Bibliography", `Every work ${bret} cites on ${blog}: modern scholarship, ancient and medieval sources, novels, films, shows and games. Unfold a work to read each passage.`,
+await refPage(0, `Every work ${bret} cites on ${blog}: modern scholarship, ancient and medieval sources, novels, films, shows and games.`,
   [["n", "Most cited"], ["g", "By author"], ["p", "By period"], ["o", "By topic"]],
-  [["all", "All", works.length], ["rec", "Recommended", works.filter((w) => w.data.r).length], ["sch", "Scholarship", works.filter((w) => w.data.t === "sch").length], ["anc", "Ancient", works.filter((w) => w.data.t === "anc").length], ["fic", "Fiction", works.filter((w) => w.data.t === "fic").length]],
-  works);
-const nameFam = (t: string) => (t === "person" ? "per" : ["battle", "war"].includes(t) ? "bat" : ["place", "people", "institution"].includes(t) ? "pla" : ["character", "fictional-people"].includes(t) ? "fic" : "oth");
-const names = ref.names.map((e) => {
-  const n = postCount(e);
-  return { head: esc(e.name), meta: [e.desc + (e.work && !e.desc.includes(e.work) ? `, ${e.work}` : ""), `${n} post${n > 1 ? "s" : ""}`].map(esc).join(" · "), hits: e.hits,
-    data: { n, a: norm(e.name.replace(/^(the|battle of|siege of) /i, "")), t: nameFam(e.type), p: e.period, po: periodOrder.indexOf(e.period) + 1 || 99, s: norm(`${e.name} ${e.desc} ${e.work ?? ""}`) } };
+  [["all", "All"], ["rec", "Recommended"], ["sch", "Scholarship"], ["anc", "Ancient"], ["fic", "Fiction"]], works);
+const nameCats: RefCat[] = [["all", "All"], ["figure", "Historical figures"], ["state", "Peoples & states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars & events"], ["myth", "Gods & myth"], ["fiction", "Fictional worlds"], ["cat", "Cats"], ["other", "Other"]];
+const catLabel = Object.fromEntries(nameCats);
+const authors = new Set(ref.works.map((w) => slugify(w.author ?? "")).filter(Boolean));
+const names: RefEntry[] = ref.names.map((e) => {
+  const n = postCount(e), page = conceptFor(e.name);
+  const links = [page ? `<a class=xl href=${page}.html>page ›</a>` : "", e.cat === "figure" && authors.has(slugify(e.name)) ? `<a class=xl href="bibliography.html?q=${encodeURIComponent(e.name)}">works ›</a>` : ""].filter(Boolean);
+  const desc = e.cat === "fiction" ? [e.sub, e.desc].filter(Boolean).join(", ") : e.desc;
+  return { id: "n-" + slugify(e.key), head: esc(e.name), hits: e.hits,
+    meta: [esc(desc), `<span class=catl>${esc(catLabel[e.cat] ?? "Other")}</span>`, plural(n, "post"), ...links].filter(Boolean).join(" · "),
+    data: { n, a: norm(e.name.replace(/^(the|battle of|siege of) /i, "")), t: e.cat === "fiction" ? "fic" : e.cat, w: e.work ?? "Other works", s: norm(`${e.name} ${e.desc} ${e.work ?? ""}`) } };
 });
-await refPage("names.html", "Names", `The people, battles, wars, places, peoples and fictional characters ${bret} writes about, and his cats.`,
-  [["n", "Most cited"], ["a", "A–Z"], ["p", "By period"]],
-  [["all", "All", names.length], ["per", "People", names.filter((x) => x.data.t === "per").length], ["bat", "Battles", names.filter((x) => x.data.t === "bat").length], ["pla", "Places", names.filter((x) => x.data.t === "pla").length], ["fic", "Fiction", names.filter((x) => x.data.t === "fic").length], ["oth", "Other", names.filter((x) => x.data.t === "oth").length]],
-  names);
-const terms = ref.terms.map((e) => {
-  const n = postCount(e);
-  return { head: esc(e.term), meta: [e.gloss, e.lang !== "English" ? e.lang : "", e.coined ? "coined by Devereaux" : ""].filter(Boolean).map(esc).join(" · "), hits: e.hits,
-    data: { n, a: norm(e.term.replace(/^(the|a) /i, "")), t: e.coined ? "coi" : "ter", s: norm(`${e.term} ${e.gloss}`) } };
+await refPage(1, `The people, peoples, places, institutions, wars and events ${bret} writes about, the gods and fictional worlds he discusses, and his cats.`,
+  [["n", "Most cited"], ["a", "A–Z"]], nameCats.map(([k, l]) => [k === "fiction" ? "fic" : k, l] as RefCat), names, { worlds: true });
+const terms: RefEntry[] = ref.terms.map((e) => {
+  const n = postCount(e), page = conceptFor(e.term);
+  return { id: "g-" + slugify(e.key), head: esc(e.term), hits: e.hits,
+    meta: [esc(e.gloss), e.kind === "foreign" && e.lang !== "English" ? esc(e.lang) : "", e.kind === "coined" ? "coined by Devereaux" : "", `${plural(e.hits.length, "passage")} in ${plural(n, "post")}`, page ? `<a class=xl href=${page}.html>page ›</a>` : ""].filter(Boolean).join(" · "),
+    data: { n, a: norm(e.term.replace(/^(the|a) /i, "")), t: e.kind, s: norm(`${e.term} ${e.gloss}`) } };
 });
-await refPage("glossary.html", "Glossary", `Technical and foreign terms ${bret} explains, and the expressions he coined.`,
-  [["a", "A–Z"], ["n", "Most used"]],
-  [["all", "All", terms.length], ["coi", "Coined by Devereaux", terms.filter((x) => x.data.t === "coi").length], ["ter", "Terms", terms.filter((x) => x.data.t === "ter").length]],
-  terms);
+await refPage(2, `Technical and foreign terms ${bret} uses or explains, and the expressions he coined.`,
+  [["a", "A–Z"], ["n", "Most used"]], [["all", "All"], ["foreign", "Foreign"], ["technical", "Technical"], ["coined", "Coined by Devereaux"]], terms);
+await writeFile(new URL("site/refsearch.json", root), JSON.stringify([works, names, terms].map((l) => l.map((e) => e.data.s))));
 
 console.log(`${built.length} pages, ${series.size} series`);
 for (const p of problems) console.log("  " + p);

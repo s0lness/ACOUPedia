@@ -126,7 +126,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .notes li { scroll-margin-top: 1rem; border-radius: 4px; }
 .notes li:target { background: var(--hover); }
 @media (max-width: 40rem) {
-  .bar { display: grid; grid-template-columns: repeat(5, 1fr) 2.6rem; padding: 0; font-size: 12px; white-space: nowrap; }
+  .bar { display: grid; grid-template-columns: repeat(4, 1fr) 3rem; padding: 0; font-size: 13px; white-space: nowrap; }
   .bar .spacer, .bar .brand { display: none; }
   .bar .spacer ~ a { margin: 0 0 -1px; padding: 0.9rem 0 0.8rem; text-align: center; border-bottom: 2px solid transparent; }
   .bar .spacer ~ a[aria-current] { border-bottom-color: var(--fg); }
@@ -222,4 +222,26 @@ a.d.read { opacity: 0.35; }
   .cards a { padding: 0.6rem 0.75rem; }
   .cards a:first-child { grid-column: 1 / -1; }
   .cards span { font-size: 0.85rem; line-height: 1.35; }
+}
+.refside { display: none; }
+.refside .cats { display: block; padding: 0.3rem 0 0.4rem 0.9rem; }
+.refside button { display: block; border: 0; background: none; padding: 0.12rem 0; font: inherit; color: var(--soft); cursor: pointer; text-align: left; }
+.refside button:hover, .refside button.active { color: var(--fg); }
+.refside button .n { color: var(--muted); }
+.refside > ul > li > a[aria-current] { color: var(--fg); }
+.refbar { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; margin-bottom: 0.9rem; }
+.refbar .psearch { flex: 1 1 18rem; margin: 0; }
+.refbar .rsort { margin: 0; }
+.also { margin: -0.3rem 0 0.9rem; }
+.reflist .catl { display: none; }
+.reflist[data-type=all] .catl { display: inline; }
+.reflist .meta { white-space: normal; }
+.reflist h2 .xl { font: 0.78rem var(--mono); font-weight: normal; }
+.reflist .xl { color: var(--soft); }
+.reflist .post li .src { display: block; }
+.reflist .post li .q { display: block; margin: 0.1rem 0 0.25rem; }
+.reflist .more > .voir { font: 0.82rem var(--mono); color: var(--soft); }
+@media (min-width: 78rem) {
+  .refside { display: block; }
+  .refnav, .refbar ~ .segtog.filt { display: none; }
 }
