@@ -25,7 +25,7 @@ function inline(text: string, slug: string, mentions: Map<number, Mention>): str
             problems.push(`${slug}: unknown citation {{${n}}}`);
             return "";
           }
-          return `<a class=cite href="${esc(m.jump)}" title="${esc(`${m.title}: ${m.sentence}`)}">${n}</a>`;
+          return `<a class=cite href="${esc(m.jump)}" data-s="${esc(m.sentence)}" data-p="${esc(`${m.title.replace(/\s+/g, " ")} · ${m.date.slice(0, 4)}`)}">${n}</a>`;
         })
         .filter(Boolean)
         .join("<span class=sep>,</span>"),
@@ -74,6 +74,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 <script>document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=d?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('acoup-wiki:theme',t)}catch{}});document.addEventListener('click',e=>{const v=e.target.closest('.voir');if(!v||e.target.closest('a'))return;const o=v.getAttribute('aria-expanded')!=='true';v.setAttribute('aria-expanded',o);v.querySelector('.arrow').textContent=o?'▾':'▸';v.parentElement.querySelector('ul').hidden=!o});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('voir'))e.target.click()})</script>
 <script>{const h=decodeURIComponent(location.hash.slice(1)),p=h&&[...document.querySelectorAll('.view:not([hidden]) [data-series]')].find(e=>e.dataset.series===h);if(p){p.querySelector('.voir').click();p.scrollIntoView({block:'center'})}}</script>
+<script>{let m,c,t,h;const card=document.createElement('div');card.className='preview';card.hidden=true;document.body.append(card);const hide=()=>{clearTimeout(t);h=setTimeout(()=>{card.hidden=true;c=null},200)};card.addEventListener('mouseenter',()=>clearTimeout(h));card.addEventListener('mouseleave',hide);const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};const data=async a=>{if(a.dataset.s)return null;m??=fetch('previews.json').then(r=>r.json());return(await m)[a.getAttribute('href').slice(0,-5)]};const show=(a,d)=>{c=a;clearTimeout(h);card.replaceChildren();card.classList.toggle('quote',!d);if(d)card.append(el('b','',d[0]),el('p','',d[1]),el('span','meta',d[2]));else{const l=el('a','more','Read in context ›');l.href=a.href;card.append(el('p','',a.dataset.s),el('span','meta',a.dataset.p),l)}const r=a.getBoundingClientRect();card.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+innerWidth-360))+'px';card.style.top=r.bottom+scrollY+6+'px';card.hidden=false};const target=e=>{const a=e.target.closest?.('main a[href$=".html"],article a.cite');return a&&!a.closest('.pages')?a:null};document.addEventListener('mouseover',async e=>{const a=target(e);if(!a||a===c)return;const d=await data(a);if(!d&&!a.dataset.s)return;clearTimeout(h);clearTimeout(t);t=setTimeout(()=>show(a,d),350);a.addEventListener('mouseleave',hide,{once:true})});document.addEventListener('click',e=>{const a=e.target.closest?.('article a.cite');if(a){e.preventDefault();clearTimeout(t);show(a,null)}else if(!e.target.closest?.('.preview'))card.hidden=true,c=null})}</script>
 <script>document.querySelector('.segtog')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.dir&&b.classList.contains('active'))d.dir=d.dir==='0'?'1':'0';if(d.dir){b.querySelector('.dir').textContent=d.dir==='0'?'↓':'↑';b.title=d['t'+d.dir]}for(const x of document.querySelectorAll('.segtog button')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)}const v=d.dir?d.sort+'-'+d.dir:d.sort;for(const w of document.querySelectorAll('.view'))w.hidden=w.dataset.view!==v})</script>
 </body></html>
 `;
@@ -112,17 +113,10 @@ for (const c of concepts) {
   built.push({ ...c, summary, body, mentionList, postIds, posts: postIds.size, since: mentionList.map((m) => m.date).sort()[0] ?? "", links });
 }
 
-const postYear = new Map(posts.map((p) => [p.id, p.date.slice(0, 4)]));
-const spark = (c: Built) => {
-  const counts = years.map((y) => [...c.postIds].filter((id) => postYear.get(id) === y).length);
-  const max = Math.max(...counts, 1);
-  return `<div class=spark aria-label="Posts mentioning ${esc(c.title)} per year">${years
-    .map((y, i) => `<span title="${y}: ${counts[i]} post${counts[i] === 1 ? "" : "s"}"><i style="height:${counts[i] ? Math.max(8, Math.round((counts[i] / max) * 100)) : 0}%"></i><b>${y.slice(2)}</b></span>`)
-    .join("")}</div>`;
-};
 const overlap = (a: Built, b: Built) => [...a.postIds].filter((id) => b.postIds.has(id)).length / Math.sqrt(a.posts * b.posts || 1);
 const linkItem = (c: Built) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.posts} posts</span><p>${esc(c.summary)}</p></li>`;
 
+await writeFile(new URL("site/previews.json", root), JSON.stringify(Object.fromEntries(built.map((c) => [c.slug, [c.title, c.summary, `${c.posts} posts · since ${c.since.slice(0, 4)}`]]))));
 for (const c of built) {
   const mentions = new Map(c.mentionList.map((m) => [m.n, m]));
   const seeAlso = built
@@ -136,7 +130,7 @@ for (const c of built) {
     new URL(`site/${c.slug}.html`, root),
     shell(
       c.title,
-      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p>${spark(c)}<article>${render(c.body, c.slug, mentions)}</article>
+      `<h1>${esc(c.title)}</h1><p class=summary>${esc(c.summary)}</p><article>${render(c.body, c.slug, mentions)}</article>
 <section class=related><h2>See also</h2><p class=meta>Subjects that come up in the same posts.</p><ul class=pages>${seeAlso.map(linkItem).join("")}</ul>
 ${linkedFrom.length ? `<h2>Linked from</h2><p class=links>${linkedFrom.map((o) => `<a href="${o.slug}.html">${esc(o.title)}</a>`).join(" · ")}</p>` : ""}</section>
 <section class=mentions><h2>Every mention</h2><p class=meta>${c.mentionList.length} sentences in ${c.posts} posts, oldest first. Each number opens the post at that sentence.</p>${allMentions(c.mentionList)}</section>`,
@@ -182,7 +176,7 @@ await writeFile(
 );
 await writeFile(
   new URL("site/series.html", root),
-  shell("Series · ACOUP Wiki", `<h1>Series</h1><p class=summary>Multi-part series on acoup.blog.</p>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
+  shell("Series · ACOUP Wiki", `<h1>Series</h1>${sorter([["az", "A–Z", [[seriesHtml(seriesAz), "A to Z"], [seriesHtml(seriesAz.toReversed()), "Z to A"]]], ["chrono", "Chronological", [[seriesHtml(seriesByDate.toReversed()), "Most recent first"], [seriesHtml(seriesByDate), "Oldest first"]]]], "chrono")}`, "series.html"),
 );
 const item = (c: (typeof built)[number]) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><span class=meta>${c.since.slice(0, 4)} · ${c.posts} posts</span><p>${esc(c.summary)}</p></li>`;
 const sortKey = (t: string) => t.replace(/^\W+/, "");
@@ -197,43 +191,53 @@ await writeFile(
   new URL("site/articles.html", root),
   shell(
     "Article list · ACOUP Wiki",
-    `<h1>Article list</h1><p class=summary>Every article, with a one-line summary, the year the blog first discussed it and how many posts mention it.</p>
+    `<h1>Article list</h1>
 ${sorter(views, "az")}`,
     "articles.html",
   ),
 );
 
-const postConcepts = new Map<number, Built[]>();
-for (const c of built) for (const id of c.postIds) postConcepts.set(id, [...(postConcepts.get(id) ?? []), c]);
 const words = posts.reduce((n, p) => n + p.paragraphs.join(" ").split(/\s+/).filter(Boolean).length, 0);
-const perYear = years.map((y) => posts.filter((p) => p.date.startsWith(y)));
-const maxYear = Math.max(...perYear.map((ps) => ps.length));
-const t0 = Date.parse(`${years[0]}-01-01`);
-const t1 = Date.parse(`${+years.at(-1)! + 1}-01-01`);
-const at = (d: string) => ((Date.parse(d) - t0) / (t1 - t0)) * 100;
-const yearCols = years.map((y) => `<span style="left:${at(`${y}-01-01`)}%">${y}</span>`).join("");
-const frise = seriesByDate
-  .map(([name, ps]) => {
-    const left = at(ps[0].date);
-    const width = Math.max(at(ps.at(-1)!.date) - left, 0.6);
-    const label = `${esc(name)}, ${ps.length} parts, ${ps[0].date.slice(0, 7)} to ${ps.at(-1)!.date.slice(0, 7)}`;
-    return `<a class=row href="series.html#${seriesId(name)}" title="${label}"><i style="left:${left}%;width:${width}%"></i><span style="${left > 62 ? `right:${100 - left}%;text-align:right` : `left:${left + width}%`}">${esc(name)}</span></a>`;
+const top = built.toSorted((x, y) => y.posts - x.posts).slice(0, 5);
+const inSeries = new Map(seriesList.flatMap(([name, ps]) => ps.map((p) => [p.id, name] as const)));
+const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
+const pos = (d: string) => {
+  const y = +d.slice(0, 4);
+  return ((Date.parse(d) - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1))) * 100;
+};
+const dot = (p: Post, cls: string) => `<a class="${cls}" href="${esc(p.link)}" title="${p.date} · ${esc(p.title.replace(/\s+/g, " "))}${guests[p.id] ? ` (guest post by ${esc(guests[p.id])})` : ""}" style="left:${pos(p.date).toFixed(2)}%"></a>`;
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const grid = months.map((_, i) => `<i style="left:${((i / 12) * 100).toFixed(2)}%"></i>`).join("");
+const yearBlocks = years
+  .map((y) => {
+    const ps = posts.filter((p) => p.date.startsWith(y));
+    const essays = ps.filter((p) => !inSeries.has(p.id) && !short.test(p.title));
+    const shorts = ps.filter((p) => !inSeries.has(p.id) && short.test(p.title));
+    const lanes: number[][] = [];
+    const rows = seriesList
+      .map(([name, all]) => [name, all.filter((p) => p.date.startsWith(y))] as const)
+      .filter(([, sp]) => sp.length)
+      .map(([name, sp]) => {
+        const start = pos(sp[0].date), end = pos(sp.at(-1)!.date), w = name.length * 0.72 + 1.5;
+        const right = end + w <= 100;
+        const span = right ? [start - 0.5, end + w] : [start - w, end + 0.5];
+        let lane = lanes.findIndex((l) => l.every((x, i) => i % 2 || span[1] < x || span[0] > l[i + 1]));
+        if (lane < 0) lane = lanes.push([]) - 1;
+        lanes[lane].push(span[0], span[1]);
+        return `<div class=ser style="--lane:${lane + 2}"><i class=span style="left:${start.toFixed(2)}%;width:${(end - start).toFixed(2)}%"></i>${sp.map((p) => dot(p, "d s")).join("")}<a class=lab href="series.html#${seriesId(name)}" style="${right ? `left:${end.toFixed(2)}%` : `right:${(100 - start).toFixed(2)}%`}">${esc(name)}</a></div>`;
+      })
+      .join("");
+    return `<section class=yr><h2>${y} <span class=meta>${ps.length}</span></h2><div class=track style="--lanes:${lanes.length + 2}">${grid}<div class=ser style="--lane:0">${essays.map((p) => dot(p, "d")).join("")}</div><div class=ser style="--lane:1">${shorts.map((p) => dot(p, "d o")).join("")}</div>${rows}</div></section>`;
   })
-  .join("");
-const top = built.toSorted((a, b) => b.posts - a.posts).slice(0, 5);
-const archive = perYear
-  .map((ps, i) => `<div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${years[i]}</span> <span class=meta>${ps.length} posts</span><ul hidden>${ps
-    .map((p) => `<li><span class=meta>${p.date.slice(5)}</span> <a href="${esc(p.link)}">${esc(p.title.replace(/\s+/g, " "))}</a>${guests[p.id] ? ` <span class=meta>guest post by ${esc(guests[p.id])}</span>` : ""}${(postConcepts.get(p.id) ?? []).length ? `<span class=topics>${postConcepts.get(p.id)!.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</span>` : ""}</li>`)
-    .join("")}</ul></div>`)
   .join("");
 await writeFile(
   new URL("site/timeline.html", root),
   shell(
     "Timeline · ACOUP Wiki",
-    `<div class=wide><h1>Timeline</h1><p class=summary>${posts.length} posts from ${years[0]} to ${years.at(-1)}, about ${Math.round(words / 100000) / 10} million words, ${Object.keys(guests).length} guest posts, ${seriesList.length} series. Most discussed: ${top.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a> (${c.posts})`).join(", ")}.</p>
-<h2>Posts per year</h2><div class=peryear>${perYear.map((ps, i) => `<span title="${years[i]}: ${ps.length} posts" style="left:${at(`${years[i]}-01-01`)}%;width:${100 / years.length}%"><i style="height:${Math.round((ps.length / maxYear) * 100)}%"></i><b>${ps.length}</b></span>`).join("")}</div>
-<h2>Series</h2><div class=frise><div class=years>${yearCols}</div>${frise}</div>
-<h2>Archive</h2>${archive}</div>`,
+    `<div class=wide><h1>Timeline</h1><p class=summary>${posts.length} posts from ${years[0]} to ${years.at(-1)}, about ${Math.round(words / 100000) / 10} million words, ${seriesList.length} series. Most discussed: ${top.map((c) => `<a href="${c.slug}.html">${esc(c.title)}</a> (${c.posts})`).join(", ")}.</p>
+<p class="meta legend"><span class="d"></span> essay <span class="d o"></span> gap week, Fireside and other short posts <span class="d s"></span> series part</p>
+<div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
+${yearBlocks}</div>`,
     "timeline.html",
   ),
 );
