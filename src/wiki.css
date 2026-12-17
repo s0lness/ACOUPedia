@@ -136,6 +136,7 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
   .go { padding: 0.2rem 0.4rem; }
   .filt button { padding: 4px 8px; }
   .filt .n { display: none; }
+  article, .lead, .notes, .mentions .post ul { hyphens: auto; -webkit-hyphens: auto; }
   main { padding: 1.5rem 1.1rem 4rem; }
   h1 { font-size: 1.7rem; }
   main:has(.wide) { padding-left: 1.1rem; padding-right: 1.1rem; }
@@ -149,6 +150,33 @@ main:has(.wide) { max-width: none; padding-left: 5.5rem; padding-right: 5.5rem; 
 .plist p a { color: var(--soft); text-decoration: none; }
 .plist p a:hover { color: var(--fg); text-decoration: underline; }
 .vt { display: none; }
+.toc { margin: 0 0 2.25rem; font: 0.82rem/1.5 var(--mono); color: var(--muted); }
+.toc ul { list-style: none; padding: 0.4rem 0 0 1.1rem; margin: 0; }
+.toc li { padding: 0.12rem 0; }
+.toc a { color: var(--soft); text-decoration: none; }
+.toc a:hover, .toc a[aria-current] { color: var(--fg); }
+@media (min-width: 78rem) {
+  .toc { position: fixed; top: 5rem; left: calc(50% - 36rem); width: 12.5rem; max-height: calc(100vh - 11rem); overflow-y: auto; margin: 0; }
+  .toc .voir { pointer-events: none; }
+  .toc .arrow { display: none; }
+  .toc ul, .toc ul[hidden] { display: block; padding-left: 0; }
+}
+h1, h2, .preview > b { text-wrap: balance; }
+p, .notes li span, .plist li { text-wrap: pretty; }
+.start { margin: -1.75rem 0 2rem; font: 1rem var(--read); color: var(--soft); }
+.search { display: block; width: 100%; max-width: 26rem; margin: 0 0 2rem; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font: 0.85rem var(--mono); }
+.search:focus { outline: none; border-color: var(--muted); }
+.results h2 { font: 600 1.15rem var(--read); color: var(--fg); margin: 1.5rem 0 0.25rem; }
+.results { max-width: 42rem; }
+.plist li.read > a { color: var(--muted); }
+.plist li.read > a::after { content: " ✓"; font-size: 0.85em; }
+a.d.read { opacity: 0.35; }
+.start-list { padding-left: 1.4rem; margin: 0; font: 1rem/1.6 var(--read); }
+.start-list li { padding: 0.6rem 0; }
+.start-list .name { font-weight: 600; font-size: 1.08rem; text-decoration: none; }
+.start-list .name:hover { text-decoration: underline; }
+.start-list p { margin: 0.2rem 0 0; color: var(--soft); }
+.start-list p a { color: var(--soft); text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .segtog.filt { display: flex; width: fit-content; margin-top: -0.4rem; }
 .filt .n { color: var(--muted); font-size: 0.72rem; }
 .filt button.active .n { color: inherit; opacity: 0.7; }
