@@ -107,3 +107,4 @@ a.d:hover { transform: scale(1.6); background: var(--fg); }
 .lead { font: 1rem/1.65 var(--read); color: var(--soft); margin: 0 0 2.75rem; }
 .lead a { color: var(--soft); text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .lead a:hover { color: var(--fg); }
+.mentions li b, .preview.quote p b { text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
