@@ -415,7 +415,7 @@ const refPage = async (page: number, intro: string, sorts: [string, string][], c
   await writeFile(new URL(`site/${data}`, root), JSON.stringify({ posts: Object.fromEntries(used.map((id) => [id, refPosts[id]])), hits }));
   const count = (k: string) => (k === "all" ? entries.length : k === "rec" ? entries.filter((e) => e.data.r === 1).length : entries.filter((e) => e.data.t === k).length);
   const catBtn = ([k, l]: RefCat, i: number) => `<button type=button data-type=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l} <span class=n>${count(k).toLocaleString("en")}</span></button>`;
-  const side = `<nav class="toc refside" aria-label="Index"><ul>${refPages.map((p, i) => `<li><a href=${p}${i === page ? " aria-current=page" : ""}>${refLabels[i]}</a><span class=rdesc>${refDesc[i]}</span>${i === page ? `<ul class=cats>${cats.map(catBtn).join("")}</ul>` : ""}</li>`).join("")}</ul></nav>`;
+  const side = `<nav class="toc refside" aria-label="Index"><ul>${refPages.map((p, i) => `<li><a href=${p}${i === page ? " aria-current=page" : ""}>${refLabels[i]}</a>${i === page ? `<ul class=cats>${cats.map(catBtn).join("")}</ul>` : ""}</li>`).join("")}</ul></nav>`;
   const cfg = { page, files: refPages, labels: refLabels, data, sorts: sorts.map(([k]) => k), periods, ...extra };
   return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1 class=sr>${title}</h1>${side}
 <nav class=refnav>${refPages.map((p, i) => `<a href=${p}${i === page ? " aria-current=page" : ""}>${refLabels[i]}</a>`).join("")}</nav>
