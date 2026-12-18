@@ -37,6 +37,8 @@ if (root) {
         box.checked = picked[dim].has(box.value);
         box.parentElement!.querySelector(".n")!.textContent = (n.get(box.value) ?? 0).toLocaleString("en");
       }
+      m.querySelector(".picked")!.textContent = picked[dim].size ? String(picked[dim].size) : "";
+      m.classList.toggle("on", picked[dim].size > 0);
       for (const subs of m.querySelectorAll<HTMLElement>(".subs")) if (subs.querySelector("input:checked")) open(subs.previousElementSibling!.querySelector<HTMLElement>(".exp")!, true);
     }
     const keep = found.filter((x) => pass(x.row));
