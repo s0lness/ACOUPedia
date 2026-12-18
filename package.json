@@ -2,5 +2,5 @@
   "name": "acoup-wiki",
   "private": true,
   "type": "module",
-  "scripts": { "mentions": "bun src/mentions.ts", "build": "bun src/build.ts" }
+  "scripts": { "fetch": "bun src/fetch.ts", "mentions": "bun src/mentions.ts", "build": "bun src/build.ts" }
 }

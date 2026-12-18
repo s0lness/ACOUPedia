@@ -1,59 +1,45 @@
 # acoup-wiki
 
-Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 400 billets. En ligne et public sur https://acoup.sylve.org (Access retiré le 17/12/2026 à la demande de Sylve) : chaque page cite les phrases de Bret, son texte reste le sien.
+A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from its posts. Live at https://acoup.sylve.org. Every page quotes his sentences and links to the post; his text remains his.
 
-## Lancer
+## Run
 
-- `bun src/mentions.ts` : pour chaque sujet de `concepts.json`, trouve toutes les phrases qui le citent et écrit `mentions/<slug>.json` (pour le site) et `mentions/<slug>.txt` (pour l'agent rédacteur, phrases numérotées `{{n}}`).
-- Rédaction : un agent Opus par lot de sujets suit `writing.md` et écrit `pages/<slug>.md`.
-- `bun src/build.ts` : rend `site/` (HTML statique, ouvrir `site/index.html`). Signale toute citation `{{n}}` ou lien `[[slug]]` inconnu.
-- Déployer : commiter `site/` et pousser sur main. Projet Pages `acoup-wiki` (sans build, sortie `site/`).
+- `bun src/fetch.ts`: downloads every post from the blog's WordPress API into `posts/<id>.json` (title, date, link, paragraphs). Not committed.
+- `bun src/mentions.ts`: for each subject of `concepts.json`, finds every sentence that matches and writes `mentions/<slug>.json` (used by the build, committed) and `mentions/<slug>.txt` (numbered `{{n}}`, the input for writing a page, not committed).
+- `bun src/build.ts`: renders `site/` (static HTML, about 7,500 pages, under 20 s). Prints every unknown citation `{{n}}` or link `[[slug]]`.
+- Deploy: `site/` is committed; pushing `main` publishes it (Cloudflare Pages, no build step, output `site/`).
 
-## Moteur wiki (sur main depuis le 18/12/2026)
+## Data
 
-Un seul objet : la page. `src/entities.ts` fusionne articles (`concepts.json` + `pages/`), noms, termes, œuvres, billets et séries en une table d’entités (≈7 500), chacune avec une adresse à plat (`/socii`, `/cicero`, `/the-fremen-mirage` pour la série). Même gabarit partout : titre, définition, ligne de faits (genre, monde, domaine, billets, années, lien Wikipedia), article s’il est écrit, sinon les passages (« In the posts »), See also, Linked from, Lists.
+- `concepts.json`: one line per written article: slug, title, theme (`group`), and `match`, a regular expression, case-sensitive as soon as it holds a capital. Optional `only` (the paragraph must match) and `skip` (drop the sentence) narrow a pattern that is too wide, without renumbering.
+- `pages/<slug>.md`: the article, written to `writing.md`. `{{n}}` cites mention n, `[[slug]]` links another article, `## Main posts` becomes the "Treated at length in" line.
+- `extract/<id>.json`: per post, the names, terms and works it mentions, each with a quote checked word for word. Correction maps, replayed at each build: `names-map.json` (category, merges, removals, name and description), `terms-map.json`, `creators.json`, `media.json`, `facets.json` (world and domain).
+- `aliases.json`: absorbed title → article slug or target title. The absorbed page disappears, its address redirects, its name shows as "Also:" on the target. A key with no page of its own just adds another name.
+- `series.json`: a one-line summary per series. `images.json`: a photo per entry, loaded from the blog's image host and credited. `drinks.json`: every "(drink!)" of the Clausewitz drinking game (`bun src/drinks.ts`).
 
-- Fusion : même nom à un `s` final et un « the » près (`mergeKey`). Un terme et un nom identiques font une page ; un article absorbe le terme ou le nom du même titre. `aliases.json` (titre absorbé → slug d’article ou titre cible) fusionne le reste : la page absorbée disparaît, son adresse redirige (`_redirects`), son nom s’affiche en tête de la cible (« Also: »). Une clé sans page source ajoute juste un autre nom.
-- Homonymes : la page la plus citée garde l’adresse nue, les autres un suffixe ; chacune porte « Other pages with this name ».
-- Motifs trop larges : `only` (expression que le paragraphe doit contenir) et `skip` (phrase à écarter) dans `concepts.json` filtrent « Every mention » et le compte de billets sans renuméroter les `{{n}}` ; une phrase citée par l’article reste toujours.
-- Adresses : l’article garde son slug ; sinon `slugify(titre)`, puis un suffixe en cas de collision (`-term`, `-person`, nom d’auteur pour une œuvre, année pour un billet). Les noms de fichiers réservés de Windows (`con`, `nul`…) sont exclus.
-- Liens automatiques (`find` dans `entities.ts`, `linkify` dans `build.ts`) : première occurrence d’un nom ou d’une forme relevée à l’extraction, dans le texte des articles, les définitions et les passages. Pas de lien pour un terme anglais d’un seul mot (trop ambigu), ni pour un mot capitalisé collé à un autre (« North Korea »).
-- See also : billets partagés (cosinus), bonus si même monde, si la cible a un article, si elle est nommée dans un passage.
-- Listes (`list-*.html`, `lists.html`) : rubriques de l’accueil, monde × genre (« List of Roman terms »), domaine, langue, termes forgés, noms par œuvre de fiction ; 5 membres au moins.
-- Recherche : `site/index.json` (une ligne par page) sert au champ de la barre (panneau par-dessus la page, flèches, Entrée) et à `all.html` (tri à bascule, filtres en menus déroulants à choix multiples, pastilles, état dans l’URL). Chargés à la demande : les cartes de survol par `site/p/<première lettre>.json`, les phrases de « Every mention » par `site/m/<slug>.json` au premier dépli.
-- Client : `src/client/*.ts`, empaqueté par le build dans `site/wiki.js` (`page.ts` reprend les anciens scripts en ligne).
-- Remplacés : `names.html` et `glossary.html` (redirigés vers `all.html`), `previews.json`. Les titres de billets mènent à leur page du wiki ; le lien vers le blog est sur cette page.
-- Restent à faire : ontologie des genres de pages, passe d’alias sur les entrées, bibliographie sur le même gabarit.
+## Engine
 
-## Pièces
+One object: the page. `src/entities.ts` merges articles, names, terms, works, posts and series into one table of entities, each with a flat address (`/socii`, `/cicero`). Same template everywhere: title, definition, a line of facts, the article if one is written, otherwise See also, Linked from and the quotes ("In the posts"), then Lists.
 
-- `posts/` : copie de `~/projects/acoup-typos/posts` (récupérés par son `src/fetch.ts`), gitignorée.
-- `series.json` : une ligne de résumé par série (affichée sous le titre, filtre Series de l’Article list) ; le build signale une série sans résumé.
-- Posts « about » : `site/a/<1re lettre>.json` (slug → billets), menu About (articles par thème) et filtre World de la page Posts (`src/client/about.ts`), lien depuis le nombre de billets de chaque page.
-- Aperçu de lien : `blurb()` dans `build.ts` (description par page) et `src/card.png` (rendu 512 px de `favicon.svg` sans coins arrondis, à refaire si le favicon change).
-- `drinks.json` : les « (drink!) » de Clausewitz (`bun src/drinks.ts`, depuis l’API WordPress, notes comprises), page `clausewitz-drinking-game` (section « The tally »). Ses mentions (`mentions/clausewitz-drinking-game.json`) suivent le `match` du concept.
-- `concepts.json` : slug, titre, expression régulière. Sensible à la casse dès qu'elle contient une majuscule.
-- Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Page `articles.html` (les ~400 billets du blog : chronologique par année, A–Z sans préfixe, par rubrique du sujet le plus cité ; chaque billet montre ses 4 sujets principaux ; filtre par type `.filt` : Essays, Series, Fireside, Short, Guest, voir `typeOf` ; Series montre les séries en unités repliées avec leur résumé, `.serblock` ; `articles.html#slug` ouvre la série, `/series` redirige via `site/_redirects`), triées par `sorter()` : boutons exclusifs, et Chronological bascule récent/ancien (flèche) quand on reclique.
-- Article : la section `## Main posts` du `.md` devient la phrase « Treated at length in… » sous le résumé (une série y est listée en entier, chaque partie en lien). Une série regroupe les « Part N » et les billets dont le titre commence par son nom (Interlude, Retrospective). « See also » (5 sujets aux billets les plus partagés, cosinus, hors liens du texte) et « Linked from » (pages dont le texte fait `[[slug]]`).
-- `timeline.html` : sous 70rem ou sur écran tactile (paysage compris), frise verticale (`.vt`, une ligne par mois, nom de série à son premier épisode de l’année) à la place de la frise horizontale. Sur bureau, une ligne par année, un point par billet (essai, billet court, épisode de série ; survol = carte du billet depuis `posts.json` : titre, date, début), les séries sur des couloirs avec leur nom (clic vers `articles.html#slug`, qui déplie la série).
-- Notes : en fin d’article, chaque citation du texte, renumérotée 1, 2, 3… dans l’ordre d’apparition (texte et Notes ; « Every mention » garde les numéros de `mentions/`), phrase avec le sujet en gras souligné, et le billet en lien.
-- Barre : non fixe ; Contents, Timeline, Article list, Bibliography, Index (`names.html`), Glossary, puis 🔍 ; sur mobile, « ▸ Menu » déplie la liste verticale. 🔍 déplie sous la barre une recherche commune : sujets (`previews.json`), billets (`posts.json`), et le nombre d’entrées dans Bibliography, Index et Glossary (`refsearch.json`, lien vers `page?q=`). « Every mention » : clic sur un titre = dépli ; ↗ en fin de ligne vers le billet, et après chaque phrase vers le billet à cette phrase.
-- Sommaire (`.toc`, articles à 3 sections ou plus) : fixe dans la marge gauche dès 78rem avec la section en cours, repliable au-dessus du texte sinon.
-- Article list : même gabarit que les pages de référence (recherche des titres, tri Newest · Oldest · A–Z, widget Filters avec Group by None · Year · Topic et Type). Rendu au build par année, puis trié et regroupé côté client en déplaçant les `li` ; les séries vivent dans `.serpool` et remplacent les billets quand Type = Series (`#slug` ou `?type=series`).
-- Mots étrangers : en italique dans les articles (`italicize` dans `render`) et en tête d’entrée du glossaire, d’après les termes `foreign` du glossaire (minuscule initiale, 4 lettres ou plus) ; les mots passés en anglais sont dans `naturalized`.
-- Bret Devereaux : chaque mention dans le texte (`linkBret`) pointe vers son Bluesky ; le blog se nomme « A Collection of Unmitigated Pedantry » (`blog`), jamais « acoup.blog ».
-- Pages du wiki lues : ouvrir un article le note (`acoup-wiki:read-pages`), coche dans Contents, gris dans See also et la recherche.
-- Billets lus : un clic sur un lien de billet (`a[data-id]`) le note dans `localStorage` (`acoup-wiki:read`) ; coche dans « Article list », point estompé sur la frise.
-- `start.html` : ordre de lecture, liste `startHere` de `src/build.ts` (le build signale une série ou une page inconnue).
-- Liens externes (acoup.blog) : nouvel onglet partout (`external()` dans `shell`).
-- Aperçus au survol (script de `shell`) ; au toucher, premier tap = carte (avec « Open ›»), second tap = action normale : lien vers un article (`previews.json`, écrit par le build) et exposant de citation (phrase et billet, clic = saut à la note `#nK`, surlignée ; le numéro de la note ramène à l’exposant d’où l’on vient, `#cK-j` ; la carte reste au survol, avec « Read in context ›»).
-- Design : sylve-studio (chrome monospace, corps en serif de lecture), aux couleurs du blog depuis le 18/12/2026 : sombre = sa palette exacte (ardoise `#413e4a`, liens mauves `#e8c3df`), clair = papier teinté du même mauve (`--accent`). Repli sur place : `▸`/`▾` du catalogue de gestes.
+- Merging: same name give or take a final "s" and a leading "the". A term and a name that match make one page; an article absorbs the term or name of the same title.
+- Homonyms: the most cited page keeps the bare address, the others get a suffix, and each says "Other pages with this name".
+- Addresses: the article keeps its slug; otherwise the slugified title, with a suffix on collision. Reserved device names (`con`, `nul`) are avoided.
+- Automatic links (`find` in `entities.ts`, `linkify` in `build.ts`): first occurrence of a name or of a form seen at extraction. No link for a one-word lowercase English term, nor for a capitalised word that is part of a longer name ("North Korea").
+- See also: cosine over shared posts, with a bonus for the same world, for a target with an article, and for a name present in a quote.
+- Lists: world × kind, domain, language, coined terms, names per work of fiction; five members at least.
+- Search: `site/index.json` (one row per page) feeds the field in the bar and All entries. Loaded on demand: hover cards (`site/p/<first letter>.json`), the sentences of "Every mention" (`site/m/<slug>.json`), the posts of a subject for the About filter (`site/a/<first letter>.json`).
+- Client code: `src/client/*.ts`, bundled by the build into `site/wiki.js`. The Posts and Bibliography pages still carry an inline script each (`artClient`, `refClient` in `build.ts`).
+- Navigation: two groups, The blog (Start here, Posts, Timeline, Bibliography) and Encyclopedia (All entries, Lists). Under 64rem the links live in a drawer that slides from the left, with the dark mode switch, and search opens from a magnifier.
+- Colours: dark mode is the blog's own palette (slate `#413e4a`, mauve links `#e8c3df`); light mode is a paper tinted with the same mauve. Monospace chrome, serif reading text.
+- Link previews: `blurb()` in `build.ts` and `src/card.png`, a 512 px render of `favicon.svg` without rounded corners, to redo when the favicon changes.
 
-## Pièges
+## Pitfalls
 
-- Billets invités (Michael Taylor et d'autres) : listés dans `guests` de `src/corpus.ts`, signalés au rédacteur et dans « Every mention ». Une phrase qui les cite doit nommer l'auteur invité. Un nouveau billet invité = une ligne là.
-- Les numéros `{{n}}` dépendent de l'ordre des billets et des phrases : relancer `mentions.ts` après un nouveau fetch renumérote, et les pages existantes pointent alors à côté.
-- Une expression trop large ramène des phrases hors sujet dans « Every mention » (le rédacteur les ignore, la liste non).
-- `wiki.css` est servie avec un cache de 4 h : son URL porte une empreinte (`?v=`, calculée par le build), sinon un HTML neuf s’affiche avec une CSS périmée.
-- Les liens de saut sont des text fragments : Chrome, Edge, Safari.
-- Index (onglet « Index ») : `bibliography.html`, `names.html`, `glossary.html`, construites par `src/reference.ts` depuis `extract/<id>.json` (une extraction par billet, notes comprises, chaque citation vérifiée mot pour mot) et `extract/posts.json`. Corrections par agents, rejouables : `extract/names-map.json` (catégorie parmi figure, state, place, institution, event, myth, fiction avec son œuvre, cat, other ; fusions ; suppressions), `extract/terms-map.json` (garder si étranger, technique ou forgé et réemployé ; fusions), `extract/creators.json` (réalisateur, créateur ou studio des films, séries et jeux), `extract/media.json` (article, blog, podcast, video, website, other pour les anciens « article » et « other » ; les blogs, podcasts, vidéos et sites de même titre sont fusionnés). Tri « By type » dans Bibliography. Chats : Academicats compte pour Ollie et Percy, le chat sans nom de juin 2021 pour Percy (photo). Widget « Filters » (`aside.filters`) : dans la marge gauche dès 78rem, déplié par « ▸ Filters » sinon ; en tête « Group by », puis une dimension par bloc, choix unique par bouton radio, compteurs, « Clear all ». Pas de pastilles de filtres actifs. Tri identique partout : A–Z · Most cited (Bibliography A–Z par titre). Bibliography Type, Period, Recommended ; Index Category, World ; Glossary Domain, World, Origin (Foreign, English, Coined by Devereaux). `extract/facets.json` (`n|clé` → world, `t|clé` → world et domain). La liste est groupée par la dimension de « Group by » (la première par défaut) ; filtrer sur cette dimension remet Group by à None ; le premier état est rendu au build. Les compteurs suivent l’autre axe et la recherche. `names-map` accepte aussi `name` et `desc`. Un nom qui est aussi un terme du glossaire prend la définition et les citations du terme, onglets et rangée de filtres en dessous. Recherche commune : `site/refsearch.json` donne « Also in … » vers `page?q=`. Une entrée a son adresse (`#n-…`, `#w-…`, `#g-…`). Citations dans `site/<page>.json`, chargées à la première interaction ; un dépli montre toutes les citations, des plus récentes aux plus anciennes, groupées par billet ; dans la Bibliography, celles qui fondent le tag « recommended » portent l’étiquette « recommends ».
+- Citation numbers `{{n}}` follow the order of posts and sentences. `mentions/*.json` is committed to pin them: running `mentions.ts` on a different set of posts renumbers, and existing pages then cite the wrong sentence. Run it only to add a subject, and commit only the new subject's file.
+- The corpus of record is 400 posts. The blog's first five posts (May 2019) are not indexed yet, and the API embeds footnote numbers that change over time, so a fresh `fetch` never reproduces `site/` byte for byte. Do not commit `site/` from a fresh download.
+- Guest posts are listed in `guests` of `src/corpus.ts`. A sentence that cites one must name its author. A new guest post is one more line there.
+- A pattern that is too wide fills "Every mention" with unrelated sentences: narrow it with `only` or `skip`.
+- `wiki.css` and `wiki.js` are cached for hours: their address carries a fingerprint computed by the build.
+- Jump links to a sentence are text fragments: Chrome, Edge and Safari only.
+- The build warns "no Main posts" for `clausewitz-drinking-game`: no post treats it at length.
+- Bret Devereaux's name links to his Bluesky wherever it appears (`linkBret`); the blog is named in full, never "acoup.blog", in the pages.
