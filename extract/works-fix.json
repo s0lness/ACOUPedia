@@ -1,2 +1,233 @@
 {
+ "ancient|homer|iliad": {
+  "year": null
+ },
+ "ancient|homer|odyssey": {
+  "year": null
+ },
+ "ancient|homer|iliad of homer": {
+  "year": null
+ },
+ "ancient|homer|odyssey of homer": {
+  "year": null
+ },
+ "scholarship|radford|partial historians": {
+  "year": null
+ },
+ "scholarship||partial historians": {
+  "year": null
+ },
+ "scholarship|hoyos|carthages other wars": {
+  "year": 2019
+ },
+ "scholarship|frier|codex of justinian": {
+  "year": 2016
+ },
+ "scholarship|boren|gracchi": {
+  "year": 1968
+ },
+ "scholarship|picq|battle studies": {
+  "year": 1880
+ },
+ "scholarship|eckstein|rome enters the greek east": {
+  "year": 2008
+ },
+ "ancient|nursia|rule of st benedict": {
+  "year": 530
+ },
+ "scholarship|beorn|holocaust in eastern europe": {
+  "year": 2018
+ },
+ "scholarship|delbruck|geschichte der kriegskunst im rahmen der politischen geschichte": {
+  "year": 1900
+ },
+ "scholarship|chayanov|theory of peasant economy": {
+  "year": 1925,
+  "period": "transhistorical"
+ },
+ "scholarship|munster|cosmographiae universalis": {
+  "year": 1544
+ },
+ "fiction|shakespeare|hamlet": {
+  "medium": "play"
+ },
+ "fiction|shakespeare|henry v": {
+  "medium": "play"
+ },
+ "fiction|addison|cato a tragedy": {
+  "medium": "play"
+ },
+ "fiction|williams|glass menagerie": {
+  "medium": "play"
+ },
+ "fiction|kipling|if": {
+  "medium": "poem"
+ },
+ "fiction|mccrae|in flanders fields": {
+  "medium": "poem"
+ },
+ "fiction|dickinson|opinion is a flitting thing": {
+  "medium": "poem"
+ },
+ "fiction|dickinson|complete poems of emily dickinson": {
+  "medium": "poem"
+ },
+ "fiction|atwood|loneliness of the military historian": {
+  "medium": "poem"
+ },
+ "fiction|wheatley|to maecenas": {
+  "medium": "poem"
+ },
+ "fiction|shelley|ozymandias": {
+  "medium": "poem",
+  "period": "19th-century"
+ },
+ "fiction|macpherson|poems of ossian": {
+  "medium": "poem",
+  "period": "early-modern"
+ },
+ "fiction|chaucer|canterbury tales": {
+  "medium": "ancient"
+ },
+ "scholarship|aquinas|summa theologiae": {
+  "medium": "ancient"
+ },
+ "ancient||ramayana": {
+  "period": "near-east"
+ },
+ "game||total war three kingdoms": {
+  "period": "near-east"
+ },
+ "scholarship||hellenistic age podcast": {
+  "period": "hellenistic"
+ },
+ "scholarship|ladurie|paysans de languedoc": {
+  "period": "early-modern"
+ },
+ "scholarship|gorbea|war and society in the celtiberian world": {
+  "period": "prehistory"
+ },
+ "scholarship|deyber|gaulois en guerre": {
+  "period": "prehistory"
+ },
+ "film||troy": {
+  "period": "greece"
+ },
+ "film||ironclad": {
+  "period": "medieval"
+ },
+ "ancient|plutarch|life of aristides": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of timoleon": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of agesilaus": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of dion": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of lycurgus": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of lysander": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of pelopidas": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of solon": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of theseus": {
+  "period": "greece"
+ },
+ "ancient|plutarch|life of agis": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of alexander": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of cleomenes": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of demetrius": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of philopoemen": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of pyrrhus": {
+  "period": "hellenistic"
+ },
+ "ancient|plutarch|life of aemilius paullus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of antony": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of caesar": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of camillus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of cicero": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of crassus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of flamininus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of gaius gracchus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of lucullus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of marcellus": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of marius": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of numa": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of pompey": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of sertorius": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of sulla": {
+  "period": "roman-republic"
+ },
+ "ancient|plutarch|life of tiberius gracchus": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|civil wars": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|gallic history": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|iberica": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|mithridatica": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|punica": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|samnite history": {
+  "period": "roman-republic"
+ },
+ "ancient|appian|syriaca": {
+  "period": "roman-republic"
+ }
 }
