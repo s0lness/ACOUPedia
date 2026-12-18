@@ -6,13 +6,15 @@ export type Article = { slug: string; title: string; group: string; summary: str
 export type List = { slug: string; title: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean; scholar?: boolean;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean; scholar?: string;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
 export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
+export const scholarLabel: Record<string, string> = { historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist" };
+export const scholarPlural: Record<string, string> = { historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists" };
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
 const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods, myths and literary figures", thing: "weapons, vehicles and ships" };
 const qualifier: Record<Kind, string> = { topic: "topic", figure: "person", state: "people", place: "place", institution: "institution", event: "event", myth: "myth", thing: "thing", fiction: "fiction", cat: "cat", other: "name", term: "term", work: "work", series: "series", post: "post" };
@@ -69,7 +71,7 @@ export function buildEntities(src: {
     e.world ??= n.world;
     e.gloss ||= gloss;
     if (n.cat === "fiction" && n.work) e.from = n.work;
-    if (n.cat === "figure" && n.sub === "scholar") e.scholar = true;
+    if (n.cat === "figure" && n.sub) e.scholar = n.sub;
     e.forms.push(...n.forms);
     addHits(e, n.hits);
     if (!byKey.has(key)) byKey.set(key, e);
@@ -87,6 +89,7 @@ export function buildEntities(src: {
       target.forms.push(...s.forms);
       addHits(target, s.hits);
       target.world ??= s.world;
+      target.scholar ??= s.scholar;
       if (target.kind === "topic") target.kind = s.kind;
       all.splice(all.indexOf(s), 1);
       redirects.push([slugify(s.title), target]);
@@ -126,7 +129,7 @@ export function buildEntities(src: {
   for (const e of all) {
     if (e.article) put(e.article.group, e, true);
     const world = worldLabel[e.world ?? ""], plural = kindPlural[e.kind];
-    if (e.scholar) put("Scholars", e);
+    if (e.scholar) put(scholarPlural[e.scholar], e);
     else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
     if (e.kind === "term") {
       if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, e);
