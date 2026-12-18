@@ -338,7 +338,7 @@ await writeFile(
   new URL("site/start.html", root),
   shell(
     "Start here · ACOUPedia",
-    `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}: eight series that carry most of its big ideas.</p>
+    `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}.</p>
 <ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="${serHref(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
     "start.html",
   ),
