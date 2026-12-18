@@ -3,7 +3,7 @@ import { citedAuthors, type Authors } from "./authors";
 import type { Hit, Name, Term, Work } from "./reference";
 
 export type Kind = "topic" | "figure" | "author" | "state" | "place" | "institution" | "event" | "myth" | "thing" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
-export type Article = { slug: string; title: string; domain?: string; group: string; summary: string; postIds: Set<number> };
+export type Article = { slug: string; title: string; domain?: string; kind?: string; role?: string; world?: string; period?: string; group: string; summary: string; postIds: Set<number> };
 export type List = { slug: string; title: string; href: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
@@ -58,7 +58,7 @@ export function buildEntities(src: {
   const size = (x: { hits: Hit[] }) => new Set(x.hits.map((h) => h.post)).size;
   const bySize = <T extends { hits: Hit[] }>(l: T[]) => l.toSorted((a, b) => size(b) - size(a));
 
-  for (const a of src.articles) byKey.set(mergeKey(a.title), make({ slug: a.slug, title: a.title, kind: "topic", gloss: a.summary, article: a, domain: a.domain }));
+  for (const a of src.articles) byKey.set(mergeKey(a.title), make({ slug: a.slug, title: a.title, kind: (a.kind ?? "topic") as Kind, role: a.role, world: a.world, period: a.period, gloss: a.summary, article: a, domain: a.domain }));
 
   for (const t of bySize(src.terms)) {
     const key = mergeKey(t.term);
