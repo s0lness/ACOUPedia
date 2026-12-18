@@ -1,5 +1,5 @@
 ---
-summary: The idea, criticized by Devereaux, that a single warrior experience or set of warrior values holds across all eras and cultures.
+summary: The claim that a single warrior ethos or combat experience transcends every era and culture, contrasted with diverse historical realities.
 ---
 
 The **universal warrior** is a term Devereaux borrows from one of its proponents for the idea that there is a transcendent sameness about either the experience of war or warrior values {{5}}. The idea presents this sameness as a blueprint for modern life and as a fundamental truth about the past {{5}}{{14}}. Devereaux argues that there is no universal warrior {{9}}, and treats the idea as one manifestation of the [[cult-of-the-badass]] {{30}}.

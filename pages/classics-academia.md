@@ -1,5 +1,5 @@
 ---
-summary: Devereaux's writing on the pressures facing Classics as a field and on the American academic labor system, especially adjunctification and tenure.
+summary: Devereaux's essays on the decline of Classics departments and the American academic labor market, especially adjunctification and tenure.
 ---
 
 **Classics and the academy** covers Bret Devereaux's writing on the discipline of Classics and on the American academic job system in which he works. He writes as an adjunct, a faculty member without a permanent position {{18}}{{60}}. His recurring themes are the collapse of tenure-track hiring, the spread of adjunct teaching and the closure of Classics departments {{169}}{{241}}.

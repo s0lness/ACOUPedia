@@ -1,5 +1,5 @@
 ---
-summary: A popular meme claiming that hardship breeds strong men and prosperity weak ones, which Devereaux treats as the core of the Fremen Mirage.
+summary: A modern meme claiming hardship breeds strong men and prosperity weak ones, treated on the blog as shorthand for the Fremen Mirage.
 ---
 
 "**Hard times create strong men**" is a popular meme, attributed to the novelist Michael Hopf, that continues "strong men create good times, and weak men create hard times" {{12}}{{13}}{{14}}. Devereaux uses it as the shorthand for the [[fremen-mirage]], the trope that hard times and hard lands produce moral purity and combat effectiveness while wealth and luxury produce moral decay and military weakness {{7}}. He argues that it is not true {{8}}.
