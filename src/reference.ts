@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
-export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[] };
+export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[]; was?: string[] };
 export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; forms: string[]; hits: Hit[] };
 export type Term = { key: string; world: string; domain: string; term: string; lang: string; gloss: string; kind: string; forms: string[]; hits: Hit[] };
 
@@ -87,6 +87,16 @@ export async function loadReference(dir: URL) {
     key, kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods),
     recommended: e.hits.some((h) => h.stance === "recommends"), hits: e.hits,
   }));
+  const merged = await readMap<string>(new URL("works-merge.json", dir));
+  for (const [from, to] of Object.entries(merged)) {
+    const a = works.findIndex((w) => w.key === from), b = works.find((w) => w.key === to);
+    if (a < 0 || !b) continue;
+    b.hits.push(...works[a].hits);
+    b.recommended ||= works[a].recommended;
+    b.year ??= works[a].year;
+    (b.was ??= []).push(works[a].title);
+    works.splice(a, 1);
+  }
   const online = new Map<string, Work>();
   for (const w of [...works]) {
     if (!["blog", "podcast", "video", "website"].includes(w.medium)) continue;
