@@ -292,7 +292,8 @@ const span = (e: Entity) => {
 };
 const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
-  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.universe && fictionLabel[e.kind] ? fictionLabel[e.kind] : e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
+  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
+  e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?world=fiction"><span class="k k-fiction">Fictional</span></a>`,
   e.universe && `<a class=tag href="all.html?world=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : universeLabel[e.universe])}</a>`,
   !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}${eraOf(e) && `:${eraOf(e)}`}"><span class="w w-${e.world}">${eraLabel[eraOf(e)] ?? worldLabel[e.world!]}</span></a>`,
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}">${domainLabel[d]}</a>`),
