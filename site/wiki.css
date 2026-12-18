@@ -299,6 +299,8 @@ h1 + .facts { margin-top: -0.5rem; }
 .dd summary::-webkit-details-marker { display: none; }
 .dd summary::after { content: "▾"; margin-left: 0.4rem; color: var(--muted); }
 .dd[open] summary { border-color: var(--muted); }
+.dd .picked { min-width: 1ch; margin-left: 0.35rem; color: var(--accent); font-weight: 700; text-align: center; }
+.dd.on summary { border-color: var(--accent); }
 .ddm { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; min-width: 15rem; padding: 0.4rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
 .ddm label { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem; font-size: 0.8rem; cursor: pointer; }
 .ddm label:hover { background: var(--hover); }
