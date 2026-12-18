@@ -107,7 +107,7 @@ const drinks: Drink[] = JSON.parse(await read("drinks.json"));
 const drinkSection = () => {
   const [first] = drinks, last = drinks.at(-1)!;
   const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
-  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>“${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)}” <a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
+  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>“${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)}”&nbsp;<a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
   return `<section class="mentions drinks"><h2 id="the-tally">The tally</h2><p>Played through the whole blog, the game comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Taken as shots of 4 cl, that is ${(drinks.length * 0.04).toFixed(1)} litres of spirits, about ${(drinks.length * 4 / 70).toFixed(1)} bottles; taken as 33 cl beers, ${Math.round(drinks.length * 0.33)} litres. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
 };
 
@@ -220,6 +220,7 @@ const mediumLabel: Record<string, string> = { book: "Book", article: "Article", 
 const authors: Authors = JSON.parse(await read("extract/authors.json"));
 const periodWorld: Record<string, string> = { prehistory: "other", "near-east": "other", greece: "greek", hellenistic: "greek", "roman-republic": "roman", "roman-empire": "roman", "late-antiquity": "roman", medieval: "medieval", "early-modern": "modern", "19th-century": "modern", "world-wars": "modern", contemporary: "modern", transhistorical: "general", fiction: "fiction" };
 const modernPeriods: Record<string, string> = JSON.parse(await read("extract/modern-periods.json"));
+const ancientPeriods: Record<string, string> = JSON.parse(await read("extract/ancient-periods.json"));
 const yearEra = (y: number) => (y >= 1991 ? "today" : y >= 1946 ? "cold-war" : y >= 1939 ? "ww2" : y >= 1919 ? "interwar" : y >= 1914 ? "ww1" : y >= 1800 ? "19th-century" : "early-modern");
 const listed = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : (l[0] ?? ""));
 const W = buildEntities({
@@ -250,7 +251,7 @@ const serHref = (name: string) => `${ofSeries.get(name)!.slug}.html`;
 const postHref = (id: number) => `${ofPost.get(id)!.slug}.html`;
 const tname = (e: Entity) => (e.italic || e.work ? `<i>${esc(e.title)}</i>` : e.parts ? `<em>${esc(e.title)}</em>` : esc(e.title));
 const link = (e: Entity) => `<a href="${e.slug}.html">${tname(e)}</a>`;
-const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? ` id=${id}` : ""}>${label}</h2><p class=links>${es.map(link).join(" · ")}</p>` : "");
+const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? ` id=${id}` : ""}>${label}</h2><p class=links>${es.map(link).join("&nbsp;· ")}</p>` : "");
 
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", play: "novel", poem: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website", speech: "speech", art: "art" };
@@ -277,7 +278,7 @@ const eraOf = (e: Entity): string => {
   if (by) return by[e.slug] ?? commonest((e.cited ?? []).map((c) => by[c.slug]));
   if (e.work) return modernPeriods[e.slug] ?? modernPeriods[e.work.key] ?? (subLabel[e.work.period] ? e.work.period : "");
   if (e.world === "modern") return modernPeriods[e.slug] ?? e.era ?? "";
-  const p = e.period ?? e.era ?? "";
+  const p = ancientPeriods[e.slug] ?? e.period ?? e.era ?? "";
   return periodLabel[p] && periodWorld[p] === e.world ? p : "";
 };
 {
@@ -396,7 +397,7 @@ await writeFile(
   shell(
     "Start here · ACOUPedia",
     `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}.</p>
-<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="${serHref(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
+<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="${serHref(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>&nbsp;<a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
     "start.html",
   ),
 );
@@ -427,7 +428,7 @@ await mkdir(new URL("a/", out), { recursive: true });
 for (const [key, es] of aboutShards) await writeFile(new URL(`a/${key}.json`, out), JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [...e.posts]]))));
 const postItem = (p: Post) => {
   const subj = minor(p) ? [] : (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 4);
-  return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" data-w="${postWorlds([p.id]).join(" ")}"><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</p>` : ""}</li>`;
+  return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" data-w="${postWorlds([p.id]).join(" ")}"><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join("&nbsp;· ")}</p>` : ""}</li>`;
 };
 const tkey = (p: Post) => plain(p.title).replace(/^\W+/, "");
 const serTopic = (ps: Post[]) => { const c = new Map<string, number>(); for (const p of ps) { const g = subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other"; c.set(g, (c.get(g) ?? 0) + 1); } return [...c].sort((x, y) => y[1] - x[1])[0][0]; };
@@ -511,7 +512,7 @@ ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
 );
 
 const refPosts: Record<string, [string, string, string]> = JSON.parse(await read("extract/posts.json"));
-const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Long nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
+const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Long nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
 const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
 type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
@@ -524,7 +525,7 @@ const works: RefEntry[] = ref.works.map((w) => {
   const n = postCount(w), au = w.by ?? "";
   const names = namesOf(w.by, authors).map((x) => { const ap = authorPage.get(slugify(x)); return ap ? `<a href=${ap}.html>${esc(x)}</a>` : esc(x); }).join(", ");
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
-    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : "", `<a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a>`].filter(Boolean).join(" · "),
+    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : "", `<a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a>`].filter(Boolean).join("&nbsp;· "),
     data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 const sorts = [["a", "A–Z"], ["n", "most cited"]] as const;
@@ -551,7 +552,7 @@ const quotes = (e: Entity, seen: Set<Entity>) => {
   if (!groups.length) return "";
   return `<h2 id=in-the-posts>In the posts</h2><ul class=quotes>${groups.map(([id, hs]) => {
     const p = postById.get(id)!;
-    return `<li><p class=qpost><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> <span class=meta>${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></p>${hs.map((h) => `<p>“${linkify(bold(h.quote.replace(/[“"]([^”"]*)[”"]/g, "‘$1’"), re), e, seen)}” <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}</li>`;
+    return `<li><p class=qpost><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> <span class=meta>${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></p>${hs.map((h) => `<p>“${linkify(bold(h.quote.replace(/[“"]([^”"]*)[”"]/g, "‘$1’"), re), e, seen)}”&nbsp;<a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}</li>`;
   }).join("")}</ul>`;
 };
 const byName = (a: Entity, b: Entity) => a.title.localeCompare(b.title, "en", { sensitivity: "base" });
@@ -589,7 +590,7 @@ for (const e of W.all) {
 
 const more = (e: Entity) => {
   const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e && !e.related.includes(o) && !e.cited?.includes(o)).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
-  return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
+  return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join("&nbsp;· ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
 await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p>
