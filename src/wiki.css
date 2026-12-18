@@ -440,3 +440,16 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 .w-roman { color: var(--w-roman); } .w-greek { color: var(--w-greek); } .w-other { color: var(--w-other); } .w-medieval { color: var(--w-medieval); } .w-modern { color: var(--w-modern); }
 html { scroll-padding-top: 4rem; }
 @media (max-width: 64rem) { html { scroll-padding-top: 0.75rem; } }
+.searchx svg { width: 22px; height: 22px; }
+@media (max-width: 64rem) {
+  html:has(.bar.searching) { overflow: hidden; }
+  .bar.searching { position: fixed; top: 0; left: 0; right: 0; z-index: 10; }
+  .bar.searching::after { content: ""; position: fixed; top: 3.1rem; left: 0; right: 0; bottom: 0; background: var(--bg); }
+  .bar.searching .searchx { order: -1; }
+  .bar.searching .search { position: static; }
+  .bar.searching .results { position: fixed; z-index: 1; top: calc(3.1rem + 1px); left: 0; right: 0; bottom: 0; max-height: none; padding: 0.4rem 0 2rem; border: 0; border-radius: 0; box-shadow: none; background: var(--bg); }
+  .bar.searching .results a.r { padding: 0.55rem 1rem; }
+  .bar.searching .results h2 { margin: 0.7rem 1rem 0.2rem; }
+  .bar.searching .results .foot { padding: 0.8rem 1rem; }
+}
+
