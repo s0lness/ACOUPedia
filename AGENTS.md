@@ -19,7 +19,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 
 ## Engine
 
-One object: the page. `src/entities.ts` merges articles, names, terms, works, posts and series into one table of entities, each with a flat address (`/socii`, `/cicero`). Same template everywhere: title, definition, a line of facts, the article if one is written, otherwise See also, Linked from and the quotes ("In the posts"), then Lists.
+One object: the page. `src/entities.ts` merges articles, names, terms, works, posts and series into one table of entities, each with a flat address (`/socii`, `/cicero`). Same template everywhere: title, definition, a line of facts, the article if one is written, otherwise the quotes grouped by post ("In the posts"), then See also, Linked from (minus what See also already shows) and Lists.
 
 - Merging: same name give or take a final "s" and a leading "the". A term and a name that match make one page; an article absorbs the term or name of the same title.
 - Homonyms: the most cited page keeps the bare address, the others get a suffix, and each says "Other pages with this name".
