@@ -117,13 +117,13 @@ const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><cir
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form><button type=button class=searchx aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type=button class=searchb aria-label="Search">${glass}</button>`;
 let jsVersion = "";
 const siteBlurb = "A wiki about A Collection of Unmitigated Pedantry, Bret Devereaux’s history blog.";
-const blurb = (main: string) => {
-  const own = main.includes("class=hero") ? "" : (main.match(/<p class=summary>([\s\S]*?)<\/p>/)?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
+const blurb = (main: string, here: string) => {
+  const own = here === "index.html" ? "" : (main.match(/<p class=summary>([\s\S]*?)<\/p>/)?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
   return own ? `${own.replace(/[.]$/, "")}. From ACOUPedia, a wiki about the history blog A Collection of Unmitigated Pedantry.` : siteBlurb;
 };
 const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href=favicon.svg type="image/svg+xml">
-<title>${esc(title)}</title><meta name=description content="${blurb(main)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta property="og:image" content="https://acoup.sylve.org/card.png"><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
+<title>${esc(title)}</title><meta name=description content="${blurb(main, here)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main, here)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta property="og:image" content="https://acoup.sylve.org/card.png"><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <script src="wiki.js?v=${jsVersion}" defer></script>
 </head><body><nav class=bar><button type=button class=menub aria-expanded=false aria-controls=drawer aria-label=Menu><svg viewBox="0 0 20 20" width=20 height=20 aria-hidden=true><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke=currentColor stroke-width=1.6 stroke-linecap=round /></svg></button><a class=brand href=index.html><b>ACOUP</b>edia</a>${searchForm()}<span class=navl>${nav.map(([group, links]) => `<span class=navg><span class=navt tabindex=0${links.some(([href]) => href === here) ? " aria-current=true" : ""}>${group}</span><span class=navm>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></span>`).join("")}</span></nav><div class=scrim></div><aside class=drawer id=drawer aria-label=Menu><a class=brand href=index.html><b>ACOUP</b>edia</a>${nav.map(([group, links]) => `<p class=meta>${group}</p>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}`).join("")}<button type=button class=themerow><span aria-hidden=true>☀️</span>Dark mode<span class=state></span></button></aside><main>${external(main)}</main>
@@ -417,6 +417,7 @@ for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => 
 for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
 const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const typeOf = (p: Post) => guests[p.id] ? "guest" : seriesOf.has(p.id) ? "series" : /^Fireside/i.test(p.title) ? "fireside" : /^(Gap Week|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission|Things You Might)|Hiatus/i.test(p.title.trim()) ? "short" : "essay";
+const minor = (p: Post) => typeOf(p) === "short" || typeOf(p) === "fireside";
 const postWorlds = (ids: number[]) => {
   const n = new Map<string, number>();
   for (const id of ids) for (const e of W.inPost.get(id) ?? []) if (e.world && e.world !== "general" && !e.post && !e.parts) n.set(e.world, (n.get(e.world) ?? 0) + 1);
@@ -428,7 +429,7 @@ const aboutShards = Map.groupBy(W.all.filter((e) => !e.post && !e.parts), (e) =>
 await mkdir(new URL("a/", out), { recursive: true });
 for (const [key, es] of aboutShards) await writeFile(new URL(`a/${key}.json`, out), JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [...e.posts]]))));
 const postItem = (p: Post) => {
-  const subj = ["short", "fireside"].includes(typeOf(p)) ? [] : (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 4);
+  const subj = minor(p) ? [] : (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 4);
   return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" data-w="${postWorlds([p.id]).join(" ")}"><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</p>` : ""}</li>`;
 };
 const tkey = (p: Post) => plain(p.title).replace(/^\W+/, "");
@@ -453,7 +454,6 @@ await writeFile(
 );
 
 await writeFile(new URL("posts.json", out), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), "", [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · "), p.link]]))));
-const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
 const pos = (d: string) => {
   const y = +d.slice(0, 4);
   return ((Date.parse(d) - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1))) * 100;
@@ -461,7 +461,7 @@ const pos = (d: string) => {
 const dot = (p: Post, cls: string) => `<a class="${cls}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}" style="left:${pos(p.date).toFixed(2)}%"></a>`;
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const grid = months.map((_, i) => `<i style="left:${((i / 12) * 100).toFixed(2)}%"></i>`).join("");
-const vdot = (p: Post) => `<a class="d${seriesOf.has(p.id) ? " s" : short.test(p.title) ? " o" : ""}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}"></a>`;
+const vdot = (p: Post) => `<a class="d${seriesOf.has(p.id) ? " s" : minor(p) ? " o" : ""}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}"></a>`;
 const vertical = years
   .toReversed()
   .map((y) => {
@@ -482,8 +482,8 @@ const yearBlocks = years
   .toReversed()
   .map((y) => {
     const ps = posts.filter((p) => p.date.startsWith(y));
-    const essays = ps.filter((p) => !seriesOf.has(p.id) && !short.test(p.title));
-    const shorts = ps.filter((p) => !seriesOf.has(p.id) && short.test(p.title));
+    const essays = ps.filter((p) => !seriesOf.has(p.id) && !minor(p));
+    const shorts = ps.filter((p) => !seriesOf.has(p.id) && minor(p));
     const lanes: number[][] = [];
     const rows = seriesList
       .map(([name, all]) => [name, all.filter((p) => p.date.startsWith(y))] as const)
