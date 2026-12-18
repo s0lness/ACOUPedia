@@ -21,6 +21,28 @@ bun src/build.ts    # renders site/
 
 Open `site/index.html`, or serve `site/` with any static server.
 
+## Layout
+
+```
+concepts.json     the written articles: slug, title, theme, pattern that finds their mentions
+pages/            one Markdown file per written article
+writing.md        how an article is written
+mentions/         every sentence of the blog matching each article (pins the citation numbers)
+extract/          per post, the people, places, terms and works it mentions, plus correction maps
+aliases.json      merged entries and alternate names
+series.json       one-line summary per series
+images.json       photos shown on entries
+drinks.json       the Clausewitz drinking game tally
+src/
+  fetch.ts        downloads the posts
+  mentions.ts     builds mentions/
+  entities.ts     merges everything into one table of pages
+  build.ts        renders site/
+  client/         search, filters, hover cards (bundled into site/wiki.js)
+  wiki.css
+site/             the generated site, as deployed
+```
+
 ## Change something
 
 | To | Edit |
@@ -34,4 +56,4 @@ Open `site/index.html`, or serve `site/` with any static server.
 
 Pull requests are welcome. Leave `site/` out of them: it is rebuilt on merge, and a fresh download of the posts changes thousands of generated files. `AGENTS.md` describes how the engine works and what to watch for.
 
-Found a mistake but do not want to fix it yourself? Open an issue with the page address and what is wrong.
+Every page of the site ends with a link that opens its article in GitHub's editor, or a pre-filled issue for the short entries.
