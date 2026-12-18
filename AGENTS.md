@@ -31,6 +31,7 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - Search tolerates typos: when nothing matches, `rank` in `search.ts` falls back to titles within one or two edits ("cesar", "thucidides").
 - Phones (under 40rem): every section (article sections, See also, Linked from, Notes, Every mention) starts collapsed under the lead, except "In the posts", Wikipedia style (`page.ts`, `hidden=until-found`); no table of contents; links navigate directly, only citation numbers open a card.
 - Every entity page ends with `suggest()`: GitHub's editor on `pages/<slug>.md` for an article, a pre-filled issue otherwise.
+- `site/contribute.html` (written in `build.ts`): how to fix a page, report something missing, how the site is built and hosted, licence, contact. Linked from the home page and the Encyclopedia menu.
 - Client code: `src/client/*.ts`, bundled by the build into `site/wiki.js`. The Posts and Bibliography pages still carry an inline script each (`artClient`, `refClient` in `build.ts`).
 - Navigation: two groups, The blog (Start here, Posts, Timeline, Bibliography) and Encyclopedia (All entries, Lists). Under 64rem the links live in a drawer that slides from the left, with the dark mode switch, and search opens from a magnifier into a full-page overlay closed by a back arrow.
 - Colours: dark mode is the blog's own palette (slate `#413e4a`, mauve links `#e8c3df`); light mode is a paper tinted with the same mauve. Monospace chrome, serif reading text.
