@@ -1,4 +1,5 @@
 import { filterBar, options } from "./menus";
+import { paintRead } from "./read";
 import { load, norm, rank, rowLink, type Row } from "./search";
 
 const root = document.querySelector<HTMLElement>(".browse");
@@ -38,7 +39,7 @@ if (root) {
     list.replaceChildren(...keep.slice(0, shown).map((x) => { const li = document.createElement("li"); li.append(rowLink(x.row, "")); return li; }));
     more.hidden = keep.length <= shown;
     opt.paint();
-    (window as any).paintRead?.(list);
+    paintRead(list);
   };
 
   q.addEventListener("input", act);
