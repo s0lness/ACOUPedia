@@ -280,7 +280,6 @@ h1 + .facts { margin-top: -0.5rem; }
 .quotes .qpost a { color: var(--fg); text-decoration: none; }
 .quotes .qpost a:hover { text-decoration: underline; }
 .quotes .qpost .meta { font-weight: 400; margin-left: 0.3rem; }
-.quotes ~ h2 { font: var(--t-group); color: var(--fg); letter-spacing: 0; margin-top: 2rem; }
 .quotes ~ .links { font-size: 0.95rem; }
 .quotes li:last-child { border-bottom: 0; }
 .quotes p { margin: 0.2rem 0 0; font: var(--t-desc); color: var(--soft); }
