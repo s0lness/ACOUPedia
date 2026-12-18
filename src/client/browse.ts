@@ -1,11 +1,11 @@
-import { ARTICLE, load, norm, rowLink, score, type Row } from "./search";
+import { load, norm, rowLink, score, type Row } from "./search";
 
 const root = document.querySelector<HTMLElement>(".browse");
 if (root) {
   const q = root.querySelector<HTMLInputElement>(".psearch")!, list = root.querySelector<HTMLElement>(".blist")!, count = root.querySelector<HTMLElement>(".count")!;
   const tags = root.querySelector<HTMLElement>(".tags")!, more = root.querySelector<HTMLButtonElement>(".more")!;
   const sorts = [...root.querySelectorAll<HTMLButtonElement>(".bsort button")], menus = [...root.querySelectorAll<HTMLDetailsElement>(".dd")];
-  const keys: Record<string, (r: Row) => string[]> = { kind: (r) => (r[9] ? [r[2], `${r[2]}:${r[9]}`] : [r[2]]), world: (r) => [r[5]], domain: (r) => [r[6]], depth: (r) => [r[7] & ARTICLE ? "article" : "entry"] };
+  const keys: Record<string, (r: Row) => string[]> = { kind: (r) => (r[9] ? [r[2], `${r[2]}:${r[9]}`] : [r[2]]), world: (r) => [r[5]], domain: (r) => [r[6]] };
   const params = new URLSearchParams(location.search);
   const picked: Record<string, Set<string>> = Object.fromEntries(menus.map((m) => [m.dataset.dim!, new Set((params.get(m.dataset.dim!) ?? "").split(",").filter(Boolean))]));
   let sort = params.get("sort") === "a" ? "a" : "n", up = params.get("dir") === "up", shown = 100;
