@@ -31,4 +31,6 @@ export const guests: Record<number, string> = {
 };
 
 export const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-export const slugify = (t: string) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const greek: Record<string, string> = { α: "a", β: "b", γ: "g", δ: "d", ε: "e", ζ: "z", η: "e", θ: "th", ι: "i", κ: "k", λ: "l", μ: "m", ν: "n", ξ: "x", ο: "o", π: "p", ρ: "r", σ: "s", ς: "s", τ: "t", υ: "y", φ: "ph", χ: "ch", ψ: "ps", ω: "o" };
+const dashed = (t: string) => t.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const slugify = (t: string) => dashed(norm(t).replace(/þ/g, "th")) || dashed(norm(t).replace(/[α-ω]/g, (c) => greek[c] ?? c));

@@ -33,7 +33,7 @@ const namesakes: Record<string, string> = {
   "maurice byzantine emperor": "maurice byzantine emperor", "marcus aemilius lepidus censor 179": "marcus aemilius lepidus censor 179", "marcus aemilius lepidus cos 78": "marcus aemilius lepidus cos 78",
   "tiberius sempronius gracchus father": "tiberius gracchus the elder", "tiberius sempronius gracchus the elder": "tiberius gracchus the elder", "tiberius sempronius gracchus elder": "tiberius gracchus the elder",
   "siege of plataea": "siege of plataea", "siege of plataea 429 bc": "siege of plataea", "siege of acre 1291": "acre 1291", "sack of rome 1527": "rome 1527",
-  "battle of chaeronea 86 bc": "chaeronea 86 bc",
+  "battle of chaeronea 86 bc": "chaeronea 86 bc", "battle of dyrrhachium 1081": "dyrrhachium 1081", "battle of amphipolis 424 bc": "amphipolis 424 bc", "demetrius son of philip v": "demetrius son of philip v",
 };
 const nameKey = (type: string, name: string) => {
   if (namesakes[norm(name)]) return namesakes[norm(name)];
@@ -71,7 +71,7 @@ export async function loadReference(dir: URL) {
       e.hits.push({ post: j.post, quote: n.quote, depth: n.depth });
     }
     for (const t of j.terms) {
-      const k = norm(t.term);
+      const k = norm(t.term) || t.term.toLowerCase();
       const e = T.get(k) ?? T.set(k, { terms: new Map(), glosses: new Map(), langs: new Map(), coined: false, hits: [] }).get(k)!;
       bump(e.terms, t.term); bump(e.glosses, t.gloss); bump(e.langs, t.lang);
       e.coined ||= !!t.coined;

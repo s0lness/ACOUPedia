@@ -69,7 +69,12 @@
   "Williams": "Alan Williams",
   "Michael Gagarin (series editor)": "Michael Gagarin",
   "Sunzi": "Sun Tzu",
-  "Square": "Square Enix"
+  "Square": "Square Enix",
+  "J.F. Bradford": "J.C. Bradford",
+  "R. F. Kennedy": "Rebecca Futo Kennedy",
+  "R. Pirgruber": "Reinhard Pirngruber",
+  "Pausanias": "Pausanias (geographer)",
+  "Valerius Flaccus": "Gaius Valerius Flaccus"
  },
  "role": {
   "John Stuart Mill": "thinker",
@@ -180,11 +185,15 @@
   "Stanford University": "studio",
   "Ancient World Mapping Center": "studio",
   "Net Assessment Podcast": "studio",
-  "The Partial Historians": "studio",
+  "The Partial Historians": "-",
   "The Great War channel": "studio",
   "LotRProject": "studio",
   "ToldInStone": "studio",
   "The Grainbound": "studio",
-  "Netflix": "studio"
+  "Netflix": "studio",
+  "Albert Lamorisse": "artist",
+  "Leanna Hafer": "writer",
+  "Robert Zak": "writer",
+  "Ellen Millender": "historian"
  }
 }

@@ -20,5 +20,6 @@ for (let i = 0; i < want.length; i += 50) {
   }
   await Bun.sleep(1000);
 }
+Object.assign(out, await Bun.file(new URL("../wikipedia-fix.json", import.meta.url)).json());
 await Bun.write(new URL("../wikipedia.json", import.meta.url), "{\n" + Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
 console.log(`${Object.keys(out).length} of ${want.length} resolved`);
