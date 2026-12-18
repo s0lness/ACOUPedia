@@ -9,7 +9,7 @@ if (list && controls) {
         if (count) count.textContent = String(n);
         if (!el.dataset.key) {
           const arrow = document.createElement("span"), size = document.createElement("span");
-          el.dataset.key = el.id || el.textContent!;
+          el.dataset.key = el.textContent!;
           arrow.className = "arrow";
           size.className = "gn";
           el.prepend(arrow);
