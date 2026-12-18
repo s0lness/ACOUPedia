@@ -107,7 +107,7 @@ const drinkSection = () => {
 
 const nav: [string, [string, string][]][] = [
   ["The blog", [["start.html", "Start here"], ["articles.html", "Posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"]]],
-  ["Encyclopedia", [["all.html", "All entries"], ["lists.html", "Lists"]]],
+  ["Encyclopedia", [["all.html", "All entries"], ["lists.html", "Lists"], ["contribute.html", "Contribute"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form><button type=button class=searchx aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type=button class=searchb aria-label="Search">${glass}</button>`;
@@ -217,6 +217,7 @@ const W = buildEntities({
   postTitle: (p) => plain(p.title),
   postGloss: excerpt,
 });
+for (const e of W.all) if (!e.article && !e.post) e.gloss = e.gloss.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 const ofArticle = new Map(W.all.filter((e) => e.article).map((e) => [e.article!.slug, e]));
 const ofPost = new Map(W.all.filter((e) => e.post).map((e) => [e.post!.id, e]));
 const ofSeries = new Map(W.all.filter((e) => e.parts).map((e) => [e.title, e]));
@@ -277,9 +278,9 @@ const span = (e: Entity) => {
 };
 const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
-  `<span class="k k-${e.article ? "topic" : (hue[e.kind] ?? "none")}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind]}</span>`,
-  e.world !== "fiction" && worldLabel[e.world ?? ""] && `<span class="w w-${e.world}">${worldLabel[e.world!]}</span>`,
-  e.kind === "term" && domainLabel[e.domain ?? ""],
+  `<a class=tag href="all.html?kind=${e.kind}${(e.kind === "term" || e.kind === "work") && subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind]}</span></a>`,
+  e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
+  e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "state", "place", "institution", "event", "myth"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(e.title)}">Wikipedia</a>`,
@@ -561,6 +562,23 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
+await writeFile(new URL("site/contribute.html", root), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: every page can be corrected, and the whole site is in a public repository.</p>
+<article>
+<h2 id=fix>Fix a page</h2>
+<p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s text in GitHub’s editor: change it, describe the change, and GitHub turns it into a proposal that is reviewed before it goes live. You need a free GitHub account and nothing else.</p>
+<p>On the short entries the link reads <em>Report a problem with this page</em> and opens a form with the page already filled in. Say what is wrong: a bad definition, two entries that are the same person, a wrong category.</p>
+<h2 id=missing>Something is missing</h2>
+<p>If a person, place, term or book from the blog has no entry, or a subject deserves a written article, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> and name it, with the post where it appears if you have it.</p>
+<h2 id=rules>What an article may say</h2>
+<p>Articles report what ${bret} writes, not what is true in general. Every sentence carries a numbered citation to a sentence of the blog, and an argument is attributed to him. Nothing comes from outside the blog. The full guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
+<h2 id=built>How the site is built</h2>
+<p>The posts are read from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with the help of an AI model, each with a quote checked word for word against the post. The written articles were drafted the same way from every sentence that mentions their subject, then reviewed.</p>
+<p>One script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, published each time the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to run it on your own machine.</p>
+<h2 id=licence>Licence</h2>
+<p>The code is under the MIT licence and the written articles under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. The sentences quoted from the blog remain ${bret}’s.</p>
+<h2 id=contact>Contact</h2>
+<p>For anything about the site, <a href="${repo}/issues" target=_blank rel=noopener>open an issue on GitHub</a>. The site is maintained by <a href="https://sylve.org">Sylve Chevet</a> and is not affiliated with ${bret}.</p>
+</article>`));
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
@@ -597,6 +615,7 @@ await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class
 <h2 class=hh>Encyclopedia</h2><nav class=cards>${[
   ["all.html", "All entries", "Every person, place, event, term and work the blog discusses, with filters."],
   ["lists.html", "Lists", "The entries grouped by theme: Roman military terms, Greek people, terms coined on the blog."],
+  ["contribute.html", "Contribute", "Fix a page, report a mistake, add a subject, and how the site is built."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <h2 class="hh sub">Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
 <h2 class="hh sub">Articles by theme</h2><div class=parts>${contents}</div>
