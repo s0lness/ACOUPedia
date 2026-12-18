@@ -105,13 +105,9 @@ const drinkSection = () => {
   return `<section class="mentions drinks"><h2 id="drinking-game">Drinking game</h2><p>The blog flags its references to Clausewitz with “(drink!)”, a drinking game for readers. Played through the whole blog, it comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
 };
 
-const nav = [
-  ["start.html", "Start here"],
-  ["timeline.html", "Timeline"],
-  ["articles.html", "Posts"],
-  ["all.html", "All pages"],
-  ["lists.html", "Lists"],
-  ["bibliography.html", "Bibliography"],
+const nav: [string, [string, string][]][] = [
+  ["Encyclopedia", [["all.html", "All entries"], ["lists.html", "Lists"]]],
+  ["The blog", [["start.html", "Start here"], ["articles.html", "Posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form>`;
@@ -121,7 +117,7 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <title>${esc(title)}</title><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <script src="wiki.js?v=${jsVersion}" defer></script>
-</head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a>${searchForm()}<button type=button class=menub aria-expanded=false><span class=arrow>▸</span> Menu</button><span class=navl>${nav.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></nav><main>${external(main)}</main>
+</head><body><nav class=bar><a class=brand href=index.html>ACOUPedia</a>${searchForm()}<button type=button class=menub aria-expanded=false><span class=arrow>▸</span> Menu</button><span class=navl>${nav.map(([group, links]) => `<span class=navg><span class=navt tabindex=0${links.some(([href]) => href === here) ? " aria-current=true" : ""}>${group}</span><span class=navm>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></span>`).join("")}</span></nav><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 </body></html>
 `;
@@ -520,7 +516,7 @@ for (const e of W.all) {
   const sibling = (q: Post | undefined, label: string) => (q ? ` <a href="${postHref(q.id)}">${label}</a>` : "");
   const topics = (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 10).map(([c]) => ofArticle.get(c.slug)!);
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part ${i + 1} of ${parts.length} in the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>.${[sibling(parts[i - 1], "‹ Previous"), sibling(parts[i + 1], "Next ›")].filter(Boolean).join(" ·")}</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part ${i + 1} of ${parts.length} in the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>.${[sibling(parts[i - 1], "‹ Previous"), sibling(parts[i + 1], "Next ›")].filter(Boolean).join(" ·")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
 <section class=related>${block("Articles", topics)}${postGroups.map(([label, kinds]) => block(label, here.filter((x) => kinds.includes(x.kind)))).join("")}${LF}</section>`)]);
 }
@@ -530,7 +526,7 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1><em>${esc(e.title)}</em></h1>${also(e)}<p class=summary>${esc(e.gloss)}</p><p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class=summary>${esc(e.gloss)}</p><p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
 <section class=related>${block("Articles", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }
@@ -552,30 +548,32 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 <h2 class=hh>Names and terms</h2><ul class=plist>${W.lists.filter((l) => !l.section).sort((a, b) => b.members.length - a.members.length).map(listRow).join("")}</ul>`, "lists.html"));
 
 const dims: [string, string, [string, string][]][] = [
-  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods and myths"], ["fiction", "Fiction"], ["term", "Terms"], ["work", "Works"], ["series", "Series"], ["post", "Posts"], ["topic", "Topics"], ["cat", "Cats"], ["other", "Other"]]],
+  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods and myths"], ["fiction", "Fiction"], ["term", "Terms"], ["work", "Works"], ["topic", "Topics"], ["cat", "Cats"], ["other", "Other"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["general", "Across periods"], ["fiction", "Fiction"]]],
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
   ["depth", "Length", [["article", "Written articles"], ["entry", "Short entries"]]],
 ];
-await writeFile(new URL("site/all.html", root), shell("All pages · ACOUPedia", `<h1>All pages</h1>
-<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter pages" aria-label="Filter pages" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span> <span class=n></span></label>`).join("")}</div></details>`).join("")}</div>
+await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<h1>All entries</h1>
+<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span> <span class=n></span></label>`).join("")}</div></details>`).join("")}</div>
 <p class=status><span class="meta count"></span><span class=tags></span><span class="segtog bsort"><button type=button data-sort=n>Most cited<span class=dir></span></button><button type=button data-sort=a>A–Z<span class=dir></span></button></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}.</p>
 <p class=meta>An unofficial fan tribute, not affiliated with or endorsed by ${bret}. Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
-<nav class=cards>${[
+<h2 class=hh>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
-  ["timeline.html", "Timeline", "Every post since 2019 on one chart, with each series laid out as it ran."],
-  ["all.html", "All pages", "Every person, place, event, term, work and post, with filters."],
-  ["lists.html", "Lists", "Roman terms, Greek people, terms coined on the blog: the wiki by theme."],
   ["articles.html", "Posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
+  ["timeline.html", "Timeline", "Every post since 2019 on one chart, with each series laid out as it ran."],
   ["bibliography.html", "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
-<h2 class=hh>Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
-<h2 class=hh>Articles by theme</h2><div class=parts>${contents}</div>
-<h2 class=hh>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
+<h2 class=hh>Encyclopedia</h2><nav class=cards>${[
+  ["all.html", "All entries", "Every person, place, event, term and work the blog discusses, with filters."],
+  ["lists.html", "Lists", "Roman military terms, Greek people, terms coined on the blog: the entries by theme."],
+].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
+<h2 class="hh sub">Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
+<h2 class="hh sub">Articles by theme</h2><div class=parts>${contents}</div>
+<h2 class="hh sub">Most cited</h2><div class=parts>${([["People", ["figure"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
 
 console.log(`${pending.length} pages, ${W.lists.length} lists, ${series.size} series`);
 for (const p of problems) console.log("  " + p);
