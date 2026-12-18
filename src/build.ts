@@ -101,7 +101,7 @@ const drinks: Drink[] = JSON.parse(await read("drinks.json"));
 const drinkSection = () => {
   const [first] = drinks, last = drinks.at(-1)!;
   const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
-  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)} <a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
+  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>“${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)}” <a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
   return `<section class="mentions drinks"><h2 id="the-tally">The tally</h2><p>Played through the whole blog, the game comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
 };
 
@@ -503,7 +503,7 @@ const quotes = (e: Entity, seen: Set<Entity>) => {
   if (!groups.length) return "";
   return `<h2 id=in-the-posts>In the posts</h2><ul class=quotes>${groups.map(([id, hs]) => {
     const p = postById.get(id)!;
-    return `<li>${hs.map((h) => `<p>${linkify(bold(h.quote, re), e, seen)} <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}<span class=meta><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> · ${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></li>`;
+    return `<li>${hs.map((h) => `<p>“${linkify(bold(h.quote, re), e, seen)}” <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}<span class=meta><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> · ${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></li>`;
   }).join("")}</ul>`;
 };
 const authored = Map.groupBy(W.all.filter((e) => e.work?.by), (e) => slugify(e.work!.by!));
