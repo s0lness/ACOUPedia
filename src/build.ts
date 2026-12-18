@@ -274,7 +274,9 @@ const eraOf = (e: Entity) => {
   const known = new Set(W.all.map((e) => e.work?.key ?? e.slug));
   for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
 }
-const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain ? [e.domain] : []);
+const domains: Record<string, string> = JSON.parse(await read("extract/domains.json"));
+for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
+const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
 const militaryFields: Record<string, string> = JSON.parse(await read("extract/military-fields.json"));
 {
   const bySlug = new Map(W.all.map((e) => [e.slug, e]));
@@ -640,7 +642,7 @@ for (const r of JSON.parse(indexJson) as [string, string, string, string, number
   for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, r[5] && `world=${r[5]}`, r[5] && r[10] && `world=${r[5]}:${r[10]}`, ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a> <span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
-await writeFile(new URL("site/browse.html", root), shell("Browse · ACOUPedia", `<h1>Browse</h1><p class=refintro>Every entry is filed three ways: by what it is, by the world it belongs to and, for terms and works, by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p>
+await writeFile(new URL("site/browse.html", root), shell("Browse · ACOUPedia", `<h1>Browse</h1><p class=refintro>Every entry is filed three ways: by what it is, by the world it belongs to and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<h1>All entries</h1>
 <div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}<span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`).join("")}</div>
