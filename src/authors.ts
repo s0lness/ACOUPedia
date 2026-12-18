@@ -9,7 +9,7 @@ export const namesOf = (by: string | null, a: Authors): string[] => {
   const whole = tidy(by ?? "");
   if (!whole) return [];
   const mapped = a.same[whole] ?? whole;
-  const parts = a.role[mapped] ? [mapped] : mapped.split(/\s*(?:,|;| and | & | with |^with )\s*/).map((p) => p.trim()).filter(Boolean);
+  const parts = a.role[mapped] ? [mapped] : mapped.split(/\s*(?:,|;| and | & | with |^with )\s*/).map((p) => p.replace(/^with /, "").trim()).filter(Boolean);
   return [...new Set(parts.map((p) => a.same[p] ?? p))];
 };
 
