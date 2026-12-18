@@ -4,6 +4,7 @@ import { namesOf, type Authors } from "./authors";
 import { buildEntities, domainLabel, eraLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
 import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { loadReference, postCount, type Hit } from "./reference";
+import type { Row } from "./client/search";
 
 const root = new URL("../", import.meta.url);
 const out = new URL(`${process.env.OUT ?? "site"}/`, root);
@@ -291,7 +292,8 @@ const militaryFields: Record<string, string> = JSON.parse(await read("extract/mi
   for (const [k, v] of Object.entries(militaryFields)) if (!militaryLabel[v] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes("military")) problems.push(`extract/military-fields.json: "${k}": "${v}" matches no military entry`);
 }
 const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.slug] ?? "") : "");
-const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]));
+const indexRows: Row[] = W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]);
+const indexJson = JSON.stringify(indexRows);
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`p/${key}.json`, out), json);
@@ -349,7 +351,7 @@ for (const c of built) {
   if (!mainBlock) problems.push(`${c.slug}: no Main posts`);
   const ent = ofArticle.get(c.slug)!;
   const seeAlso = ent.related.filter((o) => !(o.article && c.links.has(o.article.slug)));
-  const re = pattern(c);
+  const re = pattern(c), drinksHtml = c.slug === "clausewitz-drinking-game" ? drinkSection() : "";
   const used = [...new Set([...text.matchAll(/\{\{(\d+)\}\}/g)].map(([, n]) => +n))].map((n) => mentions.get(n)).filter((m): m is Mention => !!m);
   noteNo = new Map(used.map((m, i) => [m.n, i + 1]));
   citeSeen = new Map();
@@ -360,18 +362,14 @@ for (const c of built) {
   await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(linkBret(esc(c.summary)))}${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(linkBret(esc(c.summary)))}${mainLine(mainIds)}${toc(body + drinksHtml)}<article data-re="${esc(re.source)}" data-fl=${re.flags}>${body}</article>${drinksHtml}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
     )]);
 }
 for (const [name] of seriesList) if (!seriesSummary[name]) problems.push(`series.json: no summary for "${name}"`);
-const seriesHtml = (list: typeof seriesList) =>
-  list
-  .map(([name, ps]) => `<li class=serli data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=xl href="${serHref(name)}">page ›</a>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`)
-  .join("");
-const seriesByDate = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date));
+const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=xl href="${serHref(name)}">page ›</a>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
 
 const byGroup = Map.groupBy(built, (c) => c.group);
 const contents = sections
@@ -432,7 +430,7 @@ const postItem = (p: Post) => {
 };
 const tkey = (p: Post) => plain(p.title).replace(/^\W+/, "");
 const serTopic = (ps: Post[]) => { const c = new Map<string, number>(); for (const p of ps) { const g = subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other"; c.set(g, (c.get(g) ?? 0) + 1); } return [...c].sort((x, y) => y[1] - x[1])[0][0]; };
-const serItems = seriesByDate.toReversed().map(([name, ps]) => seriesHtml([[name, ps]]).replace("<li class=serli ", `<li class=serli data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" data-w="${postWorlds(ps.map((p) => p.id)).join(" ")}" data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
+const serItems = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date)).toReversed().map(([name, ps]) => seriesItem(name, ps, `data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" data-w="${postWorlds(ps.map((p) => p.id)).join(" ")}" data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
 const artTypes = [["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
 type MenuItem = readonly [string, string, (readonly [string, string])[]?];
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${label}<span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
@@ -625,7 +623,7 @@ const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["domain", "Subject", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 const tally = new Map<string, number>();
-for (const r of JSON.parse(indexJson) as [string, string, string, string, number, string, string, number, string[], string, string][]) {
+for (const r of indexRows) {
   if (r[2] === "post" || r[2] === "series") continue;
   for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, r[5] && `world=${r[5]}`, r[5] && r[10] && `world=${r[5]}:${r[10]}`, ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
 }
