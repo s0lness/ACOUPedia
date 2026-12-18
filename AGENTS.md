@@ -21,6 +21,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 - `extract/military-fields.json`: slug → field inside the Military domain (arms, units, tactics, fortification, naval, air, logistics, strategy), assigned by hand. A military entry without a line stays plain Military (general histories, narrative sources, culture).
 - `extract/authors.json`: every author of a cited work gets a page (`src/authors.ts` splits co-authors). `same` maps a spelling to the name used for the page; `role` overrides the group, which otherwise follows the medium of the works (ancient source, film, game, novel, else historian). A bare surname gets no page unless `same` gives it a full name.
 - `extract/works-merge.json`: work key → key of the same work under another title; the citations are added to the target.
+- `extract/domains.json`: slug → domain for wars and events and for institutions, assigned by hand (terms take theirs from `facets.json`, works from `work-subjects.json`).
 - `aliases.json`: absorbed title → article slug or target title. The absorbed page disappears, its address redirects, its name shows as "Also:" on the target. A key with no page of its own just adds another name.
 - `series.json`: a one-line summary per series. `images.json`: a photo per entry, loaded from the blog's image host and credited. `drinks.json`: every "(drink!)" of the Clausewitz drinking game (`bun src/drinks.ts`).
 
