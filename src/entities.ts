@@ -6,7 +6,7 @@ export type Article = { slug: string; title: string; domain?: string; group: str
 export type List = { slug: string; title: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean; role?: string;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; italic?: boolean; role?: string;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
@@ -15,6 +15,9 @@ export type Found = { at: number; len: number; e: Entity };
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
 export const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Writer, artist or commentator" };
 export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Writers, artists and commentators" };
+const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
+const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
+export const universeLabel: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros", dune: "Dune", "star-wars": "Star Wars", other: "Other fiction" };
 export const scholars = new Set(["historian", "strategist", "thinker"]);
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
 const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", author: "authors and scholars", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods, myths and literary figures", thing: "weapons, vehicles and ships" };
@@ -65,13 +68,14 @@ export function buildEntities(src: {
     const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
     const found = byKey.get(key) ?? (bare?.article ? bare : undefined);
     const gloss = n.desc;
-    const e = found && !named.has(found) ? found : make({ title: n.name, kind: n.cat === "coined" ? "term" : (n.cat as Kind), gloss });
+    const cat = n.cat === "fiction" ? (fictionKind[n.sub ?? ""] ?? "myth") : n.cat;
+    const e = found && !named.has(found) ? found : make({ title: n.name, kind: cat === "coined" ? "term" : (cat as Kind), gloss });
     if (n.cat === "coined") Object.assign(e, { origin: "coined", domain: "society" });
     named.add(e);
-    if (ownKind.has(n.cat) || e.kind === "topic") e.kind = n.cat === "other" && e.article ? "topic" : (n.cat as Kind);
+    if (ownKind.has(cat) || e.kind === "topic") e.kind = cat === "other" && e.article ? "topic" : (cat as Kind);
     e.world ??= n.world;
     e.gloss ||= gloss;
-    if (n.cat === "fiction" && n.work) e.from = n.work;
+    if (n.cat === "fiction") Object.assign(e, { world: "fiction", from: n.work ?? e.from, universe: universeOf[n.work ?? ""] ?? "other" });
     if ((n.cat === "figure" || n.cat === "author") && n.sub) e.role = n.sub;
     e.forms.push(...n.forms);
     addHits(e, n.hits);
