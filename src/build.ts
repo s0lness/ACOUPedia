@@ -563,7 +563,7 @@ await writeFile(new URL("site/all.html", root), shell("All pages · ACOUPedia", 
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
-<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}: ${W.all.length.toLocaleString("en")} pages drawn from its ${posts.length} posts.</p>
+<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}.</p>
 <p class=meta>An unofficial fan tribute, not affiliated with or endorsed by ${bret}. Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <nav class=cards>${[
   ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
