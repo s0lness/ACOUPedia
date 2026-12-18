@@ -8,6 +8,7 @@ if (root) {
   const keys: Record<string, (r: Row) => string[]> = { kind: (r) => (r[9] ? [r[2], `${r[2]}:${r[9]}`] : [r[2]]), world: (r) => (r[10] ? [r[5], `${r[5]}:${r[10]}`] : [r[5]]), domain: (r) => r[6].split(" ") };
   const params = new URLSearchParams(location.search);
   const picked: Record<string, Set<string>> = Object.fromEntries(menus.map((m) => [m.dataset.dim!, new Set((params.get(m.dataset.dim!) ?? "").split(",").filter(Boolean))]));
+  for (const m of menus) for (const v of [...picked[m.dataset.dim!]]) if (!m.querySelector(`input[value="${v}"]`)) picked[m.dataset.dim!].delete(v);
   let sort = params.get("sort") === "a" ? "a" : "n", up = params.get("dir") === "up", shown = 100;
   q.value = params.get("q") ?? "";
 
