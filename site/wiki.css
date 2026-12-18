@@ -1,11 +1,11 @@
 :root {
-  --fg: #1a1a1a; --seen: #6a4f8f; --muted: #8c8475; --line: #e3ddcc; --bg: #f3efe0; --surface: #faf7ec; --hover: #eae4d2; --soft: #6b6253; --scheme: light;
+  --fg: #2a2730; --seen: #7a4f8f; --muted: #857f8c; --line: #ddd6de; --bg: #f3f0f4; --surface: #faf8fb; --hover: #e9e4ea; --soft: #615b68; --accent: #8a4f7d; --scheme: light;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --read: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
 }
-:root[data-theme='dark'] { --fg: #ece7da; --seen: #b9a6d8; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --soft: #a59d8c; --scheme: dark; }
+:root[data-theme='dark'] { --fg: #e6e0e6; --seen: #c9a9d6; --muted: #9c97a3; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --fg: #ece7da; --seen: #b9a6d8; --muted: #918a7b; --line: #322e26; --bg: #1a1814; --surface: #211e18; --hover: #2a261f; --soft: #a59d8c; --scheme: dark; }
+  :root:not([data-theme='light']) { --fg: #e6e0e6; --seen: #c9a9d6; --muted: #9c97a3; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark; }
 }
 * { box-sizing: border-box; }
 html { color-scheme: var(--scheme); }
@@ -380,3 +380,4 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .searchb svg { width: 20px; height: 20px; }
 @media (max-width: 64rem) { .search input, .psearch, .aboutbox select { font-size: 16px; } }
 @media (max-width: 40rem) { p, .notes li span, .plist li { text-wrap: wrap; } }
+article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }

@@ -47,7 +47,7 @@ Un seul objet : la page. `src/entities.ts` fusionne articles (`concepts.json` + 
 - `start.html` : ordre de lecture, liste `startHere` de `src/build.ts` (le build signale une série ou une page inconnue).
 - Liens externes (acoup.blog) : nouvel onglet partout (`external()` dans `shell`).
 - Aperçus au survol (script de `shell`) ; au toucher, premier tap = carte (avec « Open ›»), second tap = action normale : lien vers un article (`previews.json`, écrit par le build) et exposant de citation (phrase et billet, clic = saut à la note `#nK`, surlignée ; le numéro de la note ramène à l’exposant d’où l’on vient, `#cK-j` ; la carte reste au survol, avec « Read in context ›»).
-- Design : sylve-studio (papier crème, chrome monospace, corps en serif de lecture, clair et sombre). Repli sur place : `▸`/`▾` du catalogue de gestes.
+- Design : sylve-studio (chrome monospace, corps en serif de lecture), aux couleurs du blog depuis le 18/12/2026 : sombre = sa palette exacte (ardoise `#413e4a`, liens mauves `#e8c3df`), clair = papier teinté du même mauve (`--accent`). Repli sur place : `▸`/`▾` du catalogue de gestes.
 
 ## Pièges
 
