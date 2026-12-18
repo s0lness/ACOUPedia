@@ -2,7 +2,7 @@
 summary: Devereaux's term for the trope that poor, hardy, "strong men" societies are morally and militarily superior to wealthy, decadent ones.
 ---
 
-The **Fremen Mirage** is a term coined by Bret Devereaux, as a play on the Spartan Mirage of [[sparta]], for a set of related pop-history theories {{1}}. It names the assumption that poorer, less settled, less specialized peoples tend to be far more militarily effective or morally pure than the wealthier, more complex societies they compete with {{10}}. The name comes from the Fremen of [[dune]] {{71}}. Devereaux argues that the trope does not fit the historical evidence {{18}}{{46}}.
+The **Fremen Mirage** is a term coined by Bret Devereaux, as a play on the Spartan Mirage of [[sparta]], for a set of related pop-history theories {{1}}. It names the assumption that poorer, less settled, less specialized peoples tend to be far more militarily effective or morally pure than the wealthier, more complex societies they compete with {{10}}. The name comes from the Fremen of [[dune]] {{71}}. Devereaux argues that the trope does not fit the historical evidence {{18}}{{46}}, and that its main modern purpose is to support the [[cult-of-the-badass]] {{74}}.
 
 ## Definition
 

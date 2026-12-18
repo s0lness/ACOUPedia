@@ -2,7 +2,7 @@
 summary: Devereaux's borrowed term for the ideology that the capacity for violence is the highest human virtue.
 ---
 
-The **Cult of the Badass** is a term Devereaux borrowed from a video critique of *[[game-of-thrones]]* for the thesis that the capacity to produce violence is the highest human virtue {{4}}{{5}}{{10}}. He argues that it describes actual military success poorly, though its believers hold to it fiercely {{2}}. He treats it as the core ideology behind several flawed theories of history he criticizes {{12}}{{17}}.
+The **Cult of the Badass** is a term Devereaux borrowed from a video critique of *[[game-of-thrones]]* for the thesis that the capacity to produce violence is the highest human virtue {{4}}{{5}}{{10}}. He argues that it describes actual military success poorly, though its believers hold to it fiercely {{2}}. He treats it as the core ideology behind several flawed theories of history he criticizes {{12}}{{17}}, the [[fremen-mirage]] among them {{27}}.
 
 ## Related myths
 
