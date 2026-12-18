@@ -368,3 +368,11 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .portrait figcaption { margin-top: 0.4rem; line-height: 1.4; white-space: normal; }
 @media (max-width: 40rem) { .portrait { float: none; width: 100%; max-width: 20rem; margin: 0 0 1rem; } }
 .summary:has(+ .facts) { font-style: normal; font-size: 1.15rem; color: var(--fg); }
+.aboutbox input { display: block; width: 100%; margin: 0.25rem 0 0; padding: 0.35rem 0.55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+.aboutbox input:focus { outline: none; border-color: var(--muted); }
+.aboutbox .tag { margin-top: 0.3rem; }
+.asug button { display: block; width: 100%; padding: 0.25rem 0; border: 0; background: none; color: var(--soft); font: inherit; text-align: left; cursor: pointer; }
+.asug button:hover { color: var(--fg); }
+.facts a[href^="articles.html"] { text-decoration: none; }
+.facts a[href^="articles.html"]:hover { text-decoration: underline; }
+.aboutbox input[hidden] { display: none; }
