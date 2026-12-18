@@ -379,3 +379,4 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .searchb, .searchx { display: none; align-items: center; padding: 0.3rem 0.2rem; border: 0; background: none; color: var(--fg); font: 0.8rem var(--mono); cursor: pointer; }
 .searchb svg { width: 20px; height: 20px; }
 @media (max-width: 64rem) { .search input, .psearch, .aboutbox select { font-size: 16px; } }
+@media (max-width: 40rem) { p, .notes li span, .plist li { text-wrap: wrap; } }
