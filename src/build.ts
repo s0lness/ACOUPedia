@@ -221,6 +221,7 @@ const W = buildEntities({
 const glosses: Record<string, string> = JSON.parse(await read("glosses.json"));
 for (const e of W.all) if (!e.article && !e.post) e.gloss = (glosses[e.slug] ?? e.gloss).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 for (const slug of Object.keys(glosses)) if (!W.all.some((e) => e.slug === slug)) console.log(`  glosses.json: no page "${slug}"`);
+for (const e of W.all) if (e.kind === "other") console.log(`  ${e.slug}: no kind, set "cat" in extract/names-map.json`);
 const ofArticle = new Map(W.all.filter((e) => e.article).map((e) => [e.article!.slug, e]));
 const ofPost = new Map(W.all.filter((e) => e.post).map((e) => [e.post!.id, e]));
 const ofSeries = new Map(W.all.filter((e) => e.parts).map((e) => [e.title, e]));
@@ -236,7 +237,7 @@ const tname = (e: Entity) => (e.italic || e.work ? `<i>${esc(e.title)}</i>` : e.
 const link = (e: Entity) => `<a href="${e.slug}.html">${tname(e)}</a>`;
 const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? ` id=${id}` : ""}>${label}</h2><p class=links>${es.map(link).join(" · ")}</p>` : "");
 
-const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "God or myth", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
+const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "online", podcast: "online", video: "online", website: "online" };
 const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "english") : e.work ? (workGroup[e.work.medium] ?? "document") : "";
@@ -279,14 +280,14 @@ const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
-const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", fiction: "fiction", term: "term", work: "work" };
+const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${(e.kind === "term" || e.kind === "work") && subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind]}</span></a>`,
   e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
   e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
-  (["figure", "state", "place", "institution", "event", "myth"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(e.title)}">Wikipedia</a>`,
+  (["figure", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(e.title)}">Wikipedia</a>`,
 ].filter(Boolean).join(" · ");
 const listTitle = (l: List) => (l.section ? l.title : `List of ${l.title.replace(/^(Names|Terms|Other|Military|Political|Economic|Religious|Scholarly|Medieval|Modern)/, (w) => w.toLowerCase())}`);
 const also = (e: Entity) => {
@@ -538,7 +539,7 @@ for (const e of W.all) {
 }
 
 const typeLabel: Record<string, string> = { essay: "Essay", series: "Series part", fireside: "Fireside", short: "Short post", guest: "Guest post" };
-const postGroups: [string, string[]][] = [["People", ["figure"]], ["Peoples and states", ["state"]], ["Places", ["place"]], ["Institutions", ["institution"]], ["Wars and events", ["event"]], ["Gods and myths", ["myth"]], ["Fiction", ["fiction"]], ["Terms", ["term"]], ["Works cited", ["work"]], ["Other", ["topic", "other", "cat"]]];
+const postGroups: [string, string[]][] = [["People", ["figure"]], ["Peoples and states", ["state"]], ["Places", ["place"]], ["Institutions", ["institution"]], ["Wars and events", ["event"]], ["Gods, myths and literary figures", ["myth"]], ["Weapons, vehicles and ships", ["thing"]], ["Fiction", ["fiction"]], ["Terms", ["term"]], ["Works cited", ["work"]], ["Other", ["topic", "other", "cat"]]];
 for (const e of W.all) {
   if (!e.post) continue;
   const p = e.post, name = seriesOf.get(p.id), parts = name ? series.get(name)! : [], i = parts.indexOf(p);
@@ -602,7 +603,7 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 <h2 class=hh>Names and terms</h2><ul class=plist>${W.lists.filter((l) => !l.section).sort((a, b) => b.members.length - a.members.length).map(listRow).join("")}</ul>`, "lists.html"));
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
-  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods and myths"], ["fiction", "Fiction"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"], ["other", "Other"]]],
+  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["fiction", "Fiction"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["general", "Across periods"], ["fiction", "Fiction"]]],
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];

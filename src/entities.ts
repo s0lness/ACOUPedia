@@ -1,7 +1,7 @@
 import { slugify, type Post } from "./corpus";
 import type { Hit, Name, Term, Work } from "./reference";
 
-export type Kind = "topic" | "figure" | "state" | "place" | "institution" | "event" | "myth" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
+export type Kind = "topic" | "figure" | "state" | "place" | "institution" | "event" | "myth" | "thing" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
 export type Article = { slug: string; title: string; group: string; summary: string; postIds: Set<number> };
 export type List = { slug: string; title: string; section: boolean; members: Entity[] };
 export type Entity = {
@@ -14,8 +14,8 @@ export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
-const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods and myths" };
-const qualifier: Record<Kind, string> = { topic: "topic", figure: "person", state: "people", place: "place", institution: "institution", event: "event", myth: "myth", fiction: "fiction", cat: "cat", other: "name", term: "term", work: "work", series: "series", post: "post" };
+const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods, myths and literary figures", thing: "weapons, vehicles and ships" };
+const qualifier: Record<Kind, string> = { topic: "topic", figure: "person", state: "people", place: "place", institution: "institution", event: "event", myth: "myth", thing: "thing", fiction: "fiction", cat: "cat", other: "name", term: "term", work: "work", series: "series", post: "post" };
 const reserved = ["index", "start", "timeline", "articles", "bibliography", "all", "lists", "names", "glossary", "series", "search", "404", "con", "prn", "aux", "nul", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => [`com${i}`, `lpt${i}`])];
 const ownKind = new Set(["figure", "place", "event", "state", "myth", "fiction", "cat"]);
 const mergeKey = (s: string) => slugify(s).replace(/^the-/, "").replace(/s$/, "");
@@ -62,7 +62,8 @@ export function buildEntities(src: {
     const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
     const found = byKey.get(key) ?? (bare?.article ? bare : undefined);
     const gloss = n.desc;
-    const e = found && !named.has(found) ? found : make({ title: n.name, kind: n.cat as Kind, gloss });
+    const e = found && !named.has(found) ? found : make({ title: n.name, kind: n.cat === "coined" ? "term" : (n.cat as Kind), gloss });
+    if (n.cat === "coined") Object.assign(e, { origin: "coined", domain: "society" });
     named.add(e);
     if (ownKind.has(n.cat) || e.kind === "topic") e.kind = n.cat === "other" && e.article ? "topic" : (n.cat as Kind);
     e.world ??= n.world;
