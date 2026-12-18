@@ -278,7 +278,7 @@ const span = (e: Entity) => {
 const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
   `<span class="k k-${e.article ? "topic" : (hue[e.kind] ?? "none")}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind]}</span>`,
-  e.world !== "fiction" && worldLabel[e.world ?? ""],
+  e.world !== "fiction" && worldLabel[e.world ?? ""] && `<span class="w w-${e.world}">${worldLabel[e.world!]}</span>`,
   e.kind === "term" && domainLabel[e.domain ?? ""],
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
