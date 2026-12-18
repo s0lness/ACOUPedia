@@ -1,5 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
+import { namesOf, type Authors } from "./authors";
 import { buildEntities, domainLabel, eraLabel, fictionLabel, militaryLabel, roleLabel, rolePlural, scholars, universeLabel, worldLabel, type Entity, type List } from "./entities";
 import { loadReference, postCount, type Hit } from "./reference";
 
@@ -210,10 +211,21 @@ const excerpt = (p: Post) => {
 };
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
 const mediumLabel: Record<string, string> = { book: "Book", article: "Article", blog: "Blog", podcast: "Podcast", video: "Video", website: "Website", ancient: "Ancient or medieval source", document: "Official document", speech: "Speech or letter", art: "Music or visual work", fiction: "Novel", film: "Film", tv: "TV series", game: "Game" };
+const authors: Authors = JSON.parse(await read("extract/authors.json"));
+const periodWorld: Record<string, string> = { prehistory: "other", "near-east": "other", greece: "greek", hellenistic: "greek", "roman-republic": "roman", "roman-empire": "roman", "late-antiquity": "roman", medieval: "medieval", "early-modern": "modern", "19th-century": "modern", "world-wars": "modern", contemporary: "modern", transhistorical: "general", fiction: "fiction" };
+const modernPeriods: Record<string, string> = JSON.parse(await read("extract/modern-periods.json"));
+const yearEra = (y: number) => (y >= 1991 ? "today" : y >= 1946 ? "cold-war" : y >= 1939 ? "ww2" : y >= 1919 ? "interwar" : y >= 1914 ? "ww1" : y >= 1800 ? "19th-century" : "early-modern");
+const listed = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : (l[0] ?? ""));
 const W = buildEntities({
+  authors,
+  placeOf: (w) => {
+    const world = periodWorld[w.period];
+    if (world && world !== "fiction") return [world, world === "modern" ? (modernPeriods[w.key] ?? (eraLabel[w.period] ? w.period : "")) : ""];
+    return w.year && w.year >= 1500 ? ["modern", yearEra(w.year)] : undefined;
+  },
   articles: built, names: ref.names, terms: ref.terms, works: ref.works, posts, series: seriesList, isForeign,
   aliases: JSON.parse(await read("aliases.json")), warn: (problem) => problems.push(problem),
-  workGloss: (w) => `${mediumLabel[w.medium] ?? "Work"}${w.by ? ` by ${w.by}` : ""}${w.year ? `, ${w.year < 0 ? `${-w.year} BC` : w.year}` : ""}.`,
+  workGloss: (w) => `${mediumLabel[w.medium] ?? "Work"}${w.by ? ` by ${listed(namesOf(w.by, authors))}` : ""}${w.year ? `, ${w.year < 0 ? `${-w.year} BC` : w.year}` : ""}.`,
   seriesGloss: (name) => seriesSummary[name] ?? "",
   postTitle: (p) => plain(p.title),
   postGloss: excerpt,
@@ -251,9 +263,7 @@ const portrait = (e: Entity) => {
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
 };
 const workSubjects: Record<string, string[]> = JSON.parse(await read("extract/work-subjects.json"));
-const periodWorld: Record<string, string> = { prehistory: "other", "near-east": "other", greece: "greek", hellenistic: "greek", "roman-republic": "roman", "roman-empire": "roman", "late-antiquity": "roman", medieval: "medieval", "early-modern": "modern", "19th-century": "modern", "world-wars": "modern", contemporary: "modern", transhistorical: "general", fiction: "fiction" };
-const modernPeriods: Record<string, string> = JSON.parse(await read("extract/modern-periods.json"));
-const eraOf = (e: Entity) => (e.work ? (modernPeriods[e.work.key] ?? (eraLabel[e.work.period] ? e.work.period : "")) : e.world === "modern" ? (modernPeriods[e.slug] ?? "") : "");
+const eraOf = (e: Entity) => (e.work ? (modernPeriods[e.work.key] ?? (eraLabel[e.work.period] ? e.work.period : "")) : e.world === "modern" ? (modernPeriods[e.slug] ?? e.era ?? "") : "");
 {
   const known = new Set(W.all.map((e) => e.work?.key ?? e.slug));
   for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
@@ -527,12 +537,13 @@ const workFam = (k: string) => (["book", "article", "document"].includes(k) ? "s
 const media: [string, string, string][] = [["book", "Books", "book"], ["article", "Articles", "article"], ["blog", "Blog posts", "blog post"], ["podcast", "Podcasts", "podcast"], ["video", "Videos", "video"], ["website", "Websites", "website"], ["ancient", "Ancient & medieval sources", "source"], ["document", "Official documents", "document"], ["speech", "Speeches & letters", "speech"], ["art", "Music & visual works", "work"], ["fiction", "Novels", "novel"], ["film", "Films", "film"], ["tv", "TV", "TV"], ["game", "Games", "game"], ["other", "Other", "other"]];
 const mediumAt = new Map(media.map(([k], i) => [k, i]));
 for (const k of Object.keys(workSubjects)) if (!ref.works.some((w) => w.key === k)) problems.push(`extract/work-subjects.json: "${k}" is not a work`);
+const authorPage = new Map(W.all.filter((e) => e.cited).flatMap((e) => [...e.forms, ...e.aka].map((f) => [slugify(f), e.slug] as const)));
 const byAuthor = Map.groupBy(ref.works, (w) => w.author ?? "");
 const works: RefEntry[] = ref.works.map((w) => {
   const n = postCount(w), au = w.by ?? "";
-  const ap = conceptFor(au);
+  const names = namesOf(w.by, authors).map((x) => { const ap = authorPage.get(slugify(x)); return ap ? `<a href=${ap}.html>${esc(x)}</a>` : esc(x); }).join(", ");
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
-    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[ap ? `<a href=${ap}.html>${esc(au)}</a>` : esc(au), w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : "", `<a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a>`].filter(Boolean).join(" · "),
+    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : "", `<a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a>`].filter(Boolean).join(" · "),
     data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 await refPage(0, refDesc[0], [["a", "A–Z"], ["n", "Most cited"]],
@@ -549,15 +560,14 @@ const quotes = (e: Entity, seen: Set<Entity>) => {
     return `<li><p class=qpost><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> <span class=meta>${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></p>${hs.map((h) => `<p>“${linkify(bold(h.quote.replace(/[“"]([^”"]*)[”"]/g, "‘$1’"), re), e, seen)}” <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}</li>`;
   }).join("")}</ul>`;
 };
-const authored = Map.groupBy(W.all.filter((e) => e.work?.by), (e) => slugify(e.work!.by!));
 const byName = (a: Entity, b: Entity) => a.title.localeCompare(b.title, "en", { sensitivity: "base" });
 for (const e of W.all) {
   if (e.article || e.post || e.parts) continue;
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
-  const works = e.work ? [] : (authored.get(slugify(e.title)) ?? []).toSorted((a, b) => b.posts.size - a.posts.size);
+  const works = e.cited ?? [];
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p><p class=summary>${linkify(esc(e.gloss), e, seen)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
-<section class=related>${quotes(e, seen)}${block("See also", e.related, "see-also")}${cats(e)}${LF}${block("Works cited on the blog", works)}</section>`)]);
+<section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${cats(e)}${LF}</section>`)]);
 }
 
 const typeLabel: Record<string, string> = { essay: "Essay", series: "Series part", fireside: "Fireside", short: "Short post", guest: "Guest post" };
@@ -584,7 +594,7 @@ for (const e of W.all) {
 }
 
 const more = (e: Entity) => {
-  const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e && !e.related.includes(o)).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
+  const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e && !e.related.includes(o) && !e.cited?.includes(o)).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";

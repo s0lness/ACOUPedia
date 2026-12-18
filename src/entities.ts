@@ -1,4 +1,5 @@
 import { slugify, type Post } from "./corpus";
+import { citedAuthors, type Authors } from "./authors";
 import type { Hit, Name, Term, Work } from "./reference";
 
 export type Kind = "topic" | "figure" | "author" | "state" | "place" | "institution" | "event" | "myth" | "thing" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
@@ -6,15 +7,15 @@ export type Article = { slug: string; title: string; domain?: string; group: str
 export type List = { slug: string; title: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; italic?: boolean; role?: string;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; era?: string; cited?: Entity[]; italic?: boolean; role?: string;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
 export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
-export const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Author or commentator", artist: "Filmmaker, actor or artist" };
-export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists" };
+export const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Author or commentator", artist: "Filmmaker, actor or artist", studio: "Studio, publisher or organisation" };
+export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists", studio: "Studios and organisations" };
 const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
 const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
 export const universeLabel: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros", dune: "Dune", "star-wars": "Star Wars", other: "Other fiction" };
@@ -38,7 +39,7 @@ const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N
 
 export function buildEntities(src: {
   articles: Article[]; names: Name[]; terms: Term[]; works: Work[]; posts: Post[]; series: [string, Post[]][];
-  aliases: Record<string, string>; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
+  aliases: Record<string, string>; authors: Authors; placeOf: (w: Work) => [string, string] | undefined; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
 }) {
   const all: Entity[] = [];
   const byKey = new Map<string, Entity>();
@@ -104,7 +105,22 @@ export function buildEntities(src: {
     }
   }
 
-  for (const w of src.works) make({ title: w.title, kind: "work", gloss: src.workGloss(w), work: w, hits: w.hits });
+  const workEntity = new Map(src.works.map((w) => [w, make({ title: w.title, kind: "work", gloss: src.workGloss(w), work: w, hits: w.hits })]));
+  const people = new Map<string, Entity>(), late = new Set<Entity>();
+  for (const e of all) if (e.kind === "figure" || e.kind === "author" || e.kind === "institution" || e.kind === "topic") for (const f of [...e.forms, ...e.aka]) if (!people.has(slugify(f))) people.set(slugify(f), e);
+  const top = (l: string[]) => [...Map.groupBy(l, (x) => x)].sort((a, b) => b[1].length - a[1].length)[0]?.[0];
+  for (const a of citedAuthors(src.works, src.authors)) {
+    const ws = bySize(a.works), more = ws.length - 1;
+    const e = people.get(slugify(a.name)) ?? (a.page ? make({ title: a.name, kind: "author", role: a.role, gloss: `Cited on the blog for ${ws[0].title}${more ? ` and ${more} other work${more > 1 ? "s" : ""}` : ""}.` }) : undefined);
+    if (!e) continue;
+    if (!e.hits.length) late.add(e);
+    e.cited = ws.map((w) => workEntity.get(w)!);
+    for (const w of ws) for (const h of w.hits) e.posts.add(h.post);
+    if (e.world) continue;
+    const places = ws.map(src.placeOf).filter((p) => !!p);
+    e.world = top(places.map((p) => p[0]));
+    e.era = top(places.filter((p) => p[0] === e.world && p[1]).map((p) => p[1]));
+  }
   for (const [name, parts] of src.series) make({ title: name, kind: "series", gloss: src.seriesGloss(name), parts, posts: new Set(parts.map((p) => p.id)) });
   for (const p of src.posts) make({ title: src.postTitle(p), kind: "post", gloss: src.postGloss(p), post: p, posts: new Set([p.id]) });
 
@@ -115,7 +131,7 @@ export function buildEntities(src: {
   }
 
   const taken = new Set([...reserved, ...src.articles.map((a) => a.slug)]);
-  const rank = (e: Entity) => (e.kind === "post" ? 3 : e.kind === "series" ? 2 : e.kind === "work" ? 1 : 0);
+  const rank = (e: Entity) => (late.has(e) ? 4 : e.kind === "post" ? 3 : e.kind === "series" ? 2 : e.kind === "work" ? 1 : 0);
   for (const e of all.filter((x) => !x.slug).sort((a, b) => rank(a) - rank(b) || b.posts.size - a.posts.size || a.title.localeCompare(b.title))) {
     const base = slugify(e.title).slice(0, 80).replace(/-+$/, "") || "page";
     const q = e.work ? slugify(surname(e.work.by) || e.work.medium) : e.from ? slugify(e.from).slice(0, 30) : e.post ? e.post.date.slice(0, 4) : qualifier[e.kind];
