@@ -29,6 +29,7 @@ pages/            one Markdown file per written article
 writing.md        how an article is written
 mentions/         every sentence of the blog matching each article (pins the citation numbers)
 extract/          per post, the people, places, terms and works it mentions, plus correction maps
+glosses.json      corrected one-line definitions
 aliases.json      merged entries and alternate names
 series.json       one-line summary per series
 images.json       photos shown on entries
@@ -49,6 +50,7 @@ site/             the generated site, as deployed
 |---|---|
 | Fix or extend a written article | `pages/<slug>.md`, following `writing.md` |
 | Add an article on a new subject | a line in `concepts.json`, then `bun src/mentions.ts` and a new `pages/<slug>.md` |
+| Fix the one-line definition of a short entry | `glosses.json` |
 | Merge two entries, or add another name for one | `aliases.json` |
 | Fix a category, a definition or a wrong merge in the short entries | the correction maps in `extract/` (`names-map.json`, `terms-map.json`) |
 | Add a photo to an entry | `images.json` |

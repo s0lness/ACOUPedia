@@ -61,7 +61,7 @@ export function buildEntities(src: {
     const key = mergeKey(n.name);
     const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
     const found = byKey.get(key) ?? (bare?.article ? bare : undefined);
-    const gloss = n.cat === "fiction" ? [n.sub, n.desc].filter(Boolean).join(", ") : n.desc;
+    const gloss = n.desc;
     const e = found && !named.has(found) ? found : make({ title: n.name, kind: n.cat as Kind, gloss });
     named.add(e);
     if (ownKind.has(n.cat) || e.kind === "topic") e.kind = n.cat === "other" && e.article ? "topic" : (n.cat as Kind);
