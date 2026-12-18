@@ -368,7 +368,8 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .drawer a[aria-current], .drawer .brand { color: var(--fg); }
 .drawer .brand { flex: none; padding-bottom: 0.2rem; }
 .drawer p { margin: 1.1rem 0 0.2rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.themerow { display: flex; justify-content: space-between; margin-top: 1.1rem; padding: 0.9rem 0 0.5rem; border: 0; border-top: 1px solid var(--line); background: none; color: var(--soft); font: inherit; cursor: pointer; }
+.themerow { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; padding: 0.9rem 0 0.5rem; border: 0; border-top: 1px solid var(--line); background: none; color: var(--soft); font: inherit; cursor: pointer; }
+.themerow .state { margin-left: auto; }
 .themerow .state::after { content: "Off"; color: var(--muted); }
 :root[data-theme='dark'] .themerow .state::after { content: "On"; color: var(--fg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .themerow .state::after { content: "On"; color: var(--fg); } }
@@ -377,3 +378,4 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .aboutbox select { display: block; width: 100%; margin: 0.25rem 0 0; padding: 0.35rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; color-scheme: var(--scheme); }
 .searchb, .searchx { display: none; align-items: center; padding: 0.3rem 0.2rem; border: 0; background: none; color: var(--fg); font: 0.8rem var(--mono); cursor: pointer; }
 .searchb svg { width: 20px; height: 20px; }
+@media (max-width: 64rem) { .search input, .psearch, .aboutbox select { font-size: 16px; } }
