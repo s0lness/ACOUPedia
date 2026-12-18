@@ -43,7 +43,7 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 ## Pitfalls
 
 - Citation numbers `{{n}}` follow the order of posts and sentences. `mentions/*.json` is committed to pin them: running `mentions.ts` on a different set of posts renumbers, and existing pages then cite the wrong sentence. Run it only to add a subject, and commit only the new subject's file.
-- The corpus of record is 400 posts. The blog's first five posts (May 2019) are not indexed yet, and the API embeds footnote numbers that change over time, so a fresh `fetch` never reproduces `site/` byte for byte. Do not commit `site/` from a fresh download.
+- The corpus of record is 405 posts. The first five (May 2019) were added after the others: their mentions carry the highest numbers in `mentions/*.json` and are sorted back by date at build time. The API embeds footnote numbers that change over time, so a fresh `fetch` never reproduces `site/` byte for byte. Do not commit `site/` from a fresh download.
 - Guest posts are listed in `guests` of `src/corpus.ts`. A sentence that cites one must name its author. A new guest post is one more line there.
 - A pattern that is too wide fills "Every mention" with unrelated sentences: narrow it with `only` or `skip`.
 - `wiki.css` and `wiki.js` are cached for hours: their address carries a fingerprint computed by the build.
