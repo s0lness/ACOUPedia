@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acoup.sylve.org/sitemap.xml

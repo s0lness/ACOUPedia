@@ -584,7 +584,11 @@ await writeFile(new URL("site/contribute.html", root), shell("Contribute · ACOU
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
-for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
+const indexed = (e: Entity) => !!e.article || !!e.parts;
+for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
+const site = "https://acoup.sylve.org";
+await writeFile(new URL("site/sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "lists", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
+await writeFile(new URL("site/robots.txt", root), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 for (const l of W.lists) {
   await writeFile(new URL(`site/${l.slug}.html`, root), shell(`${listTitle(l)} · ACOUPedia`, `<h1>${esc(listTitle(l))}</h1><p class="meta facts">${plural(l.members.length, "page")} · <a href=lists.html>all lists</a></p>
