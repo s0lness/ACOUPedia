@@ -545,7 +545,7 @@ await writeFile(new URL("bibliography.json", out), JSON.stringify({
 await writeFile(new URL("bibliography.html", out), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
 <div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}<span class=arrs>${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}${option("sort", "Sort", sorts, "a")}</span></div>
 <p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p>
-<section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2 id="grp-${k}">${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section>`, "bibliography.html"));
+<section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2>${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section>`, "bibliography.html"));
 
 const formRe = (e: Entity) => new RegExp(`(?<![\\p{L}])(?:${e.forms.toSorted((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\p{L}]*`, "giu");
 const quotes = (e: Entity, seen: Set<Entity>) => {
