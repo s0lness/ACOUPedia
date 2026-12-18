@@ -19,6 +19,7 @@ export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen
 const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
 const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
 const universeName: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros" };
+export const regionLabel: Record<string, string> = { carthage: "Carthage and North Africa", egypt: "Egypt and Nubia", "near-east": "Near East", persia: "Persia", europe: "Iron Age Europe", steppe: "Steppe peoples", asia: "East and South Asia", "americas-africa": "Americas and Africa" };
 export const periodLabel: Record<string, string> = { "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world" };
 export const fictionLabel: Record<string, string> = { myth: "Fictional character", state: "Fictional people or state", place: "Fictional place", event: "Fictional war or event", thing: "Fictional weapon, vehicle or ship" };
 export const eraLabel: Record<string, string> = { "early-modern": "Early modern", "19th-century": "Nineteenth century", ww1: "First World War", interwar: "Interwar", ww2: "Second World War", "cold-war": "Cold War", today: "Since 1991" };
