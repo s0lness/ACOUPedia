@@ -1,0 +1,98 @@
+export type Row = [slug: string, title: string, kind: string, gloss: string, posts: number, world: string, domain: string, flags: number, forms: string[]];
+type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
+
+export const ARTICLE = 1, ITALIC = 2;
+export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "God or myth", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
+export const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const version = new URL((document.currentScript as HTMLScriptElement).src).searchParams.get("v");
+let index: Promise<Indexed[]> | undefined;
+export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
+
+export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
+
+let bySlug: Promise<Map<string, [string, string, string]>> | undefined;
+(window as any).wikiIndex = () => (bySlug ??= load().then((l) => new Map(l.map(({ row }) => [row[0], [row[1], row[3], meta(row)]]))));
+
+export function score(x: Indexed, q: string, ws: string[]): number {
+  const starts = (t: string) => ws.every((w) => t.startsWith(w) || t.includes(" " + w) || t.includes("-" + w));
+  const has = (t: string) => ws.every((w) => t.includes(w));
+  let s = 0;
+  if (x.title === q) s = 100;
+  else if (x.title.startsWith(q)) s = 80;
+  else if (x.forms.includes(q)) s = 70;
+  else if (starts(x.title)) s = 60;
+  else if (has(x.title)) s = 45;
+  else if (x.forms.some(has)) s = 40;
+  else if (has(x.gloss)) s = 15;
+  else return 0;
+  const [, , kind, , posts, , , flags] = x.row;
+  return s + (flags & ARTICLE ? 8 : 0) + Math.min(10, Math.log2(1 + posts) * 1.5) - (kind === "post" ? 5 : kind === "work" ? 3 : 0);
+}
+
+export function rowLink(r: Row, cls: string): HTMLAnchorElement {
+  const a = document.createElement("a");
+  a.className = cls;
+  a.href = `${r[0]}.html`;
+  const t = document.createElement(r[7] & ITALIC || r[2] === "work" ? "i" : "span");
+  t.className = "t";
+  t.textContent = r[1];
+  const k = document.createElement("span");
+  k.className = "meta";
+  k.textContent = meta(r);
+  const g = document.createElement("span");
+  g.className = "g";
+  g.textContent = r[3];
+  a.append(t, " ", k, g);
+  return a;
+}
+
+const groups: [string, (kind: string) => boolean, number][] = [
+  ["Pages", (k) => k !== "post" && k !== "series" && k !== "work", 7],
+  ["Posts and series", (k) => k === "post" || k === "series", 4],
+  ["Works", (k) => k === "work", 3],
+];
+
+for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
+  const input = form.querySelector("input")!, panel = form.querySelector<HTMLElement>(".results")!;
+  let active = -1;
+  const links = () => [...panel.querySelectorAll<HTMLAnchorElement>("a.r")];
+  const select = (i: number) => {
+    const l = links();
+    active = l.length ? (i + l.length) % l.length : -1;
+    l.forEach((a, j) => a.setAttribute("aria-selected", String(j === active)));
+    l[active]?.scrollIntoView({ block: "nearest" });
+  };
+  const close = () => { panel.hidden = true; };
+  const render = async () => {
+    const value = input.value, q = norm(value).trim(), ws = q.split(/\s+/).filter(Boolean);
+    if (!ws.length) return close();
+    const all = await load();
+    if (input.value !== value) return;
+    const hits = all.map((x) => [x, score(x, q, ws)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
+    panel.replaceChildren();
+    for (const [label, test, max] of groups) {
+      const part = hits.filter(([x]) => test(x.row[2]));
+      if (!part.length) continue;
+      const h = document.createElement("h2");
+      h.textContent = label;
+      panel.append(h, ...part.slice(0, max).map(([x]) => rowLink(x.row, "r")));
+    }
+    const foot = document.createElement(hits.length ? "a" : "p");
+    foot.className = "foot";
+    foot.textContent = hits.length ? `All ${hits.length.toLocaleString("en")} results ›` : "Nothing matches.";
+    if (foot instanceof HTMLAnchorElement) foot.href = `all.html?q=${encodeURIComponent(value)}`;
+    panel.append(foot);
+    panel.hidden = false;
+    select(0);
+    (window as any).paintRead?.(panel);
+  };
+  input.addEventListener("input", render);
+  input.addEventListener("focus", () => { load(); if (input.value) render(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { close(); input.blur(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!panel.hidden) select(active + (e.key === "ArrowDown" ? 1 : -1)); }
+    else if (e.key === "Enter" && !panel.hidden && links()[active]) { e.preventDefault(); location.href = links()[active].href; }
+  });
+  document.addEventListener("click", (e) => { if (!form.contains(e.target as Node)) close(); });
+}

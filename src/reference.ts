@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
 export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[] };
-export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; hits: Hit[] };
-export type Term = { key: string; world: string; domain: string; term: string; lang: string; gloss: string; kind: string; hits: Hit[] };
+export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; forms: string[]; hits: Hit[] };
+export type Term = { key: string; world: string; domain: string; term: string; lang: string; gloss: string; kind: string; forms: string[]; hits: Hit[] };
 
 const norm = (s: string | null) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const surname = (a: string | null) => (a ? norm(a.split(/,| and | & |\(/)[0]).split(" ").filter((w) => !/^(eds?|trans|jr)$/.test(w)).at(-1) ?? "" : "");
@@ -97,14 +97,14 @@ export async function loadReference(dir: URL) {
   const kept = [...N].filter(([, e]) => e.type === "pet" || postCount(e) >= 3 || e.hits.some((h) => h.depth === "discussed"));
   const nameBy = new Map<string, Name>(kept.map(([key, e]) => {
     const m = nameMap[key];
-    return [key, { key, type: e.type, cat: m?.cat ?? fallbackCat[e.type] ?? "other", sub: m?.sub ?? null, name: m?.name ?? top(e.names), desc: m?.desc ?? top(e.descs), work: m?.work ?? (top(e.works) || null), period: top(e.periods), hits: [...e.hits] }];
+    return [key, { key, type: e.type, cat: m?.cat ?? fallbackCat[e.type] ?? "other", sub: m?.sub ?? null, name: m?.name ?? top(e.names), desc: m?.desc ?? top(e.descs), work: m?.work ?? (top(e.works) || null), period: top(e.periods), forms: [...e.names.keys()], hits: [...e.hits] }];
   }));
   for (const [key, m] of Object.entries(nameMap)) {
     const from = nameBy.get(key);
     if (!from) continue;
     if (m.drop) { nameBy.delete(key); continue; }
     const to = m.merge && m.merge !== key ? nameBy.get(m.merge) : null;
-    if (to) { to.hits.push(...from.hits); nameBy.delete(key); }
+    if (to) { to.hits.push(...from.hits); to.forms.push(...from.forms); nameBy.delete(key); }
   }
   const cat = (re: RegExp) => [...nameBy.values()].find((n) => n.cat === "cat" && re.test(n.name));
   const ollie = cat(/^ollie/i), percy = cat(/^percy/i);
@@ -116,13 +116,13 @@ export async function loadReference(dir: URL) {
   for (const n of names) n.world = facet["n|" + n.key]?.world ?? "general";
   const termBy = new Map<string, Term>([...T].map(([key, e]) => {
     const m = termMap[key];
-    return [key, { key, world: facet["t|" + key]?.world ?? "general", domain: facet["t|" + key]?.domain ?? "scholarship", term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), hits: e.hits }];
+    return [key, { key, world: facet["t|" + key]?.world ?? "general", domain: facet["t|" + key]?.domain ?? "scholarship", term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), forms: [...e.terms.keys()], hits: e.hits }];
   }));
   for (const [key, m] of Object.entries(termMap)) {
     const from = termBy.get(key);
     if (!from) continue;
     const to = m.merge && m.merge !== key ? termBy.get(m.merge) : null;
-    if (to && termMap[m.merge!]?.keep !== false) to.hits.push(...from.hits);
+    if (to && termMap[m.merge!]?.keep !== false) { to.hits.push(...from.hits); to.forms.push(...from.forms); }
     if (!m.keep || to) termBy.delete(key);
   }
   const terms = [...termBy.values()];
