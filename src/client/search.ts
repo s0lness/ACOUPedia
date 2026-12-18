@@ -2,16 +2,16 @@ export type Row = [slug: string, title: string, kind: string, gloss: string, pos
 type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
 
 export const ARTICLE = 1, ITALIC = 2;
-const scholarLabel: Record<string, string> = { historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist" };
-export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
+const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Writer, artist or commentator" };
+export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 export const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const version = new URL((document.currentScript as HTMLScriptElement).src).searchParams.get("v");
 let index: Promise<Indexed[]> | undefined;
 export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
 
-export const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
-export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : scholarLabel[r[9]] ?? kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
+export const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
+export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : roleLabel[r[9]] ?? kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
 const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
 (window as any).wikiPreview = (slug: string) => {

@@ -1,5 +1,5 @@
 const rows: [string, string, string, string][] = JSON.parse(await Bun.file(new URL("../site/index.json", import.meta.url)).text());
-const kinds = ["figure", "state", "place", "institution", "event", "myth", "thing", "term"];
+const kinds = ["figure", "author", "state", "place", "institution", "event", "myth", "thing", "term"];
 const want = rows.filter((r) => kinds.includes(r[2]));
 const skip = new Set<string>(await Bun.file(new URL("../wikipedia-skip.json", import.meta.url)).json());
 const other = /^(Name list|Surname list|Given name|Set index|Index of|List of ships)\b/;
