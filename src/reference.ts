@@ -28,9 +28,10 @@ const alias: Record<string, string> = {
   "la tene culture": "la tene", "qing dynasty": "qing", "bagradas river": "bagradas", "dutch east india company voc": "dutch east india company",
 };
 const periodFix: Record<string, string> = { egypt: "near-east", "ancient-near-east": "near-east", china: "transhistorical", iberia: "roman-republic", byzantium: "medieval" };
+const namesakes = new Set(["bertha of holland", "philip ii of spain", "philip v of france", "demetrius of pharos"]);
 const nameKey = (type: string, name: string) => {
   let k = norm(name.replace(/\s*\([^)]*\)\s*$/, "")).replace(/^the /, "").replace(/ the great$/, "");
-  if (type === "person") k = k.replace(/ of [a-z]+$/, "");
+  if (type === "person" && !namesakes.has(k)) k = k.replace(/ of [a-z]+$/, "");
   if (["battle", "war"].includes(type)) k = k.replace(/^(battle|siege|sack) of (the )?/, "");
   return alias[k] ?? k;
 };
