@@ -6,7 +6,7 @@ export type Article = { slug: string; title: string; group: string; summary: str
 export type List = { slug: string; title: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean; scholar?: boolean;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
@@ -69,6 +69,7 @@ export function buildEntities(src: {
     e.world ??= n.world;
     e.gloss ||= gloss;
     if (n.cat === "fiction" && n.work) e.from = n.work;
+    if (n.cat === "figure" && n.sub === "scholar") e.scholar = true;
     e.forms.push(...n.forms);
     addHits(e, n.hits);
     if (!byKey.has(key)) byKey.set(key, e);
@@ -125,7 +126,8 @@ export function buildEntities(src: {
   for (const e of all) {
     if (e.article) put(e.article.group, e, true);
     const world = worldLabel[e.world ?? ""], plural = kindPlural[e.kind];
-    if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
+    if (e.scholar) put("Scholars", e);
+    else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
     if (e.kind === "term") {
       if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, e);
       if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, e);
