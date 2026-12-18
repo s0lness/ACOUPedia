@@ -469,6 +469,7 @@ const refPage = async (page: number, intro: string, sorts: [string, string][], d
 <button type=button class=ftoggle aria-expanded=false><span class=arrow>▸</span> Filters</button>
 ${filters}
 <p class="meta also" hidden></p>
+<p class="meta gctl"><button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></p>
 <section class="mentions reflist" data-g=${g0.key}>${body}</section>
 <script>{const C=${JSON.stringify(cfg)};${refClient}}</script>`, file));
 };
