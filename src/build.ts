@@ -1,6 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
-import { buildEntities, domainLabel, worldLabel, type Entity, type List } from "./entities";
+import { buildEntities, domainLabel, scholarLabel, scholarPlural, worldLabel, type Entity, type List } from "./entities";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
@@ -241,14 +241,14 @@ const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", st
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "online", podcast: "online", video: "online", website: "online" };
 const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
-const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "english") : e.work ? (workGroup[e.work.medium] ?? "document") : e.scholar ? "scholar" : "";
+const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "english") : e.work ? (workGroup[e.work.medium] ?? "document") : (e.scholar ?? "");
 const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await readFile(new URL("images.json", root), "utf8"));
 const portrait = (e: Entity) => {
   const i = images[e.slug];
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
 };
 const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.world ?? "", e.kind === "term" ? (e.domain ?? "") : "", (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e)]));
-const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.scholar ? "Scholar" : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
+const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.scholar ? scholarLabel[e.scholar] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
 await writeFile(new URL("site/index.json", root), indexJson);
@@ -283,7 +283,7 @@ const span = (e: Entity) => {
 };
 const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
-  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : e.scholar ? "Scholar" : kindLabel[e.kind]}</span></a>`,
+  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : e.scholar ? scholarLabel[e.scholar] : kindLabel[e.kind]}</span></a>`,
   e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
   e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
@@ -604,7 +604,7 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 <h2 class=hh>Names and terms</h2><ul class=plist>${W.lists.filter((l) => !l.section).sort((a, b) => b.members.length - a.members.length).map(listRow).join("")}</ul>`, "lists.html"));
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
-  ["kind", "Kind", [["figure", "People", [["scholar", "Scholars"]]], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["fiction", "Fiction"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
+  ["kind", "Kind", [["figure", "People", Object.entries(scholarPlural)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["fiction", "Fiction"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["general", "Across periods"], ["fiction", "Fiction"]]],
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
