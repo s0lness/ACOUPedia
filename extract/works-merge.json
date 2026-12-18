@@ -46,5 +46,17 @@
  "scholarship|eisenhower|d day order of the day": "scholarship|eisenhower|order of the day for d day",
  "film||master and commander": "film||master and commander the far side of the world",
  "scholarship|thornton|warfare in atlantic africa 1500 1800": "scholarship|thornton|warfare in atlantic africa",
- "scholarship|healy|mining and metallurgy": "scholarship|healy|mining and metallurgy in the greek and roman world"
+ "scholarship|healy|mining and metallurgy": "scholarship|healy|mining and metallurgy in the greek and roman world",
+ "scholarship|caracalla|constitutio antoniniana": "ancient||constitutio antoniniana",
+ "ancient|virgil|aeneid": "ancient|vergil|aeneid",
+ "ancient|caesar|bellum africum": "ancient|caesar|de bello africo",
+ "ancient||bellum africum": "ancient|caesar|de bello africo",
+ "ancient||de bello africo": "ancient|caesar|de bello africo",
+ "ancient|hammurabi|code of hammurabi": "ancient||code of hammurabi",
+ "scholarship|centre|inventory of archaic and classical poleis": "scholarship|hansen|inventory of archaic and classical poleis",
+ "scholarship||foedus cassianum": "ancient||foedus cassianum",
+ "scholarship||brills companion to diet and logistics in greek and roman warfare": "scholarship|donahue|brills companion to diet and logistics in greek and roman warfare",
+ "ancient||magna carta": "scholarship||magna carta",
+ "ancient|diocletian|price edict of diocletian": "ancient||price edict of diocletian",
+ "scholarship|lockwood|organization and tactics": "scholarship|wagner|organization and tactics"
 }

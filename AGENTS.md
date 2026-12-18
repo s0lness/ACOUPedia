@@ -23,6 +23,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 - `extract/works-merge.json`: work key → key of the same work under another title; the citations are added to the target.
 - `extract/domains.json`: slug → domain for wars and events and for institutions, assigned by hand (terms take theirs from `facets.json`, works from `work-subjects.json`).
 - `extract/ancient-regions.json`: slug → region inside the Other ancient world (Carthage, Egypt, Near East, Persia, Iron Age Europe, steppe, Asia, Americas and Africa), assigned by hand.
+- `concepts.json`: an article is a Topic unless a name record gives it a kind; `kind` (with `role`, `world`, `period`) states it directly when the article is about a person, a people or a place.
 - `aliases.json`: absorbed title → article slug or target title. The absorbed page disappears, its address redirects, its name shows as "Also:" on the target. A key with no page of its own just adds another name.
 - `series.json`: a one-line summary per series. `images.json`: a photo per entry, loaded from the blog's image host and credited. `drinks.json`: every "(drink!)" of the Clausewitz drinking game (`bun src/drinks.ts`).
 
