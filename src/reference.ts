@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
 export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[]; was?: string[] };
-export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; forms: string[]; hits: Hit[] };
+export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; forms: string[]; hits: Hit[]; was?: [string, string][] };
 export type Term = { key: string; world: string; domain: string; term: string; lang: string; gloss: string; kind: string; forms: string[]; hits: Hit[] };
 
 const norm = (s: string | null) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -122,7 +122,7 @@ export async function loadReference(dir: URL) {
     if (!from) continue;
     if (m.drop) { nameBy.delete(key); continue; }
     const to = m.merge && m.merge !== key ? nameBy.get(m.merge) : null;
-    if (to) { to.hits.push(...from.hits); to.forms.push(...from.forms); nameBy.delete(key); }
+    if (to) { to.hits.push(...from.hits); to.forms.push(...from.forms); (to.was ??= []).push([from.name, from.cat], ...(from.was ?? [])); nameBy.delete(key); }
   }
   const cat = (re: RegExp) => [...nameBy.values()].find((n) => n.cat === "cat" && re.test(n.name));
   const ollie = cat(/^ollie/i), percy = cat(/^percy/i);
