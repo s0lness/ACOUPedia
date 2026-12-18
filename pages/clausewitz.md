@@ -2,7 +2,7 @@
 summary: Prussian theorist of war, author of On War, whose trinity, friction and political object anchor Devereaux's analysis; each citation calls for a drink.
 ---
 
-**Carl von Clausewitz** is the Prussian author of *On War* (*Vom Krieg*, 1832), which Devereaux reads in the Howard and Paret translation {{72}}. In Devereaux's writing he is the most frequently invoked theorist, the basis of his analysis of strategy, insurgency, airpower and command. Every citation comes with a "(drink!)," the running military history drinking game {{12}}{{40}}.
+**Carl von Clausewitz** is the Prussian author of *On War* (*Vom Krieg*, 1832), which Devereaux reads in the Howard and Paret translation {{72}}. In Devereaux's writing he is the most frequently invoked theorist, the basis of his analysis of strategy, insurgency, airpower and command. Every citation comes with a "(drink!)," the running military history [[clausewitz-drinking-game]] {{12}}{{40}}.
 
 ## The trinity
 

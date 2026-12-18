@@ -102,7 +102,7 @@ const drinkSection = () => {
   const [first] = drinks, last = drinks.at(-1)!;
   const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
   const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)} <a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
-  return `<section class="mentions drinks"><h2 id="drinking-game">Drinking game</h2><p>The blog flags its references to Clausewitz with “(drink!)”, a drinking game for readers. Played through the whole blog, it comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
+  return `<section class="mentions drinks"><h2 id="the-tally">The tally</h2><p>Played through the whole blog, the game comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
 };
 
 const nav: [string, [string, string][]][] = [
@@ -305,7 +305,7 @@ for (const c of built) {
   await writeFile(new URL(`site/m/${c.slug}.json`, root), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class=summary>${linkBret(esc(c.summary))}</p><p class="meta facts">${facts(ent)}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz" ? drinkSection() : ""}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class=summary>${linkBret(esc(c.summary))}</p><p class="meta facts">${facts(ent)}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}${cats(ent)}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,

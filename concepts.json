@@ -106,6 +106,7 @@
   {"slug":"vegetius","title":"Vegetius","group":"Ancient and classic authors","match":"Vegetius"},
   {"slug":"homer","title":"Homer","group":"Ancient and classic authors","match":"\\bHomer|\\bIliad|\\bOdyssey"},
   {"slug":"clausewitz","title":"Clausewitz","group":"Ancient and classic authors","match":"Clausewitz"},
+  {"slug":"clausewitz-drinking-game","title":"Clausewitz drinking game","group":"Ideas and arguments","match":"drink!|keep drinking|drinking game"},
   {"slug":"sun-tzu","title":"Sun Tzu","group":"Ancient and classic authors","match":"Sun Tzu|Sunzi|Art of War","skip":"Mongol Art of War|Art of Warfare|Western Art of War|Machiavelli"},
   {"slug":"tolkien","title":"Tolkien and Middle-earth","group":"Fiction and games","match":"Tolkien|Middle[- ][Ee]arth|Lord of the Rings|Mordor|Sauron|Gandalf|Aragorn"},
   {"slug":"siege-of-gondor","title":"Siege of Gondor","group":"Fiction and games","match":"Siege of Gondor|Minas Tirith|Pelennor"},
