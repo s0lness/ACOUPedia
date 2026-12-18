@@ -199,7 +199,7 @@ const mainLine = (ids: number[]) => {
   ];
   if (!bits.length) return "";
   const list = bits.length > 1 ? `${bits.slice(0, -1).join(", ")} and ${bits.at(-1)}` : bits[0];
-  return `<p class=lead>Treated at length in ${list}.</p>`;
+  return `<p class=lead>Major occurrences: ${list}.</p>`;
 };
 
 const seriesSummary: Record<string, string> = JSON.parse(await read("series.json"));
@@ -280,8 +280,7 @@ const facts = (e: Entity) => [
   e.world !== "fiction" && worldLabel[e.world ?? ""],
   e.kind === "term" && domainLabel[e.domain ?? ""],
   e.work?.recommended && "recommended",
-  `<a href="articles.html?about=${e.slug}">${plural(e.posts.size, "post")}</a>`,
-  span(e),
+  `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "state", "place", "institution", "event", "myth"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(e.title)}">Wikipedia</a>`,
 ].filter(Boolean).join(" · ");
 const listTitle = (l: List) => (l.section ? l.title : `List of ${l.title.replace(/^(Names|Terms|Other|Military|Political|Economic|Religious|Scholarly|Medieval|Modern)/, (w) => w.toLowerCase())}`);
@@ -560,7 +559,11 @@ const more = (e: Entity) => {
   const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
-for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace(LF, more(e)));
+const repo = "https://github.com/s0lness/acoup-wiki";
+const suggest = (e: Entity) => `<p class="meta suggest">${e.article
+  ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
+  : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
+for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
 
 for (const l of W.lists) {
   await writeFile(new URL(`site/${l.slug}.html`, root), shell(`${listTitle(l)} · ACOUPedia`, `<h1>${esc(listTitle(l))}</h1><p class="meta facts">${plural(l.members.length, "page")} · <a href=lists.html>all lists</a></p>
@@ -583,8 +586,7 @@ await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia"
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
-<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}.</p>
-<p class=meta>An unofficial fan tribute, not affiliated with or endorsed by ${bret}. Built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
+<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2 class=hh>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
   ["articles.html", "Posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],

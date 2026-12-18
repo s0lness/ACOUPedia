@@ -1,4 +1,4 @@
-import { load, norm, rowLink, score, type Row } from "./search";
+import { load, norm, rank, rowLink, type Row } from "./search";
 
 const root = document.querySelector<HTMLElement>(".browse");
 if (root) {
@@ -28,7 +28,7 @@ if (root) {
   const render = async () => {
     const all = (await load()).filter((x) => x.row[2] !== "post" && x.row[2] !== "series");
     const text = norm(q.value).trim(), ws = text.split(/\s+/).filter(Boolean);
-    const found = ws.length ? all.filter((x) => score(x, text, ws) > 0) : all;
+    const found = ws.length ? rank(all, text, ws).map(([x]) => x) : all;
     const pass = (r: Row, skip?: string) => Object.entries(picked).every(([dim, set]) => dim === skip || !set.size || keys[dim](r).some((k) => set.has(k)));
     for (const m of menus) {
       const dim = m.dataset.dim!, n = new Map<string, number>();

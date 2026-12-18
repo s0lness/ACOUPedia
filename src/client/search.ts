@@ -34,6 +34,24 @@ export function score(x: Indexed, q: string, ws: string[]): number {
   return s + (flags & ARTICLE ? 8 : 0) + Math.min(10, Math.log2(1 + posts) * 1.5) - (kind === "post" ? 5 : kind === "work" ? 3 : 0);
 }
 
+const near = (a: string, b: string) => {
+  const k = a.length >= 8 ? 2 : 1;
+  if (Math.abs(a.length - b.length) > k) return false;
+  let prev = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (Math.min(...row) > k) return false;
+    prev = row;
+  }
+  return prev[b.length] <= k;
+};
+export function rank(all: Indexed[], q: string, ws: string[]): (readonly [Indexed, number])[] {
+  const exact = all.map((x) => [x, score(x, q, ws)] as const).filter(([, s]) => s > 0);
+  if (exact.length || !ws.every((w) => w.length >= 4)) return exact.sort((a, b) => b[1] - a[1]);
+  return all.filter((x) => ws.every((w) => x.title.split(/[\s-]+/).some((t) => near(w, t)))).map((x) => [x, Math.log2(1 + x.row[4])] as const).sort((a, b) => b[1] - a[1]);
+}
+
 export function rowLink(r: Row, cls: string): HTMLAnchorElement {
   const a = document.createElement("a");
   a.className = cls;
@@ -73,7 +91,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
     if (!ws.length) return close();
     const all = await load();
     if (input.value !== value) return;
-    const hits = all.map((x) => [x, score(x, q, ws)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
+    const hits = rank(all, q, ws);
     panel.replaceChildren();
     for (const [label, test, max] of groups) {
       const part = hits.filter(([x]) => test(x.row[2]));

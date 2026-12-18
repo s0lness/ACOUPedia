@@ -357,8 +357,8 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .portrait figcaption { margin-top: 0.4rem; line-height: 1.4; white-space: normal; }
 @media (max-width: 40rem) { .portrait { float: none; width: 100%; max-width: 20rem; margin: 0 0 1rem; } }
 .summary:has(+ .facts) { font-style: normal; font-size: 1.15rem; color: var(--fg); }
-.facts a[href^="articles.html"] { text-decoration: none; }
-.facts a[href^="articles.html"]:hover { text-decoration: underline; }
+.facts a[href^="#"] { text-decoration: none; }
+.facts a[href^="#"]:hover { text-decoration: underline; }
 .scrim { position: fixed; inset: 0; z-index: 9; background: rgb(0 0 0 / 0.45); visibility: hidden; }
 .drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 10; display: flex; flex-direction: column; width: min(18rem, 82vw); padding: 1rem 1.2rem; overflow-y: auto; background: var(--bg); border-right: 1px solid var(--line); font: 0.9rem var(--mono); transform: translateX(-100%); visibility: hidden; transition: transform 0.2s, visibility 0.2s; }
 .drawn .scrim { visibility: visible; }
@@ -381,3 +381,23 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 @media (max-width: 64rem) { .search input, .psearch, .aboutbox select { font-size: 16px; } }
 @media (max-width: 40rem) { p, .notes li span, .plist li { text-wrap: wrap; } }
 article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
+.suggest { margin: 2.5rem 0 0; white-space: normal; }
+.suggest a { color: var(--soft); text-decoration: none; }
+.suggest a:hover { color: var(--fg); text-decoration: underline; }
+@media (max-width: 40rem) {
+  main { padding: 1.2rem 1rem 3.5rem; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.7rem; }
+  h2 { margin-top: 1.8rem; }
+  .toc { display: none; }
+  article { font-size: 1rem; line-height: 1.6; }
+  article p { margin: 0 0 0.75rem; }
+  article h2.fold { display: flex; gap: 0.5rem; align-items: baseline; margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 1.15rem; cursor: pointer; }
+  article h2.fold .arrow { font: 0.8rem var(--mono); color: var(--muted); }
+  article .sec { padding-bottom: 0.4rem; }
+  article .sec:last-child { border-bottom: 1px solid var(--line); }
+  .summary:has(+ .facts) { font-size: 1.05rem; line-height: 1.5; }
+  .facts { margin-bottom: 1.2rem; }
+  .lead { margin-bottom: 1.4rem; font-size: 0.95rem; line-height: 1.5; }
+  .quotes p { font-size: 1rem; line-height: 1.5; }
+  .quotes li { padding: 0.55rem 0; }
+}
