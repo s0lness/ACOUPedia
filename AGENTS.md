@@ -35,7 +35,7 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - Navigation: two groups, The blog (Start here, Posts, Timeline, Bibliography) and Encyclopedia (All entries, Lists). Under 64rem the links live in a drawer that slides from the left, with the dark mode switch, and search opens from a magnifier.
 - Colours: dark mode is the blog's own palette (slate `#413e4a`, mauve links `#e8c3df`); light mode is a paper tinted with the same mauve. Monospace chrome, serif reading text.
 - Kind colours: one hue per kind of entry (`--k-person`, `--k-place`, `--k-event`, `--k-term`, `--k-work`, `--k-fiction`, `--k-topic`), shown as a small icon (CSS mask, drawn in `wiki.css`) before the kind label in the facts line, search results and All entries. The map from kind to hue is `hue`, in `build.ts` and `client/search.ts`.
-- World icons: the world in the facts line (Roman arch, Greek temple, pyramid for other ancient, tower for medieval, factory for modern) uses the same CSS-mask technique, in the text colour (`.w-<world>`).
+- World icons: the world in the facts line (Roman arch, Greek temple, pyramid for other ancient, tower for medieval, factory for modern) uses the same CSS-mask technique, with a colour per world (`--w-<world>`).
 - Link previews: `blurb()` in `build.ts` and `src/card.png`, a 512 px render of `favicon.svg` without rounded corners, to redo when the favicon changes.
 
 ## Pitfalls
