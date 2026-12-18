@@ -1,7 +1,7 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
 import { namesOf, type Authors } from "./authors";
-import { buildEntities, domainLabel, eraLabel, fictionLabel, militaryLabel, periodLabel, roleLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { buildEntities, domainLabel, eraLabel, fictionLabel, militaryLabel, periodLabel, regionLabel, roleLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
@@ -263,8 +263,12 @@ const portrait = (e: Entity) => {
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
 };
 const workSubjects: Record<string, string[]> = JSON.parse(await read("extract/work-subjects.json"));
-const subLabel: Record<string, string> = { ...eraLabel, ...periodLabel };
-const eraOf = (e: Entity) => {
+const regions: Record<string, string> = JSON.parse(await read("extract/ancient-regions.json"));
+for (const [k, v] of Object.entries(regions)) if (!regionLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/ancient-regions.json: "${k}": "${v}" matches nothing`);
+const commonest = (l: (string | undefined)[]) => [...Map.groupBy(l.filter((x) => !!x), (x) => x)].sort((a, b) => b[1].length - a[1].length)[0]?.[0] ?? "";
+const subLabel: Record<string, string> = { ...eraLabel, ...periodLabel, ...regionLabel };
+const eraOf = (e: Entity): string => {
+  if ((e.work ? periodWorld[e.work.period] : e.world) === "other") return regions[e.slug] ?? commonest((e.cited ?? []).map((c) => regions[c.slug]));
   if (e.work) return modernPeriods[e.work.key] ?? (subLabel[e.work.period] ? e.work.period : "");
   if (e.world === "modern") return modernPeriods[e.slug] ?? e.era ?? "";
   const p = e.period ?? e.era ?? "";
@@ -633,7 +637,7 @@ await writeFile(new URL("site/robots.txt", root), `User-agent: *\nAllow: /\nSite
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Kind", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
-  ["world", "World", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
+  ["world", "World", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient", Object.entries(regionLabel)], ["medieval", "Medieval"], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
   ["domain", "Domain", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 const tally = new Map<string, number>();
