@@ -89,6 +89,7 @@ const bold = (text: string, re: RegExp) => {
 
 function allMentions(mentions: Mention[]): string {
   return [...Map.groupBy(mentions, (m) => m.post).values()]
+    .sort((a, b) => a[0].date.localeCompare(b[0].date))
     .map((ms) => {
       const [first] = ms;
       return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span> <a class=xl href="${postHref(first.post)}">page ›</a><ul hidden></ul></div>`;
