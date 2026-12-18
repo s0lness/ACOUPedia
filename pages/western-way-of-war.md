@@ -1,5 +1,5 @@
 ---
-summary: Victor Davis Hanson's thesis of a distinctive Western culture of decisive battle, and his orthodox model of hoplite warfare, both criticized by Devereaux.
+summary: Victor Davis Hanson's cultural thesis of decisive Western warfare and his orthodox model of hoplite battle, both challenged on the blog.
 ---
 
 The ***Western Way of War*** is a 1989 book by Victor Davis Hanson, and the name of his broader thesis that Western military success flows from culture {{8}}{{27}}. The book restated the orthodox model of hoplite battle and opened the modern period of hoplite debates {{27}}{{35}}. Devereaux holds a modified orthodox view of the phalanx {{3}}, but argues that both the cultural thesis and many of Hanson's specific reconstructions fail.

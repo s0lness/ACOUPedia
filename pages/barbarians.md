@@ -1,5 +1,5 @@
 ---
-summary: The Greco-Roman label for non-state outsiders, which Devereaux treats as a stereotype that distorts both ancient warfare and the fall of Rome.
+summary: The Greco-Roman label for non-state outsiders, examined as a literary stereotype that distorts ancient warfare and Rome's fall.
 ---
 
 **Barbarians** is the term Greek and Roman writers, and later popular culture, applied to less settled peoples outside their own societies {{5}}. Devereaux sets it aside, arguing that it has "all of the intellectual usefulness of a raincoat in the desert" {{7}}, and coins the Fremen of the [[fremen-mirage]] as a less prejudicial label {{12}}. He uses the word in scare quotes when discussing Rome's neighbors and the end of the Western Empire.

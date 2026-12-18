@@ -1,5 +1,5 @@
 ---
-summary: The ability of a state to raise revenue, administer, build and field armies, a recurring variable in Devereaux's explanations of history.
+summary: A state's ability to extract resources, administer territory, and field armies, compared across Rome, medieval Europe, and early modern states.
 ---
 
 **State capacity** is the ability of a state to extract resources and carry out its functions, from administration and building to raising armies. Devereaux uses it to compare medieval and early modern Europe, Rome and its successors, and to explain how armies are mobilized and paid {{2}}{{25}}{{35}}. He treats it as distinct from the character of a regime, noting that "despotism" concerns state behavior, not state capacity {{5}}.

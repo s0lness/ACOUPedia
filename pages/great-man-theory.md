@@ -1,5 +1,5 @@
 ---
-summary: The view, associated with Thomas Carlyle, that history is the biography of great figures; Devereaux rejects it as a grand narrative.
+summary: The view, associated with Thomas Carlyle, that history turns on extraordinary individuals rather than broader social and material forces.
 ---
 
 The **Great Man theory** of history holds that history is the biography of great figures, almost always elite males, who move events through their personality and virtues {{2}}. Devereaux attributes it to Thomas Carlyle {{9}}{{16}}. He argues that it is a grand historical narrative that does not fit how history works {{12}}.

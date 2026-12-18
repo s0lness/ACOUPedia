@@ -1,5 +1,5 @@
 ---
-summary: Stephen Biddle's term, used broadly by Devereaux, for modern combat built on cover, concealment and maneuver against overwhelming firepower.
+summary: Stephen Biddle's concept of modern combat built on cover, concealment, and maneuver to survive and bypass overwhelming firepower.
 ---
 
 The **modern system** is a concept of combat taken by Devereaux from Stephen Biddle's *Military Power* (2004) {{4}}{{5}}. It names the way of fighting that relies on cover and concealment for survivability and on maneuver in the offense, going around rather than through the opponent's firepower {{6}}. Devereaux applies it more broadly than Biddle does {{5}}{{11}} and calls it the third system of war {{44}}.

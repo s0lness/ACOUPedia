@@ -1,5 +1,5 @@
 ---
-summary: The century-long collapse of Roman rule in the West, which Devereaux argues was, on the archaeological evidence, bad for most people.
+summary: The century-long collapse of Roman rule in the West, assessed through archaeology as a sharp material decline for most people.
 ---
 
 The **fall of Rome** is, in Devereaux's usage, the fall of the Roman Empire in the West, a century-long process from 376 to 476 rather than a single event {{11}}{{12}}. The Eastern Roman Empire did not fall in this period {{49}}. Devereaux treats the question "how bad was the fall of Rome?" in a three-part series {{20}}{{42}}{{54}}, concluding that the collapse was quite bad for most people {{16}}.
