@@ -306,7 +306,8 @@ h1 + .facts { margin-top: -0.5rem; }
 .ddm label:hover { background: var(--hover); }
 .ddm .n { margin-left: auto; color: var(--muted); }
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; min-height: 1.7rem; margin: 0; }
-.tags { display: contents; }
+.tags { order: 1; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags[hidden] { display: none; }
 .browse .refbar { gap: 0.5rem; }
 .browse .refbar .psearch { flex: 1 1 9rem; }
 h1:has(+ .browse) { margin-bottom: 1.2rem; }
