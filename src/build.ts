@@ -543,7 +543,8 @@ for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, 
 
 for (const l of W.lists) {
   await writeFile(new URL(`site/${l.slug}.html`, root), shell(`${listTitle(l)} · ACOUPedia`, `<h1>${esc(listTitle(l))}</h1><p class="meta facts">${plural(l.members.length, "page")} · <a href=lists.html>all lists</a></p>
-<ul class=pages>${l.members.map((e) => `<li>${link(e)} <span class=meta>${plural(e.posts.size, "post")}</span><p>${esc(e.gloss)}</p></li>`).join("")}</ul>`));
+<div class=refbar><span class="segtog lsort"><button type=button data-sort=n aria-pressed=true class=active>Most cited<span class=dir> ↓</span></button><button type=button data-sort=a aria-pressed=false>A–Z<span class=dir></span></button></span></div>
+<ul class="pages sortable">${l.members.map((e, i) => [e, i] as const).sort((x, y) => y[0].posts.size - x[0].posts.size || x[1] - y[1]).map(([e, i]) => `<li data-a=${i} data-n=${e.posts.size}>${link(e)} <span class=meta>${plural(e.posts.size, "post")}</span><p>${esc(e.gloss)}</p></li>`).join("")}</ul>`));
 }
 const listRow = (l: List) => `<li><a href="${l.slug}.html">${esc(listTitle(l))}</a> <span class=meta>${plural(l.members.length, "page")}</span></li>`;
 await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<h1>Lists</h1><p class=refintro>The pages of the wiki gathered by theme, world, kind and language.</p>
@@ -556,10 +557,9 @@ const dims: [string, string, [string, string][]][] = [
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
   ["depth", "Length", [["article", "Written articles"], ["entry", "Short entries"]]],
 ];
-await writeFile(new URL("site/all.html", root), shell("All pages · ACOUPedia", `<h1>All pages</h1><p class=refintro>Every page of the wiki: the written articles, and an entry for each person, place, event, term, work, series and post.</p>
-<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter pages" aria-label="Filter pages" autocomplete=off><span class="segtog bsort"><button type=button data-sort=n>Most cited<span class=dir></span></button><button type=button data-sort=a>A–Z<span class=dir></span></button></span></div>
-<div class=dds>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span> <span class=n></span></label>`).join("")}</div></details>`).join("")}</div>
-<p class=tags hidden></p><p class="meta count"></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
+await writeFile(new URL("site/all.html", root), shell("All pages · ACOUPedia", `<h1>All pages</h1>
+<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter pages" aria-label="Filter pages" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span> <span class=n></span></label>`).join("")}</div></details>`).join("")}</div>
+<p class=status><span class="meta count"></span><span class=tags></span><span class="segtog bsort"><button type=button data-sort=n>Most cited<span class=dir></span></button><button type=button data-sort=a>A–Z<span class=dir></span></button></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
