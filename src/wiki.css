@@ -268,8 +268,6 @@ main:has(.filters) { position: relative; }
 .hero h1 { font-size: 2.6rem; margin-bottom: 0.6rem; }
 .hero .summary { margin-bottom: 1.5rem; font-size: 1.1rem; }
 .hero .meta { display: block; margin-top: 1.2rem; white-space: normal; }
-.search.big { max-width: none; }
-.search.big input { padding: 0.75rem 0; font-size: 0.95rem; }
 .hh { font: 600 1.25rem/1.3 var(--read); color: var(--fg); margin: 2.75rem 0 0.9rem; letter-spacing: 0; }
 .pages.two { columns: 22rem 2; column-gap: 2.5rem; margin: 0; }
 .pages.two li { break-inside: avoid; }
@@ -333,3 +331,6 @@ h1 + .facts { margin-top: -0.5rem; }
 }
 .blist .meta { font: 0.8rem var(--mono); }
 @media (min-width: 48rem) { .home .cards { grid-template-columns: repeat(3, 1fr); } }
+.aka { white-space: normal; margin: -0.6rem 0 0.9rem; }
+.aka a { color: var(--soft); text-underline-offset: 2px; }
+.hero { margin-top: 1rem; }

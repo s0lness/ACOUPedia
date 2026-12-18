@@ -11,8 +11,12 @@ export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) =
 
 export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
-let bySlug: Promise<Map<string, [string, string, string]>> | undefined;
-(window as any).wikiIndex = () => (bySlug ??= load().then((l) => new Map(l.map(({ row }) => [row[0], [row[1], row[3], meta(row)]]))));
+const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
+(window as any).wikiPreview = (slug: string) => {
+  const key = slug[0];
+  if (!shards.has(key)) shards.set(key, fetch(`p/${key}.json?v=${version}`).then((r) => (r.ok ? r.json() : {})));
+  return shards.get(key)!.then((cards) => cards[slug]);
+};
 
 export function score(x: Indexed, q: string, ws: string[]): number {
   const starts = (t: string) => ws.every((w) => t.startsWith(w) || t.includes(" " + w) || t.includes("-" + w));

@@ -13,15 +13,17 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 
 Un seul objet : la page. `src/entities.ts` fusionne articles (`concepts.json` + `pages/`), noms, termes, œuvres, billets et séries en une table d’entités (≈7 500), chacune avec une adresse à plat (`/socii`, `/cicero`, `/the-fremen-mirage` pour la série). Même gabarit partout : titre, définition, ligne de faits (genre, monde, domaine, billets, années, lien Wikipedia), article s’il est écrit, sinon les passages (« In the posts »), See also, Linked from, Lists.
 
-- Fusion : même nom à un `s` final et un « the » près (`mergeKey`). Un terme et un nom identiques font une page ; un article absorbe le terme ou le nom du même titre. Pas encore de table d’alias (« Tolkien » la personne et « Tolkien and Middle-earth » l’article restent deux pages).
+- Fusion : même nom à un `s` final et un « the » près (`mergeKey`). Un terme et un nom identiques font une page ; un article absorbe le terme ou le nom du même titre. `aliases.json` (titre absorbé → slug d’article ou titre cible) fusionne le reste : la page absorbée disparaît, son adresse redirige (`_redirects`), son nom s’affiche en tête de la cible (« Also: »). Une clé sans page source ajoute juste un autre nom.
+- Homonymes : la page la plus citée garde l’adresse nue, les autres un suffixe ; chacune porte « Other pages with this name ».
+- Motifs trop larges : `only` (expression que le paragraphe doit contenir) et `skip` (phrase à écarter) dans `concepts.json` filtrent « Every mention » et le compte de billets sans renuméroter les `{{n}}` ; une phrase citée par l’article reste toujours.
 - Adresses : l’article garde son slug ; sinon `slugify(titre)`, puis un suffixe en cas de collision (`-term`, `-person`, nom d’auteur pour une œuvre, année pour un billet). Les noms de fichiers réservés de Windows (`con`, `nul`…) sont exclus.
 - Liens automatiques (`find` dans `entities.ts`, `linkify` dans `build.ts`) : première occurrence d’un nom ou d’une forme relevée à l’extraction, dans le texte des articles, les définitions et les passages. Pas de lien pour un terme anglais d’un seul mot (trop ambigu), ni pour un mot capitalisé collé à un autre (« North Korea »).
 - See also : billets partagés (cosinus), bonus si même monde, si la cible a un article, si elle est nommée dans un passage.
 - Listes (`list-*.html`, `lists.html`) : rubriques de l’accueil, monde × genre (« List of Roman terms »), domaine, langue, termes forgés, noms par œuvre de fiction ; 5 membres au moins.
-- Recherche : `site/index.json` (une ligne par page) sert au champ de la barre (panneau par-dessus la page, flèches, Entrée), à `all.html` (tri à bascule, filtres en menus déroulants à choix multiples, pastilles, état dans l’URL) et aux cartes de survol.
+- Recherche : `site/index.json` (une ligne par page) sert au champ de la barre (panneau par-dessus la page, flèches, Entrée) et à `all.html` (tri à bascule, filtres en menus déroulants à choix multiples, pastilles, état dans l’URL). Chargés à la demande : les cartes de survol par `site/p/<première lettre>.json`, les phrases de « Every mention » par `site/m/<slug>.json` au premier dépli.
 - Client : `src/client/*.ts`, empaqueté par le build dans `site/wiki.js` (`page.ts` reprend les anciens scripts en ligne).
 - Remplacés : `names.html` et `glossary.html` (redirigés vers `all.html`), `previews.json`. Les titres de billets mènent à leur page du wiki ; le lien vers le blog est sur cette page.
-- Restent à faire : passages chargés à la demande sur les articles (Sparta pèse 690 Ko), bibliographie sur le même gabarit, table d’alias, motifs trop larges de `concepts.json` (Sun Tzu, Roman citizenship).
+- Restent à faire : ontologie des genres de pages, passe d’alias sur les entrées, bibliographie sur le même gabarit.
 
 ## Pièces
 

@@ -8,7 +8,7 @@ export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
   world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
-  related: Entity[]; lists: List[];
+  related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
 export type Found = { at: number; len: number; e: Entity };
 
@@ -29,13 +29,13 @@ const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N
 
 export function buildEntities(src: {
   articles: Article[]; names: Name[]; terms: Term[]; works: Work[]; posts: Post[]; series: [string, Post[]][];
-  isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
+  aliases: Record<string, string>; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
 }) {
   const all: Entity[] = [];
   const byKey = new Map<string, Entity>();
   const named = new Set<Entity>();
   const make = (e: Partial<Entity> & Pick<Entity, "title" | "kind">): Entity => {
-    const x: Entity = { slug: "", forms: [e.title], gloss: "", hits: [], posts: new Set(), related: [], lists: [], ...e };
+    const x: Entity = { slug: "", forms: [e.title], gloss: "", hits: [], posts: new Set(), related: [], lists: [], aka: [], twins: [], ...e };
     all.push(x);
     return x;
   };
@@ -73,6 +73,24 @@ export function buildEntities(src: {
     if (!byKey.has(key)) byKey.set(key, e);
   }
 
+  const redirects: [string, Entity][] = [];
+  for (const [from, to] of Object.entries(src.aliases)) {
+    const plain = (e: Entity) => !e.work && !e.post && !e.parts;
+    const target = all.find((e) => e.article?.slug === to) ?? all.find((e) => e.title === to && plain(e));
+    const sources = all.filter((e) => e.title === from && e !== target && plain(e) && !e.article);
+    if (!target) { src.warn(`aliases.json: "${from}" points to "${to}", which does not exist`); continue; }
+    if (!sources.length) { target.aka.push(from); redirects.push([slugify(from), target]); }
+    for (const s of sources) {
+      target.aka.push(s.title);
+      target.forms.push(...s.forms);
+      addHits(target, s.hits);
+      target.world ??= s.world;
+      if (target.kind === "topic") target.kind = s.kind;
+      all.splice(all.indexOf(s), 1);
+      redirects.push([slugify(s.title), target]);
+    }
+  }
+
   for (const w of src.works) make({ title: w.title, kind: "work", gloss: src.workGloss(w), work: w, hits: w.hits });
   for (const [name, parts] of src.series) make({ title: name, kind: "series", gloss: src.seriesGloss(name), parts, posts: new Set(parts.map((p) => p.id)) });
   for (const p of src.posts) make({ title: src.postTitle(p), kind: "post", gloss: src.postGloss(p), post: p, posts: new Set([p.id]) });
@@ -94,6 +112,10 @@ export function buildEntities(src: {
     e.slug = slug;
   }
 
+  for (const group of Map.groupBy(all.filter((e) => !e.post), (e) => slugify(e.title)).values()) {
+    if (group.length > 1) for (const e of group) e.twins = group.filter((o) => o !== e);
+  }
+
   const listBy = new Map<string, List>();
   const put = (title: string, e: Entity, section = false) => {
     const slug = "list-" + slugify(title);
@@ -105,6 +127,7 @@ export function buildEntities(src: {
     if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
     if (e.kind === "term") {
       if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, e);
+      if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, e);
       if (e.origin === "coined") put("Terms coined by Devereaux", e);
       if (e.origin === "foreign" && e.lang && e.lang !== "English") put(`${e.lang}-language terms`, e);
     }
@@ -167,5 +190,5 @@ export function buildEntities(src: {
       .map(([o]) => o);
   }
 
-  return { all, lists, find, inPost };
+  return { all, lists, find, inPost, redirects: redirects.filter(([from]) => !taken.has(from)) };
 }
