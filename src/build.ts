@@ -228,7 +228,14 @@ const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? 
 
 const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "God or myth", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
-const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.world ?? "", e.kind === "term" ? (e.domain ?? "") : "", (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8)]));
+const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "online", podcast: "online", video: "online", website: "online" };
+const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "english") : e.work ? (workGroup[e.work.medium] ?? "document") : "";
+const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await readFile(new URL("images.json", root), "utf8"));
+const portrait = (e: Entity) => {
+  const i = images[e.slug];
+  return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
+};
+const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.world ?? "", e.kind === "term" ? (e.domain ?? "") : "", (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e)]));
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
@@ -506,7 +513,7 @@ for (const e of W.all) {
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.work ? [] : (authored.get(slugify(e.title)) ?? []).toSorted((a, b) => b.posts.size - a.posts.size);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}<p class=summary>${linkify(esc(e.gloss), e, seen)}</p><p class="meta facts">${facts(e)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class=summary>${linkify(esc(e.gloss), e, seen)}</p><p class="meta facts">${facts(e)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
 <section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${LF}${cats(e)}</section>`)]);
 }
 
@@ -549,14 +556,14 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 <h2 class=hh>Articles by theme</h2><ul class=plist>${sections.map((s) => W.lists.find((l) => l.section && l.title === s)).filter((l) => !!l).map(listRow).join("")}</ul>
 <h2 class=hh>Names and terms</h2><ul class=plist>${W.lists.filter((l) => !l.section).sort((a, b) => b.members.length - a.members.length).map(listRow).join("")}</ul>`, "lists.html"));
 
-const dims: [string, string, [string, string][]][] = [
-  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods and myths"], ["fiction", "Fiction"], ["term", "Terms"], ["work", "Works"], ["topic", "Topics"], ["cat", "Cats"], ["other", "Other"]]],
+const dims: [string, string, [string, string, [string, string][]?][]][] = [
+  ["kind", "Kind", [["figure", "People"], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods and myths"], ["fiction", "Fiction"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["other", "Other"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["general", "Across periods"], ["fiction", "Fiction"]]],
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
   ["depth", "Length", [["article", "Written articles"], ["entry", "Short entries"]]],
 ];
 await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<h1>All entries</h1>
-<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span> <span class=n></span></label>`).join("")}</div></details>`).join("")}</div>
+<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}</summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`).join("")}</div>
 <p class=status><span class="meta count"></span><span class=tags></span><span class="segtog bsort"><button type=button data-sort=n>Most cited<span class=dir></span></button><button type=button data-sort=a>A–Z<span class=dir></span></button></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);

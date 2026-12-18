@@ -1,4 +1,4 @@
-export type Row = [slug: string, title: string, kind: string, gloss: string, posts: number, world: string, domain: string, flags: number, forms: string[]];
+export type Row = [slug: string, title: string, kind: string, gloss: string, posts: number, world: string, domain: string, flags: number, forms: string[], sub: string];
 type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
 
 export const ARTICLE = 1, ITALIC = 2;
