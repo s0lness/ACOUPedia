@@ -284,7 +284,7 @@ const span = (e: Entity) => {
 const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : e.scholar ? scholarLabel[e.scholar] : kindLabel[e.kind]}</span></a>`,
-  e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
+  !e.scholar && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
   e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
