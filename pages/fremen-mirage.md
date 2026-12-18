@@ -1,34 +1,35 @@
 ---
-summary: Devereaux's term for the trope that poor, hardy, "strong men" societies are morally and militarily superior to wealthy, decadent ones.
+summary: Devereaux's term for the pop-history trope that poorer, less complex societies are morally purer and militarily superior to wealthier ones.
 ---
 
-The **Fremen Mirage** is a term coined by Bret Devereaux, as a play on the Spartan Mirage of [[sparta]], for a set of related pop-history theories {{1}}. It names the assumption that poorer, less settled, less specialized peoples tend to be far more militarily effective or morally pure than the wealthier, more complex societies they compete with {{10}}. The name comes from the Fremen of [[dune]] {{71}}. Devereaux argues that the trope does not fit the historical evidence {{18}}{{46}}.
+The **Fremen Mirage** is a term coined by Bret Devereaux, modeled on *Le Mirage Spartiate* of [[sparta]], for a recurring literary and pop-history trope {{1}}{{46}}. It names the assumption that poorer, less settled, less specialized peoples are inherently more militarily effective and morally pure than wealthier, more complex societies {{10}}{{71}}. Named after the Fremen of *[[dune]]*, it fails, Devereaux argues, to match the historical record {{18}}{{46}}{{71}}.
 
 ## Definition
 
-In his fullest formulation, the trope contrasts unsophisticated but morally pure, hyper-masculine "strong men" societies honed by [[hard-times]] with sophisticated, effeminate "weak men" societies weakened by good times, often implying the superior worth of the former {{71}}. Its normal form holds that such societies are inherently superior and more likely to win, or that non-state peoples, rather than peer competitors, are the greatest threat to settled societies {{19}}. It also holds that Fremen societies produce manly women, while decadent ones produce womanly men and women {{67}}. Its core idea, and its mirror image, is [[decadence]] {{22}}{{32}}.
+In its full form, the trope contrasts austere, hyper-masculine societies shaped by deprivation with sophisticated, effeminate ones weakened by prosperity, implying the former's superiority {{71}}. Its standard claim is that non-state peoples are inherently stronger fighters and the chief threat to settled states, ahead of peer competitors {{19}}. Austere societies are portrayed as producing masculine men and women, while prosperous ones effeminize both {{67}}. Its core idea and mirror image is [[decadence]] {{22}}{{32}}.
 
-The trope assumes that a society's chief purpose and primary measure is its effectiveness at war {{5}}, leaving no place for literature, art, science or quality of life {{6}}. It tends to remember only the successful non-state peoples and forget the unsuccessful ones {{12}}.
+The trope measures societies solely by warfighting {{5}}, ignoring literature, art, science, and quality of life {{6}}, and remembers only successful non-state peoples {{12}}.
 
 ## Evidence
 
-If the trope held, farming societies should frequently have been subjugated by non-farming neighbors {{7}}. Devereaux tests it against Rome's record with non-state peoples {{12}}. The Romans recognized the threat of border peoples coalescing into states and crushed the nascent Dacian kingdom {{15}}. The evidence does not support the popular story of Roman wealth leading to moral decay and collapse {{16}}. He concludes that the trope describes historical processes poorly {{18}}.
+Devereaux argues that the trope does not fit historical processes {{18}}. Under its assumptions, hunter-gatherers should regularly subjugate farming societies {{7}}. Examining Rome's wars with non-state peoples, he notes that Rome prevented border groups from forming states, notably crushing the nascent Dacian kingdom {{12}}{{15}}. Evidence likewise contradicts the popular story of Roman wealth causing moral decay and collapse {{16}}, while hypothermia and heat exhaustion afflict austere and settled fighters alike {{72}}. Rather than an empirical pattern, the Mirage forces successive societies into a preexisting literary mold {{52}}.
 
 ## History of the trope
 
-[[julius-caesar]] calls the Belgae the bravest of the [[gauls]] because they are furthest from Roman territory {{13}}. [[tacitus]] uses the [[germanic-peoples]] in the *Germania* as a mirror to criticize Roman moral decline {{14}}. The heedless, unarmored [[barbarians]] of ancient literature belong to the same form {{73}}. In Devereaux's reading, the ancient trope arose from self-definition and self-criticism by literate societies, not from facts about non-state peoples {{23}}{{25}}.
+The trope emerged in Greek and Roman literature {{20}}. Among the [[gauls]], [[julius-caesar]] called the Belgae the bravest because distance from Rome insulated them from effeminizing comforts {{13}}, and helped establish the motif that peripheral peoples tolerate cold better {{72}}. In the early second century AD, [[tacitus]] used the [[germanic-peoples]] in the *Germania* to criticize Roman decline {{14}}, while ancient portrayals of heedless, unarmored [[barbarians]] belong to the same tradition {{73}}. Devereaux argues that ancient authors used it for self-definition and self-criticism rather than accurate ethnography {{23}}{{25}}.
 
-In nineteenth-century Europe it reemerged as a tool of national self-identification {{28}}, first among an intelligentsia interested in classical ethnography and linguistics {{29}}. It was then put to the service of racial superiority {{31}} and carried abroad to justify colonial exploitation {{33}}{{40}}. Devereaux distinguishes it from Ibn Khaldun's theory of asabiyah, which need not be tied to race {{35}}{{37}}.
+During nineteenth-century Romanticism, it revived for European nationalism among scholars of classical ethnography and linguistics {{28}}{{29}}{{56}}, then merged with racial-purity theories to justify colonial rule {{31}}{{33}}{{40}} and national myths of a fractured ancient tribe {{80}}. Devereaux separates this racial model from Ibn Khaldun's asabiyah, noting that a nineteenth-century translator distorted Ibn Khaldun's work and that modern adherents invoke him in error or bad faith {{34}}{{35}}{{38}}.
 
-After the Second World War the trope was adapted to guerrilla insurgents {{48}}. Westerners applied it to the Japanese and to other non-Western fighters as a ready-made model, without checking the fit {{49}}{{50}}{{51}}. Banished from respectable history and anthropology, it survives in pop history, internet discussion and speculative fiction {{46}}{{53}}.
+In the twentieth century, Western observers applied the script to Japanese forces {{49}} and, after the [[second-world-war]], to guerrilla insurgents {{48}}{{50}}{{51}}. Abandoned by academic history and anthropology, it persists in pop history, online debate, and speculative fiction {{46}}{{53}}.
 
 ## Modern purpose
 
-Devereaux sees supporting the [[cult-of-the-badass]] as its main modern ideological purpose {{74}}, recasting a capacity for violence as virtue {{75}}. He groups it with the Myth of Spartan Military Excellence and the [[universal-warrior]] {{77}}. He calls it "worse than useless" for understanding history {{54}}, an attractive morality play in which wealth leads to defeat and austerity to victory {{58}}.
+In Devereaux's view, its main modern function is to reinforce the [[cult-of-the-badass]] by casting violence as virtue {{74}}{{75}}, circulating as a claim about masculinity in the meme that [[hard-times]] {{74}}. Devereaux groups it with the Myth of Spartan Military Excellence and the [[universal-warrior]] {{77}}, calling it "worse than useless" for understanding history {{54}} because it reduces the past to a morality play where wealth brings defeat and austerity victory {{58}}.
 
 ## In fiction
 
-He asks whether *Dune* itself uses the trope {{42}}{{45}}. In *Dune*'s thematic world, military victory flows from the Fremen's vitality, hardened by Arrakis {{82}}. He calls both the trope and the [[great-man-theory]] grand narratives that do not fit how history works {{83}}. [[assassins-creed]] *Valhalla* raises the trope from subtext to plain text {{64}}{{66}}, and the depiction of the [[dothraki]] draws heavily on it {{69}}.
+Devereaux devotes an interlude to whether *Dune* employs the trope {{42}}{{45}}, later noting that its thematic logic relies on it: the Fremen prevail because Arrakis gives them vitality the Great Houses lack {{82}}. He pairs the Mirage with the [[great-man-theory]] as sweeping narratives that fail to explain history {{83}}. Elsewhere, [[assassins-creed]] *Valhalla* makes it explicit {{64}}{{66}}, the [[dothraki]] draw heavily on it {{69}}, and the series *Barbarians* reflects its nationalistic form {{78}}.
+
 ## Main posts
 
 - {{1}}
