@@ -297,20 +297,22 @@ h1 + .facts { margin-top: -0.5rem; }
 .partlist a:hover { text-decoration: underline; }
 .xl { color: var(--soft); text-decoration: none; }
 .xl:hover { color: var(--fg); text-decoration: underline; }
-.dds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
 .dd { position: relative; }
-.dd summary { list-style: none; padding: 4px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 0.8rem; cursor: pointer; user-select: none; }
+.dd summary { display: flex; align-items: center; height: 100%; min-height: 2.3rem; list-style: none; padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 0.8rem; cursor: pointer; user-select: none; }
 .dd summary::-webkit-details-marker { display: none; }
-.dd summary::after { content: " ▾"; color: var(--muted); }
+.dd summary::after { content: "▾"; margin-left: 0.4rem; color: var(--muted); }
 .dd[open] summary { border-color: var(--muted); }
 .ddm { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; min-width: 15rem; padding: 0.4rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
 .ddm label { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem; font-size: 0.8rem; cursor: pointer; }
 .ddm label:hover { background: var(--hover); }
 .ddm .n { margin-left: auto; color: var(--muted); }
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; min-height: 1.7rem; margin: 0; }
+.tags { display: contents; }
+.browse .refbar { gap: 0.5rem; }
+.browse .refbar .psearch { flex: 1 1 9rem; }
+h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .tag { padding: 3px 9px; border: 1px solid var(--line); border-radius: 99px; background: var(--hover); color: var(--fg); font: 0.78rem var(--mono); cursor: pointer; }
 .tag:hover { border-color: var(--muted); }
-.count { margin: 0; }
 .blist li > a { display: block; margin: 0; font-weight: 400; }
 .blist li > a:hover { text-decoration: none; }
 .blist li > a:hover .t { text-decoration: underline; }
@@ -334,3 +336,5 @@ h1 + .facts { margin-top: -0.5rem; }
 .aka { white-space: normal; margin: -0.6rem 0 0.9rem; }
 .aka a { color: var(--soft); text-underline-offset: 2px; }
 .hero { margin-top: 1rem; }
+.status .segtog { margin: 0 0 0 auto; }
+.status { margin-bottom: 0.3rem; }
