@@ -106,8 +106,8 @@ const drinkSection = () => {
 };
 
 const nav: [string, [string, string][]][] = [
-  ["Encyclopedia", [["all.html", "All entries"], ["lists.html", "Lists"]]],
   ["The blog", [["start.html", "Start here"], ["articles.html", "Posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"]]],
+  ["Encyclopedia", [["all.html", "All entries"], ["lists.html", "Lists"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form>`;
