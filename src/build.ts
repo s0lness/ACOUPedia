@@ -274,7 +274,7 @@ const eraOf = (e: Entity) => {
   const known = new Set(W.all.map((e) => e.work?.key ?? e.slug));
   for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
 }
-const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : (e.kind === "term" || e.kind === "topic") && e.domain ? [e.domain] : []);
+const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain ? [e.domain] : []);
 const militaryFields: Record<string, string> = JSON.parse(await read("extract/military-fields.json"));
 {
   const bySlug = new Map(W.all.map((e) => [e.slug, e]));

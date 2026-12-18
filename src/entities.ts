@@ -119,6 +119,7 @@ export function buildEntities(src: {
     const e = people.get(slugify(a.name)) ?? (a.page ? make({ title: a.name, kind: "author", role: a.role, gloss: `Cited on the blog for ${ws[0].title}${more ? ` and ${more} other work${more > 1 ? "s" : ""}` : ""}.` }) : undefined);
     if (!e) continue;
     if (!e.hits.length) late.add(e);
+    if (e.kind === "topic") Object.assign(e, { kind: "author", role: a.role });
     e.cited = ws.map((w) => workEntity.get(w)!);
     for (const w of ws) for (const h of w.hits) e.posts.add(h.post);
     if (e.world) continue;
