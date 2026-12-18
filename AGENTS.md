@@ -51,3 +51,5 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - Jump links to a sentence are text fragments: Chrome, Edge and Safari only.
 - The build warns "no Main posts" for `clausewitz-drinking-game`: no post treats it at length.
 - Bret Devereaux's name links to his Bluesky wherever it appears (`linkBret`); the blog is named in full, never "acoup.blog", in the pages.
+
+- Type scale: four variables at the top of `src/wiki.css` (`--t-section`, `--t-group`, `--t-item`, `--t-desc`) set every section heading, group heading, list item title and list item text. A new list or heading takes one of them, never its own size.
