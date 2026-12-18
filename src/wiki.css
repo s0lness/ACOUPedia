@@ -354,9 +354,8 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .home .hh { margin-top: 2.5rem; }
 .home .hh.sub { font-size: 1.05rem; color: var(--soft); margin-top: 2rem; }
 .gctl { margin: 0 0 0.2rem; }
-.gctl:has(+ .reflist[data-g=""]) { display: none; }
 .gctl button { padding: 0; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
 .gctl button:hover { color: var(--fg); text-decoration: underline; }
-.reflist > h2[id] { cursor: pointer; }
-.reflist > h2 .arrow { display: inline-block; width: 1.1rem; font-size: 0.8em; }
-.reflist > h2 .gn { margin-left: 0.5rem; font: 0.78rem var(--mono); font-weight: normal; color: var(--muted); }
+.reflist > h2, .artlist > h2 { cursor: pointer; }
+.reflist > h2 .arrow, .artlist > h2 .arrow { display: inline-block; width: 1.1rem; font-size: 0.8em; }
+.reflist > h2 .gn, .artlist > h2 .gn { margin-left: 0.5rem; font: 0.78rem var(--mono); font-weight: normal; color: var(--muted); }
