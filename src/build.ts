@@ -399,7 +399,15 @@ await writeFile(
     "start.html",
   ),
 );
-await writeFile(new URL("_redirects", out), ["/series /articles?t=series", "/series.html /articles?t=series", "/names /all", "/names.html /all", "/glossary /all?kind=term", "/glossary.html /all?kind=term", "/lists /browse", "/lists.html /browse", ...W.lists.map((l) => `/${l.slug} /${l.href}`)].map((r) => r + " 301\n").join("") + W.redirects.map(([from, to]) => `/${from} /${to.slug} 301\n`).join(""));
+const moved: Record<string, string> = JSON.parse(await read("extract/redirects.json"));
+{
+  const slugs = new Set(W.all.map((e) => e.slug));
+  for (const [from, to] of Object.entries(moved)) {
+    if (!slugs.has(to)) problems.push(`extract/redirects.json: "${from}" points to no page "${to}"`);
+    if (slugs.has(from)) problems.push(`extract/redirects.json: "${from}" is a page again`);
+  }
+}
+await writeFile(new URL("_redirects", out), ["/series /articles?t=series", "/series.html /articles?t=series", "/names /all", "/names.html /all", "/glossary /all?kind=term", "/glossary.html /all?kind=term", "/lists /browse", "/lists.html /browse", ...W.lists.map((l) => `/${l.slug} /${l.href}`)].map((r) => r + " 301\n").join("") + W.redirects.map(([from, to]) => `/${from} /${to.slug} 301\n`).join("") + Object.entries(moved).map(([from, to]) => `/${from} /${to} 301\n`).join(""));
 const subjectsOf = new Map<number, [Built, number][]>();
 for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
 for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
