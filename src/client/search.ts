@@ -1,4 +1,5 @@
 import { fictionLabel, hue, kindLabel, roleLabel } from "../labels";
+import { paintRead } from "./read";
 
 export type Row = [slug: string, title: string, kind: string, gloss: string, posts: number, world: string, domain: string, flags: number, forms: string[], sub: string, universe: string];
 type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
@@ -12,8 +13,9 @@ export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) =
 
 const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || (roleLabel[r[9]] ?? kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
-const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
-(window as any).wikiPreview = (slug: string) => {
+export type Card = [title: string, text: string, meta: string, date?: string];
+const shards = new Map<string, Promise<Record<string, Card>>>();
+export const cardOf = (slug: string) => {
   const key = slug[0];
   if (!shards.has(key)) shards.set(key, fetch(`p/${key}.json?v=${version}`).then((r) => (r.ok ? r.json() : {})));
   return shards.get(key)!.then((cards) => cards[slug]);
@@ -109,7 +111,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
     panel.append(foot);
     panel.hidden = false;
     select(0);
-    (window as any).paintRead?.(panel);
+    paintRead(panel);
   };
   input.addEventListener("input", render);
   input.addEventListener("focus", () => { load(); if (input.value) render(); });

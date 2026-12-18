@@ -1,5 +1,6 @@
 import { jumpLink } from "../corpus";
 import { filterBar, options } from "./menus";
+import { paintRead } from "./read";
 import { near, norm } from "./search";
 
 type Quote = [text: string, ref: string, recommended?: number];
@@ -103,7 +104,7 @@ if (list) {
     const recommends = (g: [number, Quote[]]) => (g[1].some((x) => x[2]) ? 1 : 0);
     groups.sort((a, b) => recommends(b) - recommends(a));
     for (const g of groups) ul.append(item(d, ...g));
-    (window as any).paintRead?.(ul);
+    paintRead(ul);
   });
 
   q.value = new URLSearchParams(location.search).get("q") ?? "";
