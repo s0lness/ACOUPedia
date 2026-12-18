@@ -1,18 +1,16 @@
+import { fictionLabel, hue, kindLabel, roleLabel } from "../labels";
+
 export type Row = [slug: string, title: string, kind: string, gloss: string, posts: number, world: string, domain: string, flags: number, forms: string[], sub: string, universe: string];
 type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
 
-export const ARTICLE = 1, ITALIC = 2;
-const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Author or commentator", artist: "Filmmaker, actor or artist", studio: "Studio, publisher or organisation" };
-export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author, artist or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
+const ARTICLE = 1, ITALIC = 2;
 export const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const version = new URL((document.currentScript as HTMLScriptElement).src).searchParams.get("v");
 let index: Promise<Indexed[]> | undefined;
 export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
 
-export const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
-const fictionLabel: Record<string, string> = { myth: "Fictional character", state: "Fictional people or state", place: "Fictional place", event: "Fictional war or event", thing: "Fictional weapon, vehicle or ship" };
-export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || (roleLabel[r[9]] ?? kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
+const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || (roleLabel[r[9]] ?? kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
 const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
 (window as any).wikiPreview = (slug: string) => {
@@ -21,7 +19,7 @@ const shards = new Map<string, Promise<Record<string, [string, string, string]>>
   return shards.get(key)!.then((cards) => cards[slug]);
 };
 
-export function score(x: Indexed, q: string, ws: string[]): number {
+function score(x: Indexed, q: string, ws: string[]): number {
   const starts = (t: string) => ws.every((w) => t.startsWith(w) || t.includes(" " + w) || t.includes("-" + w));
   const has = (t: string) => ws.every((w) => t.includes(w));
   let s = 0;
@@ -37,7 +35,7 @@ export function score(x: Indexed, q: string, ws: string[]): number {
   return s + (flags & ARTICLE ? 8 : 0) + Math.min(10, Math.log2(1 + posts) * 1.5) - (kind === "post" ? 5 : kind === "work" ? 3 : 0);
 }
 
-const near = (a: string, b: string) => {
+export const near = (a: string, b: string) => {
   const k = a.length >= 8 ? 2 : 1;
   if (Math.abs(a.length - b.length) > k) return false;
   let prev = [...Array(b.length + 1).keys()];

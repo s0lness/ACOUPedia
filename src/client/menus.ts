@@ -1,5 +1,3 @@
-import { load } from "./search";
-
 export const filterBar = (root: HTMLElement, changed: () => void) => {
   const menus = [...root.querySelectorAll<HTMLElement>(".dd[data-dim]")], tags = root.querySelector<HTMLElement>(".tags")!;
   const params = new URLSearchParams(location.search);
@@ -98,4 +96,3 @@ export const options = (root: HTMLElement, changed: () => void) => {
 };
 
 document.addEventListener("click", (e) => { for (const m of document.querySelectorAll<HTMLDetailsElement>("details.dd")) if (!m.contains(e.target as Node)) m.open = false; });
-(window as any).wiki = { filterBar, options, load };
