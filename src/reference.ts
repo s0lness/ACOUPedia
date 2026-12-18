@@ -28,10 +28,17 @@ const alias: Record<string, string> = {
   "la tene culture": "la tene", "qing dynasty": "qing", "bagradas river": "bagradas", "dutch east india company voc": "dutch east india company",
 };
 const periodFix: Record<string, string> = { egypt: "near-east", "ancient-near-east": "near-east", china: "transhistorical", iberia: "roman-republic", byzantium: "medieval" };
-const namesakes = new Set(["bertha of holland", "philip ii of spain", "philip v of france", "demetrius of pharos"]);
+const namesakes: Record<string, string> = {
+  "bertha of holland": "bertha of holland", "philip ii of spain": "philip ii of spain", "philip v of france": "philip v of france", "demetrius of pharos": "demetrius of pharos",
+  "maurice byzantine emperor": "maurice byzantine emperor", "marcus aemilius lepidus censor 179": "marcus aemilius lepidus censor 179", "marcus aemilius lepidus cos 78": "marcus aemilius lepidus cos 78",
+  "tiberius sempronius gracchus father": "tiberius gracchus the elder", "tiberius sempronius gracchus the elder": "tiberius gracchus the elder", "tiberius sempronius gracchus elder": "tiberius gracchus the elder",
+  "siege of plataea": "siege of plataea", "siege of plataea 429 bc": "siege of plataea", "siege of acre 1291": "acre 1291", "sack of rome 1527": "rome 1527",
+  "battle of chaeronea 86 bc": "chaeronea 86 bc",
+};
 const nameKey = (type: string, name: string) => {
+  if (namesakes[norm(name)]) return namesakes[norm(name)];
   let k = norm(name.replace(/\s*\([^)]*\)\s*$/, "")).replace(/^the /, "").replace(/ the great$/, "");
-  if (type === "person" && !namesakes.has(k)) k = k.replace(/ of [a-z]+$/, "");
+  if (type === "person") k = k.replace(/ of [a-z]+$/, "");
   if (["battle", "war"].includes(type)) k = k.replace(/^(battle|siege|sack) of (the )?/, "");
   return alias[k] ?? k;
 };
