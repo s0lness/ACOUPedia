@@ -11,7 +11,8 @@ let index: Promise<Indexed[]> | undefined;
 export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
 
 export const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
-export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : roleLabel[r[9]] ?? kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
+const fictionLabel: Record<string, string> = { myth: "Fictional character", state: "Fictional people or state", place: "Fictional place", event: "Fictional war or event", thing: "Fictional weapon, vehicle or ship" };
+export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || (roleLabel[r[9]] ?? kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
 const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
 (window as any).wikiPreview = (slug: string) => {

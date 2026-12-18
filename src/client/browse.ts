@@ -61,6 +61,14 @@ if (root) {
       b.addEventListener("click", () => { set.delete(v); shown = 100; save(); render(); });
       return b;
     }));
+    if (chips.length) {
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = "fclear";
+      c.textContent = "Clear all";
+      c.addEventListener("click", () => { for (const set of Object.values(picked)) set.clear(); shown = 100; save(); render(); });
+      chips.push(c);
+    }
     tags.replaceChildren(...chips);
     tags.hidden = !chips.length;
     (window as any).paintRead?.(list);

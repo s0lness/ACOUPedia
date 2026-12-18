@@ -1,6 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
-import { buildEntities, domainLabel, roleLabel, rolePlural, scholars, universeLabel, worldLabel, type Entity, type List } from "./entities";
+import { buildEntities, domainLabel, eraLabel, fictionLabel, roleLabel, rolePlural, scholars, universeLabel, worldLabel, type Entity, type List } from "./entities";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
@@ -249,8 +249,14 @@ const portrait = (e: Entity) => {
 };
 const workSubjects: Record<string, string[]> = JSON.parse(await read("extract/work-subjects.json"));
 const periodWorld: Record<string, string> = { prehistory: "other", "near-east": "other", greece: "greek", hellenistic: "greek", "roman-republic": "roman", "roman-empire": "roman", "late-antiquity": "roman", medieval: "medieval", "early-modern": "modern", "19th-century": "modern", "world-wars": "modern", contemporary: "modern", transhistorical: "general", fiction: "fiction" };
+const modernPeriods: Record<string, string> = JSON.parse(await read("extract/modern-periods.json"));
+const eraOf = (e: Entity) => (e.work ? (modernPeriods[e.work.key] ?? (eraLabel[e.work.period] ? e.work.period : "")) : e.world === "modern" ? (modernPeriods[e.slug] ?? "") : "");
+{
+  const known = new Set(W.all.map((e) => e.work?.key ?? e.slug));
+  for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
+}
 const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : (e.kind === "term" || e.kind === "topic") && e.domain ? [e.domain] : []);
-const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? ""]));
+const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]));
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
@@ -286,9 +292,9 @@ const span = (e: Entity) => {
 };
 const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
-  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
+  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.universe && fictionLabel[e.kind] ? fictionLabel[e.kind] : e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
   e.universe && `<a class=tag href="all.html?world=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : universeLabel[e.universe])}</a>`,
-  !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
+  !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}${eraOf(e) && `:${eraOf(e)}`}"><span class="w w-${e.world}">${eraLabel[eraOf(e)] ?? worldLabel[e.world!]}</span></a>`,
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}">${domainLabel[d]}</a>`),
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
@@ -610,7 +616,7 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Kind", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [["english", "English"], ["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
-  ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(universeLabel)]]],
+  ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(universeLabel)]]],
   ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<h1>All entries</h1>
