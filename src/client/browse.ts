@@ -21,7 +21,7 @@ if (root) {
   };
 
   const render = async () => {
-    const all = await load();
+    const all = (await load()).filter((x) => x.row[2] !== "post" && x.row[2] !== "series");
     const text = norm(q.value).trim(), ws = text.split(/\s+/).filter(Boolean);
     const found = ws.length ? all.filter((x) => score(x, text, ws) > 0) : all;
     const pass = (r: Row, skip?: string) => Object.entries(picked).every(([dim, set]) => dim === skip || !set.size || set.has(value[dim](r)));
@@ -36,7 +36,7 @@ if (root) {
     const keep = found.filter((x) => pass(x.row));
     const flip = up ? -1 : 1;
     keep.sort(sort === "a" ? (a, b) => flip * a.title.localeCompare(b.title) : (a, b) => flip * (b.row[4] - a.row[4]) || a.title.localeCompare(b.title));
-    count.textContent = `${keep.length.toLocaleString("en")} page${keep.length === 1 ? "" : "s"}`;
+    count.textContent = `${keep.length.toLocaleString("en")} ${keep.length === 1 ? "entry" : "entries"}`;
     list.replaceChildren(...keep.slice(0, shown).map((x) => { const li = document.createElement("li"); li.append(rowLink(x.row, "")); return li; }));
     more.hidden = keep.length <= shown;
     for (const b of sorts) {
