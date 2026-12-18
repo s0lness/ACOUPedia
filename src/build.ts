@@ -311,7 +311,7 @@ for (const c of built) {
   await writeFile(new URL(`site/m/${c.slug}.json`, root), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class=summary>${linkBret(esc(c.summary))}</p><p class="meta facts">${facts(ent)}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}${cats(ent)}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
@@ -529,7 +529,7 @@ for (const e of W.all) {
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.work ? [] : (authored.get(slugify(e.title)) ?? []).toSorted((a, b) => b.posts.size - a.posts.size);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class=summary>${linkify(esc(e.gloss), e, seen)}</p><p class="meta facts">${facts(e)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p><p class=summary>${linkify(esc(e.gloss), e, seen)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
 <section class=related>${block("See also", e.related, "see-also")}${LF}${block("Works cited on the blog", works)}${quotes(e, seen)}${cats(e)}</section>`)]);
 }
 
@@ -551,7 +551,7 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class=summary>${esc(e.gloss)}</p><p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p><p class=summary>${esc(e.gloss)}</p>
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
 <section class=related>${block("Articles", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }

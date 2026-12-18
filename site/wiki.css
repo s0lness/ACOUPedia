@@ -264,10 +264,10 @@ main:has(.filters) { position: relative; }
 .hh { font: 600 1.25rem/1.3 var(--read); color: var(--fg); margin: 2.75rem 0 0.9rem; letter-spacing: 0; }
 .pages.two { columns: 22rem 2; column-gap: 2.5rem; margin: 0; }
 .pages.two li { break-inside: avoid; }
-.facts { white-space: normal; margin: -2rem 0 2.5rem; }
+.facts { white-space: normal; margin: -0.5rem 0 1.1rem; }
 .facts a { color: var(--soft); text-underline-offset: 2px; }
 h1 + .facts { margin-top: -0.5rem; }
-.facts:has(+ .lead) { margin-bottom: 0.9rem; }
+.summary:has(+ .lead) { margin-bottom: 0.9rem; }
 .cats { white-space: normal; margin: 3rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--line); line-height: 1.8; }
 .cats a { color: var(--soft); text-underline-offset: 2px; }
 .related > :first-child { margin-top: 0; }
@@ -356,7 +356,7 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .portrait figcaption { margin-top: 0.4rem; line-height: 1.4; white-space: normal; }
 @media (max-width: 40rem) { .portrait { float: none; width: 100%; max-width: 20rem; margin: 0 0 1rem; } }
-.summary:has(+ .facts) { font-style: normal; font-size: 1.15rem; color: var(--fg); }
+.facts + .summary { font-style: normal; font-size: 1.15rem; color: var(--fg); }
 .facts a[href^="#"] { text-decoration: none; }
 .facts a[href^="#"]:hover { text-decoration: underline; }
 .scrim { position: fixed; inset: 0; z-index: 9; background: rgb(0 0 0 / 0.45); visibility: hidden; }
@@ -402,8 +402,8 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
   .hero .summary, .summary { font-size: 1rem; line-height: 1.55; }
   .hero { margin-bottom: 2rem; }
   .hero h1 { font-size: 2.1rem; }
-  .summary:has(+ .facts) { font-size: 1.05rem; line-height: 1.5; }
-  .facts { margin-bottom: 1.2rem; }
+  .facts + .summary { font-size: 1.05rem; line-height: 1.5; margin-bottom: 1.2rem; }
+  .facts { margin-bottom: 0.8rem; }
   .lead { margin-bottom: 1.4rem; font-size: 0.95rem; line-height: 1.5; }
   .quotes p { font-size: 1rem; line-height: 1.5; }
   .quotes li { padding: 0.55rem 0; }
