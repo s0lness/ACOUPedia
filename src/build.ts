@@ -177,13 +177,14 @@ for (const c of concepts) {
   built.push({ ...c, summary, body, mentionList, mentionAll, postIds, posts: postIds.size, since: mentionList.map((m) => m.date).sort()[0] ?? "", links });
 }
 
+const kicker = /^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i;
 const series = Map.groupBy(
   posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date)),
-  (p) => p.title.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, ""),
+  (p) => p.title.replace(kicker, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, ""),
 );
 for (const p of posts) {
   if (/,? Part [IVXL\d]+/i.test(p.title)) continue;
-  const t = p.title.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i, "").replace(/\s+/g, " ");
+  const t = p.title.replace(kicker, "").replace(/\s+/g, " ");
   const name = [...series.keys()].find((n) => series.get(n)!.length > 1 && new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[,:.] `).test(t));
   if (name) series.get(name)!.push(p), series.get(name)!.sort((x, y) => x.date.localeCompare(y.date));
 }
@@ -241,11 +242,8 @@ const ofArticle = new Map(W.all.filter((e) => e.article).map((e) => [e.article!.
 const ofPost = new Map(W.all.filter((e) => e.post).map((e) => [e.post!.id, e]));
 const ofSeries = new Map(W.all.filter((e) => e.parts).map((e) => [e.title, e]));
 const ofWork = new Map(W.all.filter((e) => e.work).map((e) => [e.work!, e]));
-const byTitle = new Map<string, Entity>(), workByTitle = new Map<string, Entity>();
-for (const e of W.all.toSorted((a, b) => b.posts.size - a.posts.size)) {
-  const map = e.work ? workByTitle : e.post || e.parts ? null : byTitle;
-  if (map && !map.has(slugify(e.title))) map.set(slugify(e.title), e);
-}
+const workByTitle = new Map<string, Entity>();
+for (const e of W.all.toSorted((a, b) => b.posts.size - a.posts.size)) if (e.work && !workByTitle.has(slugify(e.title))) workByTitle.set(slugify(e.title), e);
 const serHref = (name: string) => `${ofSeries.get(name)!.slug}.html`;
 const postHref = (id: number) => `${ofPost.get(id)!.slug}.html`;
 const tname = (e: Entity) => (e.italic || e.work ? `<i>${esc(e.title)}</i>` : e.parts ? `<em>${esc(e.title)}</em>` : esc(e.title));
@@ -259,7 +257,7 @@ const langSuffix = "-language terms";
 const langLists = W.lists.filter((l) => l.title.endsWith(langSuffix)).sort((a, b) => b.members.length - a.members.length);
 const langOf = (e: Entity) => { const l = e.lists.find((x) => x.title.endsWith(langSuffix)); return l ? slugify(l.title.slice(0, -langSuffix.length)) : e.origin === "foreign" && e.lang && e.lang !== "English" ? "foreign" : ""; };
 const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : langOf(e)) : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? "");
-const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await readFile(new URL("images.json", root), "utf8"));
+const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await read("images.json"));
 const portrait = (e: Entity) => {
   const i = images[e.slug];
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
@@ -328,7 +326,7 @@ const span = (e: Entity) => {
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
 const facts = (e: Entity) => [
-  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
+  `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
   e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?world=fiction"><span class="k k-fiction">Fictional</span></a>`,
   e.universe && `<a class=tag href="all.html?world=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])}</a>`,
   !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}${eraOf(e) && `:${eraOf(e)}`}"><span class="w w-${e.world}">${subLabel[eraOf(e)] ?? worldLabel[e.world!]}</span></a>`,
@@ -620,7 +618,6 @@ for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out),
 const site = "https://acoup.sylve.org";
 await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
 await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
-
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
