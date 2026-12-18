@@ -15,6 +15,7 @@ if (section) {
       no.className = "meta";
       no.textContent = String(n);
       let at = 0;
+      text.append("“");
       for (const m of sentence.matchAll(re)) {
         if (!m[0]) continue;
         const b = document.createElement("b");
@@ -27,7 +28,7 @@ if (section) {
       go.target = "_blank";
       go.rel = "noopener";
       go.setAttribute("aria-label", "Read in context");
-      text.append(sentence.slice(at), " ", go);
+      text.append(sentence.slice(at), "” ", go);
       li.append(no, text);
       return li;
     }));

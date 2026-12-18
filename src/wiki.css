@@ -281,8 +281,7 @@ h1 + .facts { margin-top: -0.5rem; }
 .quotes { list-style: none; padding: 0; margin: 0; }
 .quotes li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
 .quotes li:last-child { border-bottom: 0; }
-.quotes p { margin: 0 0 0.25rem; font: italic 1.05rem/1.65 var(--read); }
-.quotes p em { font-style: normal; }
+.quotes p { margin: 0 0 0.25rem; font: 1.05rem/1.65 var(--read); }
 .quotes p b { font-weight: 700; }
 .quotes p a:not(.go), .summary a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .quotes .meta { white-space: normal; }
@@ -368,3 +367,4 @@ h1:has(+ .browse) { margin-bottom: 1.2rem; }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .portrait figcaption { margin-top: 0.4rem; line-height: 1.4; white-space: normal; }
 @media (max-width: 40rem) { .portrait { float: none; width: 100%; max-width: 20rem; margin: 0 0 1rem; } }
+.summary:has(+ .facts) { font-style: normal; font-size: 1.15rem; color: var(--fg); }
