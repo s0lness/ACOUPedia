@@ -629,20 +629,20 @@ await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia"
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
-<h2 class=hh>The blog</h2><nav class="cards blog">${[
+<h2>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "Eight core series to start with."],
   ["articles.html", "All posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
   ["timeline.html", "Timeline", "Every post since 2019 on one chart."],
   ["bibliography.html", "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
-<h2 class=hh>Encyclopedia</h2><nav class=cards>${[
+<h2>Encyclopedia</h2><nav class=cards>${[
   ["all.html", "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
   ["browse.html", "Browse", "The whole classification on one page: every kind, world and domain with its count, from Roman rulers to naval warfare."],
   ["contribute.html", "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
-<h2 class="hh sub">Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
-<h2 class="hh sub">Articles by theme</h2><div class=parts>${contents}</div>
-<h2 class="hh sub">Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
+<h2 class=sub>Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
+<h2 class=sub>Articles by theme</h2><div class=parts>${contents}</div>
+<h2 class=sub>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
 
 console.log(`${pending.length} pages, ${series.size} series`);
 for (const p of problems) console.log("  " + p);
