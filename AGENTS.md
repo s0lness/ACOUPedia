@@ -30,7 +30,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 
 ## Engine
 
-One object: the page. `src/entities.ts` merges articles, names, terms, works, posts and series into one table of entities, each with a flat address (`/socii`, `/cicero`). Same template everywhere: title, definition, a line of facts, the article if one is written, otherwise the quotes grouped by post ("In the posts"), then See also, Linked from (minus what See also already shows) and Lists.
+One object: the page. `src/entities.ts` merges articles, names, terms, works, posts and series into one table of entities, each with a flat address (`/socii`, `/cicero`). Same template everywhere: title, definition, a line of facts, the article if one is written, otherwise the quotes grouped by post ("In the posts"), then See also and Linked from (minus what See also already shows).
 
 - Merging: same name give or take a final "s" and a leading "the". A term and a name that match make one page; an article absorbs the term or name of the same title.
 - Homonyms: the most cited page keeps the bare address, the others get a suffix, and each says "Other pages with this name".
@@ -43,10 +43,10 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - Phones (under 40rem): every section (article sections, See also, Linked from, Notes, Every mention) starts collapsed under the lead, except "In the posts", Wikipedia style (`page.ts`, `hidden=until-found`); no table of contents; links navigate directly, only citation numbers open a card.
 - Every entity page ends with `suggest()`: GitHub's editor on `pages/<slug>.md` for an article, a pre-filled issue otherwise.
 - `site/contribute.html` (written in `build.ts`): how to fix a page, report something missing, how the site is built and hosted, licence, contact. Linked from the home page and the Encyclopedia menu.
-- Client code: `src/client/*.ts`, bundled by the build into `site/wiki.js`. The Posts and Bibliography pages still carry an inline script each (`artClient`, `refClient` in `build.ts`).
+- Client code: `src/client/*.ts`, bundled by the build into `site/wiki.js` (entry `main.ts`; a module does nothing on a page without its root element). The three list pages share `menus.ts` (`filterBar`, `options`); `posts.ts`, `bibliography.ts` and `browse.ts` hold what differs. `posts.ts` and `bibliography.ts` are imported after `page.ts`, whose click handler opens the entry named by a `#hash`. `src/labels.ts` holds the labels shared by the build and the client.
 - Navigation: two groups, The blog (Start here, Posts, Timeline, Bibliography) and Encyclopedia (All entries, Browse). Under 64rem the links live in a drawer that slides from the left, with the dark mode switch, and search opens from a magnifier into a full-page overlay closed by a back arrow.
 - Colours: dark mode is the blog's own palette (slate `#413e4a`, mauve links `#e8c3df`); light mode is a paper tinted with the same mauve. Monospace chrome, serif reading text.
-- Kind colours: one hue per kind of entry (`--k-person`, `--k-place`, `--k-event`, `--k-term`, `--k-work`, `--k-fiction`, `--k-topic`), shown as a small icon (CSS mask, drawn in `wiki.css`) before the kind label in the facts line, search results and All entries. The map from kind to hue is `hue`, in `build.ts` and `client/search.ts`.
+- Kind colours: one hue per kind of entry (`--k-person`, `--k-place`, `--k-event`, `--k-term`, `--k-work`, `--k-fiction`, `--k-topic`), shown as a small icon (CSS mask, drawn in `wiki.css`) before the kind label in the facts line, search results and All entries. The map from kind to hue is `hue`, in `labels.ts`.
 - World icons: the world in the facts line (Roman arch, Greek temple, pyramid for other ancient, tower for medieval, factory for modern) uses the same CSS-mask technique, with a colour per world (`--w-<world>`).
 - Link previews: `blurb()` in `build.ts` and `src/card.png`, a 512 px render of `favicon.svg` without rounded corners, to redo when the favicon changes.
 

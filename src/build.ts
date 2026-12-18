@@ -1,7 +1,8 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
 import { namesOf, type Authors } from "./authors";
-import { buildEntities, domainLabel, eraLabel, fictionLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, roleLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { buildEntities, domainLabel, eraLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
@@ -128,7 +129,6 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 </body></html>
 `;
-const refPages = ["bibliography.html", "names.html", "glossary.html"];
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 
 await rm(new URL("site/", root), { recursive: true, force: true });
@@ -171,8 +171,6 @@ for (const c of concepts) {
   const links = new Set([...body.matchAll(/\[\[([a-z-]+)\]\]/g)].map(([, s]) => s));
   built.push({ ...c, summary, body, mentionList, mentionAll, postIds, posts: postIds.size, since: mentionList.map((m) => m.date).sort()[0] ?? "", links });
 }
-
-const overlap = (a: Built, b: Built) => [...a.postIds].filter((id) => b.postIds.has(id)).length / Math.sqrt(a.posts * b.posts || 1);
 
 const series = Map.groupBy(
   posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date)),
@@ -249,7 +247,6 @@ const tname = (e: Entity) => (e.italic || e.work ? `<i>${esc(e.title)}</i>` : e.
 const link = (e: Entity) => `<a href="${e.slug}.html">${tname(e)}</a>`;
 const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? ` id=${id}` : ""}>${label}</h2><p class=links>${es.map(link).join(" · ")}</p>` : "");
 
-const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author, artist or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website", speech: "speech", art: "art" };
 const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
@@ -325,7 +322,6 @@ const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
-const hue: Record<string, string> = { topic: "topic", figure: "person", author: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", thing: "thing", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work")   : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
   e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?world=fiction"><span class="k k-fiction">Fictional</span></a>`,
@@ -408,7 +404,6 @@ for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => 
 for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
 const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const typeOf = (p: Post) => guests[p.id] ? "guest" : seriesOf.has(p.id) ? "series" : /^Fireside/i.test(p.title) ? "fireside" : /^(Gap Week|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission|Things You Might)|Hiatus/i.test(p.title.trim()) ? "short" : "essay";
-const typeCount = Map.groupBy(posts, typeOf);
 const postWorlds = (ids: number[]) => {
   const n = new Map<string, number>();
   for (const id of ids) for (const e of W.inPost.get(id) ?? []) if (e.world && e.world !== "general" && !e.post && !e.parts) n.set(e.world, (n.get(e.world) ?? 0) + 1);
@@ -427,13 +422,11 @@ const tkey = (p: Post) => plain(p.title).replace(/^\W+/, "");
 const serTopic = (ps: Post[]) => { const c = new Map<string, number>(); for (const p of ps) { const g = subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other"; c.set(g, (c.get(g) ?? 0) + 1); } return [...c].sort((x, y) => y[1] - x[1])[0][0]; };
 const serItems = seriesByDate.toReversed().map(([name, ps]) => seriesHtml([[name, ps]]).replace("<li class=serli ", `<li class=serli data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" data-w="${postWorlds(ps.map((p) => p.id)).join(" ")}" data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
 const artTypes = [["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
-const artCfg = { topics: [...sections, "Other"] };
 type MenuItem = readonly [string, string, (readonly [string, string])[]?];
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${label}<span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
 const option = (name: string, label: string, items: readonly (readonly [string, string])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l]) => `<button type=button data-v="${k}">${l}</button>`).join("")}</div></details>`;
 const gctl = `<span class="meta gctl">· <button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
-const artClient = String.raw`const L=document.querySelector('.artlist'),q=document.querySelector('.psearch'),cnt=document.querySelector('.count');const P=[...L.querySelectorAll('.plist > li')],S=[...document.querySelectorAll('.serpool > li')];const U=new URLSearchParams(location.search);let slug=U.get('about')||'',about=null,title=slug;const nr=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const txt=e=>e._s??=nr(e.querySelector('a, .voir').textContent);const cmp={d:(a,b)=>b.dataset.d.localeCompare(a.dataset.d),a:(a,b)=>a.dataset.k.localeCompare(b.dataset.k)};const save=()=>{const p=new URLSearchParams();if(q.value)p.set('q',q.value);F.write(p);if(slug)p.set('about',slug);O.write(p);history.replaceState(null,'',(p.size?'?'+p:location.pathname)+location.hash)};const render=()=>{const sort=O.v.sort,group=O.v.group,f=O.up?-1:1;O.paint();const T=F.picked.t,W=F.picked.w,w=nr(q.value).split(' ').filter(Boolean);const ofType=v=>v==='series'?S:P.filter(e=>e.dataset.type===v),typed=()=>T.size?[...T].flatMap(ofType):P,ws=e=>e.dataset.w.split(' ').filter(Boolean),inW=e=>!W.size||ws(e).some(x=>W.has(x)),ids=e=>e._i??=e.dataset.ids?e.dataset.ids.split(' '):[e.querySelector('a[data-id]').dataset.id],base=e=>w.every(x=>txt(e).includes(x))&&(!slug||!!about&&ids(e).some(i=>about.has(i)));const n={t:new Map(),w:new Map()};for(const b of document.querySelectorAll('.dd[data-dim=t] input'))n.t.set(b.value,ofType(b.value).filter(e=>inW(e)&&base(e)).length);for(const e of typed())if(base(e))for(const x of ws(e))n.w.set(x,(n.w.get(x)??0)+1);F.paint(n,slug?[['About: '+title,()=>{slug='';about=null}]]:[]);const keep=typed().filter(e=>inW(e)&&base(e)).sort((a,b)=>f*cmp[sort](a,b));const unit=T.size===1&&T.has('series')?['series','series']:T.has('series')?['item','items']:['post','posts'];cnt.textContent=keep.length.toLocaleString('en')+' '+unit[keep.length===1?0:1];const out=[];const ul=es=>{const u=document.createElement('ul');u.className='plist';u.append(...es);return u};const h2=t=>{const h=document.createElement('h2');h.textContent=t;return h};if(group){const g=Map.groupBy(keep,e=>e.dataset[group]);const ks=group==='g'?C.topics.filter(k=>g.has(k)):[...g.keys()].sort((a,b)=>(sort==='d'?f:1)*b.localeCompare(a));for(const k of ks)out.push(h2(k),ul(g.get(k)))}else if(keep.length)out.push(ul(keep));if(!keep.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.push(p)}L.replaceChildren(...out)};const act=()=>{save();render()},F=wiki.filterBar(document.querySelector('main'),act),O=wiki.options(document.querySelector('main'),act);if(U.get('type')==='series')F.picked.t.add('series');q.value=U.get('q')??'';q.addEventListener('input',()=>{save();render()});const h=decodeURIComponent(location.hash.slice(1)),hs=h&&S.find(e=>e.dataset.series===h);if(hs)F.picked.t.add('series');render();if(slug){fetch('a/'+slug[0]+'.json').then(r=>r.json()).then(d=>{about=new Set((d[slug]??[]).map(String));render()});wiki.load().then(a=>{const x=a.find(x=>x.row[0]===slug);if(x){title=x.row[1];render()}})}if(hs){hs.querySelector('.voir').click();hs.scrollIntoView({block:'center'})}`;
 await writeFile(
   new URL("site/articles.html", root),
   shell(
@@ -441,14 +434,12 @@ await writeFile(
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
 <div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}<span class=arrs>${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}${option("sort", "Sort", [["d", "date"], ["a", "A–Z"]], "d")}</span></div>
 <p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p>
-<section class=artlist>${artDefault}</section><ul class=serpool hidden>${serItems}</ul>
-<script>addEventListener('DOMContentLoaded',()=>{const C=${JSON.stringify(artCfg)};${artClient}})</script>`,
+<section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul>`,
     "articles.html",
   ),
 );
 
 await writeFile(new URL("site/posts.json", root), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), "", [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · "), p.link]]))));
-const inSeries = new Map(seriesList.flatMap(([name, ps]) => ps.map((p) => [p.id, name] as const)));
 const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
 const pos = (d: string) => {
   const y = +d.slice(0, 4);
@@ -457,7 +448,7 @@ const pos = (d: string) => {
 const dot = (p: Post, cls: string) => `<a class="${cls}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}" style="left:${pos(p.date).toFixed(2)}%"></a>`;
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const grid = months.map((_, i) => `<i style="left:${((i / 12) * 100).toFixed(2)}%"></i>`).join("");
-const vdot = (p: Post) => `<a class="d${inSeries.has(p.id) ? " s" : short.test(p.title) ? " o" : ""}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}"></a>`;
+const vdot = (p: Post) => `<a class="d${seriesOf.has(p.id) ? " s" : short.test(p.title) ? " o" : ""}" href="${postHref(p.id)}" data-id=${p.id} aria-label="${esc(p.title.replace(/\s+/g, " "))}"></a>`;
 const vertical = years
   .toReversed()
   .map((y) => {
@@ -478,8 +469,8 @@ const yearBlocks = years
   .toReversed()
   .map((y) => {
     const ps = posts.filter((p) => p.date.startsWith(y));
-    const essays = ps.filter((p) => !inSeries.has(p.id) && !short.test(p.title));
-    const shorts = ps.filter((p) => !inSeries.has(p.id) && short.test(p.title));
+    const essays = ps.filter((p) => !seriesOf.has(p.id) && !short.test(p.title));
+    const shorts = ps.filter((p) => !seriesOf.has(p.id) && short.test(p.title));
     const lanes: number[][] = [];
     const rows = seriesList
       .map(([name, all]) => [name, all.filter((p) => p.date.startsWith(y))] as const)
@@ -513,43 +504,12 @@ const refPosts: Record<string, [string, string, string]> = JSON.parse(await read
 const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
 const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
-const pageOf = new Map<string, string>();
-for (const c of built) pageOf.set(slugify(c.title), c.slug);
-const conceptFor = (name: string) => pageOf.get(slugify(name)) ?? pageOf.get(slugify(name.replace(/^(the |battle of |siege of )/i, "")));
 type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
-type RefCat = [string, string];
 const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
-const refLabels = ["Bibliography", "Names", "Glossary"];
-const refDesc = ["Every book, article, ancient source, film and game cited.", "The people, places, wars and fictional worlds discussed.", "Technical and foreign terms used, and the expressions coined on the blog."];
-const refClient = String.raw`const cnt=document.querySelector('.count'),L=document.querySelector('.reflist'),E=[...L.querySelectorAll(':scope > .post')],q=document.querySelector('.psearch'),also=document.querySelector('.also');const nr=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const head=(t,link)=>{const h=document.createElement('h2');h.textContent=t;if(link){const a=document.createElement('a');a.className='xl';a.href=link;a.textContent='in Bibliography ›';h.append(' ',a)}return h};const cmp={n:(a,b)=>b.dataset.n-a.dataset.n||a.dataset.a.localeCompare(b.dataset.a),a:(a,b)=>a.dataset.a.localeCompare(b.dataset.a)};const near=(a,b)=>{const k=a.length>=8?2:1;if(Math.abs(a.length-b.length)>k)return false;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));m=Math.min(m,c[j])}if(m>k)return false;p=c}return p[b.length]<=k};const hit=(s,w,fz)=>w.every(x=>s.includes(x)||fz&&x.length>=4&&s.split(' ').some(t=>near(x,t)));const has=(e,d,v)=>e.dataset[d].split(' ').includes(v);const render=()=>{const sort=O.v.sort,group=O.v.group,f=O.up?-1:1;O.paint();const w=nr(q.value).split(' ').filter(Boolean);L.dataset.sort=sort;const ok=(e,skip)=>C.dims.every(d=>d===skip||!sel[d].size||e.dataset[d].split(' ').some(v=>sel[d].has(v))),inType=e=>ok(e);{const base=w.length?E.filter(e=>hit(e.dataset.s,w,false)):E;const n=Object.fromEntries(C.dims.map(d=>[d,new Map()]));for(const e of base)for(const d of C.dims)if(ok(e,d))for(const v of e.dataset[d].split(' '))n[d].set(v,(n[d].get(v)??0)+1);F.paint(n)}let keep=E.filter(e=>inType(e)&&hit(e.dataset.s,w,false)),fuzzy=false;if(!keep.length&&w.length){keep=E.filter(e=>inType(e)&&hit(e.dataset.s,w,true));fuzzy=keep.length>0}cnt.textContent=keep.length.toLocaleString('en')+(keep.length===1?' work':' works');const rk=e=>{if(!w.length)return 0;const t=e._t??=nr(e.querySelector('.voir').textContent);return w.every(x=>t.split(' ').some(y=>y.startsWith(x)))?0:w.every(x=>t.includes(x))?1:2};const by=(a,b)=>rk(a)-rk(b)||f*cmp[sort](a,b);const out=[];if(fuzzy){const p=document.createElement('p');p.className='meta';p.textContent='No exact match. Close spellings:';out.push(p)}const fic=C.worlds&&sel.t.size===1&&sel.t.has('fic'),gk=fic||!group||sel[group].size===1?'':group;L.dataset.g=fic?'w':gk;if(fic){const g=Map.groupBy(keep,e=>e.dataset.w);for(const [k,es] of [...g].sort((a,b)=>b[1].reduce((s,e)=>s+ +e.dataset.n,0)-a[1].reduce((s,e)=>s+ +e.dataset.n,0))){out.push(head(k,'bibliography.html?q='+encodeURIComponent(k)));out.push(...es.sort(by))}}else{if(gk){const g=Map.groupBy(keep,e=>e.dataset[gk]||'');const ord=[...C.ax[gk].filter(k=>g.has(k)),...[...g.keys()].filter(k=>!C.ax[gk].includes(k))];for(const k of ord){const h=head(C.lab[gk][k]||'Other');h.id='grp-'+k;out.push(h,...g.get(k).sort(by))}}else out.push(...keep.sort(by))}if(!keep.length){const p=document.createElement('p');p.className='meta';p.textContent='Nothing matches.';out.push(p)}L.replaceChildren(...out);const p=new URLSearchParams();if(q.value)p.set('q',q.value);F.write(p);O.write(p);history.replaceState(null,'',(p.size?'?'+p:location.pathname)+location.hash);elsewhere(w)};const F=wiki.filterBar(document.querySelector('main'),()=>render()),sel=F.picked,O=wiki.options(document.querySelector('main'),()=>render());let X;const loadX=()=>X??=fetch('refsearch.json').then(r=>r.json());const elsewhere=async w=>{if(!w.length){also.hidden=true;return}const x=await loadX();if(nr(q.value).split(' ').filter(Boolean).join(' ')!==w.join(' '))return;const parts=[];x.forEach((list,i)=>{if(i===C.page)return;let n=list.filter(s=>hit(s,w,false)).length;if(!n)n=list.filter(s=>hit(s,w,true)).length;if(n){const a=document.createElement('a');a.href=C.files[i]+'?q='+encodeURIComponent(q.value);a.textContent=C.labels[i]+' ('+n+')';parts.push(a)}});also.replaceChildren();if(parts.length){also.append('Also in ');parts.forEach((a,i)=>{if(i)also.append(', ');also.append(a)});also.hidden=false}else also.hidden=true};q.addEventListener('input',render);q.addEventListener('focus',loadX,{once:true});let D;const load=()=>D??=fetch(C.data).then(r=>r.json());for(const ev of ['pointerover','touchstart','focusin'])L.addEventListener(ev,load,{once:true,passive:true});q.addEventListener('focus',load,{once:true});const fr=s=>encodeURIComponent(s).replace(/-/g,'%2D'),jump=(l,t)=>{const w=t.split(' ');return l+'#:~:text='+(w.length<=8?fr(t):fr(w.slice(0,4).join(' '))+','+fr(w.slice(-4).join(' ')))};const item=(d,id,qs)=>{const [ti,da,li]=d.posts[id]||['','',''];const l=document.createElement('li'),m=document.createElement('span'),s=document.createElement('span'),c=document.createElement('span');m.className='meta';m.textContent=da.slice(0,4);c.className='src';c.textContent=ti.replace(/^Collections: /,'');s.append(c);for(const [t,ref,rec] of qs){const b=document.createElement('span'),a=document.createElement('a');b.className='q';if(rec){const k=document.createElement('span');k.className='rec';k.textContent='recommends';b.append(k,' ')}b.append('“'+t+'”'+(ref?' ':''));if(ref){const r=document.createElement('span');r.className='meta';r.textContent=ref;b.append(r)}a.className='go';a.href=jump(li,t);a.dataset.id=id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Read in context');b.append(' ',a);s.append(b)}l.append(m,s);return l};L.addEventListener('click',async e=>{const v=e.target.closest('.post > .voir');if(!v)return;const p=v.parentElement,u=p.querySelector('ul');if(u.childElementCount)return;const d=await load();const groups=[];for(const [id,t,ref,rec] of d.hits[p.dataset.i]){const g=groups.at(-1);if(g&&g[0]===id)g[1].push([t,ref,rec]);else groups.push([id,[[t,ref,rec]]])}const hr=g=>g[1].some(x=>x[2])?1:0;groups.sort((a,b)=>hr(b)-hr(a));for(const g of groups)u.append(item(d,...g));window.paintRead?.(u)});const P=new URLSearchParams(location.search);q.value=P.get('q')??'';render();{const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t){q.value='';for(const d of C.dims)sel[d].clear();render();t.querySelector('.voir').click();t.scrollIntoView({block:'center'})}}`;
-type Dim = { key: string; label: string; items: [string, string][]; group?: boolean };
-const refPage = async (page: number, intro: string, sorts: [string, string][], dims: Dim[], entries: RefEntry[], extra: { worlds?: boolean } = {}) => {
-  const by = (x: RefEntry, y: RefEntry) => String(x.data.a).localeCompare(String(y.data.a));
-  entries = entries.toSorted(sorts[0][0] === "n" ? (x, y) => +y.data.n - +x.data.n || by(x, y) : by);
-  const file = refPages[page], title = refLabels[page], data = file.replace(".html", ".json");
-  const hits = entries.map((e) => byDate(e.hits).reverse().map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : "", ...(h.stance === "recommends" ? [1] : [])]));
-  const used = [...new Set(hits.flat().map((h) => h[0] as number))];
-  await writeFile(new URL(`site/${data}`, root), JSON.stringify({ posts: Object.fromEntries(used.map((id) => [id, refPosts[id]])), hits }));
-  const live = dims.map((d) => ({ ...d, items: d.items.filter(([k]) => entries.some((e) => String(e.data[d.key]).split(" ").includes(k))) }));
-  const nOf = (d: string, k: string) => (k === "all" ? entries.length : entries.filter((e) => String(e.data[d]).split(" ").includes(k)).length).toLocaleString("en");
-  const gdims = live.filter((d) => d.group);
-  const g0 = live[0], groups = g0.items.map(([k, l]) => [k, l, entries.filter((e) => String(e.data[g0.key]) === k)] as const);
-  const order = new Map(entries.map((e, i) => [e, i]));
-  const body = groups.map(([k, l, es]) => `<h2 id="grp-${k}">${l}</h2>` + es.map((e) => refEntry(e, order.get(e)!)).join("\n")).join("");
-    const cfg = { page, files: refPages, labels: refLabels, data, sorts: sorts.map(([k]) => k), dims: live.map((d) => d.key), group0: g0.key, ax: Object.fromEntries(live.map((d) => [d.key, d.items.map(([k]) => k)])), lab: Object.fromEntries(live.map((d) => [d.key, Object.fromEntries(d.items)])), dl: Object.fromEntries(live.map((d) => [d.key, d.label])), worlds: !!extra.worlds };
-  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<header class="hero page"><h1>${title}</h1><p class=refintro>${intro}</p></header>
-<div class=refbar><input class=psearch type=search placeholder="Search the ${title.toLowerCase()}" aria-label="Search the ${title.toLowerCase()}" autocomplete=off>${live.map((d) => menu(d.key, d.label, d.items)).join("")}<span class=arrs>${option("group", "Group", [["", "none"], ...gdims.map((d) => [d.key, d.label.toLowerCase()] as const)], g0.key)}${option("sort", "Sort", sorts, sorts[0][0])}</span></div>
-<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p>
-<p class="meta also" hidden></p>
-<section class="mentions reflist" data-g=${g0.key}>${body}</section>
-<script>addEventListener('DOMContentLoaded',()=>{const C=${JSON.stringify(cfg)};${refClient}})</script>`, file));
-};
-const workFam = (k: string) => (["book", "article", "document"].includes(k) ? "sch" : k === "ancient" ? "anc" : ["fiction", "film", "tv", "game"].includes(k) ? "fic" : "oth");
 const media: [string, string, string][] = [["book", "Books", "book"], ["article", "Articles", "article"], ["blog", "Blog posts", "blog post"], ["podcast", "Podcasts", "podcast"], ["video", "Videos", "video"], ["website", "Websites", "website"], ["ancient", "Ancient & medieval sources", "source"], ["document", "Official documents", "document"], ["speech", "Speeches & letters", "speech"], ["art", "Music & visual works", "work"], ["fiction", "Novels", "novel"], ["film", "Films", "film"], ["tv", "TV", "TV"], ["game", "Games", "game"], ["other", "Other", "other"]];
 const mediumAt = new Map(media.map(([k], i) => [k, i]));
 for (const k of Object.keys(workSubjects)) if (!ref.works.some((w) => w.key === k)) problems.push(`extract/work-subjects.json: "${k}" is not a work`);
 const authorPage = new Map(W.all.filter((e) => e.cited).flatMap((e) => [...e.forms, ...e.aka].map((f) => [slugify(f), e.slug] as const)));
-const byAuthor = Map.groupBy(ref.works, (w) => w.author ?? "");
 const works: RefEntry[] = ref.works.map((w) => {
   const n = postCount(w), au = w.by ?? "";
   const names = namesOf(w.by, authors).map((x) => { const ap = authorPage.get(slugify(x)); return ap ? `<a href=${ap}.html>${esc(x)}</a>` : esc(x); }).join(", ");
@@ -557,9 +517,22 @@ const works: RefEntry[] = ref.works.map((w) => {
     meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "recommended" : "", `<a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a>`].filter(Boolean).join(" · "),
     data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
-await refPage(0, refDesc[0], [["a", "A–Z"], ["n", "most cited"]],
-  [{ key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true }, { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true }, { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] }, { key: "f", label: "Recommended", items: [["1", "Recommended"]] }], works);
-await writeFile(new URL("site/refsearch.json", root), JSON.stringify([works.map((e) => e.data.s), [], []]));
+const sorts = [["a", "A–Z"], ["n", "most cited"]] as const;
+const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
+  { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
+  { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true },
+  { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] },
+  { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
+].map((d) => ({ ...d, items: d.items.filter(([k]) => works.some((e) => String(e.data[d.key]).split(" ").includes(k))) as [string, string][] }));
+works.sort((x, y) => String(x.data.a).localeCompare(String(y.data.a)));
+await writeFile(new URL("site/bibliography.json", root), JSON.stringify({
+  posts: Object.fromEntries([...new Set(works.flatMap((e) => e.hits.map((h) => h.post)))].map((id) => [id, refPosts[id]])),
+  hits: works.map((e) => byDate(e.hits).reverse().map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : "", ...(h.stance === "recommends" ? [1] : [])])),
+}));
+await writeFile(new URL("site/bibliography.html", root), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
+<div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}<span class=arrs>${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}${option("sort", "Sort", sorts, "a")}</span></div>
+<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p>
+<section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2 id="grp-${k}">${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section>`, "bibliography.html"));
 
 const formRe = (e: Entity) => new RegExp(`(?<![\\p{L}])(?:${e.forms.toSorted((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\p{L}]*`, "giu");
 const quotes = (e: Entity, seen: Set<Entity>) => {
@@ -632,7 +605,7 @@ const suggest = (e: Entity) => `<p class="meta suggest">${e.article
 const indexed = (e: Entity) => !!e.article || !!e.parts;
 for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
 const site = "https://acoup.sylve.org";
-await writeFile(new URL("site/sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "lists", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
+await writeFile(new URL("site/sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
 await writeFile(new URL("site/robots.txt", root), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 
