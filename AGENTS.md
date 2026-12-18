@@ -9,6 +9,20 @@ Un wiki des idées récurrentes de Bret Devereaux (acoup.blog), à partir des 40
 - `bun src/build.ts` : rend `site/` (HTML statique, ouvrir `site/index.html`). Signale toute citation `{{n}}` ou lien `[[slug]]` inconnu.
 - Déployer : commiter `site/` et pousser sur main. Projet Pages `acoup-wiki` (sans build, sortie `site/`).
 
+## Moteur wiki (branche `wiki`, 18/12/2026, pas encore sur main)
+
+Un seul objet : la page. `src/entities.ts` fusionne articles (`concepts.json` + `pages/`), noms, termes, œuvres, billets et séries en une table d’entités (≈7 500), chacune avec une adresse à plat (`/socii`, `/cicero`, `/the-fremen-mirage` pour la série). Même gabarit partout : titre, définition, ligne de faits (genre, monde, domaine, billets, années, lien Wikipedia), article s’il est écrit, sinon les passages (« In the posts »), See also, Linked from, Lists.
+
+- Fusion : même nom à un `s` final et un « the » près (`mergeKey`). Un terme et un nom identiques font une page ; un article absorbe le terme ou le nom du même titre. Pas encore de table d’alias (« Tolkien » la personne et « Tolkien and Middle-earth » l’article restent deux pages).
+- Adresses : l’article garde son slug ; sinon `slugify(titre)`, puis un suffixe en cas de collision (`-term`, `-person`, nom d’auteur pour une œuvre, année pour un billet). Les noms de fichiers réservés de Windows (`con`, `nul`…) sont exclus.
+- Liens automatiques (`find` dans `entities.ts`, `linkify` dans `build.ts`) : première occurrence d’un nom ou d’une forme relevée à l’extraction, dans le texte des articles, les définitions et les passages. Pas de lien pour un terme anglais d’un seul mot (trop ambigu), ni pour un mot capitalisé collé à un autre (« North Korea »).
+- See also : billets partagés (cosinus), bonus si même monde, si la cible a un article, si elle est nommée dans un passage.
+- Listes (`list-*.html`, `lists.html`) : rubriques de l’accueil, monde × genre (« List of Roman terms »), domaine, langue, termes forgés, noms par œuvre de fiction ; 5 membres au moins.
+- Recherche : `site/index.json` (une ligne par page) sert au champ de la barre (panneau par-dessus la page, flèches, Entrée), à `all.html` (tri à bascule, filtres en menus déroulants à choix multiples, pastilles, état dans l’URL) et aux cartes de survol.
+- Client : `src/client/*.ts`, empaqueté par le build dans `site/wiki.js` (`page.ts` reprend les anciens scripts en ligne).
+- Remplacés : `names.html` et `glossary.html` (redirigés vers `all.html`), `previews.json`. Les titres de billets mènent à leur page du wiki ; le lien vers le blog est sur cette page.
+- Restent à faire : passages chargés à la demande sur les articles (Sparta pèse 690 Ko), bibliographie sur le même gabarit, table d’alias, motifs trop larges de `concepts.json` (Sun Tzu, Roman citizenship).
+
 ## Pièces
 
 - `posts/` : copie de `~/projects/acoup-typos/posts` (récupérés par son `src/fetch.ts`), gitignorée.

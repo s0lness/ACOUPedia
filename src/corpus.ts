@@ -29,3 +29,6 @@ export const guests: Record<number, string> = {
   20787: "Michael Taylor",
   38311: "Michael Taylor",
 };
+
+export const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const slugify = (t: string) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

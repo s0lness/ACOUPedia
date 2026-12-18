@@ -1,0 +1,171 @@
+import { slugify, type Post } from "./corpus";
+import type { Hit, Name, Term, Work } from "./reference";
+
+export type Kind = "topic" | "figure" | "state" | "place" | "institution" | "event" | "myth" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
+export type Article = { slug: string; title: string; group: string; summary: string; postIds: Set<number> };
+export type List = { slug: string; title: string; section: boolean; members: Entity[] };
+export type Entity = {
+  slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; italic?: boolean;
+  article?: Article; work?: Work; post?: Post; parts?: Post[];
+  related: Entity[]; lists: List[];
+};
+export type Found = { at: number; len: number; e: Entity };
+
+export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
+export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
+const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods and myths" };
+const qualifier: Record<Kind, string> = { topic: "topic", figure: "person", state: "people", place: "place", institution: "institution", event: "event", myth: "myth", fiction: "fiction", cat: "cat", other: "name", term: "term", work: "work", series: "series", post: "post" };
+const reserved = ["index", "start", "timeline", "articles", "bibliography", "all", "lists", "names", "glossary", "series", "search", "404", "con", "prn", "aux", "nul", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => [`com${i}`, `lpt${i}`])];
+const ownKind = new Set(["figure", "place", "event", "state", "myth", "fiction", "cat"]);
+const mergeKey = (s: string) => slugify(s).replace(/^the-/, "").replace(/s$/, "");
+const surname = (by: string | null) => (by ?? "").split(/,| and | & |\(/)[0].trim().split(" ").at(-1) ?? "";
+const partOfName = (text: string, t: RegExpMatchArray[], i: number) => {
+  const next = t[i + 1], prev = t[i - 1], end = t[i].index! + t[i][0].length;
+  if (next && text.slice(end, next.index) === " " && /^\p{Lu}/u.test(next[0])) return true;
+  return !!prev && text.slice(prev.index! + prev[0].length, t[i].index) === " " && /^\p{Lu}/u.test(prev[0]) && !/(^|[.!?:;“"(]\s*)$/.test(text.slice(0, prev.index));
+};
+const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N}]+)*/gu)];
+
+export function buildEntities(src: {
+  articles: Article[]; names: Name[]; terms: Term[]; works: Work[]; posts: Post[]; series: [string, Post[]][];
+  isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
+}) {
+  const all: Entity[] = [];
+  const byKey = new Map<string, Entity>();
+  const named = new Set<Entity>();
+  const make = (e: Partial<Entity> & Pick<Entity, "title" | "kind">): Entity => {
+    const x: Entity = { slug: "", forms: [e.title], gloss: "", hits: [], posts: new Set(), related: [], lists: [], ...e };
+    all.push(x);
+    return x;
+  };
+  const addHits = (e: Entity, hits: Hit[]) => {
+    const seen = new Set(e.hits.map((h) => h.post + h.quote));
+    for (const h of hits) if (!seen.has(h.post + h.quote)) { seen.add(h.post + h.quote); e.hits.push(h); }
+  };
+  const size = (x: { hits: Hit[] }) => new Set(x.hits.map((h) => h.post)).size;
+  const bySize = <T extends { hits: Hit[] }>(l: T[]) => l.toSorted((a, b) => size(b) - size(a));
+
+  for (const a of src.articles) byKey.set(mergeKey(a.title), make({ slug: a.slug, title: a.title, kind: "topic", gloss: a.summary, article: a }));
+
+  for (const t of bySize(src.terms)) {
+    const key = mergeKey(t.term);
+    const e = byKey.get(key) ?? make({ title: t.term, kind: "term", gloss: t.gloss });
+    Object.assign(e, { kind: "term", world: t.world, domain: t.domain, origin: t.kind, lang: t.lang, italic: src.isForeign(t) });
+    e.forms.push(...t.forms);
+    addHits(e, t.hits);
+    byKey.set(key, e);
+  }
+
+  for (const n of bySize(src.names)) {
+    const key = mergeKey(n.name);
+    const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
+    const found = byKey.get(key) ?? (bare?.article ? bare : undefined);
+    const gloss = n.cat === "fiction" ? [n.sub, n.desc].filter(Boolean).join(", ") : n.desc;
+    const e = found && !named.has(found) ? found : make({ title: n.name, kind: n.cat as Kind, gloss });
+    named.add(e);
+    if (ownKind.has(n.cat) || e.kind === "topic") e.kind = n.cat === "other" && e.article ? "topic" : (n.cat as Kind);
+    e.world ??= n.world;
+    e.gloss ||= gloss;
+    if (n.cat === "fiction" && n.work) e.from = n.work;
+    e.forms.push(...n.forms);
+    addHits(e, n.hits);
+    if (!byKey.has(key)) byKey.set(key, e);
+  }
+
+  for (const w of src.works) make({ title: w.title, kind: "work", gloss: src.workGloss(w), work: w, hits: w.hits });
+  for (const [name, parts] of src.series) make({ title: name, kind: "series", gloss: src.seriesGloss(name), parts, posts: new Set(parts.map((p) => p.id)) });
+  for (const p of src.posts) make({ title: src.postTitle(p), kind: "post", gloss: src.postGloss(p), post: p, posts: new Set([p.id]) });
+
+  for (const e of all) {
+    for (const id of e.article?.postIds ?? []) e.posts.add(id);
+    for (const h of e.hits) e.posts.add(h.post);
+    e.forms = [...new Set(e.forms)];
+  }
+
+  const taken = new Set([...reserved, ...src.articles.map((a) => a.slug)]);
+  const rank = (e: Entity) => (e.kind === "post" ? 3 : e.kind === "series" ? 2 : e.kind === "work" ? 1 : 0);
+  for (const e of all.filter((x) => !x.slug).sort((a, b) => rank(a) - rank(b) || b.posts.size - a.posts.size || a.title.localeCompare(b.title))) {
+    const base = slugify(e.title).slice(0, 80).replace(/-+$/, "") || "page";
+    const q = e.work ? slugify(surname(e.work.by) || e.work.medium) : e.from ? slugify(e.from).slice(0, 30) : e.post ? e.post.date.slice(0, 4) : qualifier[e.kind];
+    let slug = taken.has(base) || base.startsWith("list-") ? `${base}-${q}` : base;
+    for (let i = 2; taken.has(slug); i++) slug = `${base}-${q}-${i}`;
+    taken.add(slug);
+    e.slug = slug;
+  }
+
+  const listBy = new Map<string, List>();
+  const put = (title: string, e: Entity, section = false) => {
+    const slug = "list-" + slugify(title);
+    (listBy.get(slug) ?? listBy.set(slug, { slug, title, section, members: [] }).get(slug)!).members.push(e);
+  };
+  for (const e of all) {
+    if (e.article) put(e.article.group, e, true);
+    const world = worldLabel[e.world ?? ""], plural = kindPlural[e.kind];
+    if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
+    if (e.kind === "term") {
+      if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, e);
+      if (e.origin === "coined") put("Terms coined by Devereaux", e);
+      if (e.origin === "foreign" && e.lang && e.lang !== "English") put(`${e.lang}-language terms`, e);
+    }
+    if (e.from) put(`Names from ${e.from}`, e);
+  }
+  const lists = [...listBy.values()].filter((l) => l.section || l.members.length >= 5);
+  for (const l of lists) {
+    l.members.sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
+    for (const e of l.members) e.lists.push(l);
+  }
+
+  const pages = all.filter((e) => e.kind !== "post" && e.kind !== "series").sort((a, b) => b.posts.size - a.posts.size);
+  const exact = new Map<string, Entity>(), lower = new Map<string, Entity>();
+  for (const e of pages) {
+    for (const form of e.forms) {
+      const clean = form.replace(/^the /i, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const key = words(clean).map((m) => m[0]).join(" ");
+      const single = !key.includes(" "), cased = /\p{Lu}/u.test(key);
+      if (key.length < 4 || key.split(" ").length > 6 || /^\d+$/.test(key)) continue;
+      if (single && (e.kind === "work" || (!cased && !e.italic && e.origin !== "coined"))) continue;
+      const map = cased ? exact : lower;
+      if (!map.has(key)) map.set(key, e);
+    }
+  }
+  const find = (text: string): Found[] => {
+    const t = words(text), out: Found[] = [];
+    for (let i = 0; i < t.length; i++) {
+      for (let n = Math.min(6, t.length - i); n >= 1; n--) {
+        const last = t[i + n - 1];
+        const raw = text.slice(t[i].index, last.index + last[0].length);
+        if (n > 1 && /[^\p{L}\p{N}’'\-. ]/u.test(raw)) continue;
+        const head = t.slice(i, i + n - 1).map((m) => m[0]);
+        const tail = last[0].replace(/[’']s$/, "");
+        const variants = [last[0], tail, tail.length > 4 && tail.endsWith("s") ? tail.slice(0, -1) : tail].map((w) => [...head, w].join(" "));
+        let e: Entity | undefined;
+        for (const v of variants) if ((e = exact.get(v) ?? lower.get(v.toLowerCase()))) break;
+        if (e && n === 1 && /^\p{Lu}/u.test(raw) && partOfName(text, t, i)) e = undefined;
+        if (e) {
+          out.push({ at: t[i].index, len: raw.length, e });
+          i += n - 1;
+          break;
+        }
+      }
+    }
+    return out;
+  };
+
+  const inPost = new Map<number, Entity[]>();
+  for (const e of pages) for (const p of e.posts) (inPost.get(p) ?? inPost.set(p, []).get(p)!).push(e);
+  for (const e of pages) {
+    const shared = new Map<Entity, number>();
+    for (const p of e.posts) for (const o of inPost.get(p)!) if (o !== e && o.kind !== "work") shared.set(o, (shared.get(o) ?? 0) + 1);
+    const quoted = new Set(e.hits.flatMap((h) => find(h.quote).map((m) => m.e)));
+    e.related = [...shared]
+      .filter(([o, n]) => quoted.has(o) || n >= Math.min(2, e.posts.size))
+      .map(([o, n]) => [o, (n / Math.sqrt(e.posts.size * o.posts.size)) * (o.world && o.world === e.world ? 1.3 : 1) * (o.article ? 1.25 : 1) + (quoted.has(o) ? 0.5 : 0)] as const)
+      .filter(([, s]) => s >= 0.15)
+      .sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size)
+      .slice(0, 8)
+      .map(([o]) => o);
+  }
+
+  return { all, lists, find, inPost };
+}
