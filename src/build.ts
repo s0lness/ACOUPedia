@@ -239,9 +239,12 @@ const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? 
 
 const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
-const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "online", podcast: "online", video: "online", website: "online" };
+const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website" };
 const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
-const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "") : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? "");
+const langSuffix = "-language terms";
+const langLists = W.lists.filter((l) => l.title.endsWith(langSuffix)).sort((a, b) => b.members.length - a.members.length);
+const langOf = (e: Entity) => { const l = e.lists.find((x) => x.title.endsWith(langSuffix)); return l ? slugify(l.title.slice(0, -langSuffix.length)) : e.origin === "foreign" && e.lang && e.lang !== "English" ? "foreign" : ""; };
+const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : langOf(e)) : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? "");
 const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await readFile(new URL("images.json", root), "utf8"));
 const portrait = (e: Entity) => {
   const i = images[e.slug];
@@ -622,7 +625,7 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 <h2 class=hh>Names and terms</h2><ul class=plist>${W.lists.filter((l) => !l.section).sort((a, b) => b.members.length - a.members.length).map(listRow).join("")}</ul>`, "lists.html"));
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
-  ["kind", "Kind", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
+  ["kind", "Kind", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(universeLabel)]]],
   ["domain", "Domain", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
