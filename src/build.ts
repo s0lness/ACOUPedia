@@ -1,6 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
-import { buildEntities, domainLabel, eraLabel, fictionLabel, roleLabel, rolePlural, scholars, universeLabel, worldLabel, type Entity, type List } from "./entities";
+import { buildEntities, domainLabel, eraLabel, fictionLabel, militaryLabel, roleLabel, rolePlural, scholars, universeLabel, worldLabel, type Entity, type List } from "./entities";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
@@ -256,7 +256,13 @@ const eraOf = (e: Entity) => (e.work ? (modernPeriods[e.work.key] ?? (eraLabel[e
   for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
 }
 const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : (e.kind === "term" || e.kind === "topic") && e.domain ? [e.domain] : []);
-const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]));
+const militaryFields: Record<string, string> = JSON.parse(await read("extract/military-fields.json"));
+{
+  const bySlug = new Map(W.all.map((e) => [e.slug, e]));
+  for (const [k, v] of Object.entries(militaryFields)) if (!militaryLabel[v] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes("military")) problems.push(`extract/military-fields.json: "${k}": "${v}" matches no military entry`);
+}
+const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.slug] ?? "") : "");
+const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]));
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
@@ -296,7 +302,7 @@ const facts = (e: Entity) => [
   e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?world=fiction"><span class="k k-fiction">Fictional</span></a>`,
   e.universe && `<a class=tag href="all.html?world=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : universeLabel[e.universe])}</a>`,
   !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}${eraOf(e) && `:${eraOf(e)}`}"><span class="w w-${e.world}">${eraLabel[eraOf(e)] ?? worldLabel[e.world!]}</span></a>`,
-  ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}">${domainLabel[d]}</a>`),
+  ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}${fieldOf(e, d) && `:${fieldOf(e, d)}`}">${militaryLabel[fieldOf(e, d)] ?? domainLabel[d]}</a>`),
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "author", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
@@ -618,7 +624,7 @@ await writeFile(new URL("site/lists.html", root), shell("Lists · ACOUPedia", `<
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Kind", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [["latin", "Latin"], ["greek", "Greek"], ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["online", "Blogs, podcasts, videos, websites"], ["document", "Documents and other"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["world", "World", [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(universeLabel)]]],
-  ["domain", "Domain", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
+  ["domain", "Domain", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<h1>All entries</h1>
 <div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => `<details class=dd data-dim=${key}><summary>${label}<span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`).join("")}</div>
