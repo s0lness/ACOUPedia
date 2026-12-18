@@ -627,6 +627,8 @@ await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<he
 <div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=arrs>${option("sort", "Sort", [["n", "most cited"], ["a", "A–Z"]], "n")}</span></div>
 <p class=status><span class="meta count"></span><span class=tags></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
+await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h1>No such page</h1><p class=summary>Nothing lives at this address. Search above, or look through <a href=all.html>All entries</a>.</p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
+
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
