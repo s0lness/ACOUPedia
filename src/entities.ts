@@ -140,6 +140,7 @@ export function buildEntities(src: {
     taken.add(slug);
     e.slug = slug;
   }
+  for (const e of all) for (const t of e.work?.was ?? []) redirects.push([slugify(t).slice(0, 80).replace(/-+$/, ""), e], [`${slugify(t).slice(0, 80).replace(/-+$/, "")}-${slugify(surname(e.work!.by) || e.work!.medium)}`, e]);
 
   for (const group of Map.groupBy(all.filter((e) => !e.post), (e) => slugify(e.title)).values()) {
     if (group.length > 1) for (const e of group) e.twins = group.filter((o) => o !== e);
