@@ -606,7 +606,7 @@ await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia"
 <p class=status><span class="meta count"></span><span class=tags></span><span class="segtog bsort"><button type=button data-sort=n>Most cited<span class=dir></span></button><button type=button data-sort=a>A–Z<span class=dir></span></button></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
-await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
+await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2 class=hh>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "Eight series to read first, in order."],
