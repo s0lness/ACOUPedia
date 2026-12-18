@@ -1,5 +1,5 @@
 ---
-summary: Devereaux's general term for the large landholders who dominate pre-modern rural society and, in non-state polities, wield military force in their own right.
+summary: Devereaux's term for pre-modern large landholders who dominate rural patronage and, in non-state polities, field armies in their own right.
 ---
 
 **Big men** is the general term Devereaux uses for the large landholders of pre-modern agrarian societies {{4}}. He prefers it to "nobles", "aristocrats" or "gentry", which imply rigid social classes that do not apply across cultures {{7}}; the term itself recurs across languages, as in the Latin *magnati* and the Greek *megistanes* {{6}}. Not all big men were men, though most were {{5}}. The concept underpins his treatment of [[subsistence-farming]], non-state warfare and [[tribal-armies]].

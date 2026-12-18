@@ -1,5 +1,5 @@
 ---
-summary: A term Devereaux avoids because it conflates two distinct medieval systems, vassalage among elites and manorialism between peasants and lords.
+summary: A catch-all term criticized for conflating two distinct medieval systems: vassalage among elites and manorialism between lords and peasants.
 ---
 
 **Feudalism** is a common term for the social and political order of medieval Europe, which Devereaux, like many medievalists, generally avoids {{15}}. He argues that it conflates two very different systems: manorialism, the economic system structuring relations between peasant farmers and elite landlords, and vassalage, the political system structuring relations between elites {{16}}. He treats them as two distinct systems which often, but not always, co-existed {{17}}{{41}}.
