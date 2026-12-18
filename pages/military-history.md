@@ -1,5 +1,5 @@
 ---
-summary: The academic discipline studying war, which Devereaux practices, defends and describes as far broader than battles and generals.
+summary: The academic discipline studying war and military institutions, presented as an encompassing field far broader than battles and generals.
 ---
 
 **Military history** is the discipline that studies war and military institutions, and Devereaux counts himself both an economic and a military historian of the Mediterranean world {{59}}. Its popular image is a field that charts armies, describes great battles and praises the genius of great generals {{68}}. Devereaux argues that it is instead a comprehensive approach that ought to enfold every other historical skill-set {{35}}{{82}}.

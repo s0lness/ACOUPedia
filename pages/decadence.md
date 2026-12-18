@@ -1,5 +1,5 @@
 ---
-summary: The idea that wealth and luxury make societies soft, unmanly and militarily weak; Devereaux treats it as the core of the Fremen Mirage.
+summary: The assumption that wealth and luxury bring moral decay, effeminacy, and military decline, analyzed as the twin of the Fremen Mirage.
 ---
 
 **Decadence**, as Devereaux discusses it, is the supposed process by which wealth and luxury produce moral decay, effeminacy and military decline {{46}}. It is the opposite of Fremeness and the mirror image of the [[fremen-mirage]] {{13}}{{51}}. Devereaux argues that the trope is really about decadence rather than about the hardy peoples it praises {{14}}{{44}}, and that it does not fit history {{133}}.

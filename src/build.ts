@@ -562,20 +562,20 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
-await writeFile(new URL("site/contribute.html", root), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: every page can be corrected, and the whole site is in a public repository.</p>
+await writeFile(new URL("site/contribute.html", root), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p>
 <article>
 <h2 id=fix>Fix a page</h2>
-<p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s text in GitHub’s editor: change it, describe the change, and GitHub turns it into a proposal that is reviewed before it goes live. You need a free GitHub account and nothing else.</p>
-<p>On the short entries the link reads <em>Report a problem with this page</em> and opens a form with the page already filled in. Say what is wrong: a bad definition, two entries that are the same person, a wrong category.</p>
+<p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
+<p>On the short entries the link reads <em>Report a problem with this page</em> and opens a pre-filled form. Say what is wrong: a bad definition, two entries for the same person, or a wrong category.</p>
 <h2 id=missing>Something is missing</h2>
-<p>If a person, place, term or book from the blog has no entry, or a subject deserves a written article, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> and name it, with the post where it appears if you have it.</p>
+<p>If a person, place, term or book from the blog has no entry, or a subject deserves a full article, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> with its name and, if you have one, a link to a post where it appears.</p>
 <h2 id=rules>What an article may say</h2>
-<p>Articles report what ${bret} writes, not what is true in general. Every sentence carries a numbered citation to a sentence of the blog, and an argument is attributed to him. Nothing comes from outside the blog. The full guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
+<p>Articles summarize what ${bret} writes on the blog, rather than making independent historical claims. Every factual sentence cites a specific sentence from the blog, and arguments are attributed to him. Nothing is added from outside the blog. The full style guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
 <h2 id=built>How the site is built</h2>
-<p>The posts are read from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with the help of an AI model, each with a quote checked word for word against the post. The written articles were drafted the same way from every sentence that mentions their subject, then reviewed.</p>
-<p>One script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, published each time the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to run it on your own machine.</p>
+<p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The written articles were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
+<p>A single script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, rebuilt whenever the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to build the site locally.</p>
 <h2 id=licence>Licence</h2>
-<p>The code is under the MIT licence and the written articles under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. The sentences quoted from the blog remain ${bret}’s.</p>
+<p>The code is under the MIT licence and the written articles under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
 <h2 id=contact>Contact</h2>
 <p>For anything about the site, <a href="${repo}/issues" target=_blank rel=noopener>open an issue on GitHub</a>. The site is maintained by <a href="https://sylve.org">Sylve Chevet</a> and is not affiliated with ${bret}.</p>
 </article>`));
@@ -605,17 +605,17 @@ await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia"
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
-<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
+<p class=summary>An unofficial wiki indexing ${blog}, ${bret}’s history blog. Drafted with AI from his posts and edited by <a href="https://sylve.org">Sylve Chevet</a>; not affiliated with or endorsed by him.</p></header>
 <h2 class=hh>The blog</h2><nav class="cards blog">${[
-  ["start.html", "Start here", "Eight series to read first, in order."],
+  ["start.html", "Start here", "Eight core series to start with."],
   ["articles.html", "Posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
   ["timeline.html", "Timeline", "Every post since 2019 on one chart."],
   ["bibliography.html", "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <h2 class=hh>Encyclopedia</h2><nav class=cards>${[
-  ["all.html", "All entries", "Every person, place, event, term and work the blog discusses, with filters."],
-  ["lists.html", "Lists", "The entries grouped by theme: Roman military terms, Greek people, terms coined on the blog."],
-  ["contribute.html", "Contribute", "Fix a page, report a mistake, add a subject, and how the site is built."],
+  ["all.html", "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
+  ["lists.html", "Lists", "Entries grouped by period, kind, language and theme, from Roman military terms to coined expressions."],
+  ["contribute.html", "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <h2 class="hh sub">Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
 <h2 class="hh sub">Articles by theme</h2><div class=parts>${contents}</div>
