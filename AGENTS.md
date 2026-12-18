@@ -29,7 +29,7 @@ Un seul objet : la page. `src/entities.ts` fusionne articles (`concepts.json` + 
 
 - `posts/` : copie de `~/projects/acoup-typos/posts` (récupérés par son `src/fetch.ts`), gitignorée.
 - `series.json` : une ligne de résumé par série (affichée sous le titre, filtre Series de l’Article list) ; le build signale une série sans résumé.
-- Posts « about » : `site/a/<1re lettre>.json` (slug → billets), filtre About et World de la page Posts (`src/client/about.ts`), lien depuis le nombre de billets de chaque page.
+- Posts « about » : `site/a/<1re lettre>.json` (slug → billets), menu About (articles par thème) et filtre World de la page Posts (`src/client/about.ts`), lien depuis le nombre de billets de chaque page.
 - `drinks.json` : les « (drink!) » de Clausewitz (`bun src/drinks.ts`, depuis l’API WordPress, notes comprises), page `clausewitz-drinking-game` (section « The tally »). Ses mentions (`mentions/clausewitz-drinking-game.json`) suivent le `match` du concept.
 - `concepts.json` : slug, titre, expression régulière. Sensible à la casse dès qu'elle contient une majuscule.
 - Accueil : la liste `sections` de `src/build.ts` (ordre des rubriques). Chaque `group` de `concepts.json` doit y figurer (le build le signale). Page `articles.html` (les ~400 billets du blog : chronologique par année, A–Z sans préfixe, par rubrique du sujet le plus cité ; chaque billet montre ses 4 sujets principaux ; filtre par type `.filt` : Essays, Series, Fireside, Short, Guest, voir `typeOf` ; Series montre les séries en unités repliées avec leur résumé, `.serblock` ; `articles.html#slug` ouvre la série, `/series` redirige via `site/_redirects`), triées par `sorter()` : boutons exclusifs, et Chronological bascule récent/ancien (flèche) quand on reclique.
