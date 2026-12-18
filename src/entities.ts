@@ -7,7 +7,7 @@ export type Article = { slug: string; title: string; domain?: string; kind?: str
 export type List = { slug: string; title: string; href: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; era?: string; period?: string; cited?: Entity[]; italic?: boolean; role?: string;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; era?: string; period?: string; cited?: Entity[]; was?: [string, string][]; italic?: boolean; role?: string;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
@@ -89,6 +89,7 @@ export function buildEntities(src: {
     if (n.cat === "fiction") Object.assign(e, { world: "fiction", from: n.work ?? e.from, universe: universeIn(n.work) });
     if ((n.cat === "figure" || n.cat === "author") && n.sub) e.role = n.sub;
     e.forms.push(...n.forms);
+    if (n.was) (e.was ??= []).push(...n.was);
     addHits(e, n.hits);
     if (!byKey.has(key)) byKey.set(key, e);
   }
@@ -148,6 +149,7 @@ export function buildEntities(src: {
     taken.add(slug);
     e.slug = slug;
   }
+  for (const e of all) for (const [t, cat] of e.was ?? []) redirects.push([slugify(t).slice(0, 80).replace(/-+$/, ""), e], [`${slugify(t).slice(0, 80).replace(/-+$/, "")}-${qualifier[cat as Kind] ?? "name"}`, e]);
   for (const e of all) for (const t of e.work?.was ?? []) redirects.push([slugify(t).slice(0, 80).replace(/-+$/, ""), e], [`${slugify(t).slice(0, 80).replace(/-+$/, "")}-${slugify(surname(e.work!.by) || e.work!.medium)}`, e]);
 
   for (const group of Map.groupBy(all.filter((e) => !e.post), (e) => slugify(e.title)).values()) {
@@ -231,5 +233,5 @@ export function buildEntities(src: {
       .map(([o]) => o);
   }
 
-  return { all, lists, universes, find, inPost, redirects: redirects.filter(([from]) => !taken.has(from)) };
+  return { all, lists, universes, find, inPost, redirects: redirects.filter(([from], i) => !taken.has(from) && redirects.findIndex((r) => r[0] === from) === i) };
 }
