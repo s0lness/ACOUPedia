@@ -272,14 +272,19 @@ h1 + .facts { margin-top: -0.5rem; }
 .cats a { color: var(--soft); text-underline-offset: 2px; }
 .related > :first-child { margin-top: 0; }
 .quotes { list-style: none; padding: 0; margin: 0; }
-.quotes li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.quotes li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.quotes li:first-child { padding-top: 0.3rem; }
+.quotes .qpost { margin: 0 0 0.35rem; font: 600 0.95rem/1.4 var(--read); }
+.quotes .qpost a { color: var(--fg); text-decoration: none; }
+.quotes .qpost a:hover { text-decoration: underline; }
+.quotes .qpost .meta { font-weight: 400; margin-left: 0.3rem; }
+.quotes ~ h2 { font-size: 1rem; margin-top: 2rem; }
+.quotes ~ .links { font-size: 0.95rem; }
 .quotes li:last-child { border-bottom: 0; }
 .quotes p { margin: 0 0 0.25rem; font: 1.05rem/1.65 var(--read); }
 .quotes p b { font-weight: 700; }
 .quotes p a:not(.go), .summary a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .quotes .meta { white-space: normal; }
-.quotes .meta a { color: var(--soft); text-decoration: none; }
-.quotes .meta a:hover { color: var(--fg); text-decoration: underline; }
 .excerpt { margin: 0 0 1.2rem; padding-left: 1rem; border-left: 2px solid var(--line); font: italic 1.08rem/1.7 var(--read); color: var(--soft); }
 .out { margin: 0 0 2.5rem; }
 .out a { display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--surface); text-decoration: none; font-size: 0.85rem; }

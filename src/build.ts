@@ -519,7 +519,7 @@ const quotes = (e: Entity, seen: Set<Entity>) => {
   if (!groups.length) return "";
   return `<h2 id=in-the-posts>In the posts</h2><ul class=quotes>${groups.map(([id, hs]) => {
     const p = postById.get(id)!;
-    return `<li>${hs.map((h) => `<p>“${linkify(bold(h.quote, re), e, seen)}” <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}<span class=meta><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> · ${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></li>`;
+    return `<li><p class=qpost><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> <span class=meta>${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></p>${hs.map((h) => `<p>“${linkify(bold(h.quote.replace(/[“"]([^”"]*)[”"]/g, "‘$1’"), re), e, seen)}” <a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}</li>`;
   }).join("")}</ul>`;
 };
 const authored = Map.groupBy(W.all.filter((e) => e.work?.by), (e) => slugify(e.work!.by!));
@@ -530,7 +530,7 @@ for (const e of W.all) {
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.work ? [] : (authored.get(slugify(e.title)) ?? []).toSorted((a, b) => b.posts.size - a.posts.size);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p><p class=summary>${linkify(esc(e.gloss), e, seen)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
-<section class=related>${block("See also", e.related, "see-also")}${LF}${block("Works cited on the blog", works)}${quotes(e, seen)}${cats(e)}</section>`)]);
+<section class=related>${quotes(e, seen)}${block("See also", e.related, "see-also")}${LF}${block("Works cited on the blog", works)}${cats(e)}</section>`)]);
 }
 
 const typeLabel: Record<string, string> = { essay: "Essay", series: "Series part", fireside: "Fireside", short: "Short post", guest: "Guest post" };
@@ -557,7 +557,7 @@ for (const e of W.all) {
 }
 
 const more = (e: Entity) => {
-  const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
+  const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e && !e.related.includes(o)).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
