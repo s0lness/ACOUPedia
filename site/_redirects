@@ -1,5 +1,5 @@
-/series /articles?type=series 301
-/series.html /articles?type=series 301
+/series /articles?t=series 301
+/series.html /articles?t=series 301
 /names /all 301
 /names.html /all 301
 /glossary /all?kind=term 301
