@@ -14,6 +14,7 @@ const titles = new Map(concepts.map((c) => [c.slug, c.title]));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const problems: string[] = [];
 const cssVersion = Bun.hash(await read("src/wiki.css")).toString(36);
+const site = "https://acoup.sylve.org";
 const bret = '<a href="https://bsky.app/profile/bretdevereaux.bsky.social">Bret Devereaux</a>';
 const blog = '<a href="https://acoup.blog/">A Collection of Unmitigated Pedantry</a>';
 const linkBret = (html: string) => html.replace(/Bret Devereaux/g, bret);
@@ -124,7 +125,7 @@ const blurb = (main: string, here: string) => {
 };
 const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href=favicon.svg type="image/svg+xml">
-<title>${esc(title)}</title><meta name=description content="${blurb(main, here)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main, here)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta property="og:image" content="https://acoup.sylve.org/card.png"><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
+<title>${esc(title)}</title><meta name=description content="${blurb(main, here)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main, here)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta property="og:image" content="${site}/card.png"><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <script src="wiki.js?v=${jsVersion}" defer></script>
 </head><body><nav class=bar><button type=button class=menub aria-expanded=false aria-controls=drawer aria-label=Menu><svg viewBox="0 0 20 20" width=20 height=20 aria-hidden=true><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke=currentColor stroke-width=1.6 stroke-linecap=round /></svg></button><a class=brand href=index.html><b>ACOUP</b>edia</a>${searchForm()}<span class=navl>${nav.map(([group, links]) => `<span class=navg><span class=navt tabindex=0${links.some(([href]) => href === here) ? " aria-current=true" : ""}>${group}</span><span class=navm>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></span>`).join("")}</span></nav><div class=scrim></div><aside class=drawer id=drawer aria-label=Menu><a class=brand href=index.html><b>ACOUP</b>edia</a>${nav.map(([group, links]) => `<p class=meta>${group}</p>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}`).join("")}<button type=button class=themerow><span aria-hidden=true>☀️</span>Dark mode<span class=state></span></button></aside><main>${external(main)}</main>
@@ -610,10 +611,9 @@ await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia"
 </article>`));
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
-  : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
+  : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: ${site}/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
 const indexed = (e: Entity) => !!e.article || !!e.parts;
 for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
-const site = "https://acoup.sylve.org";
 await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
 await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
