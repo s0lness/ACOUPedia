@@ -85,7 +85,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
     const foot = document.createElement(hits.length ? "a" : "p");
     foot.className = "foot";
     const entries = hits.filter(([x]) => x.row[2] !== "post" && x.row[2] !== "series").length;
-    foot.textContent = hits.length ? `All ${entries.toLocaleString("en")} entries ›` : "Nothing matches.";
+    foot.textContent = hits.length ? (entries === 1 ? "1 entry ›" : `All ${entries.toLocaleString("en")} entries ›`) : "Nothing matches.";
     if (foot instanceof HTMLAnchorElement) foot.href = `all.html?q=${encodeURIComponent(value)}`;
     panel.append(foot);
     panel.hidden = false;
