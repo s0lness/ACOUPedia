@@ -18,7 +18,7 @@ const defaultRole = (works: Work[]) => {
   if (m.has("ancient")) return "ancient";
   if (m.has("film") || m.has("tv")) return "artist";
   if (m.has("game")) return "studio";
-  if (m.has("fiction")) return "writer";
+  if (m.has("fiction") || m.has("play") || m.has("poem")) return "writer";
   return [...m].every((x) => ["blog", "podcast", "video", "website", "art", "speech"].includes(x)) ? "writer" : "historian";
 };
 

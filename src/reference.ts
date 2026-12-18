@@ -87,6 +87,8 @@ export async function loadReference(dir: URL) {
     key, kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods),
     recommended: e.hits.some((h) => h.stance === "recommends"), hits: e.hits,
   }));
+  const fixes = await readMap<Partial<Pick<Work, "year" | "medium" | "period" | "title">>>(new URL("works-fix.json", dir));
+  for (const w of works) Object.assign(w, fixes[w.key]);
   const merged = await readMap<string>(new URL("works-merge.json", dir));
   for (const [from, to] of Object.entries(merged)) {
     const a = works.findIndex((w) => w.key === from), b = works.find((w) => w.key === to);

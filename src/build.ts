@@ -6,6 +6,7 @@ import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { loadReference, postCount, type Hit } from "./reference";
 
 const root = new URL("../", import.meta.url);
+const out = new URL(`${process.env.OUT ?? "site"}/`, root);
 const read = async (path: string) => readFile(new URL(path, root), "utf8");
 const concepts: Concept[] = JSON.parse(await read("concepts.json"));
 const titles = new Map(concepts.map((c) => [c.slug, c.title]));
@@ -131,12 +132,12 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 `;
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 
-await rm(new URL("site/", root), { recursive: true, force: true });
-await mkdir(new URL("site/m/", root), { recursive: true });
-await mkdir(new URL("site/p/", root), { recursive: true });
-await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
-await copyFile(new URL("src/favicon.svg", root), new URL("site/favicon.svg", root));
-await copyFile(new URL("src/card.png", root), new URL("site/card.png", root));
+await rm(out, { recursive: true, force: true });
+await mkdir(new URL("m/", out), { recursive: true });
+await mkdir(new URL("p/", out), { recursive: true });
+await copyFile(new URL("src/wiki.css", root), new URL("wiki.css", out));
+await copyFile(new URL("src/favicon.svg", root), new URL("favicon.svg", out));
+await copyFile(new URL("src/card.png", root), new URL("card.png", out));
 
 const sections = [
   "Ideas and arguments", "Economy and society",
@@ -208,7 +209,7 @@ const excerpt = (p: Post) => {
   return t.length > 340 ? t.slice(0, t.lastIndexOf(" ", 330)) + "…" : t;
 };
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
-const mediumLabel: Record<string, string> = { book: "Book", article: "Article", blog: "Blog", podcast: "Podcast", video: "Video", website: "Website", ancient: "Ancient or medieval source", document: "Official document", speech: "Speech or letter", art: "Music or visual work", fiction: "Novel", film: "Film", tv: "TV series", game: "Game" };
+const mediumLabel: Record<string, string> = { book: "Book", article: "Article", blog: "Blog", podcast: "Podcast", video: "Video", website: "Website", ancient: "Ancient or medieval source", document: "Official document", speech: "Speech or letter", art: "Music or visual work", fiction: "Novel", play: "Play", poem: "Poem", film: "Film", tv: "TV series", game: "Game" };
 const authors: Authors = JSON.parse(await read("extract/authors.json"));
 const periodWorld: Record<string, string> = { prehistory: "other", "near-east": "other", greece: "greek", hellenistic: "greek", "roman-republic": "roman", "roman-empire": "roman", "late-antiquity": "roman", medieval: "medieval", "early-modern": "modern", "19th-century": "modern", "world-wars": "modern", contemporary: "modern", transhistorical: "general", fiction: "fiction" };
 const modernPeriods: Record<string, string> = JSON.parse(await read("extract/modern-periods.json"));
@@ -248,7 +249,7 @@ const link = (e: Entity) => `<a href="${e.slug}.html">${tname(e)}</a>`;
 const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? ` id=${id}` : ""}>${label}</h2><p class=links>${es.map(link).join(" · ")}</p>` : "");
 
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
-const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website", speech: "speech", art: "art" };
+const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", play: "novel", poem: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website", speech: "speech", art: "art" };
 const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
 const langSuffix = "-language terms";
 const langLists = W.lists.filter((l) => l.title.endsWith(langSuffix)).sort((a, b) => b.members.length - a.members.length);
@@ -291,11 +292,11 @@ const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.
 const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]));
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
-for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
-await writeFile(new URL("site/index.json", root), indexJson);
+for (const [key, json] of shards) await writeFile(new URL(`p/${key}.json`, out), json);
+await writeFile(new URL("index.json", out), indexJson);
 const bundle = await Bun.build({ entrypoints: [Bun.fileURLToPath(new URL("src/client/main.ts", root))], minify: true, format: "iife" });
 const js = await bundle.outputs[0].text();
-await writeFile(new URL("site/wiki.js", root), js);
+await writeFile(new URL("wiki.js", out), js);
 jsVersion = Bun.hash(js + indexJson + shards.join()).toString(36);
 
 const LF = "<!--linked-from-->";
@@ -354,7 +355,7 @@ for (const c of built) {
   const seen = new Set<Entity>();
   for (const s of c.links) { const o = ofArticle.get(s); if (o) { seen.add(o); backlink(o, ent); } }
   const body = linkify(render(text, c.slug, mentions), ent, seen);
-  await writeFile(new URL(`site/m/${c.slug}.json`, root), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
+  await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
       `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
@@ -390,7 +391,7 @@ for (const [name, slug] of startHere) {
   if (!titles.has(slug)) problems.push(`start.html: unknown page "${slug}"`);
 }
 await writeFile(
-  new URL("site/start.html", root),
+  new URL("start.html", out),
   shell(
     "Start here · ACOUPedia",
     `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}.</p>
@@ -398,7 +399,7 @@ await writeFile(
     "start.html",
   ),
 );
-await writeFile(new URL("site/_redirects", root), ["/series /articles?t=series", "/series.html /articles?t=series", "/names /all", "/names.html /all", "/glossary /all?kind=term", "/glossary.html /all?kind=term", "/lists /browse", "/lists.html /browse", ...W.lists.map((l) => `/${l.slug} /${l.href}`)].map((r) => r + " 301\n").join("") + W.redirects.map(([from, to]) => `/${from} /${to.slug} 301\n`).join(""));
+await writeFile(new URL("_redirects", out), ["/series /articles?t=series", "/series.html /articles?t=series", "/names /all", "/names.html /all", "/glossary /all?kind=term", "/glossary.html /all?kind=term", "/lists /browse", "/lists.html /browse", ...W.lists.map((l) => `/${l.slug} /${l.href}`)].map((r) => r + " 301\n").join("") + W.redirects.map(([from, to]) => `/${from} /${to.slug} 301\n`).join(""));
 const subjectsOf = new Map<number, [Built, number][]>();
 for (const c of built) for (const [id, ms] of Map.groupBy(c.mentionList, (m) => m.post)) (subjectsOf.get(id) ?? subjectsOf.set(id, []).get(id)!).push([c, ms.length]);
 for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
@@ -412,8 +413,8 @@ const postWorlds = (ids: number[]) => {
 };
 const postWorldLabels: [string, string][] = [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["fiction", "Fiction"]];
 const aboutShards = Map.groupBy(W.all.filter((e) => !e.post && !e.parts), (e) => e.slug[0]);
-await mkdir(new URL("site/a/", root), { recursive: true });
-for (const [key, es] of aboutShards) await writeFile(new URL(`site/a/${key}.json`, root), JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [...e.posts]]))));
+await mkdir(new URL("a/", out), { recursive: true });
+for (const [key, es] of aboutShards) await writeFile(new URL(`a/${key}.json`, out), JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [...e.posts]]))));
 const postItem = (p: Post) => {
   const subj = ["short", "fireside"].includes(typeOf(p)) ? [] : (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 4);
   return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" data-w="${postWorlds([p.id]).join(" ")}"><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join(" · ")}</p>` : ""}</li>`;
@@ -428,7 +429,7 @@ const option = (name: string, label: string, items: readonly (readonly [string, 
 const gctl = `<span class="meta gctl">· <button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
 await writeFile(
-  new URL("site/articles.html", root),
+  new URL("articles.html", out),
   shell(
     "All posts · ACOUPedia",
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
@@ -439,7 +440,7 @@ await writeFile(
   ),
 );
 
-await writeFile(new URL("site/posts.json", root), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), "", [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · "), p.link]]))));
+await writeFile(new URL("posts.json", out), JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, [p.title.replace(/\s+/g, " "), excerpt(p), "", [new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), guests[p.id] && `guest post by ${guests[p.id]}`].filter(Boolean).join(" · "), p.link]]))));
 const short = /^(Gap Week|Fireside|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission)/i;
 const pos = (d: string) => {
   const y = +d.slice(0, 4);
@@ -489,7 +490,7 @@ const yearBlocks = years
   })
   .join("");
 await writeFile(
-  new URL("site/timeline.html", root),
+  new URL("timeline.html", out),
   shell(
     "Timeline · ACOUPedia",
     `<div class=wide><h1>Timeline</h1>
@@ -506,7 +507,7 @@ const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
 type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
 const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
-const media: [string, string, string][] = [["book", "Books", "book"], ["article", "Articles", "article"], ["blog", "Blog posts", "blog post"], ["podcast", "Podcasts", "podcast"], ["video", "Videos", "video"], ["website", "Websites", "website"], ["ancient", "Ancient & medieval sources", "source"], ["document", "Official documents", "document"], ["speech", "Speeches & letters", "speech"], ["art", "Music & visual works", "work"], ["fiction", "Novels", "novel"], ["film", "Films", "film"], ["tv", "TV", "TV"], ["game", "Games", "game"], ["other", "Other", "other"]];
+const media: [string, string, string][] = [["book", "Books", "book"], ["article", "Articles", "article"], ["blog", "Blog posts", "blog post"], ["podcast", "Podcasts", "podcast"], ["video", "Videos", "video"], ["website", "Websites", "website"], ["ancient", "Ancient & medieval sources", "source"], ["document", "Official documents", "document"], ["speech", "Speeches & letters", "speech"], ["art", "Music & visual works", "work"], ["fiction", "Novels", "novel"], ["play", "Plays", "play"], ["poem", "Poems", "poem"], ["film", "Films", "film"], ["tv", "TV", "TV"], ["game", "Games", "game"], ["other", "Other", "other"]];
 const mediumAt = new Map(media.map(([k], i) => [k, i]));
 for (const k of Object.keys(workSubjects)) if (!ref.works.some((w) => w.key === k)) problems.push(`extract/work-subjects.json: "${k}" is not a work`);
 const authorPage = new Map(W.all.filter((e) => e.cited).flatMap((e) => [...e.forms, ...e.aka].map((f) => [slugify(f), e.slug] as const)));
@@ -525,11 +526,11 @@ const refDims: { key: string; label: string; items: [string, string][]; group?: 
   { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
 ].map((d) => ({ ...d, items: d.items.filter(([k]) => works.some((e) => String(e.data[d.key]).split(" ").includes(k))) as [string, string][] }));
 works.sort((x, y) => String(x.data.a).localeCompare(String(y.data.a)));
-await writeFile(new URL("site/bibliography.json", root), JSON.stringify({
+await writeFile(new URL("bibliography.json", out), JSON.stringify({
   posts: Object.fromEntries([...new Set(works.flatMap((e) => e.hits.map((h) => h.post)))].map((id) => [id, refPosts[id]])),
   hits: works.map((e) => byDate(e.hits).reverse().map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : "", ...(h.stance === "recommends" ? [1] : [])])),
 }));
-await writeFile(new URL("site/bibliography.html", root), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
+await writeFile(new URL("bibliography.html", out), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
 <div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}<span class=arrs>${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}${option("sort", "Sort", sorts, "a")}</span></div>
 <p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p>
 <section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2 id="grp-${k}">${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section>`, "bibliography.html"));
@@ -582,7 +583,7 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
-await writeFile(new URL("site/contribute.html", root), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p>
+await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p>
 <article>
 <h2 id=fix>Fix a page</h2>
 <p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
@@ -603,14 +604,14 @@ const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
 const indexed = (e: Entity) => !!e.article || !!e.parts;
-for (const [e, html] of pending) await writeFile(new URL(`site/${e.slug}.html`, root), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
+for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
 const site = "https://acoup.sylve.org";
-await writeFile(new URL("site/sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
-await writeFile(new URL("site/robots.txt", root), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
+await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
+await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
-  ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
+  ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["world", "Setting", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient", Object.entries(regionLabel)], ["medieval", "Medieval", Object.entries(medievalLabel)], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
   ["domain", "Subject", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
@@ -620,14 +621,14 @@ for (const r of JSON.parse(indexJson) as [string, string, string, string, number
   for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, r[5] && `world=${r[5]}`, r[5] && r[10] && `world=${r[5]}:${r[10]}`, ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
-await writeFile(new URL("site/browse.html", root), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by setting and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
+await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by setting and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
-await writeFile(new URL("site/all.html", root), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
+await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=arrs>${option("sort", "Sort", [["n", "most cited"], ["a", "A–Z"]], "n")}</span></div>
 <p class=status><span class="meta count"></span><span class=tags></span></p><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
-await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
+await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "Eight core series to start with."],
