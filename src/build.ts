@@ -119,10 +119,10 @@ const blurb = (main: string) => {
 };
 const shell = (title: string, main: string, here = "") => `<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href=favicon.svg type="image/svg+xml">
-<title>${esc(title)}</title><meta name=description content="${blurb(main)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
+<title>${esc(title)}</title><meta name=description content="${blurb(main)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${blurb(main)}"><meta property="og:site_name" content=ACOUPedia><meta property="og:type" content=website><meta property="og:image" content="https://acoup.sylve.org/card.png"><meta name="twitter:card" content=summary><link rel=stylesheet href="wiki.css?v=${cssVersion}">
 <script>try{const t=localStorage.getItem('acoup-wiki:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <script src="wiki.js?v=${jsVersion}" defer></script>
-</head><body><nav class=bar><button type=button class=menub aria-expanded=false aria-controls=drawer aria-label=Menu><svg viewBox="0 0 20 20" width=20 height=20 aria-hidden=true><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke=currentColor stroke-width=1.6 stroke-linecap=round /></svg></button><a class=brand href=index.html>ACOUPedia</a>${searchForm()}<span class=navl>${nav.map(([group, links]) => `<span class=navg><span class=navt tabindex=0${links.some(([href]) => href === here) ? " aria-current=true" : ""}>${group}</span><span class=navm>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></span>`).join("")}</span></nav><div class=scrim></div><aside class=drawer id=drawer aria-label=Menu><a class=brand href=index.html>ACOUPedia</a>${nav.map(([group, links]) => `<p class=meta>${group}</p>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}`).join("")}<button type=button class=themerow>Dark mode <span class=state></span></button></aside><main>${external(main)}</main>
+</head><body><nav class=bar><button type=button class=menub aria-expanded=false aria-controls=drawer aria-label=Menu><svg viewBox="0 0 20 20" width=20 height=20 aria-hidden=true><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke=currentColor stroke-width=1.6 stroke-linecap=round /></svg></button><a class=brand href=index.html>ACOUPedia</a>${searchForm()}<span class=navl>${nav.map(([group, links]) => `<span class=navg><span class=navt tabindex=0${links.some(([href]) => href === here) ? " aria-current=true" : ""}>${group}</span><span class=navm>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}</span></span>`).join("")}</span></nav><div class=scrim></div><aside class=drawer id=drawer aria-label=Menu><a class=brand href=index.html>ACOUPedia</a>${nav.map(([group, links]) => `<p class=meta>${group}</p>${links.map(([href, label]) => `<a href=${href}${href === here ? " aria-current=page" : ""}>${label}</a>`).join("")}`).join("")}<button type=button class=themerow><span aria-hidden=true>☀️</span>Dark mode<span class=state></span></button></aside><main>${external(main)}</main>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 </body></html>
 `;
@@ -134,6 +134,7 @@ await mkdir(new URL("site/m/", root), { recursive: true });
 await mkdir(new URL("site/p/", root), { recursive: true });
 await copyFile(new URL("src/wiki.css", root), new URL("site/wiki.css", root));
 await copyFile(new URL("src/favicon.svg", root), new URL("site/favicon.svg", root));
+await copyFile(new URL("src/card.png", root), new URL("site/card.png", root));
 
 const sections = [
   "Ideas and arguments", "Economy and society",
