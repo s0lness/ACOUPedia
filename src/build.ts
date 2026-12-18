@@ -130,6 +130,10 @@ const shell = (title: string, main: string, here = "") => `<!doctype html>
 <button class=theme type=button aria-label="Toggle dark mode">☀️</button>
 </body></html>
 `;
+const summary = (html: string) => {
+  const text = html.replace(/<[^>]+>/g, "").trimEnd();
+  return `<p class=summary>${html}${text && !/[.!?…]['"’”)\]]*$/.test(text) ? "." : ""}</p>`;
+};
 const external = (html: string) => html.replace(/<a ([^>]*?)href="(https?:)/g, '<a $1target=_blank rel=noopener href="$2');
 
 await rm(out, { recursive: true, force: true });
@@ -358,7 +362,7 @@ for (const c of built) {
   await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(linkBret(esc(c.summary)))}${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
@@ -559,7 +563,7 @@ for (const e of W.all) {
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.cited ?? [];
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p><p class=summary>${linkify(esc(e.gloss), e, seen)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(esc(e.gloss), e, seen))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
 <section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${LF}</section>`)]);
 }
 
@@ -581,7 +585,7 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p><p class=summary>${esc(e.gloss)}</p>
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>${summary(esc(e.gloss))}
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
 <section class=related>${block("Articles", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }
