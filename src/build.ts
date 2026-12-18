@@ -247,7 +247,7 @@ const portrait = (e: Entity) => {
   const i = images[e.slug];
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
 };
-const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.world ?? "", e.kind === "term" ? (e.domain ?? "") : "", (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e)]));
+const indexJson = JSON.stringify(W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.world ?? "", e.kind === "term" || e.kind === "topic" ? (e.domain ?? "") : "", (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e)]));
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.scholar ? scholarLabel[e.scholar] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`site/p/${key}.json`, root), json);
@@ -285,7 +285,7 @@ const hue: Record<string, string> = { topic: "topic", figure: "person", state: "
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : e.scholar ? scholarLabel[e.scholar] : kindLabel[e.kind]}</span></a>`,
   !e.scholar && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}"><span class="w w-${e.world}">${worldLabel[e.world!]}</span></a>`,
-  e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
+  (e.kind === "term" || e.kind === "topic") && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
