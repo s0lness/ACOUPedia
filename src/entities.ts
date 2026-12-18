@@ -4,10 +4,10 @@ import type { Hit, Name, Term, Work } from "./reference";
 
 export type Kind = "topic" | "figure" | "author" | "state" | "place" | "institution" | "event" | "myth" | "thing" | "fiction" | "cat" | "other" | "term" | "work" | "series" | "post";
 export type Article = { slug: string; title: string; domain?: string; group: string; summary: string; postIds: Set<number> };
-export type List = { slug: string; title: string; section: boolean; members: Entity[] };
+export type List = { slug: string; title: string; href: string; section: boolean; members: Entity[] };
 export type Entity = {
   slug: string; title: string; kind: Kind; forms: string[]; gloss: string; hits: Hit[]; posts: Set<number>;
-  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; era?: string; cited?: Entity[]; italic?: boolean; role?: string;
+  world?: string; domain?: string; origin?: string; lang?: string; from?: string; universe?: string; era?: string; period?: string; cited?: Entity[]; italic?: boolean; role?: string;
   article?: Article; work?: Work; post?: Post; parts?: Post[];
   related: Entity[]; lists: List[]; aka: string[]; twins: Entity[];
 };
@@ -18,7 +18,8 @@ export const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", 
 export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists", studio: "Studios and organisations" };
 const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
 const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
-export const universeLabel: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros", dune: "Dune", "star-wars": "Star Wars", other: "Other fiction" };
+const universeName: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros" };
+export const periodLabel: Record<string, string> = { "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world" };
 export const fictionLabel: Record<string, string> = { myth: "Fictional character", state: "Fictional people or state", place: "Fictional place", event: "Fictional war or event", thing: "Fictional weapon, vehicle or ship" };
 export const eraLabel: Record<string, string> = { "early-modern": "Early modern", "19th-century": "Nineteenth century", ww1: "First World War", interwar: "Interwar", ww2: "Second World War", "cold-war": "Cold War", today: "Since 1991" };
 export const militaryLabel: Record<string, string> = { arms: "Arms and armour", units: "Units, ranks and command", tactics: "Tactics and battle", fortification: "Fortification and siege", naval: "Naval warfare", air: "Air warfare", logistics: "Logistics and recruitment", strategy: "Strategy and doctrine" };
@@ -67,6 +68,9 @@ export function buildEntities(src: {
     byKey.set(key, e);
   }
 
+  const tales = Map.groupBy(src.names.filter((n) => n.cat === "fiction" && n.work), (n) => n.work!);
+  const universeIn = (work: string | null) => universeOf[work ?? ""] ?? ((tales.get(work ?? "")?.length ?? 0) >= 5 ? slugify(work!) : "other");
+  const universes: Record<string, string> = Object.fromEntries([...[...tales].filter(([w]) => universeIn(w) !== "other").sort((a, b) => b[1].length - a[1].length).map(([w]) => [universeIn(w), universeName[universeIn(w)] ?? w]), ["other", "Other fiction"]]);
   for (const n of bySize(src.names)) {
     const key = mergeKey(n.name);
     const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
@@ -78,8 +82,9 @@ export function buildEntities(src: {
     named.add(e);
     if (ownKind.has(cat) || e.kind === "topic") e.kind = cat === "other" && e.article ? "topic" : (cat as Kind);
     e.world ??= n.world;
+    e.period ??= n.period;
     e.gloss ||= gloss;
-    if (n.cat === "fiction") Object.assign(e, { world: "fiction", from: n.work ?? e.from, universe: universeOf[n.work ?? ""] ?? "other" });
+    if (n.cat === "fiction") Object.assign(e, { world: "fiction", from: n.work ?? e.from, universe: universeIn(n.work) });
     if ((n.cat === "figure" || n.cat === "author") && n.sub) e.role = n.sub;
     e.forms.push(...n.forms);
     addHits(e, n.hits);
@@ -147,24 +152,24 @@ export function buildEntities(src: {
   }
 
   const listBy = new Map<string, List>();
-  const put = (title: string, e: Entity, section = false) => {
+  const put = (title: string, href: string, e: Entity, section = false) => {
     const slug = "list-" + slugify(title);
-    (listBy.get(slug) ?? listBy.set(slug, { slug, title, section, members: [] }).get(slug)!).members.push(e);
+    (listBy.get(slug) ?? listBy.set(slug, { slug, title, href, section, members: [] }).get(slug)!).members.push(e);
   };
   for (const e of all) {
-    if (e.article) put(e.article.group, e, true);
+    if (e.article) put(e.article.group, "articles", e, true);
     const world = worldLabel[e.world ?? ""], plural = kindPlural[e.kind];
     if (e.role) {
-      put(rolePlural[e.role], e);
-      if (world && !scholars.has(e.role)) put(e.role === "ancient" ? `${world} authors` : `${world} ${rolePlural[e.role].toLowerCase()}`, e);
-    } else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, e);
+      put(rolePlural[e.role], `all?kind=${e.kind}:${e.role}`, e);
+      if (world && !scholars.has(e.role)) put(e.role === "ancient" ? `${world} authors` : `${world} ${rolePlural[e.role].toLowerCase()}`, `all?kind=${e.kind}:${e.role}&world=${e.world}`, e);
+    } else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, `all?kind=${e.kind}&world=${e.world}`, e);
     if (e.kind === "term") {
-      if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, e);
-      if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, e);
-      if (e.origin === "coined") put("Terms coined by Devereaux", e);
-      if (e.origin === "foreign" && e.lang && e.lang !== "English") put(`${e.lang}-language terms`, e);
+      if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, `all?kind=term&domain=${e.domain}`, e);
+      if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, `all?kind=term&world=${e.world}&domain=${e.domain}`, e);
+      if (e.origin === "coined") put("Terms coined by Devereaux", "all?kind=term:coined", e);
+      if (e.origin === "foreign" && e.lang && e.lang !== "English") put(`${e.lang}-language terms`, `all?kind=term:${slugify(e.lang)}`, e);
     }
-    if (e.from) put(`Names from ${e.from}`, e);
+    if (e.from) put(`Names from ${e.from}`, `all?world=fiction${e.universe && e.universe !== "other" ? `:${e.universe}` : ""}`, e);
   }
   const lists = [...listBy.values()].filter((l) => l.section || l.members.length >= 5);
   for (const l of lists) {
@@ -223,5 +228,5 @@ export function buildEntities(src: {
       .map(([o]) => o);
   }
 
-  return { all, lists, find, inPost, redirects: redirects.filter(([from]) => !taken.has(from)) };
+  return { all, lists, universes, find, inPost, redirects: redirects.filter(([from]) => !taken.has(from)) };
 }
