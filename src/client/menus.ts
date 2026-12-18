@@ -1,7 +1,7 @@
 import { load } from "./search";
 
 export const filterBar = (root: HTMLElement, changed: () => void) => {
-  const menus = [...root.querySelectorAll<HTMLDetailsElement>(".dd")], tags = root.querySelector<HTMLElement>(".tags")!;
+  const menus = [...root.querySelectorAll<HTMLElement>(".dd[data-dim]")], tags = root.querySelector<HTMLElement>(".tags")!;
   const params = new URLSearchParams(location.search);
   const picked: Record<string, Set<string>> = Object.fromEntries(menus.map((m) => [m.dataset.dim!, new Set((params.get(m.dataset.dim!) ?? "").split(",").filter(Boolean))]));
   for (const m of menus) for (const v of [...picked[m.dataset.dim!]]) if (!m.querySelector(`input[value="${v}"]`)) picked[m.dataset.dim!].delete(v);
@@ -26,7 +26,8 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
         box.checked = picked[dim].has(box.value);
         box.parentElement!.querySelector(".n")!.textContent = (counts[dim]?.get(box.value) ?? 0).toLocaleString("en");
       }
-      m.querySelector(".picked")!.textContent = picked[dim].size ? String(picked[dim].size) : "";
+      const badge = m.querySelector(".picked");
+      if (badge) badge.textContent = picked[dim].size ? String(picked[dim].size) : "";
       m.classList.toggle("on", picked[dim].size > 0);
       for (const subs of m.querySelectorAll<HTMLElement>(".subs")) if (subs.querySelector("input:checked")) open(subs.previousElementSibling!.querySelector<HTMLElement>(".exp")!, true);
     }
@@ -59,8 +60,42 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
     e.preventDefault();
     open(b, b.getAttribute("aria-expanded") !== "true");
   });
-  document.addEventListener("click", (e) => { for (const m of menus) if (!m.contains(e.target as Node)) m.open = false; });
   return { picked, paint, write };
 };
 
-(window as any).wiki = { filterBar, load };
+export const options = (root: HTMLElement, changed: () => void) => {
+  const menus = [...root.querySelectorAll<HTMLDetailsElement>(".dd[data-opt]")], params = new URLSearchParams(location.search);
+  const start = (m: HTMLElement) => m.dataset.start ?? "";
+  const o = { v: {} as Record<string, string>, up: params.get("dir") === "up", paint: () => {}, write: (_: URLSearchParams) => {} };
+  for (const m of menus) {
+    const name = m.dataset.opt!, asked = params.get(name);
+    o.v[name] = asked !== null && m.querySelector(`button[data-v="${asked}"]`) ? asked : start(m);
+    m.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLElement>("button[data-v]");
+      if (!b) return;
+      if (name === "sort") o.up = b.dataset.v === o.v.sort && !o.up;
+      o.v[name] = b.dataset.v!;
+      m.open = false;
+      changed();
+    });
+  }
+  o.paint = () => {
+    for (const m of menus) {
+      const name = m.dataset.opt!;
+      for (const b of m.querySelectorAll<HTMLElement>("button[data-v]")) {
+        const on = b.dataset.v === o.v[name];
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+        if (on) m.querySelector(".cur")!.textContent = b.textContent + (name === "sort" ? (o.up ? " ↑" : " ↓") : "");
+      }
+    }
+  };
+  o.write = (p) => {
+    for (const m of menus) if (o.v[m.dataset.opt!] !== start(m)) p.set(m.dataset.opt!, o.v[m.dataset.opt!]);
+    if (o.up) p.set("dir", "up");
+  };
+  return o;
+};
+
+document.addEventListener("click", (e) => { for (const m of document.querySelectorAll<HTMLDetailsElement>("details.dd")) if (!m.contains(e.target as Node)) m.open = false; });
+(window as any).wiki = { filterBar, options, load };
