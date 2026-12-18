@@ -217,7 +217,9 @@ const W = buildEntities({
   postTitle: (p) => plain(p.title),
   postGloss: excerpt,
 });
-for (const e of W.all) if (!e.article && !e.post) e.gloss = e.gloss.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+const glosses: Record<string, string> = JSON.parse(await read("glosses.json"));
+for (const e of W.all) if (!e.article && !e.post) e.gloss = (glosses[e.slug] ?? e.gloss).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+for (const slug of Object.keys(glosses)) if (!W.all.some((e) => e.slug === slug)) console.log(`  glosses.json: no page "${slug}"`);
 const ofArticle = new Map(W.all.filter((e) => e.article).map((e) => [e.article!.slug, e]));
 const ofPost = new Map(W.all.filter((e) => e.post).map((e) => [e.post!.id, e]));
 const ofSeries = new Map(W.all.filter((e) => e.parts).map((e) => [e.title, e]));

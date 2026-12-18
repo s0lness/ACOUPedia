@@ -14,6 +14,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 - `concepts.json`: one line per written article: slug, title, theme (`group`), and `match`, a regular expression, case-sensitive as soon as it holds a capital. Optional `only` (the paragraph must match) and `skip` (drop the sentence) narrow a pattern that is too wide, without renumbering.
 - `pages/<slug>.md`: the article, written to `writing.md`. `{{n}}` cites mention n, `[[slug]]` links another article, `## Main posts` becomes the "Treated at length in" line.
 - `extract/<id>.json`: per post, the names, terms and works it mentions, each with a quote checked word for word. Correction maps, replayed at each build: `names-map.json` (category, merges, removals, name and description), `terms-map.json`, `creators.json`, `media.json`, `facets.json` (world and domain).
+- `glosses.json`: page address → one-line definition, overriding the one drawn from the extraction (review pass of 18/12/2026 over all short entries: 911 corrected). Fix a short definition here. The build warns when an address no longer exists.
 - `aliases.json`: absorbed title → article slug or target title. The absorbed page disappears, its address redirects, its name shows as "Also:" on the target. A key with no page of its own just adds another name.
 - `series.json`: a one-line summary per series. `images.json`: a photo per entry, loaded from the blog's image host and credited. `drinks.json`: every "(drink!)" of the Clausewitz drinking game (`bun src/drinks.ts`).
 
