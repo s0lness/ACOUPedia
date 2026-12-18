@@ -240,6 +240,7 @@ const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? 
 const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", blog: "online", podcast: "online", video: "online", website: "online" };
+const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
 const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : e.lang === "Latin" ? "latin" : e.lang === "Greek" ? "greek" : e.lang && e.lang !== "English" ? "foreign" : "english") : e.work ? (workGroup[e.work.medium] ?? "document") : e.scholar ? "scholar" : "";
 const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await readFile(new URL("images.json", root), "utf8"));
 const portrait = (e: Entity) => {
@@ -287,7 +288,7 @@ const facts = (e: Entity) => [
   e.kind === "term" && domainLabel[e.domain ?? ""] && `<a class=tag href="all.html?domain=${e.domain}">${domainLabel[e.domain!]}</a>`,
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
-  (["figure", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(e.title)}">Wikipedia</a>`,
+  (["figure", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
 ].filter(Boolean).join(" · ");
 const listTitle = (l: List) => (l.section ? l.title : `List of ${l.title.replace(/^(Names|Terms|Other|Military|Political|Economic|Religious|Scholarly|Medieval|Modern)/, (w) => w.toLowerCase())}`);
 const also = (e: Entity) => {
