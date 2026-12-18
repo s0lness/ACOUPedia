@@ -9,6 +9,7 @@ const version = new URL((document.currentScript as HTMLScriptElement).src).searc
 let index: Promise<Indexed[]> | undefined;
 export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
 
+export const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", fiction: "fiction", term: "term", work: "work" };
 export const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : kindLabel[r[2]]} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
 const shards = new Map<string, Promise<Record<string, [string, string, string]>>>();
@@ -60,7 +61,7 @@ export function rowLink(r: Row, cls: string): HTMLAnchorElement {
   t.className = "t";
   t.textContent = r[1];
   const k = document.createElement("span");
-  k.className = "meta";
+  k.className = `meta k k-${r[7] & ARTICLE ? "topic" : (hue[r[2]] ?? "none")}`;
   k.textContent = meta(r);
   const g = document.createElement("span");
   g.className = "g";

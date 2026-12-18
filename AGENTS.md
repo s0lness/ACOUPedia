@@ -29,11 +29,12 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - Lists: world × kind, domain, language, coined terms, names per work of fiction; five members at least.
 - Search: `site/index.json` (one row per page) feeds the field in the bar and All entries. Loaded on demand: hover cards (`site/p/<first letter>.json`), the sentences of "Every mention" (`site/m/<slug>.json`), the posts of a subject for the About filter (`site/a/<first letter>.json`).
 - Search tolerates typos: when nothing matches, `rank` in `search.ts` falls back to titles within one or two edits ("cesar", "thucidides").
-- Phones (under 40rem): article sections start collapsed under the lead, Wikipedia style (`page.ts`, `hidden=until-found`); no table of contents; links navigate directly, only citation numbers open a card.
+- Phones (under 40rem): every section (article sections, See also, Linked from, Notes, Every mention) starts collapsed under the lead, except "In the posts", Wikipedia style (`page.ts`, `hidden=until-found`); no table of contents; links navigate directly, only citation numbers open a card.
 - Every entity page ends with `suggest()`: GitHub's editor on `pages/<slug>.md` for an article, a pre-filled issue otherwise.
 - Client code: `src/client/*.ts`, bundled by the build into `site/wiki.js`. The Posts and Bibliography pages still carry an inline script each (`artClient`, `refClient` in `build.ts`).
 - Navigation: two groups, The blog (Start here, Posts, Timeline, Bibliography) and Encyclopedia (All entries, Lists). Under 64rem the links live in a drawer that slides from the left, with the dark mode switch, and search opens from a magnifier.
 - Colours: dark mode is the blog's own palette (slate `#413e4a`, mauve links `#e8c3df`); light mode is a paper tinted with the same mauve. Monospace chrome, serif reading text.
+- Kind colours: one hue per kind of entry (`--k-person`, `--k-place`, `--k-event`, `--k-term`, `--k-work`, `--k-fiction`, `--k-topic`), shown as a dot before the kind label in the facts line, search results and All entries. The map from kind to hue is `hue`, in `build.ts` and `client/search.ts`.
 - Link previews: `blurb()` in `build.ts` and `src/card.png`, a 512 px render of `favicon.svg` without rounded corners, to redo when the favicon changes.
 
 ## Pitfalls

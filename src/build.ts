@@ -275,8 +275,9 @@ const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
+const hue: Record<string, string> = { topic: "topic", figure: "person", state: "place", place: "place", institution: "place", event: "event", myth: "fiction", fiction: "fiction", term: "term", work: "work" };
 const facts = (e: Entity) => [
-  e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind],
+  `<span class="k k-${e.article ? "topic" : (hue[e.kind] ?? "none")}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.from ? `Fiction, ${esc(e.from)}` : kindLabel[e.kind]}</span>`,
   e.world !== "fiction" && worldLabel[e.world ?? ""],
   e.kind === "term" && domainLabel[e.domain ?? ""],
   e.work?.recommended && "recommended",
@@ -329,14 +330,14 @@ const contents = sections
   .join("");
 
 const startHere: [series: string, wiki: string, why: string][] = [
-  ["The Siege of Gondor", "siege-of-gondor", "The siege of Minas Tirith, in Jackson’s film and Tolkien’s book, read by a military historian: the blog’s first and most popular series."],
-  ["This. Isn’t. Sparta", "sparta", "Sparta behind the legend: the helots, the agoge, and a military record far weaker than its reputation."],
+  ["The Siege of Gondor", "siege-of-gondor", "The siege of Minas Tirith in Jackson’s film and Tolkien’s book, checked against real sieges. The blog’s first series."],
+  ["This. Isn’t. Sparta", "sparta", "The historical Spartan state: helots, the agoge and its military record, compared with the legend."],
   ["The Fremen Mirage", "fremen-mirage", "The idea that hardy, poor peoples beat rich, settled ones, checked against the historical record."],
-  ["Bread, How Did They Make It", "subsistence-farming", "How pre-modern farmers lived: households, risk, and the grain that fed everything else."],
-  ["Logistics, How Did They Do It", "logistics", "How armies were fed and moved, and why supply decides what a campaign can do."],
-  ["Clothing, How Did They Make It", "textiles", "The enormous, mostly female labour behind every piece of cloth."],
-  ["The Universal Warrior", "universal-warrior", "Why there is no single warrior ethos shared across all times and cultures."],
-  ["How to Roman Republic 101", "roman-constitution", "How the Roman Republic was actually governed: assemblies, magistrates and the Senate."],
+  ["Bread, How Did They Make It", "subsistence-farming", "How pre-modern farmers grew grain and lived from it."],
+  ["Logistics, How Did They Do It", "logistics", "How pre-modern armies were fed and moved."],
+  ["Clothing, How Did They Make It", "textiles", "How cloth was made, from fibre to garment, and who did the work."],
+  ["The Universal Warrior", "universal-warrior", "Whether warriors of all times and cultures share one experience and ethos."],
+  ["How to Roman Republic 101", "roman-constitution", "How the Roman Republic was governed: assemblies, magistrates and the Senate."],
 ];
 for (const [name, slug] of startHere) {
   if (!series.has(name)) problems.push(`start.html: unknown series "${name}"`);
@@ -384,7 +385,7 @@ await writeFile(
   new URL("site/articles.html", root),
   shell(
     "Article list · ACOUPedia",
-    `<h1 class=sr>Article list</h1>
+    `<h1>Posts</h1>
 <p class=refintro>Every post on the blog since 2019.</p>
 <div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><span class="segtog rsort"><button type=button data-sort=new aria-pressed=true class=active>Newest</button><button type=button data-sort=old aria-pressed=false>Oldest</button><button type=button data-sort=az aria-pressed=false>A–Z</button></span><button type=button class=ftoggle aria-expanded=false><span class=arrow>▸</span> Filters</button></div>
 ${artFilters}
@@ -449,7 +450,7 @@ await writeFile(
   new URL("site/timeline.html", root),
   shell(
     "Timeline · ACOUPedia",
-    `<div class=wide><h1 class=sr>Timeline</h1>
+    `<div class=wide><h1>Timeline</h1>
 <p class="meta legend"><span><span class="d"></span> essay</span><span><span class="d o"></span> short post</span><span><span class="d s"></span> series part</span></p>
 <div class=frise><div class=months>${months.map((m, i) => `<span style="left:${((i / 12) * 100).toFixed(2)}%">${m}</span>`).join("")}</div>
 ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
@@ -486,7 +487,7 @@ const refPage = async (page: number, intro: string, sorts: [string, string][], d
   const order = new Map(entries.map((e, i) => [e, i]));
   const body = groups.map(([k, l, es]) => `<h2 id="grp-${k}">${l}</h2>` + es.map((e) => refEntry(e, order.get(e)!)).join("\n")).join("");
     const cfg = { page, files: refPages, labels: refLabels, data, sorts: sorts.map(([k]) => k), dims: live.map((d) => d.key), group0: g0.key, ax: Object.fromEntries(live.map((d) => [d.key, d.items.map(([k]) => k)])), lab: Object.fromEntries(live.map((d) => [d.key, Object.fromEntries(d.items)])), dl: Object.fromEntries(live.map((d) => [d.key, d.label])), worlds: !!extra.worlds };
-  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1 class=sr>${title}</h1>
+  return writeFile(new URL(`site/${file}`, root), shell(`${title} · ACOUPedia`, `<h1>${title}</h1>
 <p class=refintro>${intro}</p>
 <div class=refbar><input class=psearch type=search placeholder="Search the ${title.toLowerCase()}" aria-label="Search the ${title.toLowerCase()}" autocomplete=off><span class="segtog rsort">${sorts.map(([k, l], i) => `<button type=button data-sort=${k} aria-pressed=${!i}${i ? "" : " class=active"}>${l}</button>`).join("")}</span></div>
 <button type=button class=ftoggle aria-expanded=false><span class=arrow>▸</span> Filters</button>
@@ -588,14 +589,14 @@ const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.kind)).so
 await writeFile(new URL("site/index.html", root), shell("ACOUPedia", `<div class=home><header class=hero><h1>ACOUPedia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2 class=hh>The blog</h2><nav class="cards blog">${[
-  ["start.html", "Start here", "New to the blog? Eight series that carry most of its big ideas, in reading order."],
+  ["start.html", "Start here", "Eight series to read first, in order."],
   ["articles.html", "Posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
-  ["timeline.html", "Timeline", "Every post since 2019 on one chart, with each series laid out as it ran."],
+  ["timeline.html", "Timeline", "Every post since 2019 on one chart."],
   ["bibliography.html", "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <h2 class=hh>Encyclopedia</h2><nav class=cards>${[
   ["all.html", "All entries", "Every person, place, event, term and work the blog discusses, with filters."],
-  ["lists.html", "Lists", "Roman military terms, Greek people, terms coined on the blog: the entries by theme."],
+  ["lists.html", "Lists", "The entries grouped by theme: Roman military terms, Greek people, terms coined on the blog."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
 <h2 class="hh sub">Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
 <h2 class="hh sub">Articles by theme</h2><div class=parts>${contents}</div>

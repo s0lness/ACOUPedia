@@ -57,3 +57,7 @@ site/             the generated site, as deployed
 Pull requests are welcome. Leave `site/` out of them: it is rebuilt on merge, and a fresh download of the posts changes thousands of generated files. `AGENTS.md` describes how the engine works and what to watch for.
 
 Every page of the site ends with a link that opens its article in GitHub's editor, or a pre-filled issue for the short entries.
+
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The written articles in `pages/` are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like Wikipedia's text. Sentences quoted from the blog remain Bret Devereaux's.
