@@ -559,7 +559,7 @@ const more = (e: Entity) => {
   const from = [...(linkedFrom.get(e) ?? [])].filter((o) => o !== e).sort((a, b) => +!!b.article - +!!a.article || b.posts.size - a.posts.size);
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join(" · ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
-const repo = "https://github.com/s0lness/acoup-wiki";
+const repo = "https://github.com/s0lness/ACOUPedia";
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: https://acoup.sylve.org/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
