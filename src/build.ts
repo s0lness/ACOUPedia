@@ -514,7 +514,7 @@ ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
 );
 
 const refPosts: Record<string, [string, string, string]> = JSON.parse(await read("extract/posts.json"));
-const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
+const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and Classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late Antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Long nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
 const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
 type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
@@ -533,7 +533,7 @@ const works: RefEntry[] = ref.works.map((w) => {
 const sorts = [["a", "A–Z"], ["n", "most cited"]] as const;
 const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
   { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
-  { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true },
+  { key: "x", label: "Setting", items: periodOrder.map((k) => [k, periods[k]]), group: true },
   { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] },
   { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
 ].map((d) => ({ ...d, items: d.items.filter(([k]) => works.some((e) => String(e.data[d.key]).split(" ").includes(k))) as [string, string][] }));
