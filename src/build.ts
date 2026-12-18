@@ -292,7 +292,7 @@ const also = (e: Entity) => {
   const twins = e.twins.map((o) => `${link(o)} (${o.work ? (mediumLabel[o.work.medium] ?? "work").toLowerCase() : kindLabel[o.kind].toLowerCase()})`);
   return (names.length ? `<p class="meta aka">Also: ${names.map(esc).join(", ")}</p>` : "") + (twins.length ? `<p class="meta aka">Other pages with this name: ${twins.join(", ")}</p>` : "");
 };
-const cats = (e: Entity) => (e.lists.length ? `<p class="meta cats">Lists: ${e.lists.map((l) => `<a href="${l.slug}.html">${esc(l.title)}</a>`).join(" · ")}</p>` : "");
+const cats = (e: Entity) => (e.lists.length ? `<h2>Lists</h2><p class=links>${e.lists.map((l) => `<a href="${l.slug}.html">${esc(l.title)}</a>`).join(" · ")}</p>` : "");
 for (const c of built) {
   const mentions = new Map(c.mentionAll.map((m) => [m.n, m]));
   const [text, mainBlock = ""] = c.body.split(/\n## Main posts\s*\n/);
@@ -313,7 +313,7 @@ for (const c of built) {
       c.title,
       `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p><p class=summary>${linkBret(esc(c.summary))}</p>${mainLine(mainIds)}${toc(body + (c.slug === "clausewitz-drinking-game" ? drinkSection() : ""))}<article data-re="${esc(pattern(c).source)}" data-fl=${pattern(c).flags}>${body}</article>${c.slug === "clausewitz-drinking-game" ? drinkSection() : ""}
 <section class=related>${block("See also", seeAlso, "see-also")}
-${LF}${notes}${cats(ent)}</section>
+${cats(ent)}${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
     )]);
 }
@@ -530,7 +530,7 @@ for (const e of W.all) {
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.work ? [] : (authored.get(slugify(e.title)) ?? []).toSorted((a, b) => b.posts.size - a.posts.size);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p><p class=summary>${linkify(esc(e.gloss), e, seen)}</p>${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
-<section class=related>${quotes(e, seen)}${block("See also", e.related, "see-also")}${LF}${block("Works cited on the blog", works)}${cats(e)}</section>`)]);
+<section class=related>${quotes(e, seen)}${block("See also", e.related, "see-also")}${cats(e)}${LF}${block("Works cited on the blog", works)}</section>`)]);
 }
 
 const typeLabel: Record<string, string> = { essay: "Essay", series: "Series part", fireside: "Fireside", short: "Short post", guest: "Guest post" };

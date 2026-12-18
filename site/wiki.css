@@ -268,8 +268,6 @@ main:has(.filters) { position: relative; }
 .facts a { color: var(--soft); text-underline-offset: 2px; }
 h1 + .facts { margin-top: -0.5rem; }
 .summary:has(+ .lead) { margin-bottom: 0.9rem; }
-.cats { white-space: normal; margin: 3rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--line); line-height: 1.8; }
-.cats a { color: var(--soft); text-underline-offset: 2px; }
 .related > :first-child { margin-top: 0; }
 .quotes { list-style: none; padding: 0; margin: 0; }
 .quotes li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
