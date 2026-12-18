@@ -367,7 +367,7 @@ await writeFile(
   shell(
     "Article list · ACOUPedia",
     `<h1 class=sr>Article list</h1>
-<p class=refintro>Every post on the blog since 2019, and the multi-part series summed up in a line each.</p>
+<p class=refintro>Every post on the blog since 2019.</p>
 <div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><span class="segtog rsort"><button type=button data-sort=new aria-pressed=true class=active>Newest</button><button type=button data-sort=old aria-pressed=false>Oldest</button><button type=button data-sort=az aria-pressed=false>A–Z</button></span><button type=button class=ftoggle aria-expanded=false><span class=arrow>▸</span> Filters</button></div>
 ${artFilters}
 <section class=artlist>${artDefault}</section><ul class=serpool hidden>${serItems}</ul>
