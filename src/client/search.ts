@@ -2,8 +2,8 @@ export type Row = [slug: string, title: string, kind: string, gloss: string, pos
 type Indexed = { row: Row; title: string; forms: string[]; gloss: string };
 
 export const ARTICLE = 1, ITALIC = 2;
-const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Author, artist or commentator" };
-export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
+const roleLabel: Record<string, string> = { ruler: "Ruler or statesman", commander: "Commander or soldier", religious: "Religious figure", maker: "Inventor, engineer or businessman", private: "Private person", ancient: "Ancient or medieval author", historian: "Historian or classicist", strategist: "Strategist or military theorist", thinker: "Philosopher or scientist", writer: "Author or commentator", artist: "Filmmaker, actor or artist" };
+export const kindLabel: Record<string, string> = { topic: "Topic", figure: "Person", author: "Author, artist or scholar", state: "People or state", place: "Place", institution: "Institution", event: "War or event", myth: "Myth or literary figure", thing: "Weapon, vehicle or ship", fiction: "Fiction", cat: "Cat", other: "Name", term: "Term", work: "Work", series: "Series", post: "Post" };
 export const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const version = new URL((document.currentScript as HTMLScriptElement).src).searchParams.get("v");
