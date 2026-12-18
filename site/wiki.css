@@ -245,6 +245,7 @@ main:has(.filters) { position: relative; }
   .fopts button { display: block; }
 }
 .brand { font-weight: 600; }
+.brand b { font-weight: inherit; }
 .search { position: relative; flex: 1; max-width: 30rem; margin: 0 auto; }
 .search label { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); }
 .search label:focus-within { border-color: var(--muted); }
@@ -430,7 +431,8 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 .k-thing { --i: url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%202l5%201.8v4c0%203-2.1%205.1-5%206.2-2.9-1.1-5-3.2-5-6.2v-4z%22/%3E%3C/svg%3E'); }
 .k-topic { --i: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202.5h5.5L12.5%205.5v8h-8.5z%22/%3E%3Cpath%20d%3D%22M6.2%208h4M6.2%2010.5h4%22/%3E%3C/svg%3E'); }
 .facts .k:not(.k-none) { color: var(--k); }
-.cards b, .brand { color: var(--accent); }
+.cards b, .brand b { color: var(--accent); }
+.brand { color: var(--fg); }
 .cards a:hover { border-color: var(--accent); }
 
 .t + .k::before { margin-left: 0.3em; }
