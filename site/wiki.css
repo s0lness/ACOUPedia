@@ -257,9 +257,10 @@ main:has(.filters) { position: relative; }
 .results .g { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 0.88rem/1.4 var(--read); color: var(--soft); }
 .results .foot { display: block; margin: 0.3rem 0 0; padding: 0.55rem 0.9rem 0.3rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--soft); text-decoration: none; }
 .results a.foot:hover { color: var(--fg); }
-.hero { max-width: 40rem; margin: 2rem auto 3.5rem; text-align: center; }
-.hero h1 { font-size: 2.6rem; margin-bottom: 0.6rem; }
-.hero .summary { margin-bottom: 1.5rem; font-size: 1.1rem; }
+.hero { display: flex; align-items: center; gap: 2.2rem; margin: 2rem 0 3rem; }
+.hero h1 { flex: none; font-size: 3rem; margin: 0; }
+.hero h1 b { color: var(--accent); }
+.hero .summary { flex: 1; margin: 0; padding-left: 2.2rem; border-left: 1px solid var(--line); font-size: 1.1rem; }
 .hero .meta { display: block; margin-top: 1.2rem; white-space: normal; }
 .hh { font: 600 1.25rem/1.3 var(--read); color: var(--fg); margin: 2.75rem 0 0.9rem; letter-spacing: 0; }
 .pages.two { columns: 22rem 2; column-gap: 2.5rem; margin: 0; }
@@ -406,8 +407,9 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
   .mentions { border-bottom: 1px solid var(--line); }
   .excerpt { font-size: 1rem; line-height: 1.55; }
   .hero .summary, .summary { font-size: 1rem; line-height: 1.55; }
-  .hero { margin-bottom: 2rem; }
-  .hero h1 { font-size: 2.1rem; }
+  .hero { display: block; margin-bottom: 2rem; }
+  .hero h1 { font-size: 2.1rem; margin-bottom: 0.6rem; }
+  .hero .summary { padding-left: 0; border-left: 0; }
   .facts + .summary { font-size: 1.05rem; line-height: 1.5; margin-bottom: 1.2rem; }
   .facts { margin-bottom: 0.8rem; }
   .lead { margin-bottom: 1.4rem; font-size: 0.95rem; line-height: 1.5; }
