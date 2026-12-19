@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 export type Hit = { post: number; quote: string; ref?: string | null; stance?: string; depth?: string };
 export type Work = { key: string; kind: string; medium: string; title: string; author: string | null; by: string | null; year: number | null; period: string; recommended: boolean; hits: Hit[]; was?: string[] };
 export type Name = { key: string; world: string; type: string; cat: string; sub: string | null; name: string; desc: string; work: string | null; period: string; forms: string[]; hits: Hit[]; was?: [string, string][] };
-export type Term = { key: string; world: string; domain: string; term: string; lang: string; gloss: string; kind: string; forms: string[]; hits: Hit[] };
+export type Term = { key: string; world: string; domain: string; work?: string; term: string; lang: string; gloss: string; kind: string; forms: string[]; hits: Hit[] };
 
 const norm = (s: string | null) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const surname = (a: string | null) => (a ? norm(a.split(/,| and | & |\(/)[0]).split(" ").filter((w) => !/^(eds?|trans|jr)$/.test(w)).at(-1) ?? "" : "");
@@ -82,12 +82,12 @@ export async function loadReference(dir: URL) {
   const nameMap = await readMap<{ cat: string; merge: string | null; work: string | null; sub: string | null; drop: boolean; name?: string; desc?: string }>(new URL("names-map.json", dir));
   const termMap = await readMap<{ keep: boolean; kind: string | null; merge: string | null; term: string | null }>(new URL("terms-map.json", dir));
   const media = await readMap<{ medium: string }>(new URL("media.json", dir));
-  const facet = await readMap<{ world: string; domain?: string }>(new URL("facets.json", dir));
+  const facet = await readMap<{ world: string; domain?: string; work?: string }>(new URL("facets.json", dir));
   const works: Work[] = [...W].map(([key, e]) => ({
     key, kind: e.kind, medium: media[key]?.medium ?? e.kind, title: top(e.titles), author: top(e.authors) || null, by: (["film", "tv", "game"].includes(e.kind) ? creators[key]?.by : null) ?? (top(e.authors) || creators[key]?.by || null), year: +top(e.years) || creators[key]?.year || null, period: top(e.periods),
     recommended: e.hits.some((h) => h.stance === "recommends"), hits: e.hits,
   }));
-  const fixes = await readMap<Partial<Pick<Work, "year" | "medium" | "period" | "title">>>(new URL("works-fix.json", dir));
+  const fixes = await readMap<Partial<Pick<Work, "year" | "medium" | "period" | "title" | "by">>>(new URL("works-fix.json", dir));
   for (const w of works) Object.assign(w, fixes[w.key]);
   const merged = await readMap<string>(new URL("works-merge.json", dir));
   for (const [from, to] of Object.entries(merged)) {
@@ -136,7 +136,7 @@ export async function loadReference(dir: URL) {
   for (const n of names) n.world = facet["n|" + n.key]?.world ?? "general";
   const termBy = new Map<string, Term>([...T].map(([key, e]) => {
     const m = termMap[key];
-    return [key, { key, world: facet["t|" + key]?.world ?? "general", domain: facet["t|" + key]?.domain ?? "scholarship", term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), forms: [...e.terms.keys()], hits: e.hits }];
+    return [key, { key, world: facet["t|" + key]?.world ?? "general", domain: facet["t|" + key]?.domain ?? "scholarship", work: facet["t|" + key]?.work, term: m?.term ?? top(e.terms), lang: top(e.langs), gloss: top(e.glosses), kind: m?.kind ?? (e.coined ? "coined" : top(e.langs) && top(e.langs) !== "English" ? "foreign" : "technical"), forms: [...e.terms.keys()], hits: e.hits }];
   }));
   for (const [key, m] of Object.entries(termMap)) {
     const from = termBy.get(key);

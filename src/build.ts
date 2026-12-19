@@ -223,7 +223,9 @@ const modernPeriods: Record<string, string> = JSON.parse(await read("extract/mod
 const ancientPeriods: Record<string, string> = JSON.parse(await read("extract/ancient-periods.json"));
 const yearEra = (y: number) => (y >= 1991 ? "today" : y >= 1946 ? "cold-war" : y >= 1939 ? "ww2" : y >= 1919 ? "interwar" : y >= 1914 ? "ww1" : y >= 1800 ? "19th-century" : "early-modern");
 const listed = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : (l[0] ?? ""));
+const moved: Record<string, string> = JSON.parse(await read("extract/redirects.json"));
 const W = buildEntities({
+  held: Object.keys(moved),
   authors,
   placeOf: (w) => {
     const world = periodWorld[w.period];
@@ -401,7 +403,6 @@ await writeFile(
     "start.html",
   ),
 );
-const moved: Record<string, string> = JSON.parse(await read("extract/redirects.json"));
 {
   const slugs = new Set(W.all.map((e) => e.slug));
   for (const [from, to] of Object.entries(moved)) {

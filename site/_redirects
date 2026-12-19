@@ -78,6 +78,8 @@
 /list-other-ancient-political-and-legal-terms /all?kind=term&world=other&domain=politics 301
 /list-roman-scholarly-terms /all?kind=term&world=roman&domain=scholarship 301
 /list-modern-scholarly-terms /all?kind=term&world=modern&domain=scholarship 301
+/list-fictional-scholarly-terms /all?kind=term&world=fiction&domain=scholarship 301
+/list-names-from-dune /all?world=fiction:dune 301
 /list-mongolian-language-terms /all?kind=term:mongolian 301
 /list-other-ancient-scholarly-terms /all?kind=term&world=other&domain=scholarship 301
 /list-modern-peoples-and-states /all?kind=state&world=modern 301
@@ -95,7 +97,6 @@
 /list-other-ancient-rulers-and-statesmen /all?kind=figure:ruler&world=other 301
 /list-other-ancient-wars-and-events /all?kind=event&world=other 301
 /list-modern-institutions /all?kind=institution&world=modern 301
-/list-names-from-dune /all?world=fiction:dune 301
 /list-greek-gods-myths-and-literary-figures /all?kind=myth&world=greek 301
 /list-modern-commanders-and-soldiers /all?kind=figure:commander&world=modern 301
 /list-modern-places /all?kind=place&world=modern 301
@@ -735,7 +736,7 @@
 /price-edict-of-diocletian-ancient /edict-on-maximum-prices 301
 /r-f-kennedy /rebecca-futo-kennedy 301
 /r-pirgruber /reinhard-pirngruber 301
-/roman-egypt-capponi /roman-egypt 301
+/roman-egypt /egypt 301
 /the-partial-historians-author /the-partial-historians-ancient-roman-history-podcast 301
 /triumph-des-willens /triumph-of-the-will 301
 /triumph-des-willens-riefenstahl /triumph-of-the-will 301
