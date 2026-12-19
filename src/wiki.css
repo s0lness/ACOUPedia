@@ -21,13 +21,13 @@
   --ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1h5v5L9.2 4.2 5.4 8 4 6.6l3.8-3.8z'/%3E%3Cpath d='M2 3h3v1H3v5h5V7h1v3H2z'/%3E%3C/svg%3E");
 }
 :root[data-theme='dark'] {
-  --fg: #e6e0e6; --seen: #c9a9d6; --muted: #9c97a3; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark;
+  --fg: #e6e0e6; --seen: #c9a9d6; --muted: #aea9b5; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark;
   --k-topic: #e8c3df; --k-person: #f0b48a; --k-place: #9fd0a8; --k-event: #f09a9a; --k-term: #9cc4ee; --k-work: #e6d38a; --k-fiction: #c9a9e8; --k-thing: #b9c4d2;
   --w-roman: #e6a3ad; --w-greek: #8fcbdc; --w-other: #dcc48f; --w-medieval: #b9c58c; --w-modern: #bdb8cf;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --fg: #e6e0e6; --seen: #c9a9d6; --muted: #9c97a3; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark;
+    --fg: #e6e0e6; --seen: #c9a9d6; --muted: #aea9b5; --line: #5a5664; --bg: #413e4a; --surface: #3c3a45; --hover: #4c4956; --soft: #bcb2b8; --accent: #e8c3df; --scheme: dark;
     --k-topic: #e8c3df; --k-person: #f0b48a; --k-place: #9fd0a8; --k-event: #f09a9a; --k-term: #9cc4ee; --k-work: #e6d38a; --k-fiction: #c9a9e8; --k-thing: #b9c4d2;
     --w-roman: #e6a3ad; --w-greek: #8fcbdc; --w-other: #dcc48f; --w-medieval: #b9c58c; --w-modern: #bdb8cf;
   }
