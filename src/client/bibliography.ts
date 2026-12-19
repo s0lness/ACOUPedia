@@ -45,6 +45,7 @@ if (list) {
     if (fuzzy) out.push(el("p", "meta", "No exact match. Close spellings:"));
     const key = !group || picked[group].size === 1 ? "" : group;
     list.dataset.g = key;
+    list.toggleAttribute("data-one", picked.t?.size === 1);
     if (key) {
       const groups = Map.groupBy(keep, (e) => e.dataset[key] || ""), known = axis[key].map(([k]) => k), label = new Map(axis[key]);
       for (const k of [...known.filter((k) => groups.has(k)), ...[...groups.keys()].filter((k) => !known.includes(k))]) {
@@ -103,6 +104,14 @@ if (list) {
     const recommends = (g: [number, Quote[]]) => (g[1].some((x) => x[2]) ? 1 : 0);
     groups.sort((a, b) => recommends(b) - recommends(a));
     for (const g of groups) ul.append(item(d, ...g));
+    const page = post.querySelector<HTMLAnchorElement>(":scope > .meta .xl");
+    if (page) {
+      const li = el("li", "pagel");
+      const a = page.cloneNode(true) as HTMLAnchorElement;
+      a.textContent = "Work page ›";
+      li.append(a);
+      ul.append(li);
+    }
     paintRead(ul);
   });
 
