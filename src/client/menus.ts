@@ -9,10 +9,10 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
     b.textContent = on ? "▾" : "▸";
     (b.parentElement!.nextElementSibling as HTMLElement).hidden = !on;
   };
-  const chip = (text: string, remove: () => void) => {
+  const chip = (text: string, remove: () => void, cls = "tag") => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "tag";
+    b.className = cls;
     b.textContent = `${text} ×`;
     b.addEventListener("click", () => { remove(); changed(); });
     return b;
@@ -24,13 +24,16 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
         box.checked = picked[dim].has(box.value);
         box.parentElement!.querySelector(".n")!.textContent = (counts[dim]?.get(box.value) ?? 0).toLocaleString("en");
       }
-      const badge = m.querySelector(".picked");
-      if (badge) badge.textContent = picked[dim].size ? String(picked[dim].size) : "";
+      const badge = m.querySelector(".picked"), one = picked[dim].size === 1 && m.querySelector(`input[value="${[...picked[dim]][0]}"]`)?.parentElement?.querySelector(".l")?.textContent;
+      if (badge) {
+        badge.textContent = picked[dim].size ? String(picked[dim].size) : "";
+        m.querySelector(".one")!.textContent = one || "";
+      }
       m.classList.toggle("on", picked[dim].size > 0);
       for (const subs of m.querySelectorAll<HTMLElement>(".subs")) if (subs.querySelector("input:checked")) open(subs.previousElementSibling!.querySelector<HTMLElement>(".exp")!, true);
     }
     const chips = [
-      ...Object.entries(picked).flatMap(([dim, set]) => [...set].map((v) => chip(root.querySelector(`.dd[data-dim="${dim}"] input[value="${v}"]`)?.parentElement?.querySelector(".l")?.textContent ?? v, () => set.delete(v)))),
+      ...Object.entries(picked).flatMap(([dim, set]) => [...set].map((v) => chip(root.querySelector(`.dd[data-dim="${dim}"] input[value="${v}"]`)?.parentElement?.querySelector(".l")?.textContent ?? v, () => set.delete(v), "tag dimtag"))),
       ...extra.map(([text, remove]) => chip(text, remove)),
     ];
     if (chips.length) {
