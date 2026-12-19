@@ -334,6 +334,24 @@ const linkify = (html: string, self: Entity, seen: Set<Entity>) => {
     return out + s.slice(at);
   }).join("");
 };
+const ownWorks = (text: string, e: Entity) => {
+  const works = [...(e.cited ?? [])].sort((a, b) => b.title.length - a.title.length), linked = new Set<Entity>();
+  let out = text;
+  const pass = (formsOf: (title: string) => string[], flags: string) => {
+    for (const w of works) {
+      if (linked.has(w)) continue;
+      for (const form of formsOf(w.title.replace(/\s+/g, " ")).map((f) => f.trim()).filter((f) => f.length >= 4)) {
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc(form).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, flags);
+        out = out.split(/(<a\b.*?<\/a>)/).map((part) => (linked.has(w) || part.startsWith("<a") ? part : part.replace(re, (m) => { linked.add(w); backlink(w, e); return `<a href="${w.slug}.html">${m}</a>`; }))).join("");
+        if (linked.has(w)) break;
+      }
+    }
+  };
+  pass((t) => [t], "iu");
+  pass((t) => [t.split(/[:(]/)[0], t.split(": ")[1] ?? "", t.split(",")[0]], "iu");
+  pass((t) => t.split(" ").map((_, n, ws) => ws.slice(0, ws.length - n).join(" ")).filter((p) => p.split(" ").length >= 3 && !W.find(p).some((m) => m.len === p.length)), "u");
+  return out;
+};
 const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
@@ -369,11 +387,12 @@ for (const c of built) {
   const notes = used.length ? `<h2 id=notes>Notes</h2><ol class=notes>${used.map((m, i) => `<li id=n${i + 1}><a class=back href=#c${i + 1}>${i + 1}</a><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
   const seen = new Set<Entity>();
   for (const s of c.links) { const o = ofArticle.get(s); if (o) backlink(o, ent); }
+  const lead = linkify(ownWorks(linkBret(esc(c.summary)), ent), ent, seen);
   const body = linkify(render(text, c.slug, mentions), ent, seen);
   await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(linkBret(esc(c.summary)))}${mainLine(mainIds)}${toc(body + drinksHtml)}<article data-re="${esc(re.source)}" data-fl=${re.flags}>${body}</article>${drinksHtml}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(lead)}${mainLine(mainIds)}${toc(body + drinksHtml)}<article data-re="${esc(re.source)}" data-fl=${re.flags}>${body}</article>${drinksHtml}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
@@ -568,7 +587,7 @@ for (const e of W.all) {
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.cited ?? [];
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(esc(e.gloss), e, seen).replace("A Collection of Unmitigated Pedantry", blog))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(ownWorks(esc(e.gloss), e), e, seen).replace("A Collection of Unmitigated Pedantry", blog))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
 <section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${LF}</section>`)]);
 }
 

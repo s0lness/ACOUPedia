@@ -195,6 +195,11 @@ export function buildEntities(src: {
       if (!map.has(key)) map.set(key, e);
     }
   }
+  for (const e of pages) {
+    if (e.kind !== "work") continue;
+    const key = words(e.title.split(/[:(]/)[0].replace(/^the /i, "").trim()).map((m) => m[0]).join(" ");
+    if (key.split(" ").length >= 3 && key.split(" ").length <= 6 && /\p{Lu}/u.test(key) && !exact.has(key)) exact.set(key, e);
+  }
   const find = (text: string): Found[] => {
     const t = words(text), out: Found[] = [];
     for (let i = 0; i < t.length; i++) {
