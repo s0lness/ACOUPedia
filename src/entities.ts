@@ -40,7 +40,7 @@ const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N
 
 export function buildEntities(src: {
   articles: Article[]; names: Name[]; terms: Term[]; works: Work[]; posts: Post[]; series: [string, Post[]][];
-  aliases: Record<string, string>; authors: Authors; placeOf: (w: Work) => [string, string] | undefined; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
+  aliases: Record<string, string>; held: string[]; authors: Authors; placeOf: (w: Work) => [string, string] | undefined; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
 }) {
   const all: Entity[] = [];
   const byKey = new Map<string, Entity>();
@@ -59,18 +59,19 @@ export function buildEntities(src: {
 
   for (const a of src.articles) byKey.set(mergeKey(a.title), make({ slug: a.slug, title: a.title, kind: (a.kind ?? "topic") as Kind, role: a.role, world: a.world, period: a.period, gloss: a.summary, article: a, domain: a.domain }));
 
+  const tales = Map.groupBy(src.names.filter((n) => n.cat === "fiction" && n.work), (n) => n.work!);
+  const universeIn = (work: string | null) => universeOf[work ?? ""] ?? ((tales.get(work ?? "")?.length ?? 0) >= 5 ? slugify(work!) : "other");
+  const universes: Record<string, string> = Object.fromEntries([...[...tales].filter(([w]) => universeIn(w) !== "other").sort((a, b) => b[1].length - a[1].length).map(([w]) => [universeIn(w), universeName[universeIn(w)] ?? w]), ["other", "Other fiction"]]);
   for (const t of bySize(src.terms)) {
     const key = mergeKey(t.term);
     const e = byKey.get(key) ?? make({ title: t.term, kind: "term", gloss: t.gloss });
     Object.assign(e, { kind: "term", world: t.world, domain: t.domain, origin: t.kind, lang: t.lang, italic: src.isForeign(t) });
+    if (t.world === "fiction") Object.assign(e, { from: t.work, universe: universeIn(t.work ?? null) });
     e.forms.push(...t.forms);
     addHits(e, t.hits);
     byKey.set(key, e);
   }
 
-  const tales = Map.groupBy(src.names.filter((n) => n.cat === "fiction" && n.work), (n) => n.work!);
-  const universeIn = (work: string | null) => universeOf[work ?? ""] ?? ((tales.get(work ?? "")?.length ?? 0) >= 5 ? slugify(work!) : "other");
-  const universes: Record<string, string> = Object.fromEntries([...[...tales].filter(([w]) => universeIn(w) !== "other").sort((a, b) => b[1].length - a[1].length).map(([w]) => [universeIn(w), universeName[universeIn(w)] ?? w]), ["other", "Other fiction"]]);
   for (const n of bySize(src.names)) {
     const key = mergeKey(n.name);
     const bare = byKey.get(mergeKey(n.name.replace(/^(the |battle of |siege of )+/i, "")));
@@ -137,7 +138,7 @@ export function buildEntities(src: {
     e.forms = [...new Set(e.forms)];
   }
 
-  const taken = new Set([...reserved, ...src.articles.map((a) => a.slug)]);
+  const taken = new Set([...reserved, ...src.held, ...src.articles.map((a) => a.slug)]);
   const rank = (e: Entity) => (late.has(e) ? 4 : e.kind === "post" ? 3 : e.kind === "series" ? 2 : e.kind === "work" ? 1 : 0);
   for (const e of all.filter((x) => !x.slug).sort((a, b) => rank(a) - rank(b) || b.posts.size - a.posts.size || a.title.localeCompare(b.title))) {
     const base = slugify(e.title).slice(0, 80).replace(/-+$/, "") || "page";

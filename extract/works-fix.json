@@ -229,5 +229,8 @@
  },
  "ancient|appian|syriaca": {
   "period": "roman-republic"
+ },
+ "ancient|aelian|varia historia": {
+  "by": "Claudius Aelianus"
  }
 }
