@@ -6,7 +6,7 @@ const root = document.querySelector<HTMLElement>(".browse");
 if (root) {
   const q = root.querySelector<HTMLInputElement>(".psearch")!, list = root.querySelector<HTMLElement>(".blist")!, count = root.querySelector<HTMLElement>(".count")!;
   const more = root.querySelector<HTMLButtonElement>(".more")!;
-  const keys: Record<string, (r: Row) => string[]> = { kind: (r) => (r[9] ? [r[2], `${r[2]}:${r[9]}`] : [r[2]]), place: (r) => [r[5].split(":")[0], r[5]], period: (r) => [r[10].split(":")[0], r[10]], domain: (r) => r[6].split(" "), article: (r) => (r[7] & 1 ? ["1"] : []) };
+  const keys: Record<string, (r: Row) => string[]> = { kind: (r) => (r[9] ? [r[2], `${r[2]}:${r[9]}`] : [r[2]]), place: (r) => [r[5].split(":")[0], r[5]], period: (r) => [r[10].split(":")[0], r[10]], domain: (r) => r[6].split(" ") };
   const params = new URLSearchParams(location.search);
   const old = params.get("world");
   if (old) {

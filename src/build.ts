@@ -113,7 +113,7 @@ const drinkSection = () => {
 
 const nav: [string, [string, string][]][] = [
   ["The blog", [["start.html", "Start here"], ["articles.html", "All posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"], ["random-post.html", "Random post"]]],
-  ["Encyclopedia", [["all.html", "All entries"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["contribute.html", "Contribute"]]],
+  ["Encyclopedia", [["all.html", "All entries"], ["overviews.html", "Overviews"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["contribute.html", "Contribute"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form><button type=button class=searchx aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type=button class=searchb aria-label="Search">${glass}</button>`;
@@ -325,7 +325,7 @@ const bySlug = new Map(W.all.map((e) => [e.slug, e]));
 const fieldOf = (e: Entity, d: string) => fields[e.slug]?.[d] ?? "";
 const indexRows: Row[] = W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, whereOf(e)[0], domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), whereOf(e)[1]]);
 const indexJson = JSON.stringify(indexRows);
-const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
+const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Overview" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
 for (const [key, json] of shards) await writeFile(new URL(`p/${key}.json`, out), json);
 await writeFile(new URL("index.json", out), indexJson);
@@ -533,6 +533,7 @@ const icons: Record<string, string> = {
   start: icon("M4 14V2.5M4 3h8l-2 2.75 2 2.75H4"),
   posts: icon("M3 4h10M3 8h10M3 12h6"),
   book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
+  overview: icon("M4 2h5.5L12.5 5v9H4zM9.5 2v3h3M6 8h4.5M6 10.5h4.5"),
   entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
   browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
   contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
@@ -700,7 +701,7 @@ for (const e of W.all) {
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part ${i + 1} of ${parts.length} in the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>.${[sibling(parts[i - 1], "‹ Previous"), sibling(parts[i + 1], "Next ›")].filter(Boolean).join(" ·")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
-<section class=related>${block("Articles", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
+<section class=related>${block("Overviews", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
 }
 
 for (const e of W.all) {
@@ -710,7 +711,7 @@ for (const e of W.all) {
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>${summary(esc(e.gloss))}
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
-<section class=related>${block("Articles", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
+<section class=related>${block("Overviews", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }
 
 const more = (e: Entity) => {
@@ -721,22 +722,22 @@ const repo = "https://github.com/s0lness/ACOUPedia";
 await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p></header>
 <article>
 <h2 id=fix>Fix a page</h2>
-<p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
+<p>Every page ends with a link. On one of the ${built.length} overviews it reads <em>Edit this overview on GitHub</em> and opens its source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
 <p>On the short entries the link reads <em>Report a problem with this page</em> and opens a pre-filled form. Say what is wrong: a bad definition, two entries for the same person, or a wrong category.</p>
 <h2 id=missing>Something is missing</h2>
-<p>If a person, place, term or book from the blog has no entry, or a subject deserves a full article, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> with its name and, if you have one, a link to a post where it appears.</p>
-<h2 id=rules>What an article may say</h2>
-<p>Articles summarize what ${bret} writes on the blog, rather than making independent historical claims. Every factual sentence cites a specific sentence from the blog, and arguments are attributed to him. Nothing is added from outside the blog. The full style guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
+<p>If a person, place, term or book from the blog has no entry, or a subject deserves an overview, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> with its name and, if you have one, a link to a post where it appears.</p>
+<h2 id=rules>What an overview may say</h2>
+<p>Overviews summarize what ${bret} writes on the blog, rather than making independent historical claims. Every factual sentence cites a specific sentence from the blog, and arguments are attributed to him. Nothing is added from outside the blog. The full style guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
 <h2 id=built>How the site is built</h2>
-<p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The written articles were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
+<p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The overviews were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
 <p>A single script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, rebuilt whenever the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to build the site locally.</p>
 <h2 id=licence>Licence</h2>
-<p>The code is under the MIT licence and the written articles under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
+<p>The code is under the MIT licence and the overviews under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
 <h2 id=contact>Contact</h2>
 <p>For anything about the site, <a href="${repo}/issues" target=_blank rel=noopener>open an issue on GitHub</a>. The site is maintained by <a href="https://sylve.org">Sylve Chevet</a> and is not affiliated with ${bret}.</p>
 </article>`));
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
-  ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this article on GitHub ›</a>`
+  ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this overview on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: ${site}/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
 const indexed = (e: Entity) => !!e.article || !!e.parts;
 for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
@@ -748,7 +749,6 @@ const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["place", "Place", Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])])],
   ["period", "Period", Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])])],
   ["domain", "Subject", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]].map(([k, l]): [string, string, [string, string][]] => [k, l, Object.entries(fieldLabel[k])])],
-  ["article", "Articles", [["1", "Articles"]]],
 ];
 const tally = new Map<string, number>();
 for (const r of indexRows) {
@@ -757,7 +757,7 @@ for (const r of indexRows) {
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
 await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed four ways: by type, by place, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the four can be combined.</p></header>
-<div class=tree>${dims.filter(([dim]) => dim !== "article").map(([dim, name, values]) => `<section><h2>${icons[name] ?? ""}${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
+<div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${icons[name] ?? ""}${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
@@ -767,16 +767,19 @@ const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe 
 await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
 await writeFile(new URL("random-post.html", out), shell("Random post · ACOUPedia", `<header class="hero page" data-random=post><h1>Random post</h1><p class=refintro>Picking a post. Without JavaScript, <a href=articles.html>browse all posts</a>.</p></header>`, "random-post.html"));
 const card = ([href, ic, t, d]: string[]) => `<a href="${href}"><b>${ic}${t}</b><span>${d}</span></a>`;
+await writeFile(new URL("overviews.html", out), shell("Overviews · ACOUPedia", `<header class="hero page"><h1>Overviews</h1><p class=refintro>The ${built.length} long pages. Each sums up what the blog says about one subject across all its posts.</p></header>
+${sections.filter((g) => byGroup.has(g)).map((g) => `<h2 class=sub>${esc(g)}</h2><ul class="pages two">${byGroup.get(g)!.map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>`).join("")}`, "overviews.html"));
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
-  ["start.html", icons.start, "Start here", "Great articles to start with ACOUP."],
+  ["start.html", icons.start, "Start here", "Great posts to start with ACOUP."],
   ["articles.html", icons.posts, "All posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
   ["timeline.html", icons.timeline, "Timeline", "Every post since 2019 on one chart."],
   ["bibliography.html", icons.book, "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(card).join("")}</nav>
 <h2>Encyclopedia</h2><nav class=cards>${[
   ["all.html", icons.entries, "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
+  ["overviews.html", icons.overview, "Overviews", `The ${built.length} long pages: what the blog says about a subject across all its posts, from Sparta to logistics.`],
   ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, place, period and subject with its count, from Roman rulers to naval warfare."],
   ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(card).join("")}</nav>
@@ -787,7 +790,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
   ["all.html?kind=cat", icons.cat, "Cats", "All the cats &amp; felines mentioned on the blog."],
 ].map(card).join("")}</nav>
 <h2 class=sub>Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
-<h2 class=sub>Articles by theme</h2><div class=parts>${contents}</div>
+<h2 class=sub>Overviews by theme</h2><div class=parts>${contents}</div>
 <h2 class=sub>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
 
 console.log(`${pending.length} pages, ${series.size} series`);

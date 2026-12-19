@@ -42,7 +42,7 @@ export const scholars = new Set(["historian", "strategist", "thinker"]);
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
 const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", author: "authors and scholars", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods, myths and literary figures", thing: "weapons, vehicles and ships" };
 const qualifier: Record<Kind, string> = { topic: "topic", figure: "person", author: "author", state: "people", place: "place", institution: "institution", event: "event", myth: "myth", thing: "thing", fiction: "fiction", cat: "cat", other: "name", term: "term", work: "work", series: "series", post: "post" };
-const reserved = ["index", "start", "timeline", "articles", "bibliography", "all", "lists", "names", "glossary", "series", "search", "404", "con", "prn", "aux", "nul", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => [`com${i}`, `lpt${i}`])];
+const reserved = ["index", "start", "timeline", "articles", "overviews", "bibliography", "all", "lists", "names", "glossary", "series", "search", "404", "con", "prn", "aux", "nul", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => [`com${i}`, `lpt${i}`])];
 const ownKind = new Set(["figure", "author", "place", "event", "state", "myth", "fiction", "cat"]);
 const mergeKey = (s: string) => slugify(s).replace(/^the-/, "").replace(/s$/, "");
 const surname = (by: string | null) => (by ?? "").split(/,| and | & |\(/)[0].trim().split(" ").at(-1) ?? "";

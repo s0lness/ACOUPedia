@@ -12,6 +12,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 
 ## Data
 
+- Naming on the site: what the blog publishes is a post, a long written page is an overview (listed on `overviews.html`), a short one an entry. The site never says "article" for either; the code and the data keep `article` for the written page.
 - `concepts.json`: one line per written article: slug, title, theme (`group`), and `match`, a regular expression, case-sensitive as soon as it holds a capital. Optional `only` (the paragraph must match) and `skip` (drop the sentence) narrow a pattern that is too wide, without renumbering.
 - `pages/<slug>.md`: the article, written to `writing.md`. `{{n}}` cites mention n, `[[slug]]` links another article, `## Main posts` becomes the "Major occurrences" line.
 - `extract/<id>.json`: per post, the names, terms and works it mentions, each with a quote checked word for word. Correction maps, replayed at each build: `names-map.json` (category, merges, removals, name and description), `terms-map.json`, `creators.json`, `media.json`, `facets.json` (world and domain).
