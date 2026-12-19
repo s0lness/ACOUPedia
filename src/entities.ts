@@ -36,7 +36,7 @@ export const fieldLabel: Record<string, Record<string, string>> = {
   politics: { regimes: "Regimes and ideas", offices: "Offices and assemblies", law: "Law and courts", diplomacy: "Diplomacy", administration: "Administration and public finance", citizenship: "Citizenship" },
   society: { trade: "Trade, money and markets", classes: "Classes", farming: "Farming", textiles: "Textiles", values: "Values and culture", metals: "Metals and mining", family: "Family and household", population: "Population and health" },
   religion: { ritual: "Ritual and priesthood", gods: "Gods and myths", monotheism: "Christianity, Judaism and Islam" },
-  scholarship: { method: "Method and theory", academia: "Academia", language: "Language", sources: "Sources and reference works", games: "Games and popular history" },
+  scholarship: { method: "Method and theory", academia: "Academia", language: "Language and literature", sources: "Sources and reference works", games: "Games and popular history" },
 };
 export const scholars = new Set(["historian", "strategist", "thinker"]);
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };

@@ -261,7 +261,10 @@ const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"
 const langSuffix = "-language terms";
 const langLists = W.lists.filter((l) => l.title.endsWith(langSuffix)).sort((a, b) => b.members.length - a.members.length);
 const langOf = (e: Entity) => { const l = e.lists.find((x) => x.title.endsWith(langSuffix)); return l ? slugify(l.title.slice(0, -langSuffix.length)) : e.origin === "foreign" && e.lang && e.lang !== "English" ? "foreign" : ""; };
-const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : langOf(e)) : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? "");
+const subtypes: Record<string, string> = JSON.parse(await read("extract/subtypes.json"));
+const subtypeLabel: Record<string, Record<string, string>> = { state: { state: "States and empires", people: "Peoples and tribes", dynasty: "Dynasties and houses" }, event: { war: "Wars and campaigns", battle: "Battles and sieges" }, myth: { fictional: "Fictional characters", god: "Gods and mythical figures" } };
+for (const [k, v] of Object.entries(subtypes)) if (!W.all.some((e) => e.slug === k && subtypeLabel[e.kind]?.[v])) problems.push(`extract/subtypes.json: "${k}": "${v}" matches nothing`);
+const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : langOf(e)) : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? (e.kind === "myth" ? (e.universe ? "fictional" : "god") : (subtypes[e.slug] ?? "")));
 const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await read("images.json"));
 const portrait = (e: Entity) => {
   const i = images[e.slug];
@@ -304,7 +307,16 @@ const domains: Record<string, string> = JSON.parse(await read("extract/domains.j
 for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
 const extraSubjects: Record<string, string> = JSON.parse(await read("extract/extra-subjects.json"));
 for (const [k, v] of Object.entries(extraSubjects)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/extra-subjects.json: "${k}": "${v}" matches nothing`);
-const domainsOf = (e: Entity) => [...new Set([...(e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []), ...(extraSubjects[e.slug] ? [extraSubjects[e.slug]] : [])])];
+const roleSubject: Record<string, string> = { commander: "military", strategist: "military", ruler: "politics", religious: "religion", maker: "society" };
+const citedSubjects = (e: Entity) => {
+  const n = new Map<string, number>();
+  for (const c of e.cited ?? []) for (const d of workSubjects[c.work?.key ?? ""] ?? []) n.set(d, (n.get(d) ?? 0) + 1);
+  const top = [...n].sort((a, b) => b[1] - a[1]);
+  return top.filter(([, k]) => k >= top[0][1] / 2).slice(0, 2).map(([d]) => d);
+};
+const derivedSubjects = (e: Entity) => (e.kind === "thing" ? ["military"] : e.kind === "myth" && !e.universe ? ["religion"] : [...(roleSubject[e.role ?? ""] ? [roleSubject[e.role!]] : []), ...(e.kind === "author" ? citedSubjects(e) : [])]);
+const statedSubjects = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
+const domainsOf = (e: Entity) => [...new Set([...(statedSubjects(e).length ? statedSubjects(e) : derivedSubjects(e)), ...(extraSubjects[e.slug] ? [extraSubjects[e.slug]] : [])])];
 const fields: Record<string, Record<string, string>> = Object.fromEntries(Object.entries(JSON.parse(await read("extract/fields.json")) as Record<string, string>).map(([k, v]) => [k, Object.fromEntries(v.split(" ").map((x) => x.split(":")))]));
 const bySlug = new Map(W.all.map((e) => [e.slug, e]));
 {
@@ -732,10 +744,11 @@ await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-
 await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
-  ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
+  ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states", Object.entries(subtypeLabel.state)], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events", Object.entries(subtypeLabel.event)], ["myth", "Gods, myths and fictional characters", Object.entries(subtypeLabel.myth)], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["place", "Place", Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])])],
   ["period", "Period", Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])])],
   ["domain", "Subject", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]].map(([k, l]): [string, string, [string, string][]] => [k, l, Object.entries(fieldLabel[k])])],
+  ["article", "Articles", [["1", "Articles"]]],
 ];
 const tally = new Map<string, number>();
 for (const r of indexRows) {
@@ -744,7 +757,7 @@ for (const r of indexRows) {
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
 await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed four ways: by type, by place, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the four can be combined.</p></header>
-<div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${icons[name] ?? ""}${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
+<div class=tree>${dims.filter(([dim]) => dim !== "article").map(([dim, name, values]) => `<section><h2>${icons[name] ?? ""}${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
