@@ -14,7 +14,7 @@ export type Entity = {
 export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
-export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists", studio: "Studios and organisations" };
+export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists", studio: "Publishers and studios" };
 const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
 const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
 const universeName: Record<string, string> = { "middle-earth": "Middle-earth", westeros: "Westeros" };
@@ -119,7 +119,7 @@ export function buildEntities(src: {
   const top = (l: string[]) => [...Map.groupBy(l, (x) => x)].sort((a, b) => b[1].length - a[1].length)[0]?.[0];
   for (const a of citedAuthors(src.works, src.authors)) {
     const ws = bySize(a.works), more = ws.length - 1;
-    const e = people.get(slugify(a.name)) ?? (a.page ? make({ title: a.name, kind: "author", role: a.role, gloss: `Cited on the blog for ${ws[0].title}${more ? ` and ${more} other work${more > 1 ? "s" : ""}` : ""}.` }) : undefined);
+    const e = people.get(slugify(a.name)) ?? (a.page ? make({ title: a.name, ...(a.role === "institution" ? { kind: "institution" as const } : { kind: "author" as const, role: a.role }), gloss: `Cited on the blog for ${ws[0].title}${more ? ` and ${more} other work${more > 1 ? "s" : ""}` : ""}.` }) : undefined);
     if (!e) continue;
     if (!e.hits.length) late.add(e);
     if (e.kind === "topic") Object.assign(e, { kind: "author", role: a.role });
