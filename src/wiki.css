@@ -147,7 +147,7 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 .hero { display: flex; align-items: center; gap: var(--s-6); margin: var(--s-4) 0 var(--s-6); }
 .hero h1 { flex: none; font: var(--t-display); margin: 0; }
 .hero .summary, .hero .refintro { flex: 1; margin: 0; padding-left: var(--s-6); border-left: 1px solid var(--line); color: var(--muted); }
-.hero.page { align-items: baseline; margin: 0 0 var(--s-5); }
+.hero.page { margin: 0 0 var(--s-5); }
 .hero.page h1 { font: var(--t-title); }
 .portrait { float: right; width: 13rem; margin: var(--s-1) 0 var(--s-4) var(--s-5); }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
