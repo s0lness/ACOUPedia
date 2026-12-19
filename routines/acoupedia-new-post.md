@@ -47,7 +47,7 @@ For each new entry of the list:
 
 Then `bun src/new-post.ts pages` lists the pages that appeared or disappeared against the last commit. Read it: every new page must be a real subject with a correct one-line definition, under the right kind; a disappeared page must be one you merged on purpose. Open `site/<slug>.html` of the post and of three new entries and check the quotes and links read well. Correct and rebuild until the list is right.
 
-When entries were added, `bun src/wikipedia.ts` then one more `bun src/build.ts`.
+For each new page whose subject has an English Wikipedia article you are certain of, add a line `"<slug>": "<exact article title>"` to `wikipedia.json`, in alphabetical place, then build once more. Never run `src/wikipedia.ts`: it rewrites the whole file and undoes hand corrections.
 
 ## 6. Publish
 

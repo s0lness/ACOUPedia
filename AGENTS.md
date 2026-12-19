@@ -7,6 +7,7 @@ A wiki of the recurring ideas of Bret Devereaux's blog (acoup.blog), built from 
 - `bun src/fetch.ts`: downloads every post from the blog's WordPress API into `posts/<id>.json` (title, date, link, paragraphs). Not committed.
 - `bun src/mentions.ts`: for each subject of `concepts.json`, finds every sentence that matches and writes `mentions/<slug>.json` (used by the build, committed) and `mentions/<slug>.txt` (numbered `{{n}}`, the input for writing a page, not committed).
 - `bun src/build.ts`: renders `site/` (static HTML, about 7,500 pages, under 20 s). Prints every unknown citation `{{n}}` or link `[[slug]]`.
+- New post: `bun src/fetch.ts --new` downloads only the posts not yet in `posts/`; once `extract/<id>.json` is written, `bun src/new-post.ts add <id>` checks it (every quote word for word), records the post and appends its sentences to `mentions/*.json` without renumbering; `bun src/new-post.ts pages` lists the pages that appeared or disappeared since the last commit; `bun src/drinks.ts <id>` refreshes the drinks of one post. `routines/acoupedia-new-post.md` is the brief of the daily headless pass that does all of it and publishes (its guard, `routines/acoupedia-new-post/avant.ts`, prints the posts to add, or nothing).
 - Deploy: `site/` is committed; pushing `main` publishes it (Cloudflare Pages, no build step, output `site/`).
 
 ## Data
