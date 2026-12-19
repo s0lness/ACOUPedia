@@ -75,7 +75,7 @@ if (list) {
     body.append(el("span", "src", title.replace(/^Collections: /, "")));
     for (const [text, ref, recommended] of quotes) {
       const box = el("span", "q"), go = el("a", "go") as HTMLAnchorElement;
-      if (recommended) box.append(el("span", "rec", "recommends"), " ");
+      if (recommended) box.append(el("span", "rec", "recommendation"), " ");
       box.append(`“${text}”${ref ? " " : ""}`);
       if (ref) box.append(el("span", "meta", ref));
       go.href = jumpLink(link, text);

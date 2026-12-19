@@ -444,7 +444,7 @@ const serItems = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0
 const artTypes = [["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
 type MenuItem = readonly [string, string, (readonly [string, string])[]?];
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary><span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
-const option = (name: string, label: string, items: readonly (readonly [string, string])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l]) => `<button type=button data-v="${k}">${l}</button>`).join("")}</div></details>`;
+const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l}</button>`).join("")}</div></details>`;
 const gctl = `<span class="meta gctl">· <button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
 await writeFile(
@@ -452,7 +452,7 @@ await writeFile(
   shell(
     "All posts · ACOUPedia",
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
-<div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}</div>${option("sort", "Sort", [["d", "date"], ["a", "A–Z"]], "d")}<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p></div>
+<div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}</div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p></div>
 <section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul>`,
     "articles.html",
   ),
@@ -536,7 +536,7 @@ const works: RefEntry[] = ref.works.map((w) => {
     page: `${ofWork.get(w)!.slug}.html`,
     data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
-const sorts = [["a", "A–Z"], ["n", "most cited"]] as const;
+const sorts = [["n", "most cited"], ["n", "least cited", 1], ["a", "A → Z"], ["a", "Z → A", 1]] as const;
 const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
   { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
   { key: "x", label: "Setting", items: periodOrder.map((k) => [k, periods[k]]), group: true },
@@ -639,7 +639,7 @@ const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(la
 await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by setting and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
-<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}</div>${option("sort", "Sort", [["n", "most cited"], ["a", "A–Z"]], "n")}<p class=status><span class="meta count"></span><span class=tags></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
+<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}</div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span><span class=tags></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h1>No such page</h1><p class=summary>Nothing lives at this address. Search above, or look through <a href=all.html>All entries</a>.</p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
 

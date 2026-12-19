@@ -74,7 +74,7 @@ export const options = (root: HTMLElement, changed: () => void) => {
     m.addEventListener("click", (e) => {
       const b = (e.target as Element).closest<HTMLElement>("button[data-v]");
       if (!b) return;
-      if (name === "sort") o.up = b.dataset.v === o.v.sort && !o.up;
+      if (name === "sort") o.up = b.dataset.up === "1";
       o.v[name] = b.dataset.v!;
       m.open = false;
       changed();
@@ -84,10 +84,10 @@ export const options = (root: HTMLElement, changed: () => void) => {
     for (const m of menus) {
       const name = m.dataset.opt!;
       for (const b of m.querySelectorAll<HTMLElement>("button[data-v]")) {
-        const on = b.dataset.v === o.v[name];
+        const on = b.dataset.v === o.v[name] && (name !== "sort" || (b.dataset.up === "1") === o.up);
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", String(on));
-        if (on) m.querySelector(".cur")!.textContent = b.textContent + (name === "sort" ? (o.up ? " ↑" : " ↓") : "");
+        if (on) m.querySelector(".cur")!.textContent = b.textContent;
       }
     }
   };
