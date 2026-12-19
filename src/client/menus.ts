@@ -9,11 +9,15 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
     b.textContent = on ? "▾" : "▸";
     (b.parentElement!.nextElementSibling as HTMLElement).hidden = !on;
   };
-  const chip = (text: string, remove: () => void, cls = "tag") => {
-    const b = document.createElement("button");
+  menus.forEach((m, i) => (m.dataset.c = String(i)));
+  const chip = (text: string, remove: () => void, dim?: string) => {
+    const b = document.createElement("button"), t = document.createElement("span");
     b.type = "button";
-    b.className = cls;
-    b.textContent = `${text} ×`;
+    b.className = dim ? "tag dimtag" : "tag";
+    if (dim) b.dataset.c = root.querySelector<HTMLElement>(`.dd[data-dim="${dim}"]`)!.dataset.c;
+    b.title = text;
+    t.textContent = text;
+    b.append(t, "×");
     b.addEventListener("click", () => { remove(); changed(); });
     return b;
   };
@@ -33,7 +37,7 @@ export const filterBar = (root: HTMLElement, changed: () => void) => {
       for (const subs of m.querySelectorAll<HTMLElement>(".subs")) if (subs.querySelector("input:checked")) open(subs.previousElementSibling!.querySelector<HTMLElement>(".exp")!, true);
     }
     const chips = [
-      ...Object.entries(picked).flatMap(([dim, set]) => [...set].map((v) => chip(root.querySelector(`.dd[data-dim="${dim}"] input[value="${v}"]`)?.parentElement?.querySelector(".l")?.textContent ?? v, () => set.delete(v), "tag dimtag"))),
+      ...Object.entries(picked).flatMap(([dim, set]) => [...set].map((v) => chip(root.querySelector(`.dd[data-dim="${dim}"] input[value="${v}"]`)?.parentElement?.querySelector(".l")?.textContent ?? v, () => set.delete(v), dim))),
       ...extra.map(([text, remove]) => chip(text, remove)),
     ];
     if (chips.length) {
