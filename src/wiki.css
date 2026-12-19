@@ -52,6 +52,7 @@ main { max-width: 42rem; margin: 0 auto; padding: var(--s-6) var(--gutter) var(-
 main:has(.home) { max-width: 64rem; }
 h1 { font: var(--t-title); margin: 0 0 var(--s-3); }
 h2 { font: var(--t-section); margin: var(--s-6) 0 var(--s-3); }
+h2[id], .related > h2 { padding-bottom: var(--s-1); border-bottom: 1px solid var(--line); }
 .sub, .artlist > h2, .reflist > h2, .yr h2 { font: var(--t-group); margin: var(--s-5) 0 var(--s-2); }
 h1, h2, .preview > b { text-wrap: balance; }
 p, .notes li span, .plist li { text-wrap: pretty; }
@@ -225,6 +226,8 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 .quotes .qpost { margin: 0; text-wrap: wrap; }
 .quotes .meta, .post > .meta { display: inline-block; white-space: normal; }
 .quotes p { margin: var(--s-1) 0 0; font: var(--t-body); color: var(--soft); }
+.quotes p:not(.qpost) { position: relative; padding-left: var(--indent); }
+.quotes p:not(.qpost)::before { content: "•"; position: absolute; left: var(--s-1); color: var(--muted); }
 .quotes p a:not(.go) { color: inherit; }
 .quotes p.qpost a { color: var(--fg); }
 .post { padding: var(--s-2) 0 var(--s-2) var(--indent); }
@@ -379,7 +382,7 @@ a.d.read { opacity: 0.35; }
   .cards { grid-template-columns: 1fr 1fr; gap: var(--s-2); }
   .cards a { padding: var(--s-2) var(--s-3); }
   .legend { margin-bottom: var(--s-2); }
-  main h2.fold { display: flex; align-items: baseline; margin: 0; padding: var(--s-2) 0; border-top: 1px solid var(--line); cursor: pointer; }
+  main h2.fold { display: flex; align-items: baseline; margin: 0; padding: var(--s-2) 0; border-top: 1px solid var(--line); border-bottom: 0; cursor: pointer; }
   .sec { padding-bottom: var(--s-2); }
   .sec > :first-child { margin-top: var(--s-1); }
   .related, .mentions { margin-top: 0; }
