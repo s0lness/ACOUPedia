@@ -97,7 +97,7 @@ function allMentions(mentions: Mention[]): string {
     .sort((a, b) => a[0].date.localeCompare(b[0].date))
     .map((ms) => {
       const [first] = ms;
-      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span>${pageLink(postHref(first.post))}${guests[first.post] ? ` <span class=meta>guest post by ${esc(guests[first.post])}</span>` : ""}<ul hidden></ul></div>`;
+      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span>${pageLink(postHref(first.post))}<ul hidden></ul></div>`;
     })
     .join("\n");
 }
