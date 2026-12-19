@@ -43,10 +43,29 @@ if (list) {
     const by = (a: HTMLElement, b: HTMLElement) => rank(a) - rank(b) || flip * order[sort](a, b);
     const out: HTMLElement[] = [];
     if (fuzzy) out.push(el("p", "meta", "No exact match. Close spellings:"));
-    const key = !group || picked[group].size === 1 ? "" : group;
+    const key = !group || picked[group]?.size === 1 ? "" : group;
     list.dataset.g = key;
     list.toggleAttribute("data-one", picked.t?.size === 1);
-    if (key) {
+    if (key === "by") {
+      const groups = new Map<string, HTMLElement[]>(), posts = new Map<string, Set<string>>();
+      for (const e of keep) for (const name of e.dataset.by ? e.dataset.by.split("|") : [""]) {
+        (groups.get(name) ?? groups.set(name, []).get(name)!).push(e);
+        const seen = posts.get(name) ?? posts.set(name, new Set()).get(name)!;
+        for (const id of e.dataset.p!.split(" ")) seen.add(id);
+      }
+      const total = (name: string) => posts.get(name)!.size, placed = new Set<HTMLElement>();
+      const names = [...groups.keys()].filter(Boolean).sort((x, y) => flip * (sort === "n" ? total(y) - total(x) : 0) || flip * x.localeCompare(y));
+      for (const name of groups.has("") ? [...names, ""] : names) {
+        const h = el("h2", "", name || "No author");
+        h.dataset.posts = `${total(name)} ${total(name) === 1 ? "post" : "posts"}`;
+        out.push(h, ...groups.get(name)!.sort(by).map((e) => {
+          if (!placed.has(e)) return placed.add(e), e;
+          const copy = e.cloneNode(true) as HTMLElement;
+          copy.removeAttribute("id");
+          return copy;
+        }));
+      }
+    } else if (key) {
       const groups = Map.groupBy(keep, (e) => e.dataset[key] || ""), known = axis[key].map(([k]) => k), label = new Map(axis[key]);
       for (const k of [...known.filter((k) => groups.has(k)), ...[...groups.keys()].filter((k) => !known.includes(k))]) {
         const h = el("h2", "", label.get(k) || "Other");

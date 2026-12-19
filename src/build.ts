@@ -534,7 +534,7 @@ const works: RefEntry[] = ref.works.map((w) => {
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
     meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "<span class=star aria-label=recommended><span>recommended</span></span>" : ""].filter(Boolean).join("&nbsp;· "),
     page: `${ofWork.get(w)!.slug}.html`,
-    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
+    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, by: namesOf(w.by, authors).join("|"), p: [...new Set(w.hits.map((h) => h.post))].join(" "), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 const sorts = [["n", "most cited"], ["n", "least cited", 1], ["a", "A → Z"], ["a", "Z → A", 1]] as const;
 const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
@@ -549,7 +549,7 @@ await writeFile(new URL("bibliography.json", out), JSON.stringify({
   hits: works.map((e) => byDate(e.hits).reverse().map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : "", ...(h.stance === "recommends" ? [1] : [])])),
 }));
 await writeFile(new URL("bibliography.html", out), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
-<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off><div class=fcol><div class=frow>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "a")}<p class=status><span class="meta count"></span>${gctl}</p></div>
+<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off><div class=fcol><div class=frow>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const), ["by", "author"]], "t")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "a")}<p class=status><span class="meta count"></span>${gctl}</p></div>
 <section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2>${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section></div>`, "bibliography.html"));
 
 const formRe = (e: Entity) => new RegExp(`(?<![\\p{L}])(?:${e.forms.toSorted((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\p{L}]*`, "giu");
