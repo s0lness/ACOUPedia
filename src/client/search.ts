@@ -11,7 +11,7 @@ const version = new URL((document.currentScript as HTMLScriptElement).src).searc
 let index: Promise<Indexed[]> | undefined;
 export const load = () => (index ??= fetch(`index.json?v=${version}`).then((r) => r.json()).then((rows: Row[]) => rows.map((row) => ({ row, title: norm(row[1]), forms: row[8].map(norm), gloss: norm(row[3]) }))));
 
-const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || (roleLabel[r[9]] ?? kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
+const meta = (r: Row) => (r[2] === "post" || r[2] === "series" ? kindLabel[r[2]] : `${r[7] & ARTICLE ? "Article" : (r[5] === "fiction" && r[10] && fictionLabel[r[2]]) || ((r[2] !== "work" && roleLabel[r[9]]) || kindLabel[r[2]])} · ${r[4]} post${r[4] > 1 ? "s" : ""}`);
 
 export type Card = [title: string, text: string, meta: string, date?: string];
 const shards = new Map<string, Promise<Record<string, Card>>>();
