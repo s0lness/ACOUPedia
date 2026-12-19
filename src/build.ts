@@ -334,22 +334,44 @@ const linkify = (html: string, self: Entity, seen: Set<Entity>) => {
     return out + s.slice(at);
   }).join("");
 };
+const creditCue = /\b(?:authors?|editors?|directors?|creators?|writers?|developers?|publishers?|makers?|showrunners?|producers?|hosts?|designers?|studio|wrote|directed|created|cited for|known for)\b/i;
+const stopWord = /^(?:of|the|and|in|on|at|to|for|from|with|a|an|de|des|du|la|le|et|der|die|das|von|und|early|late|central|ancient|medieval|modern)$/i;
+const shortTitle = (t: string) => t.split(/[:(]/)[0].trim();
+const shortTitles = new Map<string, number>();
+for (const w of W.all) if (w.kind === "work") shortTitles.set(shortTitle(w.title), (shortTitles.get(shortTitle(w.title)) ?? 0) + 1);
 const ownWorks = (text: string, e: Entity) => {
   const works = [...(e.cited ?? [])].sort((a, b) => b.title.length - a.title.length), linked = new Set<Entity>();
   let out = text;
-  const pass = (formsOf: (title: string) => string[], flags: string) => {
-    for (const w of works) {
-      if (linked.has(w)) continue;
-      for (const form of formsOf(w.title.replace(/\s+/g, " ")).map((f) => f.trim()).filter((f) => f.length >= 4)) {
-        const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc(form).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, flags);
-        out = out.split(/(<a\b.*?<\/a>)/).map((part) => (linked.has(w) || part.startsWith("<a") ? part : part.replace(re, (m) => { linked.add(w); backlink(w, e); return `<a href="${w.slug}.html">${m}</a>`; }))).join("");
-        if (linked.has(w)) break;
-      }
-    }
+  const tryForm = (w: Entity, form: string, full: boolean, next = "") => {
+    const article = form.match(/^(The|A|An) (.+)$/), core = article ? article[2] : form, n = form.split(" ").length;
+    if (core.length < 4) return;
+    const quote = (t: string) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-–—]/g, "[-–—]").replace(/['’]/g, "['’]").replace(/ (?:and|&amp;) /g, " (?:and|&amp;) ");
+    const lead = article ? `(?:[${article[1][0]}${article[1][0].toLowerCase()}]${article[1].slice(1)} )?` : "";
+    const others = W.find(core).filter((m) => m.len === core.length && m.e !== w).map((m) => m.e);
+    const shared = !full && shortTitles.get(form)! > 1;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${lead}${quote(core)}(?![\\p{L}\\p{N}])${next ? `(?! ${quote(next)})` : ""}`, "iu");
+    const exact = new RegExp(`^${lead}${quote(core)}$`, "u");
+    out = out.split(/(<a\b.*?<\/a>)/).map((part, at, parts) => {
+      if (linked.has(w) || part.startsWith("<a")) return part;
+      return part.replace(re, (m, pos: number) => {
+        const capital = /^\p{Lu}/u.test(m.replace(/^(?:the|an?) /i, ""));
+        const clash = others.some((o) => !(capital && /^\p{Ll}/u.test(o.title)));
+        const clause = (parts.slice(0, at).join("") + part.slice(0, pos)).replace(/<[^>]+>/g, "").split(/[,;.]/).pop()!;
+        if (!exact.test(m) && !full && n < 2) return m;
+        if (clash && !full && !(article && m.startsWith(article[1]) && pos > 0)) return m;
+        if ((clash || shared || !exact.test(m) || (!full && n === 1)) && !creditCue.test(clause)) return m;
+        linked.add(w);
+        backlink(w, e);
+        return `<a href="${w.slug}.html">${m}</a>`;
+      });
+    }).join("");
   };
-  pass((t) => [t], "iu");
-  pass((t) => [t.split(/[:(]/)[0], t.split(": ")[1] ?? "", t.split(",")[0]], "iu");
-  pass((t) => t.split(" ").map((_, n, ws) => ws.slice(0, ws.length - n).join(" ")).filter((p) => p.split(" ").length >= 3 && !W.find(p).some((m) => m.len === p.length)), "u");
+  for (const w of works) tryForm(w, w.title.replace(/\s+/g, " ").trim(), true);
+  for (const w of works) for (const form of [shortTitle(w.title), w.title.split(": ")[1] ?? "", w.title.match(/\(([^)]+ [^)]+ [^)]+)\)/)?.[1] ?? "", w.title.split(/, |(?<=\p{Ll}{3})\. /u)[0]]) if (!linked.has(w)) tryForm(w, form.trim(), false);
+  for (const w of works) {
+    const ws = w.title.replace(/\s+/g, " ").trim().split(" ");
+    for (let n = ws.length - 1; n >= 3 && !linked.has(w); n--) if (!stopWord.test(ws[n - 1])) tryForm(w, ws.slice(0, n).join(" "), false, stopWord.test(ws[n]) ? "" : ws[n]);
+  }
   return out;
 };
 const span = (e: Entity) => {

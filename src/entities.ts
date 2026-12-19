@@ -195,10 +195,15 @@ export function buildEntities(src: {
       if (!map.has(key)) map.set(key, e);
     }
   }
+  const shortOf = (e: Entity) => words(e.title.split(/[:(]/)[0].replace(/^the /i, "").trim()).map((m) => m[0]).join(" ");
+  const titles = pages.map((e) => words(e.title).map((m) => m[0]).join(" "));
+  const shorts = new Map<string, number>();
+  for (const e of pages) if (e.kind === "work") shorts.set(shortOf(e), (shorts.get(shortOf(e)) ?? 0) + 1);
   for (const e of pages) {
     if (e.kind !== "work") continue;
-    const key = words(e.title.split(/[:(]/)[0].replace(/^the /i, "").trim()).map((m) => m[0]).join(" ");
-    if (key.split(" ").length >= 3 && key.split(" ").length <= 6 && /\p{Lu}/u.test(key) && !exact.has(key)) exact.set(key, e);
+    const key = shortOf(e), n = key.split(" ").length;
+    if (n < 3 || n > 6 || !/\p{Lu}/u.test(key) || exact.has(key) || shorts.get(key)! > 1) continue;
+    if (titles.filter((t) => t.includes(key)).length === 1) exact.set(key, e);
   }
   const find = (text: string): Found[] => {
     const t = words(text), out: Found[] = [];
@@ -206,13 +211,14 @@ export function buildEntities(src: {
       for (let n = Math.min(6, t.length - i); n >= 1; n--) {
         const last = t[i + n - 1];
         const raw = text.slice(t[i].index, last.index + last[0].length);
-        if (n > 1 && /[^\p{L}\p{N}’'\-. ]/u.test(raw)) continue;
+        if (n > 1 && /[^\p{L}\p{N}’'\-.: ]/u.test(raw)) continue;
         const head = t.slice(i, i + n - 1).map((m) => m[0]);
         const tail = last[0].replace(/[’']s$/, "");
         const variants = [last[0], tail, tail.length > 4 && tail.endsWith("s") ? tail.slice(0, -1) : tail].map((w) => [...head, w].join(" "));
         let e: Entity | undefined;
         for (const v of variants) if ((e = exact.get(v) ?? lower.get(v.toLowerCase()))) break;
         if (e && n === 1 && /^\p{Lu}/u.test(raw) && partOfName(text, t, i)) e = undefined;
+        if (e && raw.includes(":") && !e.forms.some((f) => f.includes(":"))) e = undefined;
         if (e) {
           out.push({ at: t[i].index, len: raw.length, e });
           i += n - 1;
