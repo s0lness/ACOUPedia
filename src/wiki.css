@@ -281,7 +281,8 @@ h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font
 .cards a { display: flex; flex-direction: column; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--fg); }
 .cards a:hover { background: var(--hover); border-color: var(--accent); }
 .cards.blog a:first-child { border-color: var(--muted); }
-.cards b { color: var(--accent); }
+.cards b { display: flex; align-items: start; gap: var(--s-2); color: var(--accent); }
+.cards b svg { flex: none; margin-top: calc((1lh - 16px) / 2); }
 .cards [data-today] span { min-height: 2lh; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (min-width: 48rem) { .home .cards { grid-template-columns: repeat(4, 1fr); } }
 

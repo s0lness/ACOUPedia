@@ -11,10 +11,8 @@ if (card) {
   const near = Math.min(...past.map(([date]) => gap(date)));
   const found = past.filter(([date]) => gap(date) === near);
   const [date, slug, title] = found[now.getFullYear() % found.length];
-  const when = new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", near ? { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } : { year: "numeric", timeZone: "UTC" });
   if (near <= 3) {
     card.href = `${slug}.html`;
-    card.querySelector("b")!.textContent = near ? "This week" : "On this day";
-    card.querySelector("span")!.textContent = `${when}: ${title}`;
+    card.querySelector("span")!.textContent = `Posted ${near ? "this week" : "on this day"} in ${date.slice(0, 4)}: ${title}`;
   }
 }
