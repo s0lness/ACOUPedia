@@ -568,7 +568,7 @@ for (const e of W.all) {
   const seen = new Set<Entity>();
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.cited ?? [];
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(esc(e.gloss), e, seen))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(esc(e.gloss), e, seen).replace("A Collection of Unmitigated Pedantry", blog))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
 <section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${LF}</section>`)]);
 }
 
