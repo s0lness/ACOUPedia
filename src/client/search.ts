@@ -122,3 +122,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
   });
   document.addEventListener("click", (e) => { if (!form.contains(e.target as Node)) close(); });
 }
+document.addEventListener("keydown", (e) => {
+  const typing = (e.target as HTMLElement).closest?.("input, textarea, select, [contenteditable]");
+  const combo = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+  if (!combo && (e.key !== "/" || typing || e.ctrlKey || e.metaKey || e.altKey)) return;
+  const input = [...document.querySelectorAll<HTMLInputElement>("form.search input")].find((i) => i.offsetParent);
+  if (!input) return;
+  e.preventDefault();
+  input.focus();
+  input.select();
+});
