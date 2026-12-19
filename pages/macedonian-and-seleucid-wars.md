@@ -2,7 +2,7 @@
 summary: Rome's second-century wars against the Antigonid and Seleucid kingdoms, which Devereaux uses to compare the legion with the Hellenistic military system.
 ---
 
-**Rome's wars with the Hellenistic kingdoms** are the four Macedonian Wars against the Antigonid kingdom of Macedon and the war against the Seleucid kingdom, fought between 214 and 148 {{32}}{{58}}. Rome won every major pitched battle, most of them lopsidedly: the Aous, Cynoscephalae, Thermopylae, Magnesia and Pydna {{58}}{{136}}. Devereaux treats them at length in his series on the [[pike-phalanx]] and the [[roman-legion]] {{88}}.
+The **Macedonian and Seleucid Wars** are Rome's four Macedonian Wars against the Antigonid kingdom of Macedon and its war against the Seleucid kingdom, fought between 214 and 148 {{32}}{{58}}. Rome won every major pitched battle, most of them lopsidedly: the Aous, Cynoscephalae, Thermopylae, Magnesia and Pydna {{58}}{{136}}. Devereaux treats them at length in his series on the [[pike-phalanx]] and the [[roman-legion]] {{88}}.
 
 ## The wars
 

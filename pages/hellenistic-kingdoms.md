@@ -18,7 +18,7 @@ Devereaux argues that this hierarchy kept the kingdoms from mobilizing their pop
 
 ## Wars with Rome
 
-[[pyrrhus]] won two battles against Rome and fought a third to a draw with a Hellenistic-style army {{496}}, but never decisively defeated the Romans {{518}}. From 200 to 148 the Romans won every major land battle against a Hellenistic power {{290}}, across the [[macedonian-wars]] and the Roman-Seleucid War {{495}}{{758}}. Devereaux credits the [[roman-legion]] with a tactical edge {{624}}, its attritional fighting being something the brittle Hellenistic armies could not tolerate {{521}}. After Magnesia the Seleucids, with no second army, began a long decline {{545}}{{593}}. After Pydna in 168 Rome abolished the Antigonid kingdom {{604}}{{623}}. Ptolemaic Egypt survived as a Roman client until Cleopatra {{140}}{{651}}, in his assessment the last of a line of ineffective rulers {{260}}.
+[[pyrrhus]] won two battles against Rome and fought a third to a draw with a Hellenistic-style army {{496}}, but never decisively defeated the Romans {{518}}. From 200 to 148 the Romans won every major land battle against a Hellenistic power {{290}}, across the [[macedonian-and-seleucid-wars]] and the Roman-Seleucid War {{495}}{{758}}. Devereaux credits the [[roman-legion]] with a tactical edge {{624}}, its attritional fighting being something the brittle Hellenistic armies could not tolerate {{521}}. After Magnesia the Seleucids, with no second army, began a long decline {{545}}{{593}}. After Pydna in 168 Rome abolished the Antigonid kingdom {{604}}{{623}}. Ptolemaic Egypt survived as a Roman client until Cleopatra {{140}}{{651}}, in his assessment the last of a line of ineffective rulers {{260}}.
 
 ## Ptolemaic Egypt
 

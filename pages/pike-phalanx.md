@@ -14,7 +14,7 @@ Devereaux argues that the phalanx was the backbone of a Hellenistic army but nev
 
 ## Against Rome
 
-Compared to the legion, the sarissa phalanx was rigid {{10}}. At Pydna, Aemilius Paullus let his maniples push or give ground independently, an uneven line the phalanx could not cope with {{27}}{{29}}. Once the fighting became fluid, the sarissa was useless while Roman equipment was in its element, and the Romans butchered the phalanx {{86}}{{87}}. [[pyrrhus]] may have avoided such collapses by interspersing Italian infantry in his line {{8}}{{78}}. See [[macedonian-wars]].
+Compared to the legion, the sarissa phalanx was rigid {{10}}. At Pydna, Aemilius Paullus let his maniples push or give ground independently, an uneven line the phalanx could not cope with {{27}}{{29}}. Once the fighting became fluid, the sarissa was useless while Roman equipment was in its element, and the Romans butchered the phalanx {{86}}{{87}}. [[pyrrhus]] may have avoided such collapses by interspersing Italian infantry in his line {{8}}{{78}}. See [[macedonian-and-seleucid-wars]].
 
 ## Misreadings
 

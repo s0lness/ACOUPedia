@@ -68,7 +68,7 @@
   {"slug":"carthage","title":"Carthage","group":"Rome","match":"Carthag|\\bPunic\\b"},
   {"slug":"second-punic-war","title":"Second Punic War","group":"Rome","match":"Second Punic War|Hannibalic War|\\bCannae\\b|Trasimene|\\bZama\\b"},
   {"slug":"pyrrhus","title":"Pyrrhus","group":"Rome","match":"\\bPyrrh","kind":"figure","role":"ruler","world":"greek","period":"hellenistic"},
-  {"slug":"macedonian-wars","title":"Rome’s wars with the Hellenistic kingdoms","group":"Rome","match":"Cynoscephal|\\bPydna|\\bMagnesia\\b|Macedonian War"},
+  {"slug":"macedonian-and-seleucid-wars","title":"Macedonian and Seleucid Wars","group":"Rome","match":"Cynoscephal|\\bPydna|\\bMagnesia\\b|Macedonian War"},
   {"slug":"hellenistic-kingdoms","title":"Hellenistic kingdoms","group":"Greece and the Hellenistic world","match":"Hellenistic|Seleucid|Ptolem|Antigonid"},
   {"slug":"alexander","title":"Alexander the Great","group":"Greece and the Hellenistic world","match":"\\bAlexander\\b|\\bAlexander’s"},
   {"slug":"philip-ii","title":"Philip II of Macedon","group":"Greece and the Hellenistic world","match":"Philip II\\b"},
