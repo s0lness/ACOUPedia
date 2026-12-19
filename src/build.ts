@@ -452,8 +452,8 @@ await writeFile(
   shell(
     "All posts · ACOUPedia",
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
-<div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}</div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p></div>
-<section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul>`,
+<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=fcol><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}<span class=tags></span></div></div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}</p></div>
+<section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul></div>`,
     "articles.html",
   ),
 );
@@ -549,8 +549,8 @@ await writeFile(new URL("bibliography.json", out), JSON.stringify({
   hits: works.map((e) => byDate(e.hits).reverse().map((h) => [h.post, h.quote, h.ref && !h.quote.includes(h.ref) ? h.ref : "", ...(h.stance === "recommends" ? [1] : [])])),
 }));
 await writeFile(new URL("bibliography.html", out), shell("Bibliography · ACOUPedia", `<header class="hero page"><h1>Bibliography</h1><p class=refintro>Every book, article, ancient source, film and game cited.</p></header>
-<div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off><div class=frow>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}</div>${option("sort", "Sort", sorts, "a")}<p class=status><span class="meta count"></span>${gctl}<span class=tags></span></p></div>
-<section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2>${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section>`, "bibliography.html"));
+<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search the bibliography" aria-label="Search the bibliography" autocomplete=off><div class=fcol><div class=frow>${refDims.map((d) => menu(d.key, d.label, d.items)).join("")}${option("group", "Group", [["", "none"], ...refDims.filter((d) => d.group).map((d) => [d.key, d.label.toLowerCase()] as const)], "t")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "a")}<p class=status><span class="meta count"></span>${gctl}</p></div>
+<section class="mentions reflist" data-g=t>${refDims[0].items.map(([k, l]) => `<h2>${l}</h2>` + works.flatMap((e, i) => (e.data.t === k ? [refEntry(e, i)] : [])).join("\n")).join("")}</section></div>`, "bibliography.html"));
 
 const formRe = (e: Entity) => new RegExp(`(?<![\\p{L}])(?:${e.forms.toSorted((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\p{L}]*`, "giu");
 const quotes = (e: Entity, seen: Set<Entity>) => {
@@ -639,7 +639,7 @@ const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(la
 await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by setting and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
-<div class=browse><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}</div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span><span class=tags></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
+<div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
 await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h1>No such page</h1><p class=summary>Nothing lives at this address. Search above, or look through <a href=all.html>All entries</a>.</p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
 

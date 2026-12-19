@@ -86,6 +86,7 @@ export function buildEntities(src: {
     e.period ??= n.period;
     e.gloss ||= gloss;
     if (n.cat === "fiction") Object.assign(e, { world: "fiction", from: n.work ?? e.from, universe: universeIn(n.work) });
+    if (n.cat === "cat") e.world = "modern";
     if ((n.cat === "figure" || n.cat === "author") && n.sub) e.role = n.sub;
     e.forms.push(...n.forms);
     if (n.was) (e.was ??= []).push(...n.was);
