@@ -339,6 +339,21 @@ const stopWord = /^(?:of|the|and|in|on|at|to|for|from|with|a|an|de|des|du|la|le|
 const shortTitle = (t: string) => t.split(/[:(]/)[0].trim();
 const shortTitles = new Map<string, number>();
 for (const w of W.all) if (w.kind === "work") shortTitles.set(shortTitle(w.title), (shortTitles.get(shortTitle(w.title)) ?? 0) + 1);
+const creditPhrase = /\b(?:(?:co-)?(?:authors?|editors?|directors?) of|compiler of|cited for|known for|wrote|behind) /i;
+const workNoun = /^(?:[\p{L}\p{N}'’-]+ ){0,4}?(?:articles?|stud(?:y|ies)|papers?|chapters?|essays?|notes?|surveys?|critiques?|volumes?|collections?|sourcebooks?|handbooks?|catalogues?|blogs?|manuals?|histor(?:y|ies)|biograph(?:y|ies)|commentar(?:y|ies)|translations?|poems?|accounts?|autobiograph(?:y|ies)|works|books|odes|songs|lexicon|tables|experiments|principle)(?![\p{L}])/u;
+const credited = (text: string, e: Entity) => {
+  const [first, second] = e.cited!, anchor = (w: Entity, label: string) => (backlink(w, e), `<a href="${w.slug}.html">${label}</a>`);
+  const cue = e.cited!.length === 1 ? creditPhrase.exec(text) : null;
+  if (cue) {
+    const at = cue.index + cue[0].length, rest = text.slice(at);
+    const noun = workNoun.exec(rest)?.[0];
+    const phrase = (noun && noun + (/^(?: \p{Lu}[\p{L}'’-]*)+/u.exec(rest.slice(noun.length))?.[0] ?? "")) ?? (/^(?:the )?[\p{Lu}\p{N}]/u.test(rest) ? /^[^,;(]*/.exec(rest)![0].trim() : "");
+    if (phrase) return text.slice(0, at) + anchor(first, phrase) + rest.slice(phrase.length);
+  }
+  const name = (w: Entity) => anchor(w, `<i>${esc(shortTitle(w.title) || w.title)}</i>`), more = e.cited!.length - 2;
+  const list = !second ? name(first) : more === 1 ? `${name(first)}, ${name(second)} and ${name(e.cited![2])}` : more > 1 ? `${name(first)}, ${name(second)} and ${more} other works` : `${name(first)} and ${name(second)}`;
+  return `${text.replace(/\.$/, "")}. Cited on the blog for ${list}`;
+};
 const ownWorks = (text: string, e: Entity) => {
   const works = [...(e.cited ?? [])].sort((a, b) => b.title.length - a.title.length), linked = new Set<Entity>();
   let out = text;
@@ -372,7 +387,7 @@ const ownWorks = (text: string, e: Entity) => {
     const ws = w.title.replace(/\s+/g, " ").trim().split(" ");
     for (let n = ws.length - 1; n >= 3 && !linked.has(w); n--) if (!stopWord.test(ws[n - 1])) tryForm(w, ws.slice(0, n).join(" "), false, stopWord.test(ws[n]) ? "" : ws[n]);
   }
-  return out;
+  return linked.size || !e.cited?.length ? out : credited(out, e);
 };
 const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
