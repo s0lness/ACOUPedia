@@ -97,7 +97,7 @@ function allMentions(mentions: Mention[]): string {
     .sort((a, b) => a[0].date.localeCompare(b[0].date))
     .map((ms) => {
       const [first] = ms;
-      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}&nbsp;· <a class=xl href="${postHref(first.post)}">page ›</a></span><ul hidden></ul></div>`;
+      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span>${pageLink(postHref(first.post))}${guests[first.post] ? ` <span class=meta>guest post by ${esc(guests[first.post])}</span>` : ""}<ul hidden></ul></div>`;
     })
     .join("\n");
 }
@@ -291,8 +291,8 @@ const domains: Record<string, string> = JSON.parse(await read("extract/domains.j
 for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
 const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
 const militaryFields: Record<string, string> = JSON.parse(await read("extract/military-fields.json"));
+const bySlug = new Map(W.all.map((e) => [e.slug, e]));
 {
-  const bySlug = new Map(W.all.map((e) => [e.slug, e]));
   for (const [k, v] of Object.entries(militaryFields)) if (!militaryLabel[v] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes("military")) problems.push(`extract/military-fields.json: "${k}": "${v}" matches no military entry`);
 }
 const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.slug] ?? "") : "");
@@ -311,10 +311,17 @@ const LF = "<!--linked-from-->";
 const pending: [Entity, string][] = [];
 const linkedFrom = new Map<Entity, Set<Entity>>();
 const backlink = (to: Entity, from: Entity) => (linkedFrom.get(to) ?? linkedFrom.set(to, new Set()).get(to)!).add(from);
+const pageLink = (href: string) => `&nbsp;<a class=xl href="${href}" aria-label="Open the page"></a>`;
 const linkify = (html: string, self: Entity, seen: Set<Entity>) => {
   let skip = 0;
   return html.split(/(<[^>]+>)/).map((s) => {
-    if (s.startsWith("<")) { if (/^<(a|h2)\b/.test(s)) skip++; else if (/^<\/(a|h2)>/.test(s)) skip--; return s; }
+    if (s.startsWith("<")) {
+      if (/^<(a|h2)\b/.test(s)) skip++; else if (/^<\/(a|h2)>/.test(s)) skip--;
+      if (s.startsWith("<h2")) seen.clear();
+      const to = bySlug.get(/^<a href="([^".#]+)\.html"/.exec(s)?.[1] ?? "");
+      if (to) seen.add(to);
+      return s;
+    }
     if (skip) return s;
     let out = "", at = 0;
     for (const m of W.find(s)) {
@@ -361,7 +368,7 @@ for (const c of built) {
   citeSeen = new Map();
   const notes = used.length ? `<h2 id=notes>Notes</h2><ol class=notes>${used.map((m, i) => `<li id=n${i + 1}><a class=back href=#c${i + 1}>${i + 1}</a><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
   const seen = new Set<Entity>();
-  for (const s of c.links) { const o = ofArticle.get(s); if (o) { seen.add(o); backlink(o, ent); } }
+  for (const s of c.links) { const o = ofArticle.get(s); if (o) backlink(o, ent); }
   const body = linkify(render(text, c.slug, mentions), ent, seen);
   await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
@@ -373,7 +380,7 @@ ${LF}${notes}</section>
     )]);
 }
 for (const [name] of seriesList) if (!seriesSummary[name]) problems.push(`series.json: no summary for "${name}"`);
-const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts&nbsp;· <a class=xl href="${serHref(name)}">page ›</a></span>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
+const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span>${pageLink(serHref(name))} <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
 
 const byGroup = Map.groupBy(built, (c) => c.group);
 const contents = sections
@@ -515,8 +522,8 @@ const refPosts: Record<string, [string, string, string]> = JSON.parse(await read
 const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Long nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
 const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
-type RefEntry = { id: string; head: string; meta: string; hits: Hit[]; data: Record<string, string | number> };
-const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span> <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
+type RefEntry = { id: string; head: string; meta: string; page?: string; hits: Hit[]; data: Record<string, string | number> };
+const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span>${e.page ? pageLink(e.page) : ""} <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
 const media: [string, string, string][] = [["book", "Books", "book"], ["article", "Articles", "article"], ["blog", "Blog posts", "blog post"], ["podcast", "Podcasts", "podcast"], ["video", "Videos", "video"], ["website", "Websites", "website"], ["ancient", "Ancient & medieval sources", "source"], ["document", "Official documents", "document"], ["speech", "Speeches & letters", "speech"], ["art", "Music & visual works", "work"], ["fiction", "Novels", "novel"], ["play", "Plays", "play"], ["poem", "Poems", "poem"], ["film", "Films", "film"], ["tv", "TV", "TV"], ["game", "Games", "game"], ["other", "Other", "other"]];
 const mediumAt = new Map(media.map(([k], i) => [k, i]));
 for (const k of Object.keys(workSubjects)) if (!ref.works.some((w) => w.key === k)) problems.push(`extract/work-subjects.json: "${k}" is not a work`);
@@ -525,7 +532,8 @@ const works: RefEntry[] = ref.works.map((w) => {
   const n = postCount(w), au = w.by ?? "";
   const names = namesOf(w.by, authors).map((x) => { const ap = authorPage.get(slugify(x)); return ap ? `<a href=${ap}.html>${esc(x)}</a>` : esc(x); }).join(", ");
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
-    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "<span class=star aria-label=recommended><span>recommended</span></span>" : ""].filter(Boolean).join("&nbsp;· ") + `<span class=pg>&nbsp;· <a class=xl href="${ofWork.get(w)!.slug}.html">page ›</a></span>`,
+    meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "<span class=star aria-label=recommended><span>recommended</span></span>" : ""].filter(Boolean).join("&nbsp;· "),
+    page: `${ofWork.get(w)!.slug}.html`,
     data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 const sorts = [["a", "A–Z"], ["n", "most cited"]] as const;

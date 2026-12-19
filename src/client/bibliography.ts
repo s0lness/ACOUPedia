@@ -104,14 +104,6 @@ if (list) {
     const recommends = (g: [number, Quote[]]) => (g[1].some((x) => x[2]) ? 1 : 0);
     groups.sort((a, b) => recommends(b) - recommends(a));
     for (const g of groups) ul.append(item(d, ...g));
-    const page = post.querySelector<HTMLAnchorElement>(":scope > .meta .xl");
-    if (page) {
-      const li = el("li", "pagel");
-      const a = page.cloneNode(true) as HTMLAnchorElement;
-      a.textContent = "Work page ›";
-      li.append(a);
-      ul.append(li);
-    }
     paintRead(ul);
   });
 
