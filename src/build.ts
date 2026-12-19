@@ -1,7 +1,7 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
 import { namesOf, type Authors } from "./authors";
-import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, fieldLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
 import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { loadReference, postCount, type Hit } from "./reference";
 import type { Row } from "./client/search";
@@ -302,13 +302,15 @@ const whereOf = (e: Entity): [place: string, period: string] => {
 const whereLabel = (v: string, top: Record<string, string>, subs: Record<string, Record<string, string>>) => subs[split(v)[0]]?.[split(v)[1] ?? ""] ?? top[split(v)[0]];
 const domains: Record<string, string> = JSON.parse(await read("extract/domains.json"));
 for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
-const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
-const militaryFields: Record<string, string> = JSON.parse(await read("extract/military-fields.json"));
+const extraSubjects: Record<string, string> = JSON.parse(await read("extract/extra-subjects.json"));
+for (const [k, v] of Object.entries(extraSubjects)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/extra-subjects.json: "${k}": "${v}" matches nothing`);
+const domainsOf = (e: Entity) => [...new Set([...(e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []), ...(extraSubjects[e.slug] ? [extraSubjects[e.slug]] : [])])];
+const fields: Record<string, Record<string, string>> = Object.fromEntries(Object.entries(JSON.parse(await read("extract/fields.json")) as Record<string, string>).map(([k, v]) => [k, Object.fromEntries(v.split(" ").map((x) => x.split(":")))]));
 const bySlug = new Map(W.all.map((e) => [e.slug, e]));
 {
-  for (const [k, v] of Object.entries(militaryFields)) if (!militaryLabel[v] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes("military")) problems.push(`extract/military-fields.json: "${k}": "${v}" matches no military entry`);
+  for (const [k, v] of Object.entries(fields)) for (const [d, f] of Object.entries(v)) if (!fieldLabel[d]?.[f] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes(d)) problems.push(`extract/fields.json: "${k}": "${d}:${f}" matches no entry of that subject`);
 }
-const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.slug] ?? "") : "");
+const fieldOf = (e: Entity, d: string) => fields[e.slug]?.[d] ?? "";
 const indexRows: Row[] = W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, whereOf(e)[0], domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), whereOf(e)[1]]);
 const indexJson = JSON.stringify(indexRows);
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
@@ -412,7 +414,7 @@ const facts = (e: Entity) => [
   e.universe && `<a class=tag href="all.html?place=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])}</a>`,
   !scholars.has(e.role ?? "") && !e.universe && whereOf(e)[0] && whereOf(e)[0] !== "fiction" && `<a class=tag href="all.html?place=${whereOf(e)[0]}">${whereLabel(whereOf(e)[0], placeLabel, subPlaceLabel)}</a>`,
   !scholars.has(e.role ?? "") && whereOf(e)[1] && `<a class=tag href="all.html?period=${whereOf(e)[1]}"><span class="w w-${worldLabel[e.world ?? ""] && e.world !== "fiction" ? e.world : split(whereOf(e)[1])[0] === "modern" ? "modern" : split(whereOf(e)[1])[0] === "medieval" ? "medieval" : "other"}">${whereLabel(whereOf(e)[1], epochLabel, epochSubs)}</span></a>`,
-  ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}${fieldOf(e, d) && `:${fieldOf(e, d)}`}">${militaryLabel[fieldOf(e, d)] ?? domainLabel[d]}</a>`),
+  ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}${fieldOf(e, d) && `:${fieldOf(e, d)}`}">${fieldLabel[d][fieldOf(e, d)] ?? domainLabel[d]}</a>`),
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "author", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
@@ -733,7 +735,7 @@ const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
   ["place", "Place", Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])])],
   ["period", "Period", Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])])],
-  ["domain", "Subject", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
+  ["domain", "Subject", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]].map(([k, l]): [string, string, [string, string][]] => [k, l, Object.entries(fieldLabel[k])])],
 ];
 const tally = new Map<string, number>();
 for (const r of indexRows) {

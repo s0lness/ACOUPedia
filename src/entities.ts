@@ -31,7 +31,13 @@ export const regionLabel: Record<string, string> = { carthage: "Carthage and Nor
 export const periodLabel: Record<string, string> = { "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world" };
 export const eraLabel: Record<string, string> = { "early-modern": "Early modern", "19th-century": "Long nineteenth century", ww1: "First World War", interwar: "Interwar", ww2: "Second World War", "cold-war": "Cold War", today: "Since 1991", ukraine: "War in Ukraine" };
 export const medievalLabel: Record<string, string> = { "early-medieval": "Early Middle Ages", "high-medieval": "High Middle Ages", "late-medieval": "Late Middle Ages" };
-export const militaryLabel: Record<string, string> = { arms: "Arms and armour", units: "Units, ranks and command", tactics: "Tactics and battle", fortification: "Fortification and siege", naval: "Naval warfare", air: "Air warfare", logistics: "Logistics and recruitment", strategy: "Strategy and doctrine" };
+export const fieldLabel: Record<string, Record<string, string>> = {
+  military: { arms: "Arms and armour", units: "Units, ranks and command", wars: "Wars and battles", tactics: "Tactics and battle", fortification: "Fortification and siege", naval: "Naval and air warfare", logistics: "Logistics and recruitment", strategy: "Strategy and doctrine" },
+  politics: { regimes: "Regimes and ideas", offices: "Offices and assemblies", law: "Law and courts", diplomacy: "Diplomacy", administration: "Administration and public finance", citizenship: "Citizenship" },
+  society: { trade: "Trade, money and markets", classes: "Classes", farming: "Farming", textiles: "Textiles", values: "Values and culture", metals: "Metals and mining", family: "Family and household", population: "Population and health" },
+  religion: { ritual: "Ritual and priesthood", gods: "Gods and myths", monotheism: "Christianity, Judaism and Islam" },
+  scholarship: { method: "Method and theory", academia: "Academia", language: "Language", sources: "Sources and reference works", games: "Games and popular history" },
+};
 export const scholars = new Set(["historian", "strategist", "thinker"]);
 export const domainLabel: Record<string, string> = { military: "Military", politics: "Political and legal", society: "Economic and social", religion: "Religious", scholarship: "Scholarly" };
 const kindPlural: Partial<Record<Kind, string>> = { term: "terms", figure: "people", author: "authors and scholars", state: "peoples and states", place: "places", institution: "institutions", event: "wars and events", myth: "gods, myths and literary figures", thing: "weapons, vehicles and ships" };
