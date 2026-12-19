@@ -298,6 +298,9 @@ h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font
 .dd summary, .dd.tog .box { display: flex; align-items: center; height: 100%; min-height: var(--control); padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: var(--t-ui); cursor: pointer; user-select: none; }
 .dd.tog .box { gap: var(--s-2); }
 .dd summary { list-style: none; }
+.dd summary > svg { flex: none; margin-right: var(--s-2); color: var(--muted); }
+.tree h2 { display: flex; align-items: center; gap: var(--s-2); }
+.tree h2 svg { width: 20px; height: 20px; color: var(--muted); }
 .dd summary::-webkit-details-marker { display: none; }
 .dd summary::after { content: "▾"; margin-left: var(--s-2); color: var(--muted); }
 .dd[open] summary { border-color: var(--muted); }

@@ -513,7 +513,25 @@ const serTopic = (ps: Post[]) => { const c = new Map<string, number>(); for (con
 const serItems = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date)).toReversed().map(([name, ps]) => seriesItem(name, ps, `data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" data-w="${postWorlds(ps.map((p) => p.id)).join(" ")}" data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
 const artTypes = [["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
 type MenuItem = readonly [string, string, (readonly [string, string])[]?];
-const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary><span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
+const icon = (d: string, dots = "") => `<svg viewBox="0 0 16 16" width=16 height=16 aria-hidden=true><path d="${d}" fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round />${dots}</svg>`;
+const pip = (x: number, y: number, r = 0.9) => `<circle cx=${x} cy=${y} r=${r} fill=currentColor />`;
+const icons: Record<string, string> = {
+  start: icon("M4 14V2.5M4 3h8l-2 2.75 2 2.75H4"),
+  posts: icon("M3 4h10M3 8h10M3 12h6"),
+  book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
+  entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
+  browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
+  contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
+  dice: icon("M4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7A2.5 2.5 0 0 1 4.5 2z", pip(5.4, 5.4) + pip(10.6, 5.4) + pip(8, 8) + pip(5.4, 10.6) + pip(10.6, 10.6)),
+  timeline: icon("M4 3.5h8A1.5 1.5 0 0 1 13.5 5v7A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5zM2.5 6.5h11M5.5 2v3M10.5 2v3"),
+  glass: icon("M4.5 2h7c0 4-1 6-3.5 6S4.5 6 4.5 2zM8 8v5.5M5.5 13.5h5"),
+  Type: icon("M2.5 2.5h5l6 6-5 5-6-6z", pip(5.3, 5.3)),
+  Place: icon("M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14z", pip(8, 6.5, 1.3)),
+  Period: icon("M4 2h8M4 14h8M4.5 2c0 3 3.5 4 3.5 6s-3.5 3-3.5 6M11.5 2c0 3-3.5 4-3.5 6s3.5 3 3.5 6"),
+  Subject: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
+  cat: icon("M3 2.5l2.5 2.5h5L13 2.5V9A5 5 0 0 1 3 9z", pip(6.2, 8.6, 0.7) + pip(9.8, 8.6, 0.7)),
+};
+const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${icons[label] ?? ""}<span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
 const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l[0].toUpperCase()}${l.slice(1)}</button>`).join("")}</div></details>`;
 const gctl = `<span class="meta gctl">· <button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
@@ -724,7 +742,7 @@ for (const r of indexRows) {
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
 await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed four ways: by type, by place, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the four can be combined.</p></header>
-<div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
+<div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${icons[name] ?? ""}${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
@@ -733,20 +751,6 @@ await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
 await writeFile(new URL("random-post.html", out), shell("Random post · ACOUPedia", `<header class="hero page" data-random=post><h1>Random post</h1><p class=refintro>Picking a post. Without JavaScript, <a href=articles.html>browse all posts</a>.</p></header>`, "random-post.html"));
-const icon = (d: string, dots = "") => `<svg viewBox="0 0 16 16" width=16 height=16 aria-hidden=true><path d="${d}" fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round />${dots}</svg>`;
-const pip = (x: number, y: number, r = 0.9) => `<circle cx=${x} cy=${y} r=${r} fill=currentColor />`;
-const icons = {
-  start: icon("M4 14V2.5M4 3h8l-2 2.75 2 2.75H4"),
-  posts: icon("M3 4h10M3 8h10M3 12h6"),
-  book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
-  entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
-  browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
-  contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
-  dice: icon("M4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7A2.5 2.5 0 0 1 4.5 2z", pip(5.4, 5.4) + pip(10.6, 5.4) + pip(8, 8) + pip(5.4, 10.6) + pip(10.6, 10.6)),
-  timeline: icon("M4 3.5h8A1.5 1.5 0 0 1 13.5 5v7A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5zM2.5 6.5h11M5.5 2v3M10.5 2v3"),
-  glass: icon("M4.5 2h7c0 4-1 6-3.5 6S4.5 6 4.5 2zM8 8v5.5M5.5 13.5h5"),
-  cat: icon("M3 2.5l2.5 2.5h5L13 2.5V9A5 5 0 0 1 3 9z", pip(6.2, 8.6, 0.7) + pip(9.8, 8.6, 0.7)),
-};
 const card = ([href, ic, t, d]: string[]) => `<a href="${href}"><b>${ic}${t}</b><span>${d}</span></a>`;
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
