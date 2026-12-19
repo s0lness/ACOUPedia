@@ -398,7 +398,7 @@ await writeFile(
   new URL("start.html", out),
   shell(
     "Start here · ACOUPedia",
-    `<h1>Start here</h1><p class=summary>A reading order for newcomers to ${bret}’s ${blog}.</p>
+    `<header class="hero page"><h1>Start here</h1><p class=refintro>A reading order for newcomers to ${bret}’s ${blog}.</p></header>
 <ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="${serHref(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>&nbsp;<a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
     "start.html",
   ),
@@ -594,7 +594,7 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join("&nbsp;· ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
-await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<h1>Contribute</h1><p class=summary>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p>
+await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p></header>
 <article>
 <h2 id=fix>Fix a page</h2>
 <p>Every page ends with a link. On one of the ${built.length} written articles it reads <em>Edit this article on GitHub</em> and opens the article’s source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
