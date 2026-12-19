@@ -5,9 +5,10 @@ const decode = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fr
 const plain = (html: string) => decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
 type Raw = { id: number; date: string; link: string; title: { rendered: string }; content: { rendered: string } };
-const posts: Raw[] = [];
-for (let page = 1; ; page++) {
-  const res = await fetch(`https://acoup.blog/wp-json/wp/v2/posts?per_page=100&page=${page}&_fields=id,date,link,title,content`);
+const only = Number(process.argv[2]), file = new URL("../drinks.json", import.meta.url), fields = "_fields=id,date,link,title,content";
+const posts: Raw[] = only ? [await (await fetch(`https://acoup.blog/wp-json/wp/v2/posts/${only}?${fields}`)).json()] : [];
+for (let page = 1; !only; page++) {
+  const res = await fetch(`https://acoup.blog/wp-json/wp/v2/posts?per_page=100&page=${page}&${fields}`);
   if (!res.ok) break;
   const batch: Raw[] = await res.json();
   if (!batch.length) break;
@@ -30,5 +31,6 @@ for (const p of posts.sort((a, b) => a.date.localeCompare(b.date))) {
     }
   }
 }
-await Bun.write(new URL("../drinks.json", import.meta.url), JSON.stringify(out, null, 1));
+if (only) out.splice(0, out.length, ...(JSON.parse(await Bun.file(file).text()) as typeof out).filter((d) => d.post !== only), ...out.filter((d) => d.post === only));
+await Bun.write(file, JSON.stringify(out, null, 1));
 console.log(`${out.length} drinks in ${new Set(out.map((d) => d.post)).size} posts`);
