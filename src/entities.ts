@@ -14,6 +14,15 @@ export type Entity = {
 export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
+export const placeLabel: Record<string, string> = { greek: "Greek world", roman: "Roman world", europe: "Europe", mena: "Middle East and North Africa", asia: "Asia and the steppe", americas: "Americas", africa: "Africa", fiction: "Fictional worlds" };
+export const subPlaceLabel: Record<string, Record<string, string>> = {
+  europe: { britain: "Britain and Ireland", france: "France and the Low Countries", germany: "Germany and Central Europe", italy: "Italy", iberia: "Spain and Portugal", scandinavia: "Scandinavia", east: "Russia and Eastern Europe" },
+  mena: { levant: "Mesopotamia and the Levant", egypt: "Egypt and Nubia", persia: "Persia and Iran", carthage: "Carthage and North Africa", arabia: "Arabia and the caliphates", anatolia: "Anatolia and the Ottomans" },
+  asia: { steppe: "Steppe and Central Asia", east: "China, Japan and Korea", south: "India", southeast: "Southeast Asia" },
+  americas: { us: "United States and Canada", indigenous: "Indigenous Americas", latin: "Latin America" },
+};
+export const epochLabel: Record<string, string> = { prehistory: "Prehistory", antiquity: "Antiquity", medieval: "Middle Ages", modern: "Modern" };
+export const worldQuery: Record<string, string> = { roman: "place=roman", greek: "place=greek", other: "period=antiquity", medieval: "period=medieval", modern: "period=modern" };
 export const rolePlural: Record<string, string> = { ruler: "Rulers and statesmen", commander: "Commanders and soldiers", religious: "Religious figures", maker: "Inventors, engineers and businessmen", private: "Private persons", ancient: "Ancient and medieval authors", historian: "Historians and classicists", strategist: "Strategists and military theorists", thinker: "Philosophers and scientists", writer: "Authors and commentators", artist: "Filmmakers, actors and artists", studio: "Publishers and studios" };
 const fictionKind: Record<string, string> = { character: "myth", people: "state", place: "place", battle: "event", event: "event", thing: "thing" };
 const universeOf: Record<string, string> = { "The Lord of the Rings": "middle-earth", "A Song of Ice and Fire": "westeros", Dune: "dune", "Star Wars": "star-wars" };
@@ -166,15 +175,15 @@ export function buildEntities(src: {
     const world = worldLabel[e.world ?? ""], plural = kindPlural[e.kind];
     if (e.role) {
       put(rolePlural[e.role], `all?kind=${e.kind}:${e.role}`, e);
-      if (world && !scholars.has(e.role)) put(e.role === "ancient" ? `${world} authors` : `${world} ${rolePlural[e.role].toLowerCase()}`, `all?kind=${e.kind}:${e.role}&world=${e.world}`, e);
-    } else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, `all?kind=${e.kind}&world=${e.world}`, e);
+      if (world && !scholars.has(e.role)) put(e.role === "ancient" ? `${world} authors` : `${world} ${rolePlural[e.role].toLowerCase()}`, `all?kind=${e.kind}:${e.role}&${worldQuery[e.world!]}`, e);
+    } else if (world && plural && e.world !== "fiction") put(`${world} ${plural}`, `all?kind=${e.kind}&${worldQuery[e.world!]}`, e);
     if (e.kind === "term") {
       if (domainLabel[e.domain ?? ""]) put(`${domainLabel[e.domain!]} terms`, `all?kind=term&domain=${e.domain}`, e);
-      if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, `all?kind=term&world=${e.world}&domain=${e.domain}`, e);
+      if (world && domainLabel[e.domain ?? ""]) put(`${world} ${domainLabel[e.domain!].toLowerCase()} terms`, `all?kind=term&${worldQuery[e.world!]}&domain=${e.domain}`, e);
       if (e.origin === "coined") put("Terms coined by Devereaux", "all?kind=term:coined", e);
       if (e.origin === "foreign" && e.lang && e.lang !== "English") put(`${e.lang}-language terms`, `all?kind=term:${slugify(e.lang)}`, e);
     }
-    if (e.from) put(`Names from ${e.from}`, `all?world=fiction${e.universe && e.universe !== "other" ? `:${e.universe}` : ""}`, e);
+    if (e.from) put(`Names from ${e.from}`, `all?place=fiction${e.universe && e.universe !== "other" ? `:${e.universe}` : ""}`, e);
   }
   const lists = [...listBy.values()].filter((l) => l.section || l.members.length >= 5);
   for (const l of lists) {

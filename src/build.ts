@@ -1,7 +1,7 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
 import { namesOf, type Authors } from "./authors";
-import { buildEntities, domainLabel, eraLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, militaryLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
 import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { loadReference, postCount, type Hit } from "./reference";
 import type { Row } from "./client/search";
@@ -287,6 +287,19 @@ const eraOf = (e: Entity): string => {
   const known = new Set(W.all.flatMap((e) => (e.work ? [e.work.key, e.slug] : [e.slug])));
   for (const [k, v] of Object.entries(modernPeriods)) if (!known.has(k) || !eraLabel[v]) problems.push(`extract/modern-periods.json: "${k}": "${v}" matches nothing`);
 }
+const places: Record<string, string> = JSON.parse(await read("extract/places.json"));
+const periodsOf: Record<string, string> = JSON.parse(await read("extract/periods.json"));
+const epochSubs: Record<string, Record<string, string>> = { antiquity: { greece: periodLabel.greece, hellenistic: periodLabel.hellenistic, "roman-republic": periodLabel["roman-republic"], "roman-empire": periodLabel["roman-empire"], "late-antiquity": periodLabel["late-antiquity"] }, medieval: medievalLabel, modern: Object.fromEntries(Object.entries(eraLabel).filter(([k]) => k !== "ukraine")) };
+const split = (v: string) => v.split(":") as [string, string?];
+for (const [k, v] of Object.entries(places)) if (!W.all.some((e) => e.slug === k) || (v && (!placeLabel[split(v)[0]] || (split(v)[1] && !subPlaceLabel[split(v)[0]]?.[split(v)[1]!])))) problems.push(`extract/places.json: "${k}": "${v}" matches nothing`);
+for (const [k, v] of Object.entries(periodsOf)) if (!W.all.some((e) => e.slug === k) || (v && (!epochLabel[split(v)[0]] || (split(v)[1] && !epochSubs[split(v)[0]]?.[split(v)[1]!])))) problems.push(`extract/periods.json: "${k}": "${v}" matches nothing`);
+const regionPlace: Record<string, string> = { carthage: "mena:carthage", egypt: "mena:egypt", "near-east": "mena:levant", persia: "mena:persia", europe: "europe", steppe: "asia:steppe", asia: "asia:east", "americas-africa": "americas:indigenous" };
+const whereOf = (e: Entity): [place: string, period: string] => {
+  const w = (e.work ? periodWorld[e.work.period] : e.world) ?? "", sub = e.universe ? "" : eraOf(e), tail = sub && `:${sub === "ukraine" ? "today" : sub}`;
+  const [place, period] = w === "fiction" ? [e.universe ? `fiction:${e.universe}` : "fiction", ""] : w === "greek" || w === "roman" ? [w, `antiquity${tail}`] : w === "other" ? [regionPlace[sub] ?? "", "antiquity"] : w === "medieval" ? ["europe", `medieval${tail}`] : w === "modern" ? ["", `modern${tail}`] : ["", ""];
+  return [places[e.slug] ?? place, periodsOf[e.slug] ?? period];
+};
+const whereLabel = (v: string, top: Record<string, string>, subs: Record<string, Record<string, string>>) => subs[split(v)[0]]?.[split(v)[1] ?? ""] ?? top[split(v)[0]];
 const domains: Record<string, string> = JSON.parse(await read("extract/domains.json"));
 for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
 const domainsOf = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
@@ -296,7 +309,7 @@ const bySlug = new Map(W.all.map((e) => [e.slug, e]));
   for (const [k, v] of Object.entries(militaryFields)) if (!militaryLabel[v] || !bySlug.has(k) || !domainsOf(bySlug.get(k)!).includes("military")) problems.push(`extract/military-fields.json: "${k}": "${v}" matches no military entry`);
 }
 const fieldOf = (e: Entity, d: string) => (d === "military" ? (militaryFields[e.slug] ?? "") : "");
-const indexRows: Row[] = W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, e.work ? (periodWorld[e.work.period] ?? "") : (e.world ?? ""), domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), e.universe ?? eraOf(e)]);
+const indexRows: Row[] = W.all.map((e) => [e.slug, e.title, e.kind, e.post ? "" : clip(e.gloss), e.posts.size, whereOf(e)[0], domainsOf(e).flatMap((d) => (fieldOf(e, d) ? [d, `${d}:${fieldOf(e, d)}`] : [d])).join(" "), (e.article ? 1 : 0) | (e.italic ? 2 : 0), [...new Set([...e.aka, ...e.forms])].filter((f) => f !== e.title).slice(0, 8), subKind(e), whereOf(e)[1]]);
 const indexJson = JSON.stringify(indexRows);
 const cardMeta = (e: Entity) => (e.post || e.parts ? kindLabel[e.kind] : `${e.article ? "Article" : e.role ? roleLabel[e.role] : kindLabel[e.kind]} · ${plural(e.posts.size, "post")}`);
 const shards = [...Map.groupBy(W.all, (e) => e.slug[0])].map(([key, es]) => [key, JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [e.title, e.gloss, cardMeta(e)]])))] as const);
@@ -395,9 +408,10 @@ const span = (e: Entity) => {
 };
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
-  e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?world=fiction"><span class="k k-fiction">Fictional</span></a>`,
-  e.universe && `<a class=tag href="all.html?world=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])}</a>`,
-  !scholars.has(e.role ?? "") && e.world !== "fiction" && worldLabel[e.world ?? ""] && `<a class=tag href="all.html?world=${e.world}${eraOf(e) && `:${eraOf(e)}`}"><span class="w w-${e.world}">${subLabel[eraOf(e)] ?? worldLabel[e.world!]}</span></a>`,
+  e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?place=fiction"><span class="k k-fiction">Fictional</span></a>`,
+  e.universe && `<a class=tag href="all.html?place=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])}</a>`,
+  !scholars.has(e.role ?? "") && !e.universe && whereOf(e)[0] && whereOf(e)[0] !== "fiction" && `<a class=tag href="all.html?place=${whereOf(e)[0]}">${whereLabel(whereOf(e)[0], placeLabel, subPlaceLabel)}</a>`,
+  !scholars.has(e.role ?? "") && whereOf(e)[1] && `<a class=tag href="all.html?period=${whereOf(e)[1]}"><span class="w w-${worldLabel[e.world ?? ""] && e.world !== "fiction" ? e.world : split(whereOf(e)[1])[0] === "modern" ? "modern" : split(whereOf(e)[1])[0] === "medieval" ? "medieval" : "other"}">${whereLabel(whereOf(e)[1], epochLabel, epochSubs)}</span></a>`,
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}${fieldOf(e, d) && `:${fieldOf(e, d)}`}">${militaryLabel[fieldOf(e, d)] ?? domainLabel[d]}</a>`),
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
@@ -699,16 +713,17 @@ await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: $
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
-  ["world", "Period", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient", Object.entries(regionLabel)], ["medieval", "Medieval", Object.entries(medievalLabel)], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
+  ["place", "Place", Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])])],
+  ["period", "Period", Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])])],
   ["domain", "Subject", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 const tally = new Map<string, number>();
 for (const r of indexRows) {
   if (r[2] === "post" || r[2] === "series") continue;
-  for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, r[5] && `world=${r[5]}`, r[5] && r[10] && `world=${r[5]}:${r[10]}`, ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
+  for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, ...[["place", r[5]], ["period", r[10]]].flatMap(([d, v]) => (v ? [...new Set([`${d}=${split(v)[0]}`, `${d}=${v}`])] : [])), ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
-await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
+await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed four ways: by type, by place, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the four can be combined.</p></header>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
@@ -743,7 +758,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 ].map(card).join("")}</nav>
 <h2>Encyclopedia</h2><nav class=cards>${[
   ["all.html", icons.entries, "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
-  ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, period and subject with its count, from Roman rulers to naval warfare."],
+  ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, place, period and subject with its count, from Roman rulers to naval warfare."],
   ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(card).join("")}</nav>
 <h2>Diversions</h2><nav class=cards>${[
