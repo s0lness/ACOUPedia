@@ -250,6 +250,8 @@ h2 .arrow { font: var(--t-ui); color: var(--muted); }
 .reflist > h2, .artlist > h2 { cursor: pointer; }
 .reflist > h2:first-child, .artlist > h2:first-child { margin-top: 0; }
 .gn { margin-left: var(--s-2); font: var(--t-ui); color: var(--muted); }
+h2[data-posts] .gn { display: none; }
+h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font: var(--t-ui); color: var(--muted); }
 .partlist, .start-list { padding-left: var(--s-5); margin: 0 0 var(--s-4); font: var(--t-body); }
 .partlist li { padding: var(--s-1) 0; }
 .start-list li { padding: var(--s-2) 0; }
