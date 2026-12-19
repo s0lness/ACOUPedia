@@ -97,7 +97,7 @@ function allMentions(mentions: Mention[]): string {
     .sort((a, b) => a[0].date.localeCompare(b[0].date))
     .map((ms) => {
       const [first] = ms;
-      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span> <a class=xl href="${postHref(first.post)}">page ›</a><ul hidden></ul></div>`;
+      return `<div class=post data-post=${first.post}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(first.title.replace(/\s+/g, " "))}</span> <span class=meta>${first.date.slice(0, 4)}${guests[first.post] ? ` · guest post by ${esc(guests[first.post])}` : ""} · ${ms.length}</span>&nbsp;<a class=xl href="${postHref(first.post)}">page ›</a><ul hidden></ul></div>`;
     })
     .join("\n");
 }
@@ -373,7 +373,7 @@ ${LF}${notes}</section>
     )]);
 }
 for (const [name] of seriesList) if (!seriesSummary[name]) problems.push(`series.json: no summary for "${name}"`);
-const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span> <a class=xl href="${serHref(name)}">page ›</a>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
+const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>&nbsp;<a class=xl href="${serHref(name)}">page ›</a>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
 
 const byGroup = Map.groupBy(built, (c) => c.group);
 const contents = sections

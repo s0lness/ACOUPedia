@@ -197,7 +197,7 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 .go { font: var(--t-ui); color: var(--muted); text-decoration: none; padding: 0 var(--s-1); }
 .go:hover { color: var(--fg); }
 .go::after { content: ""; display: inline-block; width: 0.75em; height: 0.75em; vertical-align: -0.02em; background: currentColor; -webkit-mask: var(--ext) center / contain no-repeat; mask: var(--ext) center / contain no-repeat; }
-.xl { font: var(--t-ui); color: var(--soft); text-decoration: none; }
+.xl { font: var(--t-ui); color: var(--soft); text-decoration: none; white-space: nowrap; }
 .xl:hover { color: var(--fg); text-decoration: underline; }
 .suggest { margin: var(--s-6) 0 0; white-space: normal; }
 .suggest a { color: var(--soft); text-decoration: none; }
