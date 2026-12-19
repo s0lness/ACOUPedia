@@ -11,3 +11,5 @@ import "./preview";
 import "./folds";
 import "./posts";
 import "./bibliography";
+import "./random";
+import "./today";

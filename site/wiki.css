@@ -207,6 +207,13 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 .related { margin-top: var(--s-6); }
 .related > :first-child { margin-top: 0; }
 .links { margin: 0; font: var(--t-body); }
+.bib { list-style: none; margin: 0; padding: 0; font: var(--t-body); }
+.bib li { padding-left: var(--indent); text-indent: calc(-1 * var(--indent)); margin-top: var(--s-1); }
+.bib .meta { white-space: nowrap; }
+.related .bib a:not(:has(i)) { color: var(--fg); text-decoration: none; }
+.related .bib a:not(:has(i)):hover { text-decoration: underline; }
+.bibh { margin: var(--s-4) 0 0; }
+h2 + .bibh { margin-top: var(--s-2); }
 .parts a.seen, .links a.seen { color: var(--seen); }
 .pages, .plist, .quotes { list-style: none; padding: 0; margin: 0; }
 .pages > li, .plist > li, .quotes > li { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
@@ -274,6 +281,7 @@ h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font
 .cards a:hover { background: var(--hover); border-color: var(--accent); }
 .cards.blog a:first-child { border-color: var(--muted); }
 .cards b { color: var(--accent); }
+.cards [data-today] span { min-height: 2lh; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (min-width: 48rem) { .home .cards { grid-template-columns: repeat(4, 1fr); } }
 
 .refbar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: stretch; margin-bottom: var(--s-4); }

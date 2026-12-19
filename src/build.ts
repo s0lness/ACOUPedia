@@ -113,7 +113,7 @@ const drinkSection = () => {
 
 const nav: [string, [string, string][]][] = [
   ["The blog", [["start.html", "Start here"], ["articles.html", "All posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"]]],
-  ["Encyclopedia", [["all.html", "All entries"], ["browse.html", "Browse"], ["contribute.html", "Contribute"]]],
+  ["Encyclopedia", [["all.html", "All entries"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["contribute.html", "Contribute"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form><button type=button class=searchx aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type=button class=searchb aria-label="Search">${glass}</button>`;
@@ -618,6 +618,21 @@ const quotes = (e: Entity, seen: Set<Entity>) => {
     return `<li><p class=qpost><a href="${postHref(id)}">${esc(ofPost.get(id)!.title)}</a> <span class=meta>${p.date.slice(0, 4)}${guests[id] ? ` · guest post by ${esc(guests[id])}` : ""}${hs.some((h) => h.stance === "recommends") ? " · recommended here" : ""}</span></p>${hs.map((h) => `<p>“${linkify(bold(h.quote.replace(/[“"]([^”"]*)[”"]/g, "‘$1’"), re), e, seen)}”&nbsp;<a class=go href="${esc(jumpLink(p.link, h.quote))}" aria-label="Read in context"></a></p>`).join("")}</li>`;
   }).join("")}</ul>`;
 };
+const bibGroups: [string, (medium: string) => boolean][] = [["Ancient and medieval sources", (m) => m === "ancient"], ["Books and articles", (m) => m === "book" || m === "article"], ["Other works", () => true]];
+const surname = (w: Entity) => { const name = namesOf(w.work!.by, authors)[0] ?? w.title.replace(/^(?:the|an?) /i, ""); return w.work!.medium === "ancient" ? name : name.split(" ").pop()!; };
+const bibliography = (label: string, works: Entity[], owner?: Entity) => {
+  if (!works.length) return "";
+  const mine = new Set(owner ? [...owner.forms, ...owner.aka].map(slugify) : []);
+  const entry = (w: Entity) => {
+    const names = namesOf(w.work!.by, authors).filter((x) => !mine.has(slugify(x))).map((x) => { const page = authorPage.get(slugify(x)); return page ? `<a href=${page}.html>${esc(x)}</a>` : esc(x); }).join(", ");
+    const kind = w.work!.medium === "book" || w.work!.medium === "ancient" ? "" : media[mediumAt.get(w.work!.medium) ?? media.length - 1][2];
+    return `<li>${names && !owner ? `${names}, ` : ""}${link(w)}${w.work!.year ? ` (${w.work!.year})` : ""}${names && owner ? `, with ${names}` : ""}${kind ? `&nbsp;<span class=meta>${kind}</span>` : ""}</li>`;
+  };
+  const sorted = [...works].sort((a, b) => (owner ? 0 : surname(a).localeCompare(surname(b), "en", { sensitivity: "base" })) || (a.work!.year ?? 0) - (b.work!.year ?? 0) || byName(a, b));
+  const groupOf = (w: Entity) => bibGroups.findIndex(([, test]) => test(w.work!.medium));
+  const groups = bibGroups.map(([name], g) => [name, sorted.filter((w) => groupOf(w) === g)] as const).filter(([, ws]) => ws.length);
+  return `<h2>${label}</h2>` + groups.map(([name, ws]) => `${groups.length > 1 ? `<p class="meta bibh">${name}</p>` : ""}<ul class=bib>${ws.map(entry).join("")}</ul>`).join("");
+};
 const byName = (a: Entity, b: Entity) => a.title.localeCompare(b.title, "en", { sensitivity: "base" });
 for (const e of W.all) {
   if (e.article || e.post || e.parts) continue;
@@ -625,7 +640,7 @@ for (const e of W.all) {
   const origin = e.from ? workByTitle.get(slugify(e.from)) : undefined;
   const works = e.cited ?? [];
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${tname(e)}</h1>${also(e)}${portrait(e)}<p class="meta facts">${facts(e)}</p>${summary(linkify(ownWorks(esc(e.gloss), e), e, seen).replace("A Collection of Unmitigated Pedantry", blog))}${origin ? `<p class=lead>From ${link(origin)}.</p>` : ""}
-<section class=related>${quotes(e, seen)}${block("Works cited on the blog", works)}${block("See also", e.related, "see-also")}${LF}</section>`)]);
+<section class=related>${quotes(e, seen)}${bibliography("Works cited on the blog", works, e)}${block("See also", e.related, "see-also")}${LF}</section>`)]);
 }
 
 const typeLabel: Record<string, string> = { essay: "Essay", series: "Series part", fireside: "Fireside", short: "Short post", guest: "Guest post" };
@@ -638,7 +653,7 @@ for (const e of W.all) {
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part ${i + 1} of ${parts.length} in the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>.${[sibling(parts[i - 1], "‹ Previous"), sibling(parts[i + 1], "Next ›")].filter(Boolean).join(" ·")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
-<section class=related>${block("Articles", topics)}${postGroups.map(([label, kinds]) => block(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
+<section class=related>${block("Articles", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
 }
 
 for (const e of W.all) {
@@ -700,6 +715,7 @@ await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<he
 await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h1>No such page</h1><p class=summary>Nothing lives at this address. Search above, or look through <a href=all.html>All entries</a>.</p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
+await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
@@ -713,6 +729,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
   ["browse.html", "Browse", "The whole classification on one page: every kind, world and domain with its count, from Roman rulers to naval warfare."],
   ["contribute.html", "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(([href, t, d]) => `<a href=${href}><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
+<h2>Diversions</h2><nav class=cards><a href=random.html><b>Random entry</b><span>Open an entry at random.</span></a><a href=articles.html data-today="${esc(JSON.stringify(W.all.filter((e) => e.kind === "post").map((e) => [e.post!.date.slice(0, 10), e.slug, e.title.replace(/\s+/g, " ")])))}"><b>On this day</b><span>A post from the archive.</span></a><a href=clausewitz-drinking-game.html><b>Clausewitz drinking game</b><span>${drinks.length} drinks in ${new Set(drinks.map((d) => d.post)).size} posts so far.</span></a></nav>
 <h2 class=sub>Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
 <h2 class=sub>Articles by theme</h2><div class=parts>${contents}</div>
 <h2 class=sub>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
