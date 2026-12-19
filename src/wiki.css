@@ -283,7 +283,6 @@ h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font
 .cards.blog a:first-child { border-color: var(--muted); }
 .cards b { display: flex; align-items: start; gap: var(--s-2); color: var(--accent); }
 .cards b svg { flex: none; margin-top: calc((1lh - 16px) / 2); }
-.cards [data-today] span { min-height: 2lh; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (min-width: 48rem) { .home .cards { grid-template-columns: repeat(4, 1fr); } }
 
 .refbar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: stretch; margin-bottom: var(--s-4); }

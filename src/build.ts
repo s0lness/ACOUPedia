@@ -722,33 +722,31 @@ const pip = (x: number, y: number, r = 0.9) => `<circle cx=${x} cy=${y} r=${r} f
 const icons = {
   start: icon("M4 14V2.5M4 3h8l-2 2.75 2 2.75H4"),
   posts: icon("M3 4h10M3 8h10M3 12h6"),
-  timeline: icon("M2 13.5h12M4 13.5V9M8 13.5V3.5M12 13.5V7"),
   book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
   entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
   browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
   contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
   dice: icon("M4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7A2.5 2.5 0 0 1 4.5 2z", pip(5.4, 5.4) + pip(10.6, 5.4) + pip(8, 8) + pip(5.4, 10.6) + pip(10.6, 10.6)),
-  calendar: icon("M4 3.5h8A1.5 1.5 0 0 1 13.5 5v7A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5zM2.5 6.5h11M5.5 2v3M10.5 2v3"),
+  timeline: icon("M4 3.5h8A1.5 1.5 0 0 1 13.5 5v7A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5zM2.5 6.5h11M5.5 2v3M10.5 2v3"),
   glass: icon("M4.5 2h7c0 4-1 6-3.5 6S4.5 6 4.5 2zM8 8v5.5M5.5 13.5h5"),
   cat: icon("M3 2.5l2.5 2.5h5L13 2.5V9A5 5 0 0 1 3 9z", pip(6.2, 8.6, 0.7) + pip(9.8, 8.6, 0.7)),
 };
-const card = ([href, ic, t, d, attrs = ""]: string[]) => `<a href="${href}"${attrs}><b>${ic}${t}</b><span>${d}</span></a>`;
+const card = ([href, ic, t, d]: string[]) => `<a href="${href}"><b>${ic}${t}</b><span>${d}</span></a>`;
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
-  ["start.html", icons.start, "New to ACOUP? Start here!", "Eight core series to start with."],
+  ["start.html", icons.start, "Start here", "Great articles to start with ACOUP."],
   ["articles.html", icons.posts, "All posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
   ["timeline.html", icons.timeline, "Timeline", "Every post since 2019 on one chart."],
   ["bibliography.html", icons.book, "Bibliography", "Every book, article, ancient source, film and game cited."],
 ].map(card).join("")}</nav>
 <h2>Encyclopedia</h2><nav class=cards>${[
   ["all.html", icons.entries, "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
-  ["browse.html", icons.browse, "Browse", "The whole classification on one page: every kind, world and domain with its count, from Roman rulers to naval warfare."],
+  ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, period and subject with its count, from Roman rulers to naval warfare."],
   ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(card).join("")}</nav>
 <h2>Diversions</h2><nav class=cards>${[
   ["random.html", icons.dice, "Random entry", "Open an entry at random."],
-  ["articles.html", icons.calendar, "From the archive", "A post from past years.", ` data-today="${esc(JSON.stringify(W.all.filter((e) => e.kind === "post").map((e) => [e.post!.date.slice(0, 10), e.slug, e.title.replace(/\s+/g, " ")])))}"`],
   ["clausewitz-drinking-game.html", icons.glass, "Clausewitz drinking game", `${drinks.length} drinks in ${new Set(drinks.map((d) => d.post)).size} posts so far.`],
   ["all.html?kind=cat", icons.cat, "Cats", "All the cats &amp; felines mentioned on the blog."],
 ].map(card).join("")}</nav>
