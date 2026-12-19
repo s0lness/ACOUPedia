@@ -147,8 +147,8 @@ await copyFile(new URL("src/card.png", root), new URL("card.png", out));
 
 const sections = [
   "Ideas and arguments", "Economy and society",
-  "Kinds of army", "Troops and weapons", "Fortifications, fleets and firepower", "Later wars",
-  "Rome", "Greece and the Hellenistic world", "Other peoples and places",
+  "Armies and soldiers", "Weapons, fortifications and fleets",
+  "Rome", "Greece and the Hellenistic world", "Beyond Greece and Rome", "Medieval and modern wars",
   "Ancient and classic authors", "Fiction and games",
 ];
 for (const c of concepts) if (!sections.includes(c.group)) problems.push(`${c.slug}: group "${c.group}" is not in sections`);
@@ -768,7 +768,8 @@ await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", 
 await writeFile(new URL("random-post.html", out), shell("Random post · ACOUPedia", `<header class="hero page" data-random=post><h1>Random post</h1><p class=refintro>Picking a post. Without JavaScript, <a href=articles.html>browse all posts</a>.</p></header>`, "random-post.html"));
 const card = ([href, ic, t, d]: string[]) => `<a href="${href}"><b>${ic}${t}</b><span>${d}</span></a>`;
 await writeFile(new URL("overviews.html", out), shell("Overviews · ACOUPedia", `<header class="hero page"><h1>Overviews</h1><p class=refintro>The ${built.length} long pages. Each sums up what the blog says about one subject across all its posts.</p></header>
-${sections.filter((g) => byGroup.has(g)).map((g) => `<h2 class=sub>${esc(g)}</h2><ul class="pages two">${byGroup.get(g)!.map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>`).join("")}`, "overviews.html"));
+<div class=ovw><nav class=jump aria-label="On this page">${sections.filter((g) => byGroup.has(g)).map((g) => `<a href="#${slugify(g)}">${esc(g)} <span class=n>${byGroup.get(g)!.length}</span></a>`).join("")}</nav>
+${sections.filter((g) => byGroup.has(g)).map((g) => `<h2 class=sub id=${slugify(g)}>${esc(g)}</h2><ul class="pages two">${byGroup.get(g)!.map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a> <span class=meta>${plural(ofArticle.get(c.slug)!.posts.size, "post")}</span><p>${esc(c.summary)}</p></li>`).join("")}</ul>`).join("")}</div>`, "overviews.html"));
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
 <p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
