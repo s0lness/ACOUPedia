@@ -645,7 +645,7 @@ await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
-<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and reviewed by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
+<p class=summary>An encyclopedia of ${blog}, the blog of ${bret}. An unofficial fan tribute, not affiliated with or endorsed by him, built with the help of artificial intelligence and edited by <a href="https://sylve.org">Sylve Chevet</a>.</p></header>
 <h2>The blog</h2><nav class="cards blog">${[
   ["start.html", "Start here", "Eight core series to start with."],
   ["articles.html", "All posts", `All ${posts.length} posts and the ${seriesList.length} multi-part series.`],
