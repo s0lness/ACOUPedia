@@ -50,7 +50,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: var(--t-nav); -
 a { color: inherit; }
 b { font-weight: 600; }
 main { max-width: 42rem; margin: 0 auto; padding: var(--s-6) var(--gutter) var(--s-7); }
-main:has(.home) { max-width: 64rem; }
+main:has(.home), main:has(.tree) { max-width: 64rem; }
 h1 { font: var(--t-title); margin: 0 0 var(--s-3); }
 h2 { font: var(--t-section); margin: var(--s-6) 0 var(--s-3); }
 h2[id], .related > h2, .reflist > h2, .artlist > h2 { padding-bottom: var(--s-1); border-bottom: 1px solid var(--line); }
@@ -270,7 +270,8 @@ h2[data-posts]::after { content: attr(data-posts); margin-left: var(--s-2); font
 .parts ul { list-style: none; padding: 0; margin: 0; font: var(--t-body); }
 .parts a { text-decoration: none; color: var(--soft); }
 .parts a:hover { text-decoration: underline; color: var(--fg); }
-.tree { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 var(--s-6); align-items: start; }
+.tree { display: grid; gap: 0 var(--s-6); align-items: start; }
+@media (min-width: 60rem) { .tree { grid-template-columns: repeat(3, 1fr); } }
 .tree h2 { margin: var(--s-5) 0 var(--s-2); }
 .tree ul { list-style: none; padding: 0; margin: 0; }
 .tree ul ul { padding-left: var(--indent); }
