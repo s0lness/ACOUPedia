@@ -508,7 +508,7 @@ await writeFile(
   shell(
     "All posts · ACOUPedia",
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
-<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=fcol><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Setting", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}<span class=tags></span></div></div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}</p></div>
+<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=fcol><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Period", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}<span class=tags></span></div></div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}</p></div>
 <section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul></div>`,
     "articles.html",
   ),
@@ -595,7 +595,7 @@ const works: RefEntry[] = ref.works.map((w) => {
 const sorts = [["n", "most cited"], ["n", "least cited", 1], ["a", "A → Z"], ["a", "Z → A", 1]] as const;
 const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
   { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
-  { key: "x", label: "Setting", items: periodOrder.map((k) => [k, periods[k]]), group: true },
+  { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true },
   { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] },
   { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
 ].map((d) => ({ ...d, items: d.items.filter(([k]) => works.some((e) => String(e.data[d.key]).split(" ").includes(k))) as [string, string][] }));
@@ -699,7 +699,7 @@ await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: $
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states"], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events"], ["myth", "Gods, myths and literary figures"], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
-  ["world", "Setting", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient", Object.entries(regionLabel)], ["medieval", "Medieval", Object.entries(medievalLabel)], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
+  ["world", "Period", [["roman", "Roman", Object.entries(periodLabel).slice(0, 3)], ["greek", "Greek", Object.entries(periodLabel).slice(3)], ["other", "Other ancient", Object.entries(regionLabel)], ["medieval", "Medieval", Object.entries(medievalLabel)], ["modern", "Modern", Object.entries(eraLabel)], ["general", "Across periods"], ["fiction", "Fiction", Object.entries(W.universes)]]],
   ["domain", "Subject", [["military", "Military", Object.entries(militaryLabel)], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]]],
 ];
 const tally = new Map<string, number>();
@@ -708,7 +708,7 @@ for (const r of indexRows) {
   for (const k of [`kind=${r[2]}`, r[9] && `kind=${r[2]}:${r[9]}`, r[5] && `world=${r[5]}`, r[5] && r[10] && `world=${r[5]}:${r[10]}`, ...r[6].split(" ").filter(Boolean).map((d) => `domain=${d}`)]) if (k) tally.set(k, (tally.get(k) ?? 0) + 1);
 }
 const leaf = (q: string, label: string) => `<li><a href="all.html?${q}">${esc(label)}</a>&nbsp;<span class=n>${(tally.get(q) ?? 0).toLocaleString("en")}</span>`;
-await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by setting and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
+await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<header class="hero page"><h1>Browse</h1><p class=refintro>Every entry is filed three ways: by type, by period and by subject. Pick a branch to open it in <a href=all.html>All entries</a>, where the three can be combined.</p></header>
 <div class=tree>${dims.map(([dim, name, values]) => `<section><h2>${name}</h2><ul>${values.filter(([v]) => tally.has(`${dim}=${v}`)).map(([v, label, kids]) => `${leaf(`${dim}=${v}`, label)}${kids?.some(([k]) => tally.has(`${dim}=${v}:${k}`)) ? `<ul>${kids.filter(([k]) => tally.has(`${dim}=${v}:${k}`)).map(([k, l]) => `${leaf(`${dim}=${v}:${k}`, l)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>`, "browse.html"));
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
