@@ -110,5 +110,17 @@
  "ancient|tyrtaeus|elegies": "ancient|tyrtaeus|fragments",
  "ancient|hirtius|commentarii de bello gallico": "ancient|caesar|commentarii de bello gallico",
  "ancient|claudius|tyrrhenika": "ancient|claudius|tyrrhenica and carchedoniaca",
- "scholarship||great war": "other|war|hindenburg line 1917 poster"
+ "scholarship||great war": "other|war|hindenburg line 1917 poster",
+ "ancient||torah": "ancient||new testament",
+ "ancient||gospel of luke": "ancient||new testament",
+ "ancient||epistle of james": "ancient||new testament",
+ "ancient||1 samuel": "ancient||new testament",
+ "ancient||gospel of matthew": "ancient||new testament",
+ "ancient||kings and chronicles": "ancient||new testament",
+ "ancient||1 maccabees": "ancient||new testament",
+ "ancient||revelation": "ancient||new testament",
+ "ancient||book of joshua": "ancient||new testament",
+ "ancient||acts of the apostles": "ancient||new testament",
+ "ancient||book of daniel": "ancient||new testament",
+ "ancient|apostle|1 corinthians": "ancient|apostle|epistles to the corinthians"
 }

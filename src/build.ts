@@ -624,9 +624,10 @@ const bibliography = (label: string, works: Entity[], owner?: Entity) => {
   if (!works.length) return "";
   const mine = new Set(owner ? [...owner.forms, ...owner.aka].map(slugify) : []);
   const entry = (w: Entity) => {
-    const names = namesOf(w.work!.by, authors).filter((x) => !mine.has(slugify(x))).map((x) => { const page = authorPage.get(slugify(x)); return page ? `<a href=${page}.html>${esc(x)}</a>` : esc(x); }).join(", ");
-    const kind = w.work!.medium === "book" || w.work!.medium === "ancient" ? "" : media[mediumAt.get(w.work!.medium) ?? media.length - 1][2];
-    return `<li>${names && !owner ? `${names}, ` : ""}${link(w)}${w.work!.year ? ` (${w.work!.year})` : ""}${names && owner ? `, with ${names}` : ""}${kind ? `&nbsp;<span class=meta>${kind}</span>` : ""}</li>`;
+    const names = namesOf(w.work!.by, authors).filter((x) => !mine.has(slugify(x))).map((x) => { const page = authorPage.get(slugify(x)); return page ? `<a class=au href=${page}.html>${esc(x)}</a>` : esc(x); }).join(", ");
+    const article = w.work!.medium === "article", title = article ? link(w).replace("<i>", "“").replace("</i>", "”") : link(w);
+    const kind = article || w.work!.medium === "book" || w.work!.medium === "ancient" ? "" : media[mediumAt.get(w.work!.medium) ?? media.length - 1][2];
+    return `<li>${names && !owner ? `${names}, ` : ""}${title}${w.work!.year ? ` (${w.work!.year})` : ""}${names && owner ? `, with ${names}` : ""}${kind ? `&nbsp;<span class=meta>${kind}</span>` : ""}</li>`;
   };
   const sorted = [...works].sort((a, b) => (owner ? 0 : surname(a).localeCompare(surname(b), "en", { sensitivity: "base" })) || (a.work!.year ?? 0) - (b.work!.year ?? 0) || byName(a, b));
   const groupOf = (w: Entity) => bibGroups.findIndex(([, test]) => test(w.work!.medium));
