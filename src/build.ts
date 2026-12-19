@@ -112,7 +112,7 @@ const drinkSection = () => {
 };
 
 const nav: [string, [string, string][]][] = [
-  ["The blog", [["start.html", "Start here"], ["articles.html", "All posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"]]],
+  ["The blog", [["start.html", "Start here"], ["articles.html", "All posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"], ["random-post.html", "Random post"]]],
   ["Encyclopedia", [["all.html", "All entries"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["contribute.html", "Contribute"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
@@ -717,6 +717,7 @@ await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
+await writeFile(new URL("random-post.html", out), shell("Random post · ACOUPedia", `<header class="hero page" data-random=post><h1>Random post</h1><p class=refintro>Picking a post. Without JavaScript, <a href=articles.html>browse all posts</a>.</p></header>`, "random-post.html"));
 const icon = (d: string, dots = "") => `<svg viewBox="0 0 16 16" width=16 height=16 aria-hidden=true><path d="${d}" fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round />${dots}</svg>`;
 const pip = (x: number, y: number, r = 0.9) => `<circle cx=${x} cy=${y} r=${r} fill=currentColor />`;
 const icons = {
@@ -747,6 +748,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 ].map(card).join("")}</nav>
 <h2>Diversions</h2><nav class=cards>${[
   ["random.html", icons.dice, "Random entry", "Open an entry at random."],
+  ["random-post.html", icons.dice, "Random post", "Open a post of the blog at random."],
   ["clausewitz-drinking-game.html", icons.glass, "Clausewitz drinking game", `${drinks.length} drinks in ${new Set(drinks.map((d) => d.post)).size} posts so far.`],
   ["all.html?kind=cat", icons.cat, "Cats", "All the cats &amp; felines mentioned on the blog."],
 ].map(card).join("")}</nav>
