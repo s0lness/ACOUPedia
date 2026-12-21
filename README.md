@@ -14,11 +14,11 @@ Live at https://acoup.sylve.org. It is an unofficial fan project, not affiliated
 
 ![How the site is organized: a post is part of a series, mentions entries and cites works; a work is also an entry and is listed in the bibliography; some entries have an overview.](docs/organization.svg)
 
-Every entry has one type. Place, period and subject are each optional: a general concept has no place, a fictional character no period. An overview is not a type: Sparta is a state and Hannibal a person, each with an overview. A topic is an overview on a subject that is none of the other types (logistics, armor).
+An overview is not a type of entry: Sparta is a state and Hannibal a person, each with an overview.
 
 ## The classification
 
-Entries and posts are filed along the same four axes. A post has its own types and one more axis, About, for the film, game or novel it examines.
+Entries and posts share three axes: place, period and subject. An entry also has a type. A post has its own type and an About, the film, game or novel it examines.
 
 ![The classification: an entry has a type, a place, a period and a subject; a post or series has a place, a period, a subject, a type of post and an About.](docs/classification.svg)
 
@@ -45,7 +45,8 @@ Most values divide once more:
 | | Religious | ritual and priesthood, gods and myths, Christianity, Judaism and Islam |
 | | Scholarly | method and theory, academia, language and literature, sources and reference works, games and popular history |
 
-- An entry has one type and usually one subject, two when it sits in two fields (the dilectus is military and political).
+- An entry has one type and usually one subject, two when it sits in two fields (the dilectus is military and political). Place and period are optional: a general concept has neither.
+- A topic is an overview on a subject that is none of the other types (logistics, armor).
 - A post or series takes up to two places, periods and subjects, decided by reading it in full: what it is about, not what it cites.
 - Anything set only in a fictional world has no period.
 

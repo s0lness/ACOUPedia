@@ -66,9 +66,9 @@ if (list) {
         }));
       }
     } else if (key) {
-      const groups = Map.groupBy(keep, (e) => e.dataset[key] || ""), known = axis[key].map(([k]) => k), label = new Map(axis[key]);
+      const groups = Map.groupBy(keep, (e) => (e.dataset[key] || "").split(" ")[0]), known = axis[key].map(([k]) => k), label = new Map(axis[key]);
       for (const k of [...known.filter((k) => groups.has(k)), ...[...groups.keys()].filter((k) => !known.includes(k))]) {
-        const h = el("h2", "", label.get(k) || "Other");
+        const h = el("h2", "", label.get(k) || (key === "x" ? "No single period" : "Other"));
         out.push(h, ...groups.get(k)!.sort(by));
       }
     } else out.push(...keep.sort(by));

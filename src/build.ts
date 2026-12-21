@@ -745,8 +745,6 @@ ${yearBlocks}</div><div class=vt>${vertical}</div></div>`,
 );
 
 const refPosts: Record<string, [string, string, string]> = JSON.parse(await read("extract/posts.json"));
-const periods: Record<string, string> = { prehistory: "Prehistory", "near-east": "Ancient Near East", greece: "Archaic and classical Greece", hellenistic: "Hellenistic world", "roman-republic": "Roman Republic", "roman-empire": "Roman Empire", "late-antiquity": "Late antiquity", medieval: "Middle Ages", "early-modern": "Early modern", "19th-century": "Long nineteenth century", "world-wars": "World Wars", contemporary: "Contemporary", transhistorical: "Across periods", fiction: "Invented worlds" };
-const periodOrder = Object.keys(periods);
 const byDate = (hits: Hit[]) => [...hits].sort((x, y) => (refPosts[x.post]?.[1] ?? "").localeCompare(refPosts[y.post]?.[1] ?? ""));
 type RefEntry = { id: string; head: string; meta: string; page?: string; hits: Hit[]; data: Record<string, string | number> };
 const refEntry = (e: RefEntry, i: number) => `<div class=post id="${e.id}" data-i=${i} ${Object.entries(e.data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(" ")}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${e.head}</span>${e.page ? pageLink(e.page) : ""} <span class=meta>${e.meta}</span><ul hidden></ul></div>`;
@@ -760,14 +758,14 @@ const works: RefEntry[] = ref.works.map((w) => {
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
     meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "<span class=star aria-label=recommended><span>recommended</span></span>" : ""].filter(Boolean).join("&nbsp;· "),
     page: `${ofWork.get(w)!.slug}.html`,
-    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", pl: withTops([whereOf(ofWork.get(w)!)[0]].filter(Boolean)), x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, by: namesOf(w.by, authors).join("|"), p: [...new Set(w.hits.map((h) => h.post))].join(" "), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
+    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", pl: withTops([whereOf(ofWork.get(w)!)[0]].filter(Boolean)), x: withTops([whereOf(ofWork.get(w)!)[1]].filter(Boolean)), j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, by: namesOf(w.by, authors).join("|"), p: [...new Set(w.hits.map((h) => h.post))].join(" "), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 const sorts = [["n", "most cited"], ["n", "least cited", 1], ["a", "A → Z"], ["a", "Z → A", 1]] as const;
 const refDims: { key: string; label: string; items: [string, string, [string, string][]?][]; group?: boolean }[] = [
   { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
   { key: "pl", label: "Place", items: placeItems },
-  { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true },
-  { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] },
+  { key: "x", label: "Period", items: periodItems, group: true },
+  { key: "j", label: "Subject", items: Object.entries(domainLabel) },
   { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
 ].map((d) => ({ ...d, items: present(d.items, new Set(works.flatMap((e) => String(e.data[d.key]).split(" ")))) }));
 works.sort((x, y) => String(x.data.a).localeCompare(String(y.data.a)));
@@ -906,7 +904,7 @@ await writeFile(new URL("browse.html", out), shell("Browse · ACOUPedia", `<head
 await writeFile(new URL("all.html", out), shell("All entries · ACOUPedia", `<header class="hero page"><h1>All entries</h1><p class=refintro>Every person, place, term and work in the encyclopedia.</p></header>
 <div class="browse lw"><div class=refbar><input class=psearch type=search placeholder="Filter entries" aria-label="Filter entries" autocomplete=off><div class=fcol><div class=frow>${dims.map(([key, label, items]) => menu(key, label, items)).join("")}<span class=tags></span></div></div>${option("sort", "Sort", sorts, "n")}<p class=status><span class="meta count"></span></p></div><ul class="pages blist"></ul><button type=button class=more hidden>Show more</button></div>`, "all.html"));
 
-await writeFile(new URL("404.html", out), shell("No such page · ACOUPedia", `<h1>Oops, there’s nothing there</h1><p class=summary><i lang=la>Apparent rari nantes in gurgite vasto</i><br><span class=sum>Virgil, <a href=aeneid.html><i>Aeneid</i></a> 1.118</span></p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
+await writeFile(new URL("404.html", out), shell("Nothing there · ACOUPedia", `<h1>Oops, there’s nothing there</h1><p class=summary><i lang=la>Apparent rari nantes in gurgite vasto</i><br><span class=sum>Virgil, <a href=aeneid.html><i>Aeneid</i></a> 1.118</span></p>`).replace("<meta charset=utf-8>", "<meta charset=utf-8><base href=/><meta name=robots content=noindex>"));
 
 const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe ? "fiction" : e.kind)).sort((a, b) => b.posts.size - a.posts.size).slice(0, 8);
 await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
