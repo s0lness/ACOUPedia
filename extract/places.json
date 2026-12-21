@@ -280,7 +280,6 @@
 "beowulf-ancient": "europe:scandinavia",
 "beowulf-the-monsters-and-the-critics": "europe:scandinavia",
 "bergfried": "europe:germany",
-"berlin-airlift": "europe:germany",
 "berlin-blockade": "europe:germany",
 "bernard-b-fall": "asia:southeast",
 "bernard-brodie": "americas:us",
@@ -2138,6 +2137,9 @@
 "the-book-of-lord-shang": "asia:east",
 "bhagavad-gita": "asia:south",
 "william-wallace": "europe:britain",
+"marcus-livius-drusus-the-younger": "roman",
+"lucius-junius-brutus": "roman",
+"publius-decius-mus-consul-279-bc": "roman",
 "gripus": "roman",
 "lucius": "roman"
 }
