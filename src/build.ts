@@ -596,7 +596,7 @@ const pip = (x: number, y: number, r = 0.9) => `<circle cx=${x} cy=${y} r=${r} f
 const icons: Record<string, string> = {
   start: icon("M4 14V2.5M4 3h8l-2 2.75 2 2.75H4"),
   posts: icon("M3 4h10M3 8h10M3 12h6"),
-  book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
+  book: icon("M2.5 3h3v10h-3zM5.5 5h3v8h-3zM9.4 4.3l2.7-.8 2.4 8.7-2.7.8z"),
   overview: icon("M4 2h5.5L12.5 5v9H4zM9.5 2v3h3M6 8h4.5M6 10.5h4.5"),
   Sort: icon("M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"),
   Group: icon("M2.5 3.5h11M5 6.5h8.5M5 9.5h8.5M2.5 12.5h11"),
