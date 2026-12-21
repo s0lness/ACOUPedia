@@ -10,10 +10,15 @@ let current: HTMLAnchorElement | null = null, lastCite: HTMLAnchorElement | unde
 let showTimer: ReturnType<typeof setTimeout> | undefined, hideTimer: ReturnType<typeof setTimeout> | undefined;
 let posts: Promise<Record<string, Card>> | undefined;
 
+const pick = (a: HTMLAnchorElement | null) => {
+  current?.classList.remove("on");
+  current = a;
+  a?.classList.add("on");
+};
 const close = () => {
   clearTimeout(showTimer);
   card.hidden = true;
-  current = null;
+  pick(null);
 };
 const hide = () => {
   clearTimeout(showTimer);
@@ -81,7 +86,7 @@ if (!touch) document.addEventListener("mouseover", async (e) => {
   const d = await cardData(a);
   if (!d && !a.dataset.s) return;
   showTimer = setTimeout(() => {
-    current = a;
+    pick(a);
     show(a, d);
   }, 350);
   a.addEventListener("mouseleave", hide, { once: true });
@@ -91,7 +96,7 @@ document.addEventListener("click", async (e) => {
   const a = linkOf(e), target = e.target as Element;
   if (touch && a && a !== current && (isCite(a) || a.matches(".wide a.d"))) {
     e.preventDefault();
-    current = a;
+    pick(a);
     const d = await cardData(a);
     if (d || a.dataset.s) show(a, d);
   } else if (isCite(a)) {
