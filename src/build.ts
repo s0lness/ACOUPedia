@@ -557,6 +557,7 @@ const knownFacet: Record<string, (v: string) => boolean> = {
   domain: (v) => split(v)[0] in domainLabel && (!split(v)[1] || split(v)[1] in fieldLabel[split(v)[0]]),
 };
 for (const [k, f] of Object.entries(facetFix)) for (const [d, vs] of Object.entries(f)) for (const v of vs.split(" ").filter(Boolean)) if (!knownFacet[d]?.(v)) problems.push(`extract/post-facets.json: "${k}": unknown ${d} "${v}"`);
+for (const [k, f] of Object.entries(facetFix)) if (f.period && f.place && f.place.split(" ").every((v) => v.startsWith("fiction"))) problems.push(`extract/post-facets.json: "${k}": a post set only in a fictional world takes no period`);
 for (const p of posts) if (!seriesOf.has(p.id) && !facetFix[p.title]) problems.push(`extract/post-facets.json: "${p.title}" is not classified`);
 for (const [name] of seriesList) if (!facetFix[name]) problems.push(`extract/post-facets.json: series "${name}" is not classified`);
 const facetMemo = new Map<string, typeof noFacets>();
