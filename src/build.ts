@@ -308,7 +308,7 @@ const whereOf = (e: Entity): [place: string, period: string] => {
 };
 const whereLabel = (v: string, top: Record<string, string>, subs: Record<string, Record<string, string>>) => subs[split(v)[0]]?.[split(v)[1] ?? ""] ?? top[split(v)[0]];
 const domains: Record<string, string> = JSON.parse(await read("extract/domains.json"));
-for (const [k, v] of Object.entries(domains)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
+for (const [k, v] of Object.entries(domains)) if ((v && !domainLabel[v]) || !W.all.some((e) => e.slug === k)) problems.push(`extract/domains.json: "${k}": "${v}" matches nothing`);
 const extraSubjects: Record<string, string> = JSON.parse(await read("extract/extra-subjects.json"));
 for (const [k, v] of Object.entries(extraSubjects)) if (!domainLabel[v] || !W.all.some((e) => e.slug === k)) problems.push(`extract/extra-subjects.json: "${k}": "${v}" matches nothing`);
 const roleSubject: Record<string, string> = { commander: "military", strategist: "military", ruler: "politics", religious: "religion", maker: "society" };
@@ -318,7 +318,7 @@ const citedSubjects = (e: Entity) => {
   const top = [...n].sort((a, b) => b[1] - a[1]);
   return top.filter(([, k]) => k >= top[0][1] / 2).slice(0, 2).map(([d]) => d);
 };
-const derivedSubjects = (e: Entity) => (e.kind === "thing" ? ["military"] : e.kind === "myth" && !e.universe ? ["religion"] : [...(roleSubject[e.role ?? ""] ? [roleSubject[e.role!]] : []), ...(e.kind === "author" ? citedSubjects(e) : [])]);
+const derivedSubjects = (e: Entity) => (domains[e.slug] === "" ? [] : e.kind === "thing" ? ["military"] : e.kind === "myth" && !e.universe ? ["religion"] : [...(roleSubject[e.role ?? ""] ? [roleSubject[e.role!]] : []), ...(e.kind === "author" ? citedSubjects(e) : [])]);
 const statedSubjects = (e: Entity) => (e.work ? (workSubjects[e.work.key] ?? []) : e.domain || domains[e.slug] ? [e.domain ?? domains[e.slug]] : []);
 const domainsOf = (e: Entity) => [...new Set([...(statedSubjects(e).length ? statedSubjects(e) : derivedSubjects(e)), ...(extraSubjects[e.slug] ? [extraSubjects[e.slug]] : [])])];
 const fields: Record<string, Record<string, string>> = Object.fromEntries(Object.entries(JSON.parse(await read("extract/fields.json")) as Record<string, string>).map(([k, v]) => [k, Object.fromEntries(v.split(" ").map((x) => x.split(":")))]));
