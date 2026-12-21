@@ -33,27 +33,7 @@ Every entry has one type. Place, period and subject are each optional: a general
 
 Entries and posts are filed along the same four axes. A post has its own types and one more axis, About, for the film, game or novel it examines.
 
-```mermaid
-flowchart TD
-  entry(["Entry"])
-  post(["Post or series"])
-  entry --> type
-  entry --> place
-  entry --> period
-  entry --> subject
-  post --> place
-  post --> period
-  post --> subject
-  post --> ptype
-  post --> about
-
-  type["<b>Type</b><br>People<br>Authors, artists and scholars<br>Peoples and states<br>Places<br>Institutions<br>Wars and events<br>Gods, myths and fictional characters<br>Weapons, vehicles and ships<br>Terms<br>Works<br>Topics"]
-  place["<b>Place</b><br>Greek world<br>Roman world<br>Europe<br>Middle East and North Africa<br>Asia and the steppe<br>Americas<br>Africa<br>Fictional worlds"]
-  period["<b>Period</b><br>Prehistory<br>Antiquity<br>Middle Ages<br>Modern"]
-  subject["<b>Subject</b><br>Military<br>Political and legal<br>Economic and social<br>Religious<br>Scholarly"]
-  ptype["<b>Type of post</b><br>Essay<br>Series<br>Fireside<br>Short post<br>Guest post"]
-  about["<b>About</b><br>Film and TV<br>Games<br>Novels"]
-```
+![The classification: an entry has a type, a place, a period and a subject; a post or series has a place, a period, a subject, a type of post and an About.](docs/classification.svg)
 
 Most values divide once more:
 
