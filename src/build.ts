@@ -536,6 +536,8 @@ const icons: Record<string, string> = {
   posts: icon("M3 4h10M3 8h10M3 12h6"),
   book: icon("M8 4.2C6.5 3 4.5 2.8 2.5 3v9.5c2-.2 4 0 5.5 1.2 1.5-1.2 3.5-1.4 5.5-1.2V3c-2-.2-4 0-5.5 1.2zM8 4.2v9.5"),
   overview: icon("M4 2h5.5L12.5 5v9H4zM9.5 2v3h3M6 8h4.5M6 10.5h4.5"),
+  Sort: icon("M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"),
+  Group: icon("M2.5 3.5h11M5 6.5h8.5M5 9.5h8.5M2.5 12.5h11"),
   entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
   browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
   contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
@@ -549,7 +551,7 @@ const icons: Record<string, string> = {
   cat: icon("M3 2.5l2.5 2.5h5L13 2.5V9A5 5 0 0 1 3 9z", pip(6.2, 8.6, 0.7) + pip(9.8, 8.6, 0.7)),
 };
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${icons[label] ?? ""}<span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
-const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l[0].toUpperCase()}${l.slice(1)}</button>`).join("")}</div></details>`;
+const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary>${icons[label] ?? ""}<i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l[0].toUpperCase()}${l.slice(1)}</button>`).join("")}</div></details>`;
 const gctl = `<span class="meta gctl">· <button type=button></button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
 await writeFile(
