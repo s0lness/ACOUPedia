@@ -34,7 +34,7 @@ const namesakes: Record<string, string> = {
   "tiberius sempronius gracchus father": "tiberius gracchus the elder", "tiberius sempronius gracchus the elder": "tiberius gracchus the elder", "tiberius sempronius gracchus elder": "tiberius gracchus the elder",
   "siege of plataea": "siege of plataea", "siege of plataea 429 bc": "siege of plataea", "siege of acre 1291": "acre 1291", "sack of rome 1527": "rome 1527",
   "battle of chaeronea 86 bc": "chaeronea 86 bc", "battle of dyrrhachium 1081": "dyrrhachium 1081", "battle of amphipolis 424 bc": "amphipolis 424 bc", "demetrius son of philip v": "demetrius son of philip v",
-  "gaius cassius longinus consul 171 bc": "gaius cassius longinus consul 171 bc", "publius licinius crassus consul 171 bc": "publius licinius crassus consul 171 bc", "lucius valerius flaccus consul 86 bc": "lucius valerius flaccus consul 86 bc", "publius decius mus consul 279 bc": "publius decius mus consul 279 bc", "lucius gladiator ii": "lucius gladiator ii",
+  "gaius cassius longinus consul 171 bc": "gaius cassius longinus consul 171 bc", "marcus livius drusus tribune 91 bc": "marcus livius drusus tribune 91 bc", "publius licinius crassus consul 171 bc": "publius licinius crassus consul 171 bc", "lucius valerius flaccus consul 86 bc": "lucius valerius flaccus consul 86 bc", "publius decius mus consul 279 bc": "publius decius mus consul 279 bc", "lucius gladiator ii": "lucius gladiator ii",
 };
 const nameKey = (type: string, name: string) => {
   if (namesakes[norm(name)]) return namesakes[norm(name)];
