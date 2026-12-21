@@ -3,6 +3,7 @@ import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post 
 import { namesOf, type Authors } from "./authors";
 import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, fieldLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
 import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
+import { diagrams, standalone } from "./diagrams";
 import { loadReference, postCount, type Hit } from "./reference";
 import type { Row } from "./client/search";
 
@@ -841,10 +842,14 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join("&nbsp;· ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
+const css = await read("src/wiki.css");
+const drawn = diagrams(css, Object.values(typeLabel).map((l) => l.replace(" part", "")), built.length);
+for (const [name, svg] of Object.entries(drawn)) await writeFile(new URL(`docs/${name}.svg`, root), `${standalone(svg, css)}\n`);
 await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header class="hero page"><h1>About</h1><p class=refintro>What ACOUPedia is for, how it works, and the choices behind it.</p></header>
 <article>
 <p>ACOUPedia is a reader’s companion to ${blog}, the blog where the historian ${bret} has written since 2019 about ancient and medieval warfare, farming, states, and the history behind films and games. Its posts are long and build on one another: an idea explained in one series comes back in ten others, years apart.</p>
 <p>This site gathers those threads. Every person, place, term and book the blog mentions has an entry, with the sentences where it appears and a link to each post. The recurring subjects have a longer overview. Use it to look something up and to find which post to read next.</p>
+<figure class=diagram>${drawn.organization}</figure>
 <p>It is an unofficial fan project, maintained by <a href="https://sylve.org">Sylve Chevet</a> and not affiliated with ${bret}. Anyone can <a href="contribute.html">contribute</a>.</p>
 <h2 id=built>How it works</h2>
 <p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The overviews were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
@@ -854,10 +859,12 @@ await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header
 <li><b>Only what the blog says.</b> An overview summarizes what ${bret} writes rather than making historical claims of its own. Every factual sentence cites a sentence from the blog, and nothing is added from outside it.</li>
 <li><b>Every quote leads back.</b> A sentence shown here links to its post, so the entry is a way into the blog and never a replacement for it.</li>
 <li><b>One page per thing.</b> A person, a term or a book gets an entry whether the blog mentions it once or a hundred times. An overview is a longer page on some of them, and it is not a category: Sparta is a state and Hannibal a person, each with an overview.</li>
-<li><b>One classification.</b> Entries and posts are filed the same way, by type, place, period and subject. <a href="browse.html">Browse</a> shows all of it.</li>
 <li><b>Filed by what it is about.</b> A post is classified by its subject, and what it cites or compares against is left out: a post on the United States that uses Rome as a comparison is filed under the United States.</li>
 <li><b>Fiction has no period.</b> Middle-earth and Westeros are places. Nothing set only in a fictional world is given a historical period.</li>
 </ul>
+<h2 id=classification>The classification</h2>
+<p>Entries and posts are filed the same way, by place, period and subject. An entry also has a type, and a post its own type and the work it examines. <a href="browse.html">Browse</a> shows every category with its count.</p>
+<figure class="diagram full">${drawn.classification}</figure>
 <h2 id=licence>Licence</h2>
 <p>The code is under the MIT licence and the overviews under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
 </article>`));

@@ -12,20 +12,7 @@ Live at https://acoup.sylve.org. It is an unofficial fan project, not affiliated
 
 ## How it is organized
 
-```mermaid
-flowchart TD
-  blog["The blog"] --> post["Post"]
-  post -->|"part of"| series["Series"]
-  post -->|"mentions"| entry["Entry<br>a one-line gloss and every sentence that mentions it"]
-  post -->|"cites"| work["Work<br>book, source, film, game"]
-  work --> bib["Bibliography"]
-  work -. "is also an" .-> entry
-  entry -->|"about 120 have a long written page"| overview["Overview"]
-  entry --> type["Type<br>person, people or state, place,<br>war or event, term, work, topic"]
-  entry --> place["Place<br>Roman world, Europe, Asia,<br>fictional worlds"]
-  entry --> period["Period<br>antiquity, Middle Ages, modern"]
-  entry --> subject["Subject<br>military, politics, economy,<br>religion, scholarship"]
-```
+![How the site is organized: a post is part of a series, mentions entries and cites works; a work is also an entry and is listed in the bibliography; some entries have an overview.](docs/organization.svg)
 
 Every entry has one type. Place, period and subject are each optional: a general concept has no place, a fictional character no period. An overview is not a type: Sparta is a state and Hannibal a person, each with an overview. A topic is an overview on a subject that is none of the other types (logistics, armor).
 
