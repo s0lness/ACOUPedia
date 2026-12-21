@@ -566,8 +566,9 @@ const seriesFacets = (name: string) => facetsFor(name, series.get(name)!.map((p)
 const postFacets = (p: Post) => (seriesOf.has(p.id) ? seriesFacets(seriesOf.get(p.id)!) : facetFix[p.title] || !minor(p) ? facetsFor(p.title, [p.id]) : noFacets);
 const withTops = (vs: string[]) => [...new Set(vs.flatMap((v) => [split(v)[0], v]))].join(" ");
 const facetData = (f: typeof noFacets) => `data-place="${withTops(f.place)}" data-period="${withTops(f.period)}" data-domain="${withTops(f.domain)}" data-on="${[...new Set(f.about.map((v) => subKind(bySlug.get(v)!)))].join(" ")}"`;
+const aboutLabel: Record<string, string> = { screen: "About film and TV", game: "About games", novel: "About novels" };
 const facetPills = (f: typeof noFacets) => [
-  ...f.about.map((v) => pill(`${v}.html`, `On <i>${esc(bySlug.get(v)!.title)}</i>`)),
+  ...[...new Set(f.about.map((v) => subKind(bySlug.get(v)!)))].map((g) => pill(`articles.html?on=${g}`, aboutLabel[g]!)),
   ...f.place.map((v) => (v.startsWith("fiction:") ? pill(`articles.html?place=${v}`, esc(W.universes[split(v)[1]!])) : placePill("articles.html", v, f.period))),
   ...f.period.map((v) => periodPill("articles.html", v, f.place.find((x) => x === "roman" || x === "greek"))),
   ...f.domain.map((v) => domainPill("articles.html", v)),
