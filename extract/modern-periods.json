@@ -389,7 +389,6 @@
 "graveyard-of-empires": "today",
 "no-man-s-land": "ww1",
 "creeping-barrage": "ww1",
-"siegfriedstellung": "ww1",
 "trench-raid": "ww1",
 "rgo-resource-gathering-operation": "today",
 "middle-income-trap": "today",
@@ -874,7 +873,6 @@
 "battle-of-mosul-2016-2017": "today",
 "battle-of-berlin": "ww2",
 "frank-herbert": "cold-war",
-"tilted-mill": "today",
 "impressions-games": "today",
 "fascist-italy": "interwar",
 "second-italo-ethiopian-war": "interwar",
@@ -1021,7 +1019,6 @@
 "gregory-bovino": "today",
 "west-africa-squadron": "19th-century",
 "valtellina-war": "early-modern",
-"wolfgang-von-mansfield": "early-modern",
 "battle-of-omdurman": "19th-century",
 "gulf-states": "today",
 "suez-canal": "19th-century",
@@ -1501,5 +1498,6 @@
 "saudi-arabia": "today",
 "custodian-of-the-two-holy-mosques": "today",
 "cult-of-personality": "today",
-"charles-iii-of-the-united-kingdom": "today"
+"charles-iii-of-the-united-kingdom": "today",
+"wolfgang-von-mansfeld": "early-modern"
 }

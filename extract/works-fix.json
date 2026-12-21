@@ -239,5 +239,41 @@
  "ancient||new testament": {
   "title": "Bible",
   "period": "transhistorical"
+ },
+ "scholarship|snyder|bloodlands": {
+  "year": 2010
+ },
+ "scholarship|brown|through the eye of a needle": {
+  "year": 2012
+ },
+ "scholarship|schwartz|reinstating the hoplite": {
+  "year": 2009
+ },
+ "game||total war rome ii": {
+  "year": 2013
+ },
+ "game||total war attila": {
+  "year": 2015
+ },
+ "scholarship|goldsworthy|roman army at war 100 bc ad 200": {
+  "year": 1996
+ },
+ "scholarship|lee|barbarians and brothers": {
+  "year": 2011
+ },
+ "scholarship|secoy|changing military patterns of the great plains indians": {
+  "year": 1953
+ },
+ "scholarship|dalley|myths from mesopotamia": {
+  "year": 1989
+ },
+ "fiction|solzhenitsyn|one day in the life of ivan denisovich": {
+  "year": 1962
+ },
+ "scholarship|schor|overworked american": {
+  "year": 1992
+ },
+ "scholarship|lukianoff|unlearning liberty": {
+  "year": 2012
  }
 }

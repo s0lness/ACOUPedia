@@ -72,7 +72,7 @@
 "Collections: The Strange Armor of Dragon Age: The Veilguard": {"place": "fiction:other", "period": "", "domain": "military:arms", "about": "dragon-age-the-veilguard"},
 "Collections: What Do Historians Do?": {"place": "", "period": "", "domain": "scholarship:method"},
 "Collections: When is a ‘Tank’ Not a Tank?": {"place": "", "period": "modern", "domain": "military:arms"},
-"Collections: Where Does My Main Battery Go?": {"place": "fiction:other", "period": "", "domain": "military:naval"},
+"Collections: Where Does My Main Battery Go?": {"place": "fiction:other", "period": "", "domain": "military:naval", "about": "battlestar-galactica"},
 "Collections: Who Were ‘the Celts’ and How Did They (Some of Them) Fight?": {"place": "europe", "period": "antiquity", "domain": "military:arms military:tactics"},
 "Collections: Why Archers Didn’t Volley Fire": {"place": "", "period": "antiquity medieval", "domain": "military:tactics military:arms"},
 "Collections: Why Are There No Empires in Age of Empires?": {"place": "roman", "period": "antiquity", "domain": "politics:regimes", "about": "age-of-empires"},

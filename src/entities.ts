@@ -14,7 +14,7 @@ export type Entity = {
 export type Found = { at: number; len: number; e: Entity };
 
 export const worldLabel: Record<string, string> = { roman: "Roman", greek: "Greek", other: "Other ancient", medieval: "Medieval", modern: "Modern", fiction: "Fictional" };
-export const placeLabel: Record<string, string> = { greek: "Greek world", roman: "Roman world", europe: "Europe", mena: "Middle East and North Africa", asia: "Asia and the steppe", americas: "Americas", africa: "Africa", fiction: "Fictional worlds" };
+export const placeLabel: Record<string, string> = { greek: "Greek world", roman: "Roman world", europe: "Europe", mena: "Middle East and North Africa", asia: "Asia and the steppe", americas: "Americas", africa: "Africa", oceania: "Oceania and the Pacific", fiction: "Fictional worlds" };
 export const subPlaceLabel: Record<string, Record<string, string>> = {
   europe: { britain: "Britain and Ireland", france: "France and the Low Countries", germany: "Germany and Central Europe", italy: "Italy", iberia: "Spain and Portugal", scandinavia: "Scandinavia", east: "Russia and Eastern Europe" },
   mena: { levant: "Mesopotamia and the Levant", egypt: "Egypt and Nubia", persia: "Persia and Iran", carthage: "Carthage and North Africa", arabia: "Arabia and the caliphates", anatolia: "Anatolia and the Ottomans" },

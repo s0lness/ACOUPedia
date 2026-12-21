@@ -181,14 +181,17 @@ for (const c of concepts) {
 }
 
 const kicker = /^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i;
-const series = Map.groupBy(
-  posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date)),
-  (p) => p.title.replace(kicker, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, ""),
-);
+const series = new Map<string, Post[]>();
+const sameSeries = (a: string, b: string) => a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
+for (const p of posts.filter((p) => /,? Part [IVXL\d]+/i.test(p.title)).sort((a, b) => a.date.localeCompare(b.date))) {
+  const name = p.title.replace(kicker, "").split(/,? Part [IVXL\d]+/i)[0].replace(/\s+/g, " ").trim().replace(/[?:,.]+$/, "");
+  const known = [...series.keys()].find((n) => sameSeries(norm(n).replace(/[^a-z0-9]+/g, " ").trim(), norm(name).replace(/[^a-z0-9]+/g, " ").trim()));
+  series.set(known ?? name, [...(series.get(known ?? name) ?? []), p]);
+}
 for (const p of posts) {
   if (/,? Part [IVXL\d]+/i.test(p.title)) continue;
   const t = p.title.replace(kicker, "").replace(/\s+/g, " ");
-  const name = [...series.keys()].find((n) => series.get(n)!.length > 1 && new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[,:.] `).test(t));
+  const name = [...series.keys()].find((n) => series.get(n)!.length > 1 && new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[,:.?] `, "i").test(t));
   if (name) series.get(name)!.push(p), series.get(name)!.sort((x, y) => x.date.localeCompare(y.date));
 }
 const seriesList = [...series].filter(([, ps]) => ps.length > 1);
