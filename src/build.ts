@@ -885,7 +885,6 @@ const suggest = (e: Entity) => `<p class="meta suggest">${e.article
 const indexed = (e: Entity) => !!e.article || !!e.parts;
 for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
 await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "about", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
-await writeFile(new URL("graph.html", out), (await read("src/graph.html")).replace("__EDGES__", await read("extract/post-links.json")));
 await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
