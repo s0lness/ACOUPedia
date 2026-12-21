@@ -1,7 +1,7 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { guests, jumpLink, norm, slugify, type Concept, type Mention, type Post } from "./corpus";
 import { namesOf, type Authors } from "./authors";
-import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, fieldLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, worldLabel, type Entity } from "./entities";
+import { buildEntities, domainLabel, epochLabel, eraLabel, placeLabel, subPlaceLabel, fieldLabel, medievalLabel, periodLabel, regionLabel, rolePlural, scholars, type Entity } from "./entities";
 import { fictionLabel, hue, kindLabel, roleLabel } from "./labels";
 import { diagrams, standalone } from "./diagrams";
 import { loadReference, postCount, type Hit } from "./reference";
@@ -425,7 +425,6 @@ const hueOf = (period: string, world?: string) => {
   const [top, sub = ""] = split(period);
   return top === "modern" || top === "medieval" ? top : sub.startsWith("roman") ? "roman" : sub === "greece" || sub === "hellenistic" ? "greek" : !sub && (world === "roman" || world === "greek") ? world : "other";
 };
-const periodHue = (e: Entity) => hueOf(whereOf(e)[1], e.world);
 const pill = (href: string, label: string, icon = "") => `<a class=tag style="--o:${label.replace(/<[^>]*>/g, "").length + (icon ? 2 : 0)}" href="${href}">${icon ? `<span class="${icon}">${label}</span>` : label}</a>`;
 const named = (place: string, period: string) => (place === "roman" && (split(period)[1] ?? "").startsWith("roman")) || (place === "greek" && split(period)[1] === "greece");
 const placePill = (base: string, v: string, periods: string[]) => (periods.some((x) => named(v, x)) ? "" : pill(`${base}?place=${v}`, whereLabel(v, placeLabel, subPlaceLabel), "k k-pin"));
@@ -870,8 +869,7 @@ await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia"
 <article>
 <p>Contributions are welcome, and they all go through the <a href="${repo}" target=_blank rel=noopener>public GitHub repository</a>. What the site is and how it is built is on <a href="about.html">About</a>.</p>
 <h2 id=fix>Fix a page</h2>
-<p>Every page ends with a link. On one of the ${built.length} overviews it reads <em>Edit this overview on GitHub</em> and opens its source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
-<p>On the short entries the link reads <em>Report a problem with this page</em> and opens a pre-filled form. Say what is wrong: a bad definition, two entries for the same person, or a wrong category.</p>
+<p>Every page ends with a link to edit it directly on GitHub. Make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live.</p>
 <h2 id=missing>Something is missing</h2>
 <p>If a person, place, term or book from the blog has no entry, or a subject deserves an overview, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> with its name and, if you have one, a link to a post where it appears.</p>
 <h2 id=rules>What an overview may say</h2>

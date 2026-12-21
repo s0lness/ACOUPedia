@@ -1,4 +1,2 @@
-node_modules/
 posts/
 mentions/*.txt
-out-*/

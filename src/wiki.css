@@ -419,8 +419,8 @@ a.d.on { transform: scale(1.6); background: var(--fg); opacity: 1; }
 .w-modern { --i: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%2013.5V8L6%2010V8l3.5%202V3.5h3v10z%22/%3E%3C/svg%3E'); }
 .k-topic { --k: var(--k-topic); } .k-person { --k: var(--k-person); } .k-place { --k: var(--k-place); } .k-event { --k: var(--k-event); } .k-term { --k: var(--k-term); } .k-work { --k: var(--k-work); } .k-fiction { --k: var(--k-fiction); } .k-thing { --k: var(--k-thing); }
 .w-roman { color: var(--w-roman); } .w-greek { color: var(--w-greek); } .w-other { color: var(--w-other); } .w-medieval { color: var(--w-medieval); } .w-modern { color: var(--w-modern); }
-.k:not(.k-none)::before, .w::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.35em; background: var(--k, currentColor); vertical-align: -0.22em; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.facts .k:not(.k-none) { color: var(--k); }
+.k::before, .w::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.35em; background: var(--k, currentColor); vertical-align: -0.22em; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.facts .k { color: var(--k); }
 
 @media (max-width: 40rem) {
   main { padding: var(--s-4) var(--gutter) var(--s-6); }
