@@ -429,7 +429,7 @@ const pill = (href: string, label: string, icon = "") => `<a class=tag style="--
 const named = (place: string, period: string) => (place === "roman" && (split(period)[1] ?? "").startsWith("roman")) || (place === "greek" && split(period)[1] === "greece");
 const placePill = (base: string, v: string, periods: string[]) => (periods.some((x) => named(v, x)) ? "" : pill(`${base}?place=${v}`, whereLabel(v, placeLabel, subPlaceLabel)));
 const periodPill = (base: string, v: string, world?: string) => pill(`${base}?period=${v}`, whereLabel(v, epochLabel, epochSubs), `w w-${hueOf(v, world)}`);
-const domainPill = (base: string, v: string) => pill(`${base}?domain=${v}`, fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]]);
+const domainPill = (base: string, v: string) => pill(`${base}?domain=${v}`, fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]], `k k-s-${split(v)[0]}`);
 const factLine = (pills: (string | false | undefined)[], rest: (string | false | undefined)[]) => {
   const row = pills.filter(Boolean).join(" "), tail = rest.filter(Boolean).join(" · ");
   return row ? `<span class=pills>${row}</span>${tail && `<span class=rest><span class=sep>· </span>${tail}</span>`}` : tail;
