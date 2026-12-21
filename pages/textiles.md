@@ -2,7 +2,7 @@
 summary: Pre-modern cloth production, dominated by hand spinning, which Devereaux presents as the most frequent work of women in agrarian societies.
 ---
 
-**Textile production** in the pre-modern world is the chain of fiber preparation, spinning, weaving and sewing that turned wool and flax into cloth {{12}}{{260}}. Devereaux treats it in a four-part series on clothing and again in his series on peasant life {{14}}{{243}}. He argues that spinning was the major activity of around 40% of the population and possibly the single most frequently performed task of the ancient world {{38}}{{39}}, and that these societies might equally be called "spinning" societies {{232}}.
+**Textile production** in the pre-modern world is the chain of fiber preparation, spinning, weaving and sewing that turned wool and flax into cloth {{12}}{{260}}. Devereaux treats it in a four-part series on clothing and again in his series on peasant life {{14}}{{243}}. He argues that textile production was the major activity of around 40% of the population, and spinning possibly the single most frequently performed task of the ancient world {{38}}{{39}}, and that these societies might equally be called "spinning" societies {{232}}.
 
 ## Fiber preparation
 

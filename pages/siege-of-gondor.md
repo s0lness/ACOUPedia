@@ -18,7 +18,7 @@ The [[rohirrim]] leave Dunharrow, nearly 200 miles away, on the day the enemy re
 
 ## Later use
 
-The series is the benchmark for his Helm's Deep series {{99}}{{97}}, where Saruman's failure contrasts with the competent Witch King {{123}}. It serves again in his critique of [[rings-of-power]], whose siege of Eregion runs almost twice as long as the whole film siege {{147}}{{166}}{{168}}. He also uses Gondor's mustering to describe it as a frayed state with autonomous vassals {{178}}{{180}}.
+The series is the benchmark for his Helm's Deep series {{99}}{{97}}, where Saruman's failure contrasts with the competent Witch King {{123}}. It serves again in his critique of [[rings-of-power]], whose closing battle at Eregion alone runs almost twice as long as the whole film siege {{147}}{{166}}{{168}}. He also uses Gondor's mustering to describe it as a frayed state with autonomous vassals {{178}}{{180}}.
 
 ## Main posts
 

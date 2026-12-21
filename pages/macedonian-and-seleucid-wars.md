@@ -10,7 +10,7 @@ The First Macedonian War (214-205) began when Philip V backed [[hannibal]], a su
 
 ## Magnesia
 
-Antiochus III fielded some 62,000 infantry and 12,000 cavalry, a peak Seleucid mobilization {{83}}{{93}}. His army included many non-Macedonian troops, among them Galatian cavalry, Dahae horse archers and scythed chariots {{46}}{{47}}{{13}}. Pergamene light infantry routed the chariots {{14}}. Antiochus repeated his mistake at Raphia, pursuing with his cavalry while his line collapsed {{34}}{{1}}. His auxiliaries fell apart while the Roman [[socii]] held {{10}}. After the defeat he ceded Anatolia, gave up his navy and paid a crippling indemnity {{91}}.
+Antiochus III fielded some 62,000 infantry and 12,000 cavalry, a peak Seleucid mobilization {{83}}{{93}}. His army included many non-Macedonian troops, among them Galatian cavalry, Dahae horse archers and scythed chariots {{46}}{{47}}{{13}}. Pergamene light infantry routed the chariots {{14}}. Antiochus repeated his mistake of Raphia, pursuing with his cavalry while his line collapsed {{34}}{{1}}. His auxiliaries fell apart while the Roman [[socii]] held {{10}}. After the defeat he ceded Anatolia, gave up his navy and paid a crippling indemnity {{91}}.
 
 ## Pydna
 

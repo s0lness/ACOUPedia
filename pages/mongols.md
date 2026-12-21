@@ -2,7 +2,7 @@
 summary: The steppe nomads united by Chinggis Khan, whom Devereaux treats as the exceptional case among nomads and the model the Dothraki misrepresent.
 ---
 
-The **Mongols** were a people of the Eurasian Steppe, organized into tribes around a khan {{55}}{{105}}. In Devereaux's writing they serve as the standout case among [[steppe-nomads]] {{39}}, the main model behind the [[dothraki]] {{22}}, and an example in his discussion of the [[great-man-theory]] {{189}}. He argues that they were not typical of steppe nomads in scale or success {{43}}.
+The **Mongols** were a people of the Eurasian Steppe, organized into tribes around a khan {{55}}{{105}}. In Devereaux's writing they serve as the standout case among [[steppe-nomads]] {{39}}, one of the models behind the [[dothraki]] {{22}}, and an example in his discussion of the [[great-man-theory]] {{189}}. He argues that they were not typical of steppe nomads in scale or success {{43}}.
 
 ## Way of war
 

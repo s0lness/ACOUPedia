@@ -6,7 +6,7 @@ summary: The horse-borne pastoralists of the Eurasian Steppe, whom Devereaux tre
 
 ## Subsistence
 
-The horse is native to the Steppe and was first domesticated there around 3,700 BCE {{167}}{{168}}. Steppe ponies were small, 122-142cm, because they had to feed themselves on grass {{175}}{{176}}. The subsistence system centered on horses and sheep, which yielded meat, milk, wool, hides and dung for fuel {{178}}{{180}}{{295}}. Mare's milk could be fermented into *qumis* {{184}}. Boys learned to ride on sheep and to shoot by hunting small game {{194}}. Nomads who lost their horses were pushed into the northern forests as hunters, a harder life that did not make them stronger {{88}}{{89}}{{90}}. Trade with settled peoples was a necessity, notably for metal weapons and armor {{235}}{{237}}.
+The horse is native to the Steppe and was first domesticated there around 3,700 BCE {{167}}{{168}}. Steppe ponies were small, 122-142cm, because they had to feed themselves on grass {{175}}{{176}}. The subsistence system centered on horses and sheep, which yielded meat, milk, wool, hides and dung for fuel {{178}}{{180}}{{295}}. Mare's milk could be fermented into *qumis* {{184}}. Boys learned to ride on sheep and to shoot by hunting small game {{194}}. Nomads who fell out of steppe society were pushed into the northern forests as hunters, a harder life that did not make them stronger {{88}}{{89}}{{90}}. Trade with settled peoples was a necessity, notably for metal weapons and armor {{235}}{{237}}.
 
 ## Way of war
 

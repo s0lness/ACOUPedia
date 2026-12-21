@@ -18,7 +18,7 @@ When the tribune Octavius vetoed the law, Tiberius had him deposed and dragged f
 
 ## Gaius Gracchus
 
-After Tiberius' death the land commission went ahead, with Gaius as a commissioner {{167}}{{168}}. Gaius won the tribunate for 123 and proposed a slew of laws {{195}}{{197}}. His *lex Sempronia frumentaria* provided the sale of [[grain]] at a fixed, below-market price {{28}}{{203}}, systematizing rather than inventing state concern for Rome's food supply {{40}}{{41}}. He also proposed citizenship for the allies {{225}}. Devereaux argues that running so much of the state from one office points toward tyranny {{215}}.
+After Tiberius' death the land commission went ahead, with Gaius as a commissioner {{167}}{{168}}. Gaius won the tribunate for 123 and proposed a slew of laws {{195}}{{197}}. His *lex Sempronia frumentaria* provided the sale of [[grain]] at a fixed, below-market price {{28}}{{203}}, systematizing rather than inventing state concern for Rome's food supply {{40}}{{41}}. He also proposed citizenship for the allies {{225}}. Devereaux sees some reason to suspect that running so much of the state from one office aimed at a kind of tyranny {{215}}.
 
 His opponents countered through the tribune Livius Drusus, who outbid his proposals {{219}}{{221}}. As his popularity waned, one of his supporters killed a man {{231}}{{234}}, and Gaius occupied the Aventine with an armed mob {{236}}{{251}}. Opimius put a price on his head and executed many supporters {{239}}. The Gracchan side initiated the violence of 121 {{252}}. Gaius identified a real problem in the allies' demand for [[roman-citizenship]], but his laws made it worse {{256}}{{257}}.
 

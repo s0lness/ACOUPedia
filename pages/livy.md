@@ -14,9 +14,9 @@ Books 21 to 45 survive for the Middle Republic {{146}}. The text breaks off in 1
 
 ## Reliability
 
-Devereaux treats Livy as generally reliable, preferable to [[plutarch]] and Appian where they overlap {{191}}{{241}}. For the [[macedonian-and-seleucid-wars]] Livy works from Polybius, at times practically translating him {{205}}{{208}}, and Devereaux follows him in trusting Polybius {{215}}. Livy rightly distrusts the Late Annalistic tradition {{212}}, saying that Valerius Antias "in all matters increases numbers beyond measure" {{213}}. When he attributes a report to unnamed others, he signals disbelief {{282}}{{283}}.
+Devereaux treats Livy as generally reliable, preferable to [[plutarch]] and Appian where they overlap {{191}}{{241}}. For the [[macedonian-and-seleucid-wars]] Livy works from Polybius, at times practically translating him {{205}}{{208}}, and Devereaux follows him in trusting Polybius {{215}}. Livy rightly distrusts the Late Annalistic tradition {{212}}, saying that Valerius Antias "in all matters increases numbers beyond measure" {{213}}. When he attributes a report on Perseus to unnamed others, he signals disbelief {{282}}{{283}}.
 
-His account of early Rome is weaker. Livy is open that early Roman history is full of invented triumphs {{366}}, and his history changes character as he gets access to better sources {{421}}. His description of the army around 340 (8.8) is confused and the text corrupt {{150}}{{365}}, and his version of the Servian census is anachronistic {{117}}{{119}}. He also has agendas: he covers the disaster at the Allia with patriotic myth-making {{6}}, goes out of his way to include feats by the [[socii]] {{56}}{{144}}, and casts Perseus as an archetype of the bad king {{314}}.
+His account of early Rome is weaker. Livy is open that early Roman history is full of invented triumphs {{366}}, and his history changes character as he gets access to better sources {{421}}. His description of the army around 340 (8.8) is confused and the text corrupt {{150}}{{365}}, and his version of the Servian census is anachronistic {{117}}{{119}}. He also has agendas: he covers the disaster at the Allia with patriotic myth-making {{6}}, goes out of his way to include feats by the [[socii]] {{56}}{{144}}, and may be building Perseus into an archetype of the bad king {{314}}.
 
 ## Founding legends
 

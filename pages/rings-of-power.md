@@ -6,7 +6,7 @@ summary: Amazon's Tolkien series, which Devereaux criticizes for flat worldbuild
 
 ## Worldbuilding
 
-The show makes no claim to historical accuracy, so Devereaux does not fault it for that {{6}}. He argues that its Middle-earth is flat, dull and uninteresting for lack of perceptible rules and consequence {{7}}. Its plot threads move at rates that do not fit together {{8}}{{9}}, its societies make little sense {{10}}, and the audience cannot trust that the creators have thought these questions through {{11}}. He notes that its $462 million budget for eight episodes exceeded the cost of Peter Jackson's films {{5}}{{34}}. He suggests it would have been vastly improved by a stronger sense of historical rootedness {{27}}.
+The show makes no claim to historical accuracy, so Devereaux does not fault it for that {{6}}. He argues that its Middle-earth is flat, dull and uninteresting for lack of perceptible rules and consequence {{7}}. Its plot threads move at rates that do not fit together {{8}}{{9}}, its societies make little sense {{10}}, and the audience cannot trust that the creators have thought these questions through {{11}}. He notes that its $462 million budget for eight episodes about matched the inflation-adjusted cost of Peter Jackson's films {{5}}{{34}}. He suggests it would have been vastly improved by a stronger sense of historical rootedness {{27}}.
 
 ## Siege of Eregion
 
