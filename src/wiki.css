@@ -141,6 +141,12 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 .aka { white-space: normal; margin: 0 0 var(--s-2); }
 .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); white-space: normal; margin: 0 0 var(--s-4); }
 .facts a, .aka a { text-underline-offset: 2px; }
+.facts .pills { display: contents; }
+@media (max-width: 40rem) {
+  .facts .pills { display: flex; flex: 0 0 auto; gap: var(--s-2); width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .facts .pills::-webkit-scrollbar { display: none; }
+  .facts .sep { display: none; }
+}
 .aka a { color: var(--soft); }
 .facts a[href^="#"] { text-decoration: none; }
 .facts a[href^="#"]:hover { text-decoration: underline; }
