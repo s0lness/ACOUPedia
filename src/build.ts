@@ -113,7 +113,7 @@ const drinkSection = () => {
 
 const nav: [string, [string, string][]][] = [
   ["The blog", [["start.html", "Start here"], ["articles.html", "All posts"], ["timeline.html", "Timeline"], ["bibliography.html", "Bibliography"], ["random-post.html", "Random post"]]],
-  ["Encyclopedia", [["all.html", "All entries"], ["overviews.html", "Overviews"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["contribute.html", "Contribute"]]],
+  ["Encyclopedia", [["all.html", "All entries"], ["overviews.html", "Overviews"], ["browse.html", "Browse"], ["random.html", "Random entry"], ["about.html", "About"], ["contribute.html", "Contribute"]]],
 ];
 const glass = `<svg viewBox="0 0 16 16" width=14 height=14 aria-hidden=true><circle cx=6.5 cy=6.5 r=4.5 fill=none stroke=currentColor stroke-width=1.3 /><path d="M10 10l4.5 4.5" stroke=currentColor stroke-width=1.3 stroke-linecap=round /></svg>`;
 const searchForm = () => `<form class=search role=search action=all.html><label>${glass}<input name=q type=search placeholder="Search ACOUPedia" aria-label="Search ACOUPedia" autocomplete=off></label><div class=results hidden></div></form><button type=button class=searchx aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type=button class=searchb aria-label="Search">${glass}</button>`;
@@ -601,6 +601,7 @@ const icons: Record<string, string> = {
   Group: icon("M2.5 3.5h11M5 6.5h8.5M5 9.5h8.5M2.5 12.5h11"),
   entries: icon("M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z"),
   browse: icon("M3 2v11.5h3M3 5.5h3M3 9.5h3M8.5 5.5h5M8.5 9.5h5M8.5 13.5h5"),
+  about: icon("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM8 7.5V11M8 5.2v.1"),
   contribute: icon("M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8zM9.5 4.2l2.3 2.3"),
   dice: icon("M4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7A2.5 2.5 0 0 1 4.5 2z", pip(5.4, 5.4) + pip(10.6, 5.4) + pip(8, 8) + pip(5.4, 10.6) + pip(10.6, 10.6)),
   timeline: icon("M4 3.5h8A1.5 1.5 0 0 1 13.5 5v7A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5zM2.5 6.5h11M5.5 2v3M10.5 2v3"),
@@ -657,6 +658,7 @@ const iconSheet: [string, string[]][] = [
     svgCard(icons.entries!, "All entries", "Menu and home"),
     svgCard(icons.overview!, "Overviews", "Menu and home"),
     svgCard(icons.browse!, "Browse", "Menu and home"),
+    svgCard(icons.about!, "About", "Menu and home"),
     svgCard(icons.contribute!, "Contribute", "Menu and home"),
     svgCard(icons.dice!, "Random entry, Random post", "Menu and home"),
     svgCard(icons.glass!, "Clausewitz drinking game", "Menu and home"),
@@ -839,11 +841,29 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join("&nbsp;· ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
-await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>What ACOUPedia is for, and how to fix it or add to it.</p></header>
+await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header class="hero page"><h1>About</h1><p class=refintro>What ACOUPedia is for, how it works, and the choices behind it.</p></header>
 <article>
 <p>ACOUPedia is a reader’s companion to ${blog}, the blog where the historian ${bret} has written since 2019 about ancient and medieval warfare, farming, states, and the history behind films and games. Its posts are long and build on one another: an idea explained in one series comes back in ten others, years apart.</p>
 <p>This site gathers those threads. Every person, place, term and book the blog mentions has an entry, with the sentences where it appears and a link to each post. The recurring subjects have a longer overview. Use it to look something up and to find which post to read next.</p>
-<p>It is an unofficial fan project, and contributions are welcome. Everything lives in a <a href="${repo}">public GitHub repository</a>: you can fix an overview, report a wrong entry or propose a new subject there. The rest of this page explains how.</p>
+<p>It is an unofficial fan project, maintained by <a href="https://sylve.org">Sylve Chevet</a> and not affiliated with ${bret}. Anyone can <a href="contribute.html">contribute</a>.</p>
+<h2 id=built>How it works</h2>
+<p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The overviews were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
+<p>A single script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, rebuilt whenever the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to build the site locally.</p>
+<h2 id=choices>Some choices</h2>
+<ul>
+<li><b>Only what the blog says.</b> An overview summarizes what ${bret} writes rather than making historical claims of its own. Every factual sentence cites a sentence from the blog, and nothing is added from outside it.</li>
+<li><b>Every quote leads back.</b> A sentence shown here links to its post, so the entry is a way into the blog and never a replacement for it.</li>
+<li><b>One page per thing.</b> A person, a term or a book gets an entry whether the blog mentions it once or a hundred times. An overview is a longer page on some of them, and it is not a category: Sparta is a state and Hannibal a person, each with an overview.</li>
+<li><b>One classification.</b> Entries and posts are filed the same way, by type, place, period and subject. <a href="browse.html">Browse</a> shows all of it.</li>
+<li><b>Filed by what it is about.</b> A post is classified by its subject, and what it cites or compares against is left out: a post on the United States that uses Rome as a comparison is filed under the United States.</li>
+<li><b>Fiction has no period.</b> Middle-earth and Westeros are places. Nothing set only in a fictional world is given a historical period.</li>
+</ul>
+<h2 id=licence>Licence</h2>
+<p>The code is under the MIT licence and the overviews under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
+</article>`));
+await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>Fix a page, report a mistake or suggest a subject.</p></header>
+<article>
+<p>Contributions are welcome, and they all go through the <a href="${repo}" target=_blank rel=noopener>public GitHub repository</a>. What the site is and how it is built is on <a href="about.html">About</a>.</p>
 <h2 id=fix>Fix a page</h2>
 <p>Every page ends with a link. On one of the ${built.length} overviews it reads <em>Edit this overview on GitHub</em> and opens its source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
 <p>On the short entries the link reads <em>Report a problem with this page</em> and opens a pre-filled form. Say what is wrong: a bad definition, two entries for the same person, or a wrong category.</p>
@@ -851,20 +871,15 @@ await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia"
 <p>If a person, place, term or book from the blog has no entry, or a subject deserves an overview, <a href="${repo}/issues/new" target=_blank rel=noopener>open an issue</a> with its name and, if you have one, a link to a post where it appears.</p>
 <h2 id=rules>What an overview may say</h2>
 <p>Overviews summarize what ${bret} writes on the blog, rather than making independent historical claims. Every factual sentence cites a specific sentence from the blog, and arguments are attributed to him. Nothing is added from outside the blog. The full style guide is <a href="${repo}/blob/main/writing.md" target=_blank rel=noopener>writing.md</a> in the repository.</p>
-<h2 id=built>How the site is built</h2>
-<p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The overviews were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
-<p>A single script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, rebuilt whenever the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to build the site locally.</p>
-<h2 id=licence>Licence</h2>
-<p>The code is under the MIT licence and the overviews under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target=_blank rel=noopener>CC BY-SA 4.0</a>, like Wikipedia’s text. Sentences quoted from the blog remain ${bret}’s.</p>
 <h2 id=contact>Contact</h2>
-<p>For anything about the site, <a href="${repo}/issues" target=_blank rel=noopener>open an issue on GitHub</a>. The site is maintained by <a href="https://sylve.org">Sylve Chevet</a> and is not affiliated with ${bret}.</p>
+<p>For anything about the site, <a href="${repo}/issues" target=_blank rel=noopener>open an issue on GitHub</a>.</p>
 </article>`));
 const suggest = (e: Entity) => `<p class="meta suggest">${e.article
   ? `<a href="${repo}/edit/main/pages/${e.slug}.md" target=_blank rel=noopener>Edit this overview on GitHub ›</a>`
   : `<a href="${repo}/issues/new?title=${encodeURIComponent(e.title)}&body=${encodeURIComponent(`Page: ${site}/${e.slug}\n\nWhat is wrong:\n`)}" target=_blank rel=noopener>Report a problem with this page ›</a>`}</p>`;
 const indexed = (e: Entity) => !!e.article || !!e.parts;
 for (const [e, html] of pending) await writeFile(new URL(`${e.slug}.html`, out), html.replace("<title>", indexed(e) ? "<title>" : `<meta name=robots content="noindex,follow"><title>`).replace(LF, more(e)).replace("</main>", `${suggest(e)}</main>`));
-await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
+await writeFile(new URL("sitemap.xml", out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "start", "articles", "timeline", "bibliography", "all", "browse", "about", "contribute", ...pending.filter(([e]) => indexed(e)).map(([e]) => e.slug)].map((s) => `<url><loc>${site}/${s}</loc></url>`).join("")}</urlset>`);
 await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
@@ -905,13 +920,16 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
   ["all.html", icons.entries, "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
   ["overviews.html", icons.overview, "Overviews", `Sparta, logistics, the Fremen Mirage: ${built.length} subjects, each with everything the blog says about it on one page.`],
   ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, place, period and subject with its count, from Roman rulers to naval warfare."],
-  ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(card).join("")}</nav>
 <h2>Diversions</h2><nav class=cards>${[
   ["random.html", icons.dice, "Random entry", "Open an entry at random."],
   ["random-post.html", icons.dice, "Random post", "Open a post of the blog at random."],
   ["clausewitz-drinking-game.html", icons.glass, "Clausewitz drinking game", `${drinks.length} drinks in ${new Set(drinks.map((d) => d.post)).size} posts so far.`],
   ["all.html?kind=cat", icons.cat, "Cats", "All the cats &amp; felines mentioned on the blog."],
+].map(card).join("")}</nav>
+<h2>The project</h2><nav class=cards>${[
+  ["about.html", icons.about, "About", "What ACOUPedia is for, how it works, and the choices behind it."],
+  ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake or suggest a subject, all through GitHub."],
 ].map(card).join("")}</nav>
 <h2 class=sub>Ideas of the blog</h2><ul class="pages two">${(byGroup.get("Ideas and arguments") ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a><p>${esc(c.summary)}</p></li>`).join("")}</ul>
 <h2 class=sub>Overviews by theme</h2><div class=parts>${contents}</div>
