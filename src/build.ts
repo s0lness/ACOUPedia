@@ -510,23 +510,61 @@ for (const l of subjectsOf.values()) l.sort((a, b) => b[1] - a[1]);
 const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const typeOf = (p: Post) => guests[p.id] ? "guest" : seriesOf.has(p.id) ? "series" : /^Fireside/i.test(p.title) ? "fireside" : /^(Gap Week|Miscellan|New Acquisitions|Referenda|Meet a Historian|Intermission|Things You Might)|Hiatus/i.test(p.title.trim()) ? "short" : "essay";
 const minor = (p: Post) => typeOf(p) === "short" || typeOf(p) === "fireside";
-const postWorlds = (ids: number[]) => {
-  const n = new Map<string, number>();
-  for (const id of ids) for (const e of W.inPost.get(id) ?? []) if (e.world && e.world !== "general" && !e.post && !e.parts) n.set(e.world, (n.get(e.world) ?? 0) + 1);
-  const total = [...n.values()].reduce((a, b) => a + b, 0);
-  return [...n].filter(([, c]) => c >= 3 && c / total >= 0.25).map(([w]) => w);
+const noFacets = { place: [] as string[], period: [] as string[], domain: [] as string[] };
+const facetsOf = (ids: number[]) => {
+  const seen = new Map<Entity, number>(), tally = { place: new Map<string, number>(), period: new Map<string, number>(), domain: new Map<string, number>() };
+  for (const id of ids) {
+    for (const e of W.inPost.get(id) ?? []) if (!e.post && !e.parts && e.kind !== "author") seen.set(e, (seen.get(e) ?? 0) + e.hits.filter((h) => h.post === id).length);
+    for (const [c, n] of subjectsOf.get(id) ?? []) seen.set(ofArticle.get(c.slug)!, (seen.get(ofArticle.get(c.slug)!) ?? 0) + n);
+  }
+  if (seen.size < 6) return noFacets;
+  let total = 0, placed = 0;
+  const add = (m: Map<string, number>, k: string, w: number) => m.set(k, (m.get(k) ?? 0) + w);
+  for (const [e, n] of seen) {
+    const w = 1 + Math.log2(1 + n), [place, period] = whereOf(e);
+    total += w;
+    placed += w;
+    if (e.work) placed -= w;
+    if (place && !e.work) for (const k of new Set([split(place)[0], place])) add(tally.place, k, w);
+    if (period && !e.work) for (const k of new Set([split(period)[0], period])) add(tally.period, k, w);
+    for (const d of domainsOf(e)) { add(tally.domain, d, w); if (fieldOf(e, d)) add(tally.domain, `${d}:${fieldOf(e, d)}`, w); }
+  }
+  const pick = (m: Map<string, number>, of: number, floor: number, narrow: number) =>
+    [...m].filter(([k, w]) => !k.includes(":") && w / of >= floor).sort((x, y) => y[1] - x[1]).slice(0, 2).filter(([, w], _, top) => w >= top[0][1] * 0.6).map(([k, w]) => {
+      const sub = [...m].filter(([x]) => x.startsWith(`${k}:`)).sort((x, y) => y[1] - x[1])[0];
+      return sub && sub[1] / w >= narrow ? sub[0] : k;
+    });
+  const place = pick(tally.place, placed, 0.25, 0.6);
+  return { place, period: place[0]?.startsWith("fiction") ? [] : pick(tally.period, placed, 0.25, 0.5), domain: pick(tally.domain, total, 0.2, 0.35) };
 };
-const postWorldLabels: [string, string][] = [["roman", "Roman"], ["greek", "Greek"], ["other", "Other ancient"], ["medieval", "Medieval"], ["modern", "Modern"], ["fiction", "Fiction"]];
+const facetFix: Record<string, Partial<Record<keyof typeof noFacets, string>>> = JSON.parse(await read("extract/post-facets.json"));
+for (const k of Object.keys(facetFix)) if (!series.has(k) && !posts.some((p) => p.title === k)) problems.push(`extract/post-facets.json: "${k}" is neither a series nor a post title`);
+const facetMemo = new Map<string, typeof noFacets>();
+const facetsFor = (key: string, ids: number[]) => facetMemo.get(key) ?? facetMemo.set(key, { ...facetsOf(ids), ...Object.fromEntries(Object.entries(facetFix[key] ?? {}).map(([k, v]) => [k, v.split(" ").filter(Boolean)])) }).get(key)!;
+const seriesFacets = (name: string) => facetsFor(name, series.get(name)!.map((p) => p.id));
+const postFacets = (p: Post) => (minor(p) ? noFacets : seriesOf.has(p.id) ? seriesFacets(seriesOf.get(p.id)!) : facetsFor(p.title, [p.id]));
+const withTops = (vs: string[]) => [...new Set(vs.flatMap((v) => [split(v)[0], v]))].join(" ");
+const facetData = (f: typeof noFacets) => `data-place="${withTops(f.place)}" data-period="${withTops(f.period)}" data-domain="${withTops(f.domain)}"`;
+const facetTags = (f: typeof noFacets) => [
+  ...f.place.map((v) => `<a class=tag href="articles.html?place=${v}">${esc(v.startsWith("fiction:") ? W.universes[split(v)[1]!] : whereLabel(v, placeLabel, subPlaceLabel))}</a>`),
+  ...f.period.map((v) => `<a class=tag href="articles.html?period=${v}">${whereLabel(v, epochLabel, epochSubs)}</a>`),
+  ...f.domain.map((v) => `<a class=tag href="articles.html?domain=${v}">${fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]]}</a>`),
+].join(" ");
+const placeItems = Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])]);
+const periodItems = Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])]);
+const subjectItems = [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]].map(([k, l]): [string, string, [string, string][]] => [k, l, Object.entries(fieldLabel[k])]);
+const present = (items: [string, string, [string, string][]?][], used: Set<string>) => items.filter(([k]) => used.has(k)).map(([k, l, subs]): [string, string, [string, string][]?] => [k, l, subs?.filter(([s]) => used.has(`${k}:${s}`))]).map(([k, l, subs]): [string, string, [string, string][]?] => (subs?.length ? [k, l, subs] : [k, l]));
+const usedFacets = (key: keyof typeof noFacets) => new Set([...posts.map(postFacets), ...seriesList.map(([name]) => seriesFacets(name))].flatMap((f) => withTops(f[key]).split(" ")));
 const aboutShards = Map.groupBy(W.all.filter((e) => !e.post && !e.parts), (e) => e.slug[0]);
 await mkdir(new URL("a/", out), { recursive: true });
 for (const [key, es] of aboutShards) await writeFile(new URL(`a/${key}.json`, out), JSON.stringify(Object.fromEntries(es.map((e) => [e.slug, [...e.posts]]))));
 const postItem = (p: Post) => {
   const subj = minor(p) ? [] : (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 4);
-  return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" data-w="${postWorlds([p.id]).join(" ")}"><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join("&nbsp;· ")}</p>` : ""}</li>`;
+  return `<li data-type=${typeOf(p)} data-d=${p.date.slice(0, 10)} data-y=${p.date.slice(0, 4)} data-k="${esc(norm(tkey(p)))}" data-g="${esc(subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other")}" ${facetData(postFacets(p))}><a href="${postHref(p.id)}" data-id=${p.id}>${esc(p.title.replace(/\s+/g, " "))}</a> <span class=meta>${day(p.date)}</span>${subj.length ? `<p>${subj.map(([c]) => `<a href="${c.slug}.html">${esc(c.title)}</a>`).join("&nbsp;· ")}</p>` : ""}</li>`;
 };
 const tkey = (p: Post) => plain(p.title).replace(/^\W+/, "");
 const serTopic = (ps: Post[]) => { const c = new Map<string, number>(); for (const p of ps) { const g = subjectsOf.get(p.id)?.[0]?.[0].group ?? "Other"; c.set(g, (c.get(g) ?? 0) + 1); } return [...c].sort((x, y) => y[1] - x[1])[0][0]; };
-const serItems = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date)).toReversed().map(([name, ps]) => seriesItem(name, ps, `data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" data-w="${postWorlds(ps.map((p) => p.id)).join(" ")}" data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
+const serItems = seriesList.toSorted((a, b) => a[1][0].date.localeCompare(b[1][0].date)).toReversed().map(([name, ps]) => seriesItem(name, ps, `data-type=series data-d=${ps[0].date.slice(0, 10)} data-y=${ps[0].date.slice(0, 4)} data-k="${esc(norm(name.replace(/^\W+/, "")))}" data-g="${esc(serTopic(ps))}" ${facetData(seriesFacets(name))} data-ids="${ps.map((p) => p.id).join(" ")}" `)).join("");
 const artTypes = [["essay", "Essays"], ["series", "Series"], ["fireside", "Fireside"], ["short", "Short"], ["guest", "Guest"]] as const;
 type MenuItem = readonly [string, string, (readonly [string, string])[]?];
 const icon = (d: string, dots = "") => `<svg viewBox="0 0 16 16" width=16 height=16 aria-hidden=true><path d="${d}" fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round />${dots}</svg>`;
@@ -559,7 +597,7 @@ await writeFile(
   shell(
     "All posts · ACOUPedia",
     `<header class="hero page"><h1>All posts</h1><p class=refintro>Every post on the blog since 2019.</p></header>
-<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=fcol><div class=frow>${menu("t", "Type", artTypes)}${menu("w", "Period", postWorldLabels)}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}<span class=tags></span></div></div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}</p></div>
+<div class=lw><div class=refbar><input class=psearch type=search placeholder="Search post titles" aria-label="Search post titles" autocomplete=off><div class=fcol><div class=frow>${menu("t", "Type", artTypes)}${menu("place", "Place", present(placeItems, usedFacets("place")))}${menu("period", "Period", present(periodItems, usedFacets("period")))}${menu("domain", "Subject", present(subjectItems, usedFacets("domain")))}${option("group", "Group", [["", "none"], ["y", "year"], ["g", "topic"]], "y")}<span class=tags></span></div></div>${option("sort", "Sort", [["d", "newest"], ["d", "oldest", 1], ["a", "A → Z"], ["a", "Z → A", 1]], "d")}<p class=status><span class="meta count"></span>${gctl}</p></div>
 <section class=artlist data-topics="${esc(JSON.stringify([...sections, "Other"]))}">${artDefault}</section><ul class=serpool hidden>${serItems}</ul></div>`,
     "articles.html",
   ),
@@ -641,15 +679,16 @@ const works: RefEntry[] = ref.works.map((w) => {
   return { id: "w-" + slugify(w.key), head: `<i>${esc(w.title)}</i>`, hits: w.hits,
     meta: `<span class=kindl>${media[mediumAt.get(w.medium) ?? media.length - 1][2]} · </span>` + [[names, w.year].filter(Boolean).join(", "), plural(n, "post"), w.recommended ? "<span class=star aria-label=recommended><span>recommended</span></span>" : ""].filter(Boolean).join("&nbsp;· "),
     page: `${ofWork.get(w)!.slug}.html`,
-    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, by: namesOf(w.by, authors).join("|"), p: [...new Set(w.hits.map((h) => h.post))].join(" "), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
+    data: { n, a: norm(w.title.replace(/^(the|a|an) /i, "")), t: mediumAt.has(w.medium) ? w.medium : "other", pl: withTops([whereOf(ofWork.get(w)!)[0]].filter(Boolean)), x: w.period, j: (workSubjects[w.key] ?? []).join(" "), f: w.recommended ? 1 : 0, by: namesOf(w.by, authors).join("|"), p: [...new Set(w.hits.map((h) => h.post))].join(" "), s: norm(`${w.title} ${au} ${w.year ?? ""}`) } };
 });
 const sorts = [["n", "most cited"], ["n", "least cited", 1], ["a", "A → Z"], ["a", "Z → A", 1]] as const;
-const refDims: { key: string; label: string; items: [string, string][]; group?: boolean }[] = [
+const refDims: { key: string; label: string; items: [string, string, [string, string][]?][]; group?: boolean }[] = [
   { key: "t", label: "Type", items: media.map(([k, l]) => [k, l]), group: true },
+  { key: "pl", label: "Place", items: placeItems },
   { key: "x", label: "Period", items: periodOrder.map((k) => [k, periods[k]]), group: true },
   { key: "j", label: "Subject", items: [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]] },
   { key: "f", label: "Recommended", items: [["1", "Recommended"]] },
-].map((d) => ({ ...d, items: d.items.filter(([k]) => works.some((e) => String(e.data[d.key]).split(" ").includes(k))) as [string, string][] }));
+].map((d) => ({ ...d, items: present(d.items, new Set(works.flatMap((e) => String(e.data[d.key]).split(" ")))) }));
 works.sort((x, y) => String(x.data.a).localeCompare(String(y.data.a)));
 await writeFile(new URL("bibliography.json", out), JSON.stringify({
   posts: Object.fromEntries([...new Set(works.flatMap((e) => e.hits.map((h) => h.post)))].map((id) => [id, refPosts[id]])),
@@ -702,7 +741,7 @@ for (const e of W.all) {
   const p = e.post, name = seriesOf.get(p.id), parts = name ? series.get(name)! : [], i = parts.indexOf(p);
   const topics = (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 10).map(([c]) => ofArticle.get(c.slug)!);
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part of the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>: ${parts.map((q, n) => (q === p ? `<b>${esc(part(q.title, name) || String(n + 1))}</b>` : `<a href="${postHref(q.id)}">${esc(part(q.title, name) || String(n + 1))}</a>`)).join(", ")}</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${facetTags(postFacets(p))}${facetTags(postFacets(p)) ? " · " : ""}${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part of the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>: ${parts.map((q, n) => (q === p ? `<b>${esc(part(q.title, name) || String(n + 1))}</b>` : `<a href="${postHref(q.id)}">${esc(part(q.title, name) || String(n + 1))}</a>`)).join(", ")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
 <section class=related>${block("Overviews", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
 }
@@ -712,7 +751,7 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">Series · ${e.parts.length} parts · ${span(e)}</p>${summary(esc(e.gloss))}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">${facetTags(seriesFacets(e.title))}${facetTags(seriesFacets(e.title)) ? " · " : ""}Series · ${e.parts.length} parts · ${span(e)}</p>${summary(esc(e.gloss))}
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
 <section class=related>${block("Overviews", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }
@@ -749,9 +788,9 @@ await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\nSitemap: $
 
 const dims: [string, string, [string, string, [string, string][]?][]][] = [
   ["kind", "Type", [["figure", "People", Object.entries(rolePlural).slice(0, 5)], ["author", "Authors, artists and scholars", Object.entries(rolePlural).slice(5)], ["state", "Peoples and states", Object.entries(subtypeLabel.state)], ["place", "Places"], ["institution", "Institutions"], ["event", "Wars and events", Object.entries(subtypeLabel.event)], ["myth", "Gods, myths and fictional characters", Object.entries(subtypeLabel.myth)], ["thing", "Weapons, vehicles and ships"], ["term", "Terms", [...langLists.map((l): [string, string] => [slugify(l.title.slice(0, -langSuffix.length)), l.title.slice(0, -langSuffix.length)]), ["foreign", "Other languages"], ["coined", "Coined by Devereaux"]]], ["work", "Works", [["book", "Books"], ["ancient", "Ancient and medieval sources"], ["article", "Articles"], ["game", "Games"], ["screen", "Films and TV"], ["novel", "Novels, plays and poems"], ["blog", "Blog posts"], ["podcast", "Podcasts"], ["video", "Videos"], ["website", "Websites"], ["document", "Laws, treaties and official documents"], ["speech", "Speeches and letters"], ["art", "Music and visual works"]]], ["topic", "Topics"], ["cat", "Cats"]]],
-  ["place", "Place", Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])])],
-  ["period", "Period", Object.entries(epochLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, epochSubs[k] && Object.entries(epochSubs[k])])],
-  ["domain", "Subject", [["military", "Military"], ["politics", "Politics and law"], ["society", "Economy and society"], ["religion", "Religion"], ["scholarship", "Scholarship and method"]].map(([k, l]): [string, string, [string, string][]] => [k, l, Object.entries(fieldLabel[k])])],
+  ["place", "Place", placeItems],
+  ["period", "Period", periodItems],
+  ["domain", "Subject", subjectItems],
 ];
 const tally = new Map<string, number>();
 for (const r of indexRows) {
