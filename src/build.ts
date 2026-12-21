@@ -432,7 +432,7 @@ const periodPill = (base: string, v: string, world?: string) => pill(`${base}?pe
 const domainPill = (base: string, v: string) => pill(`${base}?domain=${v}`, fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]], `k k-s-${split(v)[0]}`);
 const factLine = (pills: (string | false | undefined)[], rest: (string | false | undefined)[]) => {
   const row = pills.filter(Boolean).join(" "), tail = rest.filter(Boolean).join(" · ");
-  return row ? `<span class=pills>${row}</span>${tail && `<span class=rest><span class=sep>· </span>${tail}</span>`}` : tail;
+  return row ? `<span class="pills${tail ? " dot" : ""}">${row}</span>${tail && `<span class=rest>${tail}</span>`}` : tail;
 };
 const facts = (e: Entity) => factLine([
   pill(`all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}`, e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind], `k k-${hue[e.kind] ?? "none"}`),

@@ -141,12 +141,15 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); white-space: normal; margin: 0 0 var(--s-4); }
 .facts a, .aka a { text-underline-offset: 2px; }
 .facts .pills { display: contents; }
+.facts .dot .tag:last-child { position: relative; margin-right: calc(var(--s-2) + 1ch); }
+.facts .dot .tag:last-child::after { content: "·"; position: absolute; left: calc(100% + var(--s-2)); color: var(--muted); pointer-events: none; }
 @media (max-width: 40rem) {
   .facts .pills { display: flex; flex: 0 0 auto; gap: var(--s-2); width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .facts .pills::-webkit-scrollbar { display: none; }
   .facts .pills .tag { order: var(--o); }
   .facts .pills .tag:first-child { order: 0; }
-  .facts .sep { display: none; }
+  .facts .dot .tag:last-child { margin-right: 0; }
+  .facts .dot .tag:last-child::after { content: none; }
 }
 .aka a { color: var(--soft); }
 .facts a[href^="#"] { text-decoration: none; }
@@ -187,7 +190,6 @@ article a, .related a, .facts a, .summary a, .lead a { color: var(--accent); }
 a.tag { display: inline-block; color: inherit; text-decoration: none; white-space: nowrap; }
 a.tag:hover { text-decoration: underline; }
 .cite, .sep { font: var(--t-micro); line-height: 0; vertical-align: super; color: var(--muted); }
-.facts .sep { font: inherit; line-height: inherit; vertical-align: baseline; }
 .cite { text-decoration: none; margin-left: 1px; padding: 0 1px; scroll-margin-top: 40vh; }
 .cite:hover { color: var(--fg); text-decoration: underline; }
 .cite:target { color: var(--fg); background: var(--hover); border-radius: 3px; }
