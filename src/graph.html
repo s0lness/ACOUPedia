@@ -1,67 +1,143 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex"><title>Graph prototype · ACOUPedia</title>
 <style>
 html,body{margin:0;height:100%;background:#413e4a;color:#ece6ea;font:13px ui-monospace,Consolas,monospace;overflow:hidden}
-canvas{display:block;width:100vw;height:100vh}
-.bar{position:fixed;top:14px;left:18px;display:flex;gap:18px;align-items:center}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+.bar{position:fixed;top:14px;left:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .bar b{font:600 20px Georgia,serif}
+.bar a{color:#e8c3df}
 button{font:inherit;color:#b9b0bd;background:none;border:1px solid #5a5665;border-radius:999px;padding:4px 12px;cursor:pointer}
 button.on{color:#413e4a;background:#e8c3df;border-color:#e8c3df}
-.leg{position:fixed;bottom:14px;left:18px;display:flex;gap:16px;color:#b9b0bd}
+.leg{position:fixed;bottom:14px;left:18px;display:flex;gap:16px;flex-wrap:wrap;color:#b9b0bd;pointer-events:none}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#info{color:#b9b0bd}
 </style>
-<div class=bar><b>Posts</b><span><button data-m=free class=on>Free</button> <button data-m=period>By period</button></span><span id=info style="color:#b9b0bd"></span><a href="./" style="color:#e8c3df">ACOUPedia</a></div>
+<div class=bar><b>Posts</b><span><button data-m=free class=on>Free</button> <button data-m=period>By period</button></span><span id=info></span><a href="./">ACOUPedia</a></div>
 <div class=leg id=leg></div><canvas id=c></canvas>
 <script type=module>
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const E=__EDGES__;
 const doc=new DOMParser().parseFromString(await (await fetch("articles.html")).text(),"text/html");
-const hue={military:"#f09a9a",politics:"#9cc4ee",society:"#9fd0a8",religion:"#c9a9e8",scholarship:"#e6d38a","":"#8a8592"};
+const hue={military:"#f09a9a",politics:"#9cc4ee",society:"#9fd0a8",religion:"#c9a9e8",scholarship:"#e6d38a","":"#9a94a3"};
 const name={military:"Military",politics:"Politics",society:"Economy and society",religion:"Religion",scholarship:"Scholarly","":"No subject"};
-leg.innerHTML=Object.keys(hue).map(k=>"<span><i style='background:"+hue[k]+"'></i>"+name[k]+"</span>").join("")+"<span>size: posts linking here · thick line: series</span>";
+const info=document.getElementById("info"),leg=document.getElementById("leg"),cv=document.getElementById("c"),g=cv.getContext("2d");
+leg.innerHTML=Object.keys(hue).map(k=>"<span><i style='background:"+hue[k]+"'></i>"+name[k]+"</span>").join("");
 const nodes=[],by=new Map();
-for(const a of doc.querySelectorAll("li:not(.serli) > a[data-id]")){const li=a.parentElement;
-  const n={id:a.dataset.id,href:a.getAttribute("href"),title:a.textContent.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i,""),dom:(li.dataset.domain||"").split(" ")[0],per:(li.dataset.period||"").split(" ").filter(p=>p&&!p.includes(":")),deg:0,out:[],inn:[],x:0,y:0};
-  if(!by.has(n.id)){by.set(n.id,n);nodes.push(n)}}
-const links=E.filter(([a,b])=>by.has(a)&&by.has(b)).map(([a,b])=>[by.get(a),by.get(b)]);
-for(const [a,b] of links){b.deg++;a.out.push(b);b.inn.push(a)}
-const chains=[];for(const s of doc.querySelectorAll("li.serli[data-ids]")){const ids=s.dataset.ids.split(" ").map(i=>by.get(i)).filter(Boolean);for(let i=1;i<ids.length;i++)chains.push([ids[i-1],ids[i]])}
-info.textContent=nodes.length+" posts · "+links.length+" links between them";
-const poles={prehistory:[-1.5,0,"Prehistory"],antiquity:[-0.5,0,"Antiquity"],medieval:[0.5,0,"Middle Ages"],modern:[1.5,0,"Modern"],none:[0,1.0,"No period"]};
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const layout=(mode)=>{
-  const P=nodes.map((n,i)=>{const t=rnd()*6.283,r=200*Math.sqrt(rnd());return [Math.cos(t)*r,Math.sin(t)*r]});
-  const idx=new Map(nodes.map((n,i)=>[n,i]));
-  const target=nodes.map(n=>{if(mode!=="period")return [0,0];const ps=n.per.length?n.per:["none"];return [ps.reduce((s,p)=>s+poles[p][0],0)/ps.length*560,ps.reduce((s,p)=>s+poles[p][1],0)/ps.length*520]});
-  const pull=mode==="period"?0.16:0.018,ls=mode==="period"?0.0015:0.02;
-  for(let t=0;t<320;t++){const al=1-t/320,F=P.map(()=>[0,0]);
-    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){let dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d2=dx*dx+dy*dy+1;if(d2>40000)continue;const f=260/d2;F[i][0]+=dx*f;F[i][1]+=dy*f;F[j][0]-=dx*f;F[j][1]-=dy*f}
-    for(const [a,b] of links){const i=idx.get(a),j=idx.get(b),dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1];F[i][0]+=dx*ls;F[i][1]+=dy*ls;F[j][0]-=dx*ls;F[j][1]-=dy*ls}
-    for(const [a,b] of chains){const i=idx.get(a),j=idx.get(b),dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1];F[i][0]+=dx*0.12;F[i][1]+=dy*0.12;F[j][0]-=dx*0.12;F[j][1]-=dy*0.12}
-    for(let i=0;i<P.length;i++){F[i][0]+=(target[i][0]-P[i][0])*pull;F[i][1]+=(target[i][1]-P[i][1])*pull;const m=Math.hypot(F[i][0],F[i][1]),c=Math.min(1,30/(m||1));P[i][0]+=F[i][0]*c*al;P[i][1]+=F[i][1]*c*al}}
-  return P};
-const cv=document.getElementById("c"),g=cv.getContext("2d");let W,H,mode="free",hot=null,view={s:1,x:0,y:0};
-const fit=()=>{const dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+for(const a of doc.querySelectorAll("li:not(.serli) > a[data-id]")){
+  const li=a.parentElement;
+  if(by.has(a.dataset.id))continue;
+  const n={id:a.dataset.id,href:a.getAttribute("href"),title:a.textContent.replace(/^(Collections|Fireside|New Acquisitions|Miscellanea|Referenda):\s*/i,""),dom:(li.dataset.domain||"").split(" ")[0],per:(li.dataset.period||"").split(" ").filter(p=>p&&!p.includes(":")),deg:0,near:new Set()};
+  by.set(n.id,n);nodes.push(n);
+}
+const seen=new Set(),links=[];
+for(const [a,b] of E){
+  const s=by.get(a),t=by.get(b);
+  if(!s||!t)continue;
+  t.deg++;s.near.add(t);t.near.add(s);
+  const k=a<b?a+" "+b:b+" "+a;
+  if(!seen.has(k)){seen.add(k);links.push({source:s,target:t})}
+}
+info.textContent=nodes.length+" posts · "+E.length+" links";
+const poles={prehistory:[-1.5,0,"Prehistory"],antiquity:[-0.5,0,"Antiquity"],medieval:[0.5,0,"Middle Ages"],modern:[1.5,0,"Modern"],none:[0,1,"No period"]};
+const persOf=n=>n.per.length?n.per:["none"];
+const pole=(n,i)=>persOf(n).reduce((s,p)=>s+poles[p][i],0)/persOf(n).length*520;
+const rad=n=>3+Math.sqrt(n.deg)*1.15;
+let mode="free",t=d3.zoomIdentity,W=0,H=0,hot=null,focus=null,fade=0,queued=false;
+const link=d3.forceLink(links).distance(36);
+const base=link.strength();
+const sim=d3.forceSimulation(nodes)
+  .force("link",link)
+  .force("charge",d3.forceManyBody().strength(-110).distanceMax(700))
+  .force("x",d3.forceX(0).strength(0.05))
+  .force("y",d3.forceY(0).strength(0.05))
+  .force("collide",d3.forceCollide(n=>rad(n)+2))
+  .stop();
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r};
+const fitTo=()=>{
   const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  view.s=Math.min((W-80)/(x1-x0),(H-150)/(y1-y0));view.x=W/2-(x0+x1)/2*view.s;view.y=H/2+8-(y0+y1)/2*view.s};
-const sx=n=>n.x*view.s+view.x,sy=n=>n.y*view.s+view.y,rad=n=>2.6+Math.sqrt(n.deg)*1.25;
-const short=t=>t.length>38?t.slice(0,36)+"…":t;
-const top=()=>new Set([...nodes].sort((a,b)=>b.deg-a.deg).slice(0,14));
-const draw=()=>{g.clearRect(0,0,W,H);const near=hot&&new Set([hot,...hot.out,...hot.inn]);
-  g.lineWidth=0.6;g.strokeStyle=hot?"rgba(236,230,234,0.04)":"rgba(236,230,234,0.09)";g.beginPath();for(const [a,b] of links){g.moveTo(sx(a),sy(a));g.lineTo(sx(b),sy(b))}g.stroke();
-  g.lineWidth=1.8;g.strokeStyle=hot?"rgba(236,230,234,0.12)":"rgba(236,230,234,0.38)";g.beginPath();for(const [a,b] of chains){g.moveTo(sx(a),sy(a));g.lineTo(sx(b),sy(b))}g.stroke();
-  if(hot){g.lineWidth=1.2;g.strokeStyle="#e8c3df";g.beginPath();for(const b of hot.out){g.moveTo(sx(hot),sy(hot));g.lineTo(sx(b),sy(b))}g.stroke();g.strokeStyle="rgba(236,230,234,0.7)";g.beginPath();for(const b of hot.inn){g.moveTo(sx(hot),sy(hot));g.lineTo(sx(b),sy(b))}g.stroke()}
-  for(const n of nodes){g.globalAlpha=near&&!near.has(n)?0.18:1;g.fillStyle=hue[n.dom]??hue[""];g.beginPath();g.arc(sx(n),sy(n),rad(n),0,6.283);g.fill()}
-  g.globalAlpha=1;g.font="12px Georgia,serif";g.fillStyle="#ece6ea";g.textBaseline="middle";
-  const lab=hot?[hot,...[...hot.out,...hot.inn].sort((a,b)=>b.deg-a.deg).slice(0,8)]:[...top()];
-  const placed=[];for(const n of lab){g.font=(n===hot?"600 14px":"12px")+" Georgia,serif";const t=n===hot?n.title:short(n.title),w=g.measureText(t).width,x=Math.min(sx(n)+rad(n)+5,W-w-8),y=sy(n);if(n!==hot&&placed.some(q=>x<q[0]+q[2]+6&&q[0]<x+w+6&&Math.abs(q[1]-y)<19))continue;placed.push([x,y,w]);g.fillStyle="rgba(65,62,74,0.82)";g.fillRect(x-3,sy(n)-9,w+6,18);g.fillStyle="#ece6ea";g.fillText(t,x,sy(n))}
-  if(mode==="period"){g.font="11px ui-monospace,Consolas,monospace";g.fillStyle="#b9b0bd";g.textAlign="center";for(const k in poles){const ns=nodes.filter(n=>(n.per.length?n.per:["none"]).length===1&&(n.per[0]||"none")===k);if(!ns.length)continue;const x=ns.reduce((s,n)=>s+sx(n),0)/ns.length,y=Math.min(...ns.map(sy))-16;g.fillText(poles[k][2].toUpperCase()+"  "+ns.length,x,y)}g.textAlign="left"}};
-const set=(m,instant)=>{mode=m;seed=7;const P=layout(m),from=nodes.map(n=>[n.x,n.y]);for(const b of document.querySelectorAll("button"))b.classList.toggle("on",b.dataset.m===m);
-  const t0=performance.now(),step=(now)=>{const k=instant?1:Math.min(1,(now-t0)/500),e=k*k*(3-2*k);nodes.forEach((n,i)=>{n.x=from[i][0]+(P[i][0]-from[i][0])*e;n.y=from[i][1]+(P[i][1]-from[i][1])*e});fit();draw();if(k<1)requestAnimationFrame(step)};step(t0)};
+  const k=Math.min((W-80)/(x1-x0),(H-140)/(y1-y0),2.2);
+  return d3.zoomIdentity.translate(W/2-(x0+x1)/2*k,H/2+6-(y0+y1)/2*k).scale(k);
+};
+const draw=()=>{
+  queued=false;
+  const r=devicePixelRatio||1,target=hot?1:0;
+  fade+=(target-fade)*0.22;
+  if(Math.abs(target-fade)<0.01){fade=target;if(!hot)focus=null}
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+  g.save();g.translate(t.x,t.y);g.scale(t.k,t.k);
+  g.lineWidth=0.7/Math.sqrt(t.k);
+  g.strokeStyle="rgba(236,230,234,"+(0.14*(1-fade*0.8))+")";
+  g.beginPath();for(const l of links){g.moveTo(l.source.x,l.source.y);g.lineTo(l.target.x,l.target.y)}g.stroke();
+  if(focus){
+    g.strokeStyle="rgba(232,195,223,"+0.85*fade+")";g.lineWidth=1.1/Math.sqrt(t.k);
+    g.beginPath();for(const n of focus.near){g.moveTo(focus.x,focus.y);g.lineTo(n.x,n.y)}g.stroke();
+  }
+  for(const n of nodes){
+    const lit=!focus||n===focus||focus.near.has(n);
+    g.globalAlpha=lit?1:1-fade*0.85;
+    g.fillStyle=hue[n.dom]??hue[""];
+    g.beginPath();g.arc(n.x,n.y,rad(n)*(n===focus?1+fade*0.25:1),0,6.2832);g.fill();
+  }
+  g.restore();g.globalAlpha=1;
+  const zoomed=Math.max(0,Math.min(1,(t.k-1.25)/0.6));
+  g.textAlign="center";g.textBaseline="top";
+  for(const n of nodes){
+    const lit=focus&&(n===focus||focus.near.has(n));
+    const a=n===focus?fade:Math.max(lit?fade*(focus.near.size>14?zoomed:1):0,zoomed*(focus&&!lit?1-fade*0.85:1));
+    if(a<0.03)continue;
+    const x=t.applyX(n.x),y=t.applyY(n.y)+rad(n)*t.k+4;
+    if(x<-120||x>W+120||y<-20||y>H+20)continue;
+    g.font=(n===focus?"600 14px":"12px")+" Georgia,serif";
+    const s=n===focus||n.title.length<=42?n.title:n.title.slice(0,40)+"…";
+    g.fillStyle="rgba(65,62,74,"+0.75*a+")";
+    const w=g.measureText(s).width;g.fillRect(x-w/2-3,y-2,w+6,n===focus?20:17);
+    g.fillStyle="rgba(236,230,234,"+a+")";g.fillText(s,x,y);
+  }
+  if(mode==="period"&&!focus){
+    g.font="11px ui-monospace,Consolas,monospace";g.fillStyle="#b9b0bd";g.textBaseline="bottom";
+    for(const k in poles){
+      const ns=nodes.filter(n=>persOf(n).length===1&&persOf(n)[0]===k);
+      if(!ns.length)continue;
+      g.fillText(poles[k][2].toUpperCase()+"  "+ns.length,t.applyX(d3.mean(ns,n=>n.x)),t.applyY(d3.min(ns,n=>n.y))-14);
+    }
+  }
+  if(fade!==target)kick();
+};
+const kick=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+const pick=(e)=>{
+  const [px,py]=d3.pointer(e,cv),[x,y]=t.invert([px,py]);
+  const n=sim.find(x,y,30/t.k+14);
+  return n&&Math.hypot(n.x-x,n.y-y)<rad(n)+7/t.k?n:null;
+};
+const zoom=d3.zoom().scaleExtent([0.15,8]).on("zoom",e=>{t=e.transform;kick()});
+const drag=d3.drag()
+  .subject(e=>pick(e.sourceEvent))
+  .on("start",e=>{if(!e.active)sim.alphaTarget(0.25).restart();e.subject.fx=e.subject.x;e.subject.fy=e.subject.y})
+  .on("drag",e=>{const [x,y]=t.invert(d3.pointer(e.sourceEvent,cv));e.subject.fx=x;e.subject.fy=y})
+  .on("end",e=>{if(!e.active)sim.alphaTarget(0);e.subject.fx=null;e.subject.fy=null});
+const sel=d3.select(cv).call(drag).call(zoom).on("dblclick.zoom",null);
+const hover=(n)=>{if(n===hot)return;hot=n;if(n)focus=n;cv.style.cursor=n?"pointer":"";kick()};
+cv.addEventListener("pointermove",e=>{if(e.pointerType!=="touch"&&!e.buttons)hover(pick(e))});
+cv.addEventListener("pointerleave",()=>hover(null));
+cv.addEventListener("click",e=>{
+  const n=pick(e);
+  if(!n){hover(null);return}
+  if(matchMedia("(hover:hover)").matches||hot===n)location.href=n.href;else hover(n);
+});
+const set=(m)=>{
+  mode=m;
+  for(const b of document.querySelectorAll("button"))b.classList.toggle("on",b.dataset.m===m);
+  link.strength(m==="period"?(l,i)=>base(l,i,links)*0.06:base);
+  sim.force("charge").strength(m==="period"?-150:-110);
+  sim.force("x",d3.forceX(n=>m==="period"?pole(n,0):0).strength(m==="period"?0.09:0.05));
+  sim.force("y",d3.forceY(n=>m==="period"?pole(n,1):0).strength(m==="period"?0.09:0.05));
+  sim.alpha(0.9).restart();
+  setTimeout(()=>sel.transition().duration(700).call(zoom.transform,fitTo()),900);
+};
 for(const b of document.querySelectorAll("button"))b.onclick=()=>set(b.dataset.m);
-const pick=(e)=>{let best=null,bd=14;for(const n of nodes){const d=Math.hypot(sx(n)-e.clientX,sy(n)-e.clientY)-rad(n);if(d<bd){bd=d;best=n}}return best};
-let drag=null,moved=false;cv.onmousedown=(e)=>{drag=[e.clientX,e.clientY];moved=false};onmouseup=()=>{drag=null};cv.onwheel=(e)=>{e.preventDefault();const k=Math.exp(-e.deltaY*0.0015);view.x=e.clientX-(e.clientX-view.x)*k;view.y=e.clientY-(e.clientY-view.y)*k;view.s*=k;draw()};
-cv.onmousemove=(e)=>{if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(moved||Math.hypot(dx,dy)>3){moved=true;view.x+=dx;view.y+=dy;drag=[e.clientX,e.clientY];draw()}return}const n=pick(e);if(n!==hot){hot=n;cv.style.cursor=n?"pointer":"";draw()}};
-cv.onclick=(e)=>{if(moved)return;const n=pick(e);if(n)location.href=n.href};
-onresize=()=>{fit();draw()};
-window.proto={set,hl:(re)=>{hot=nodes.find(n=>re.test(n.title));draw();return hot&&[hot.title,hot.deg,hot.out.length]},top:()=>[...top()].map(n=>[n.title,n.deg])};
-set("free",true);
+addEventListener("resize",()=>{size();kick()});
+size();
+sim.tick(140);
+sel.call(zoom.transform,fitTo());
+sim.on("tick",kick).alpha(0.2).restart();
+window.proto={set,hl:(re)=>{const n=nodes.find(x=>re.test(x.title));hover(n);return n&&[n.title,n.deg,n.near.size]},zoom:(k)=>sel.call(zoom.scaleBy,k)};
 </script>
