@@ -2131,5 +2131,13 @@
 "wolfgang-von-mansfeld": "europe:germany",
 "banu-abs": "mena:arabia",
 "battle-of-ura-ir": "mena:arabia",
-"rammed-earth": "europe"
+"rammed-earth": "europe",
+"confucius": "asia:east",
+"analects": "asia:east",
+"the-art-of-war": "asia:east",
+"the-book-of-lord-shang": "asia:east",
+"bhagavad-gita": "asia:south",
+"william-wallace": "europe:britain",
+"gripus": "roman",
+"lucius": "roman"
 }

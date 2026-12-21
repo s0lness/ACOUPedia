@@ -110,5 +110,13 @@
 "lucius-tarquinius-priscus": "antiquity",
 "aleksandr-solzhenitsyn": "modern:cold-war",
 "gallic-invasion-of-greece": "antiquity:hellenistic",
-"livre-tournois": "medieval:high-medieval"
+"livre-tournois": "medieval:high-medieval",
+"confucius": "antiquity",
+"analects": "antiquity",
+"the-art-of-war": "antiquity",
+"the-book-of-lord-shang": "antiquity",
+"bhagavad-gita": "antiquity",
+"william-wallace": "medieval:late-medieval",
+"gripus": "antiquity:roman-republic",
+"lucius": "antiquity:roman-empire"
 }

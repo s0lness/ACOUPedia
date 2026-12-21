@@ -438,7 +438,7 @@ const factLine = (pills: (string | false | undefined)[], rest: (string | false |
   return row ? `<span class="pills${tail ? " dot" : ""}">${row}</span>${tail && `<span class=rest>${tail}</span>`}` : tail;
 };
 const facts = (e: Entity) => factLine([
-  pill(`all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}`, e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind], `k k-${hue[e.kind] ?? "none"}`),
+  pill(`all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}`, e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : e.universe && e.kind === "thing" ? "Object or creature" : kindLabel[e.kind], `k k-${hue[e.kind] ?? "none"}`),
   e.article && pill("overviews.html", "Overview"),
   e.universe && fictionLabel[e.kind] && pill("all.html?place=fiction", "Fictional", "k k-fiction"),
   e.universe && pill(`all.html?place=fiction:${e.universe}`, esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe]), "k k-pin"),

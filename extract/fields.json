@@ -1505,7 +1505,6 @@
 "half-plate": "military:arms",
 "halfway-to-nowhere-liberian-former-child-soldiers-in-a-ghanaian-refugee-camp": "military:logistics",
 "haliaia-teleia": "politics:offices",
-"hallstatt-culture": "scholarship:sources",
 "hamline-university": "scholarship:academia",
 "hamula": "society:family",
 "han-agriculture-the-formation-of-early-chinese-agrarian-economy": "society:farming",
@@ -2409,7 +2408,7 @@
 "operational-tether": "military:logistics",
 "operations": "military:strategy",
 "opheleia": "politics:diplomacy",
-"oppidum": "society:classes",
+"oppidum": "military:fortification",
 "oppugnatio": "military:fortification",
 "opsonion": "military:logistics",
 "optimo-iure": "politics:citizenship",
@@ -3943,5 +3942,9 @@
 "zeugitai": "politics:citizenship",
 "zeus-horkios": "religion:gods",
 "zornhau": "military:tactics",
-"zur-eisenzeitlichen-bewaffnung-und-kampfesweise-auf-der-iberischen-halbinsel": "military:arms"
+"zur-eisenzeitlichen-bewaffnung-und-kampfesweise-auf-der-iberischen-halbinsel": "military:arms",
+"umbo": "military:arms",
+"constantia": "society:values",
+"deos": "military:tactics",
+"de-lingua-latina": "scholarship:language"
 }
