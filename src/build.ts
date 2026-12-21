@@ -839,8 +839,11 @@ const more = (e: Entity) => {
   return from.length ? `<h2>Linked from</h2><p class=links>${from.slice(0, 40).map(link).join("&nbsp;· ")}${from.length > 40 ? ` <span class=meta>and ${from.length - 40} more</span>` : ""}</p>` : "";
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
-await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>ACOUPedia is open: anyone can fix a page, and the whole site lives in a public repository.</p></header>
+await writeFile(new URL("contribute.html", out), shell("Contribute · ACOUPedia", `<header class="hero page"><h1>Contribute</h1><p class=refintro>What ACOUPedia is for, and how to fix it or add to it.</p></header>
 <article>
+<p>ACOUPedia is a reader’s companion to ${blog}, the blog where the historian ${bret} has written since 2019 about ancient and medieval warfare, farming, states, and the history behind films and games. Its posts are long and build on one another: an idea explained in one series comes back in ten others, years apart.</p>
+<p>This site gathers those threads. Every person, place, term and book the blog mentions has an entry, with the sentences where it appears and a link to each post. The recurring subjects have a longer overview. Use it to look something up and to find which post to read next.</p>
+<p>It is an unofficial fan project, and contributions are welcome. Everything lives in a <a href="${repo}">public GitHub repository</a>: you can fix an overview, report a wrong entry or propose a new subject there. The rest of this page explains how.</p>
 <h2 id=fix>Fix a page</h2>
 <p>Every page ends with a link. On one of the ${built.length} overviews it reads <em>Edit this overview on GitHub</em> and opens its source file in GitHub’s editor: make your changes, describe them, and GitHub turns them into a proposed edit reviewed before going live. All you need is a free GitHub account.</p>
 <p>On the short entries the link reads <em>Report a problem with this page</em> and opens a pre-filled form. Say what is wrong: a bad definition, two entries for the same person, or a wrong category.</p>
