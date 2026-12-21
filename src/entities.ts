@@ -114,7 +114,7 @@ export function buildEntities(src: {
     const plain = (e: Entity) => !e.work && !e.post && !e.parts;
     const target = all.find((e) => e.article?.slug === to) ?? all.find((e) => e.title === to && plain(e));
     const sources = all.filter((e) => e.title === from && e !== target && plain(e) && !e.article);
-    if (!target) { src.warn(`aliases.json: "${from}" points to "${to}", which does not exist`); continue; }
+    if (!target) { src.warn(`data/aliases.json: "${from}" points to "${to}", which does not exist`); continue; }
     if (!sources.length) { target.aka.push(from); redirects.push([slugify(from), target]); }
     for (const s of sources) {
       target.aka.push(s.title);

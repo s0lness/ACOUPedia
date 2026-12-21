@@ -28,8 +28,8 @@ Body.
 - Every factual sentence ends with at least one citation `{{n}}` taken from the input, pointing at a sentence that supports it. Up to three per sentence.
 - Only what the input says. No outside knowledge, no dates or figures he does not give.
 - At most one direct quote, under 20 words, only if the wording itself matters.
-- Link other pages with `[[slug]]` where his text makes the connection. Allowed slugs are listed in `concepts.json`. Link a subject once, at its first mention.
+- Link other pages with `[[slug]]` where his text makes the connection. Allowed slugs are listed in `data/concepts.json`. Link a subject once, at its first mention.
 - End with `## Main posts`: two to six lines, each `- {{n}}` alone, n being a mention from that post. Pick the posts where the subject is treated at length. The site turns each line into the post title.
 - Formatting available: paragraphs, `##`, `**bold**` (subject name only), `*italic*` (titles of works), `[[slug]]`, `{{n}}`, `- ` bullets. No em dashes. No blockquotes.
 
-Check before you finish: every `{{n}}` exists in the input and supports its sentence; every `[[slug]]` is in `concepts.json`.
+Check before you finish: every `{{n}}` exists in the input and supports its sentence; every `[[slug]]` is in `data/concepts.json`.

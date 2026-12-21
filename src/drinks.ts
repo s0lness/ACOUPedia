@@ -5,7 +5,7 @@ const decode = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fr
 const plain = (html: string) => decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
 type Raw = { id: number; date: string; link: string; title: { rendered: string }; content: { rendered: string } };
-const only = Number(process.argv[2]), file = new URL("../drinks.json", import.meta.url), fields = "_fields=id,date,link,title,content";
+const only = Number(process.argv[2]), file = new URL("../data/drinks.json", import.meta.url), fields = "_fields=id,date,link,title,content";
 const posts: Raw[] = only ? [await (await fetch(`https://acoup.blog/wp-json/wp/v2/posts/${only}?${fields}`)).json()] : [];
 for (let page = 1; !only; page++) {
   const res = await fetch(`https://acoup.blog/wp-json/wp/v2/posts?per_page=100&page=${page}&${fields}`);

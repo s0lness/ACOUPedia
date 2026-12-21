@@ -10,7 +10,7 @@ import type { Row } from "./client/search";
 const root = new URL("../", import.meta.url);
 const out = new URL(`${process.env.OUT ?? "site"}/`, root);
 const read = async (path: string) => readFile(new URL(path, root), "utf8");
-const concepts: Concept[] = JSON.parse(await read("concepts.json"));
+const concepts: Concept[] = JSON.parse(await read("data/concepts.json"));
 const titles = new Map(concepts.map((c) => [c.slug, c.title]));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const problems: string[] = [];
@@ -104,7 +104,7 @@ function allMentions(mentions: Mention[]): string {
 }
 
 type Drink = { post: number; title: string; date: string; link: string; sentence: string; jump: string };
-const drinks: Drink[] = JSON.parse(await read("drinks.json"));
+const drinks: Drink[] = JSON.parse(await read("data/drinks.json"));
 const drinkSection = () => {
   const [first] = drinks, last = drinks.at(-1)!;
   const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
@@ -211,7 +211,7 @@ const mainLine = (ids: number[]) => {
   return `<p class=lead>Major occurrences: ${list}.</p>`;
 };
 
-const seriesSummary: Record<string, string> = JSON.parse(await read("series.json"));
+const seriesSummary: Record<string, string> = JSON.parse(await read("data/series.json"));
 const excerpt = (p: Post) => {
   const t = (p.paragraphs.find((x) => x.length > 160) ?? p.paragraphs[0] ?? "").replace(/\s+/g, " ").trim();
   return t.length > 340 ? t.slice(0, t.lastIndexOf(" ", 330)) + "…" : t;
@@ -234,15 +234,15 @@ const W = buildEntities({
     return w.year && w.year >= 1500 ? ["modern", yearEra(w.year)] : undefined;
   },
   articles: built, names: ref.names, terms: ref.terms, works: ref.works, posts, series: seriesList, isForeign,
-  aliases: JSON.parse(await read("aliases.json")), warn: (problem) => problems.push(problem),
+  aliases: JSON.parse(await read("data/aliases.json")), warn: (problem) => problems.push(problem),
   workGloss: (w) => `${mediumLabel[w.medium] ?? "Work"}${w.by ? ` by ${listed(namesOf(w.by, authors))}` : ""}${w.year ? `, ${w.year < 0 ? `${-w.year} BC` : w.year}` : ""}.`,
   seriesGloss: (name) => seriesSummary[name] ?? "",
   postTitle: (p) => plain(p.title),
   postGloss: excerpt,
 });
-const glosses: Record<string, string> = JSON.parse(await read("glosses.json"));
+const glosses: Record<string, string> = JSON.parse(await read("data/glosses.json"));
 for (const e of W.all) if (!e.article && !e.post) e.gloss = (glosses[e.slug] ?? e.gloss).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-for (const slug of Object.keys(glosses)) if (!W.all.some((e) => e.slug === slug)) console.log(`  glosses.json: no page "${slug}"`);
+for (const slug of Object.keys(glosses)) if (!W.all.some((e) => e.slug === slug)) console.log(`  data/glosses.json: no page "${slug}"`);
 for (const e of W.all) if (e.kind === "other") console.log(`  ${e.slug}: no kind, set "cat" in extract/names-map.json`);
 const ofArticle = new Map(W.all.filter((e) => e.article).map((e) => [e.article!.slug, e]));
 const ofPost = new Map(W.all.filter((e) => e.post).map((e) => [e.post!.id, e]));
@@ -258,7 +258,7 @@ const block = (label: string, es: Entity[], id = "") => (es.length ? `<h2${id ? 
 
 const clip = (t: string) => (t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 105)) + "…" : t);
 const workGroup: Record<string, string> = { book: "book", ancient: "ancient", article: "article", game: "game", film: "screen", tv: "screen", fiction: "novel", play: "novel", poem: "novel", blog: "blog", podcast: "podcast", video: "video", website: "website", speech: "speech", art: "art" };
-const wikipedia: Record<string, string> = JSON.parse(await read("wikipedia.json"));
+const wikipedia: Record<string, string> = JSON.parse(await read("data/wikipedia.json"));
 const langSuffix = "-language terms";
 const langLists = W.lists.filter((l) => l.title.endsWith(langSuffix)).sort((a, b) => b.members.length - a.members.length);
 const langOf = (e: Entity) => { const l = e.lists.find((x) => x.title.endsWith(langSuffix)); return l ? slugify(l.title.slice(0, -langSuffix.length)) : e.origin === "foreign" && e.lang && e.lang !== "English" ? "foreign" : ""; };
@@ -266,7 +266,7 @@ const subtypes: Record<string, string> = JSON.parse(await read("extract/subtypes
 const subtypeLabel: Record<string, Record<string, string>> = { state: { state: "States and empires", people: "Peoples and tribes", dynasty: "Dynasties and houses" }, event: { war: "Wars and campaigns", battle: "Battles and sieges" }, myth: { fictional: "Fictional characters", god: "Gods and mythical figures" } };
 for (const [k, v] of Object.entries(subtypes)) if (!W.all.some((e) => e.slug === k && subtypeLabel[e.kind]?.[v])) problems.push(`extract/subtypes.json: "${k}": "${v}" matches nothing`);
 const subKind = (e: Entity) => e.kind === "term" ? (e.origin === "coined" ? "coined" : langOf(e)) : e.work ? (workGroup[e.work.medium] ?? "document") : (e.role ?? (e.kind === "myth" ? (e.universe ? "fictional" : "god") : (subtypes[e.slug] ?? "")));
-const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await read("images.json"));
+const images: Record<string, { src: string; w: number; h: number; post: number }> = JSON.parse(await read("data/images.json"));
 const portrait = (e: Entity) => {
   const i = images[e.slug];
   return i ? `<figure class=portrait><img src="${esc(i.src)}" width=${i.w} height=${i.h} alt="${esc(e.title)}" loading=lazy><figcaption class=meta>Photo by ${bret}, from <a href=${postHref(i.post)}>${esc(plain(postById.get(i.post)!.title))}</a></figcaption></figure>` : "";
@@ -479,7 +479,7 @@ ${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
     )]);
 }
-for (const [name] of seriesList) if (!seriesSummary[name]) problems.push(`series.json: no summary for "${name}"`);
+for (const [name] of seriesList) if (!seriesSummary[name]) problems.push(`data/series.json: no summary for "${name}"`);
 const seriesItem = (name: string, ps: Post[], data: string) => `<li class=serli ${data}data-series=${seriesId(name)}><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>${esc(name)}</span>${pageLink(serHref(name))} <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>${seriesSummary[name] ? `<p class=sum>${esc(seriesSummary[name])}</p>` : ""}<ul hidden>${ps.map((p) => `<li><a href="${postHref(p.id)}">${esc(p.title.replace(/\s+/g, " "))}</a></li>`).join("")}</ul></li>`;
 
 const byGroup = Map.groupBy(built, (c) => c.group);

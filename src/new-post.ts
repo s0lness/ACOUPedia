@@ -41,7 +41,7 @@ async function add(id: number) {
   const post = await json<Post>(`posts/${id}.json`);
   if (!existsSync(new URL(`extract/${id}.json`, root))) throw new Error(`extract/${id}.json is missing`);
   const extract = await json<Record<string, Record<string, unknown>[]> & { post: number }>(`extract/${id}.json`);
-  const text = flat(post.paragraphs.join(" ")), slugs = new Set((await json<Concept[]>("concepts.json")).map((c) => c.slug)), errors: string[] = [];
+  const text = flat(post.paragraphs.join(" ")), slugs = new Set((await json<Concept[]>("data/concepts.json")).map((c) => c.slug)), errors: string[] = [];
   if (extract.post !== id) errors.push(`"post" must be ${id}`);
   for (const [section, checks] of Object.entries(fields)) {
     if (!Array.isArray(extract[section])) { errors.push(`"${section}" must be a list`); continue; }
@@ -49,7 +49,7 @@ async function add(id: number) {
       const label = `${section}[${i}] ${row.title ?? row.name ?? row.term ?? ""}`;
       for (const [key, ok] of Object.entries(checks)) if (!ok(row[key])) errors.push(`${label}: bad "${key}": ${JSON.stringify(row[key])}`);
       if (typeof row.quote !== "string" || !text.includes(flat(row.quote))) errors.push(`${label}: the quote is not in the post word for word`);
-      for (const t of (row.topics as string[] | undefined) ?? []) if (!slugs.has(t)) errors.push(`${label}: topic "${t}" is not an article slug of concepts.json`);
+      for (const t of (row.topics as string[] | undefined) ?? []) if (!slugs.has(t)) errors.push(`${label}: topic "${t}" is not an article slug of data/concepts.json`);
     });
   }
   if (errors.length) { console.log(errors.join("\n")); process.exit(1); }
@@ -59,7 +59,7 @@ async function add(id: number) {
   await save("extract/posts.json", posts);
 
   const touched: string[] = [];
-  for (const concept of await json<Concept[]>("concepts.json")) {
+  for (const concept of await json<Concept[]>("data/concepts.json")) {
     const path = `mentions/${concept.slug}.json`, mentions = await json<Mention[]>(path);
     if (mentions.some((m) => m.post === id)) continue;
     const found = mentionsIn(concept, post, Math.max(0, ...mentions.map((m) => m.n)));

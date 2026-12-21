@@ -64,16 +64,18 @@ Open `site/index.html`, or serve `site/` with any static server.
 ## Layout
 
 ```
-concepts.json     the written articles: slug, title, theme, pattern that finds their mentions
+data/
+  concepts.json   the written articles: slug, title, theme, pattern that finds their mentions
+  glosses.json    corrected one-line definitions
+  aliases.json    merged entries and alternate names
+  series.json     one-line summary per series
+  images.json     photos shown on entries
+  wikipedia.json  the Wikipedia article of each entry (with its -fix and -skip corrections)
+  drinks.json     the Clausewitz drinking game tally
 pages/            one Markdown file per written article
 writing.md        how an article is written
 mentions/         every sentence of the blog matching each article (pins the citation numbers)
 extract/          per post, the people, places, terms and works it mentions, plus correction maps
-glosses.json      corrected one-line definitions
-aliases.json      merged entries and alternate names
-series.json       one-line summary per series
-images.json       photos shown on entries
-drinks.json       the Clausewitz drinking game tally
 src/
   fetch.ts        downloads the posts
   mentions.ts     builds mentions/
@@ -89,11 +91,11 @@ site/             the generated site, as deployed
 | To | Edit |
 |---|---|
 | Fix or extend a written article | `pages/<slug>.md`, following `writing.md` |
-| Add an article on a new subject | a line in `concepts.json`, then `bun src/mentions.ts` and a new `pages/<slug>.md` |
-| Fix the one-line definition of a short entry | `glosses.json` |
-| Merge two entries, or add another name for one | `aliases.json` |
+| Add an article on a new subject | a line in `data/concepts.json`, then `bun src/mentions.ts` and a new `pages/<slug>.md` |
+| Fix the one-line definition of a short entry | `data/glosses.json` |
+| Merge two entries, or add another name for one | `data/aliases.json` |
 | Fix a category, a definition or a wrong merge in the short entries | the correction maps in `extract/` (`names-map.json`, `terms-map.json`) |
-| Add a photo to an entry | `images.json` |
+| Add a photo to an entry | `data/images.json` |
 | Change the look or the engine | `src/` |
 
 Pull requests are welcome. Leave `site/` out of them: it is rebuilt on merge, and a fresh download of the posts changes thousands of generated files. `AGENTS.md` describes how the engine works and what to watch for.

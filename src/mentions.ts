@@ -3,7 +3,7 @@ import { guests, type Post, type Concept, type Mention } from "./corpus";
 import { mentionsIn } from "./match";
 
 const root = new URL("../", import.meta.url);
-const concepts: Concept[] = JSON.parse(await readFile(new URL("concepts.json", root), "utf8"));
+const concepts: Concept[] = JSON.parse(await readFile(new URL("data/concepts.json", root), "utf8"));
 const posts: Post[] = await Promise.all(
   (await readdir(new URL("posts/", root)))
     .filter((f) => f.endsWith(".json"))

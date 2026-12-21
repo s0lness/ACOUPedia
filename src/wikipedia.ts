@@ -1,7 +1,7 @@
 const rows: [string, string, string, string][] = JSON.parse(await Bun.file(new URL("../site/index.json", import.meta.url)).text());
 const kinds = ["figure", "author", "state", "place", "institution", "event", "myth", "thing", "term"];
 const want = rows.filter((r) => kinds.includes(r[2]));
-const skip = new Set<string>(await Bun.file(new URL("../wikipedia-skip.json", import.meta.url)).json());
+const skip = new Set<string>(await Bun.file(new URL("../data/wikipedia-skip.json", import.meta.url)).json());
 const other = /^(Name list|Surname list|Given name|Set index|Index of|List of ships)\b/;
 const out: Record<string, string> = {};
 for (let i = 0; i < want.length; i += 50) {
@@ -20,6 +20,6 @@ for (let i = 0; i < want.length; i += 50) {
   }
   await Bun.sleep(1000);
 }
-Object.assign(out, await Bun.file(new URL("../wikipedia-fix.json", import.meta.url)).json());
-await Bun.write(new URL("../wikipedia.json", import.meta.url), "{\n" + Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
+Object.assign(out, await Bun.file(new URL("../data/wikipedia-fix.json", import.meta.url)).json());
+await Bun.write(new URL("../data/wikipedia.json", import.meta.url), "{\n" + Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
 console.log(`${Object.keys(out).length} of ${want.length} resolved`);
