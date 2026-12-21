@@ -539,10 +539,18 @@ const facetsOf = (ids: number[]) => {
 };
 const facetFix: Record<string, Partial<Record<keyof typeof noFacets, string>>> = JSON.parse(await read("extract/post-facets.json"));
 for (const k of Object.keys(facetFix)) if (!series.has(k) && !posts.some((p) => p.title === k)) problems.push(`extract/post-facets.json: "${k}" is neither a series nor a post title`);
+const knownFacet: Record<string, (v: string) => boolean> = {
+  place: (v) => (v.startsWith("fiction:") ? split(v)[1] in W.universes : split(v)[0] in placeLabel && (!split(v)[1] || split(v)[1] in (subPlaceLabel[split(v)[0]] ?? {}))),
+  period: (v) => split(v)[0] in epochLabel && (!split(v)[1] || split(v)[1] in (epochSubs[split(v)[0]] ?? {})),
+  domain: (v) => split(v)[0] in domainLabel && (!split(v)[1] || split(v)[1] in fieldLabel[split(v)[0]]),
+};
+for (const [k, f] of Object.entries(facetFix)) for (const [d, vs] of Object.entries(f)) for (const v of vs.split(" ").filter(Boolean)) if (!knownFacet[d]?.(v)) problems.push(`extract/post-facets.json: "${k}": unknown ${d} "${v}"`);
+for (const p of posts) if (!seriesOf.has(p.id) && !facetFix[p.title]) problems.push(`extract/post-facets.json: "${p.title}" is not classified`);
+for (const [name] of seriesList) if (!facetFix[name]) problems.push(`extract/post-facets.json: series "${name}" is not classified`);
 const facetMemo = new Map<string, typeof noFacets>();
 const facetsFor = (key: string, ids: number[]) => facetMemo.get(key) ?? facetMemo.set(key, { ...facetsOf(ids), ...Object.fromEntries(Object.entries(facetFix[key] ?? {}).map(([k, v]) => [k, v.split(" ").filter(Boolean)])) }).get(key)!;
 const seriesFacets = (name: string) => facetsFor(name, series.get(name)!.map((p) => p.id));
-const postFacets = (p: Post) => (minor(p) ? noFacets : seriesOf.has(p.id) ? seriesFacets(seriesOf.get(p.id)!) : facetsFor(p.title, [p.id]));
+const postFacets = (p: Post) => (seriesOf.has(p.id) ? seriesFacets(seriesOf.get(p.id)!) : facetFix[p.title] || !minor(p) ? facetsFor(p.title, [p.id]) : noFacets);
 const withTops = (vs: string[]) => [...new Set(vs.flatMap((v) => [split(v)[0], v]))].join(" ");
 const facetData = (f: typeof noFacets) => `data-place="${withTops(f.place)}" data-period="${withTops(f.period)}" data-domain="${withTops(f.domain)}"`;
 const facetTags = (f: typeof noFacets) => [
