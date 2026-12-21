@@ -42,7 +42,7 @@ const classification = (css: string, postTypes: string[]) => {
   return `${open(width, low + bar + margin, "The classification: an entry has a type, a place, a period and a subject; a post or series has a place, a period, a subject, a type of post and an About.")}${span(margin, 0, 3, "accent", "ENTRY", "a person, place, event, term or work the blog mentions")}${span(low, 1, 5, "k-thing", "POST OR SERIES", "what the blog publishes")}${cards}</svg>`;
 };
 
-const organization = (overviews: number) => {
+const organization = () => {
   const margin = 24, w = 290, h = 64, gapX = 96, gapY = 64;
   const x = (c: number) => margin + c * (w + gapX), y = (r: number) => margin + r * (h + gapY);
   const boxes: [number, number, string, string, boolean][] = [
@@ -61,7 +61,7 @@ const organization = (overviews: number) => {
   const mid = (c: number) => x(c) + w / 2, between = (c: number) => x(c) + w + gapX / 2;
   const links = [
     arrow(x(0) + w, y(0) + h / 2, x(1), y(0) + h / 2), label(between(0), y(0) + h / 2 - 9, "mentions"),
-    arrow(x(1) + w, y(0) + h / 2, x(2), y(0) + h / 2), label(between(1), y(0) + h / 2 - 9, `${overviews} have`),
+    arrow(x(1) + w, y(0) + h / 2, x(2), y(0) + h / 2), label(between(1), y(0) + h / 2 - 9, "some have"),
     arrow(mid(0), y(0) + h, mid(0), y(1)), label(mid(0) + 10, y(0) + h + gapY / 2 + 4, "part of", "start"),
     arrow(x(0) + w, y(0) + h, x(1), y(1) + 14), label(between(0) + 6, y(0) + h + gapY / 2 - 12, "cites", "start"),
     arrow(mid(1), y(1), mid(1), y(0) + h, true), label(mid(1) + 10, y(0) + h + gapY / 2 + 4, "is also an", "start"),
@@ -71,7 +71,7 @@ const organization = (overviews: number) => {
   return `${open(x(2) + w + margin, y(1) + h + margin, "How the site is organized: a post is part of a series, mentions entries and cites works; a work is also an entry and is listed in the bibliography; some entries have an overview.")}${links}${drawn}</svg>`;
 };
 
-export const diagrams = (css: string, postTypes: string[], overviews: number) => ({ classification: classification(css, postTypes), organization: organization(overviews) });
+export const diagrams = (css: string, postTypes: string[]) => ({ classification: classification(css, postTypes), organization: organization() });
 
 export const standalone = (svg: string, css: string) => {
   const lines = css.split("\n");
