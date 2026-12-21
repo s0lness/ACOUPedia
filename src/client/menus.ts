@@ -80,7 +80,7 @@ export const options = (root: HTMLElement, changed: () => void) => {
       if (!b) return;
       if (name === "sort") o.up = b.dataset.up === "1";
       o.v[name] = b.dataset.v!;
-      m.open = false;
+      m.open = !!m.closest(".sheet");
       changed();
     });
   }
@@ -102,4 +102,4 @@ export const options = (root: HTMLElement, changed: () => void) => {
   return o;
 };
 
-document.addEventListener("click", (e) => { for (const m of document.querySelectorAll<HTMLDetailsElement>("details.dd")) if (!m.contains(e.target as Node)) m.open = false; });
+document.addEventListener("click", (e) => { for (const m of document.querySelectorAll<HTMLDetailsElement>("details.dd")) if (!m.contains(e.target as Node) && !m.closest(".sheet")) m.open = false; });

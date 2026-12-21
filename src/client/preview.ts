@@ -89,7 +89,7 @@ if (!touch) document.addEventListener("mouseover", async (e) => {
 
 document.addEventListener("click", async (e) => {
   const a = linkOf(e), target = e.target as Element;
-  if (touch && isCite(a) && a !== current) {
+  if (touch && a && a !== current && (isCite(a) || a.matches(".wide a.d"))) {
     e.preventDefault();
     current = a;
     const d = await cardData(a);

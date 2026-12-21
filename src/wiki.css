@@ -67,7 +67,7 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 .kicker, .drawer p, .results h2, .rec { font: var(--t-micro); letter-spacing: 0.04em; text-transform: uppercase; }
 .navm, .ddm, .results, .preview { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--pop); }
 
-.bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--s-4); height: var(--bar); padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--s-4); height: var(--bar); padding: 0 var(--gutter); background: var(--bg); }
 .bar a { text-decoration: none; }
 .brand { font-weight: 600; color: var(--fg); }
 .brand b, .hero h1 b { font-weight: inherit; color: var(--accent); }
@@ -419,10 +419,27 @@ a.d.read { opacity: 0.35; }
   .mentions { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 40rem) {
-  .frow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .frow::-webkit-scrollbar { display: none; }
-  .frow > * { flex: none; }
-  .dd .ddm, .dd.arr .ddm { position: fixed; z-index: 6; top: auto; left: 0; right: 0; bottom: 0; max-height: 70vh; padding-bottom: var(--s-5); overflow-y: auto; border-radius: 12px 12px 0 0; }
+  .frow { order: 2; }
+  .frow .tags:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+  .frow .tags .tag.dimtag { display: inline-flex; }
+  .sheetb { order: 1; min-height: var(--control); padding: 0 var(--s-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); font: var(--t-ui); }
+  .status { padding-left: var(--s-2); }
+  .sheeting { overflow: hidden; }
+  .sheet { position: fixed; z-index: 7; inset: 0; overflow-y: auto; padding: 0 var(--gutter) var(--s-6); background: var(--bg); }
+  .sheethead { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; justify-content: space-between; height: var(--bar); background: var(--bg); font: var(--t-ui); }
+  .sheet .done { padding: var(--s-2) 0 var(--s-2) var(--s-4); border: 0; background: none; color: var(--accent); font: inherit; }
+  .sheet .dd { border-top: 1px solid var(--line); }
+  .sheet .dd summary, .sheet .dd.tog .box { min-height: 2.75rem; padding: 0; border: 0; background: none; }
+  .sheet .dd .one { display: none; }
+  .sheet .dd:has(.one:not(:empty)) :is(.lab, .picked) { display: inline; }
+  .sheet .dd summary .picked { margin-left: auto; }
+  .sheet .dd.arr summary { pointer-events: none; }
+  .sheet .dd.arr summary i { margin: 0; color: var(--fg); font-weight: 600; }
+  .sheet .dd.arr summary .cur, .sheet .dd.arr summary::after { display: none; }
+  .sheet .ddm, .sheet .dd.arr .ddm { position: static; min-width: 0; padding: 0 0 var(--s-2); border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .sheet .ddm label, .sheet .dd.arr .ddm button { padding: var(--s-2) 0; }
+  .sheet .ddm .subs label { padding-left: var(--s-5); }
+  .sheet .dd.arr .ddm button.active::after { content: "✓"; margin-left: auto; color: var(--accent); }
   .gctl { display: none; }
   .tags { flex: 0 0 100%; }
   .star span { display: none; }

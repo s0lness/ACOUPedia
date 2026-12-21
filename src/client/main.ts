@@ -1,4 +1,5 @@
 import "./search";
+import "./sheet";
 import "./browse";
 import "./mentions";
 import "./groups";

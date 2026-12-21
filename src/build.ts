@@ -420,17 +420,22 @@ const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
+const periodHue = (e: Entity) => {
+  const [top, sub = ""] = split(whereOf(e)[1]);
+  return top === "modern" || top === "medieval" ? top : sub.startsWith("roman") ? "roman" : sub === "greece" || sub === "hellenistic" ? "greek" : !sub && (e.world === "roman" || e.world === "greek") ? e.world : "other";
+};
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
+  e.article && `<a class=tag href="overviews.html">Overview</a>`,
   e.universe && fictionLabel[e.kind] && `<a class=tag href="all.html?place=fiction"><span class="k k-fiction">Fictional</span></a>`,
   e.universe && `<a class=tag href="all.html?place=fiction:${e.universe}">${esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])}</a>`,
   !scholars.has(e.role ?? "") && !e.universe && whereOf(e)[0] && whereOf(e)[0] !== "fiction" && `<a class=tag href="all.html?place=${whereOf(e)[0]}">${whereLabel(whereOf(e)[0], placeLabel, subPlaceLabel)}</a>`,
-  !scholars.has(e.role ?? "") && whereOf(e)[1] && `<a class=tag href="all.html?period=${whereOf(e)[1]}"><span class="w w-${worldLabel[e.world ?? ""] && e.world !== "fiction" ? e.world : split(whereOf(e)[1])[0] === "modern" ? "modern" : split(whereOf(e)[1])[0] === "medieval" ? "medieval" : "other"}">${whereLabel(whereOf(e)[1], epochLabel, epochSubs)}</span></a>`,
+  !scholars.has(e.role ?? "") && whereOf(e)[1] && `<a class=tag href="all.html?period=${whereOf(e)[1]}"><span class="w w-${periodHue(e)}">${whereLabel(whereOf(e)[1], epochLabel, epochSubs)}</span></a>`,
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => `<a class=tag href="all.html?domain=${d}${fieldOf(e, d) && `:${fieldOf(e, d)}`}">${fieldLabel[d][fieldOf(e, d)] ?? domainLabel[d]}</a>`),
   e.work?.recommended && "recommended",
   `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "author", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
-].filter(Boolean).join(" · ");
+].filter((x): x is string => !!x).reduce((out, x, i, all) => out + (i ? (x.startsWith("<a class=tag") && all[i - 1].startsWith("<a class=tag") ? " " : " · ") : "") + x, "");
 const also = (e: Entity) => {
   const key = (t: string) => slugify(t).replace(/^the-/, "").replace(/s$/, "");
   const seen = new Set([key(e.title)]);
@@ -471,26 +476,23 @@ const contents = sections
   .map((g) => `<section><h2>${esc(g)}</h2><ul>${(byGroup.get(g) ?? []).map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a></li>`).join("")}</ul></section>`)
   .join("");
 
-const startHere: [series: string, wiki: string, why: string][] = [
-  ["The Siege of Gondor", "siege-of-gondor", "The siege of Minas Tirith in Jackson’s film and Tolkien’s book, checked against real sieges. The blog’s first series."],
-  ["This. Isn’t. Sparta", "sparta", "The historical Spartan state: helots, the agoge and its military record, compared with the legend."],
-  ["The Fremen Mirage", "fremen-mirage", "The idea that hardy, poor peoples beat rich, settled ones, checked against the historical record."],
-  ["Bread, How Did They Make It", "subsistence-farming", "How pre-modern farmers grew grain and lived from it."],
-  ["Logistics, How Did They Do It", "logistics", "How pre-modern armies were fed and moved."],
-  ["Clothing, How Did They Make It", "textiles", "How cloth was made, from fibre to garment, and who did the work."],
-  ["The Universal Warrior", "universal-warrior", "Whether warriors of all times and cultures share one experience and ethos."],
-  ["How to Roman Republic 101", "roman-constitution", "How the Roman Republic was governed: assemblies, magistrates and the Senate."],
+const startHere: [series: string, why: string][] = [
+  ["The Siege of Gondor", "The siege of Minas Tirith in Jackson’s film and Tolkien’s book, checked against real sieges. The blog’s first series."],
+  ["This. Isn’t. Sparta", "The historical Spartan state: helots, the agoge and its military record, compared with the legend."],
+  ["The Fremen Mirage", "The idea that hardy, poor peoples beat rich, settled ones, checked against the historical record."],
+  ["Bread, How Did They Make It", "How pre-modern farmers grew grain and lived from it."],
+  ["Logistics, How Did They Do It", "How pre-modern armies were fed and moved."],
+  ["Clothing, How Did They Make It", "How cloth was made, from fibre to garment, and who did the work."],
+  ["The Universal Warrior", "Whether warriors of all times and cultures share one experience and ethos."],
+  ["How to Roman Republic 101", "How the Roman Republic was governed: assemblies, magistrates and the Senate."],
 ];
-for (const [name, slug] of startHere) {
-  if (!series.has(name)) problems.push(`start.html: unknown series "${name}"`);
-  if (!titles.has(slug)) problems.push(`start.html: unknown page "${slug}"`);
-}
+for (const [name] of startHere) if (!series.has(name)) problems.push(`start.html: unknown series "${name}"`);
 await writeFile(
   new URL("start.html", out),
   shell(
     "Start here · ACOUPedia",
     `<header class="hero page"><h1>Start here</h1><p class=refintro>A reading order for newcomers to ${bret}’s ${blog}.</p></header>
-<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, slug, why]) => { const ps = series.get(name)!; return `<li><a class=name href="${serHref(name)}">${esc(name)}</a> <span class=meta>${ps[0].date.slice(0, 4)} · ${ps.length} parts</span>&nbsp;<a class=go href="${esc(ps[0].link)}" data-id=${ps[0].id} aria-label="Open part I"></a><p>${esc(why)} <a href="${slug}.html">${esc(titles.get(slug)!)}</a></p></li>`; }).join("")}</ol>`,
+<ol class=start-list>${startHere.filter(([name]) => series.has(name)).map(([name, why]) => `<li><a class=name href="${serHref(name)}">${esc(name)}</a><p>${esc(why)}</p></li>`).join("")}</ol>`,
     "start.html",
   ),
 );
@@ -548,7 +550,7 @@ const icons: Record<string, string> = {
 };
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${icons[label] ?? ""}<span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
 const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary><i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l[0].toUpperCase()}${l.slice(1)}</button>`).join("")}</div></details>`;
-const gctl = `<span class="meta gctl">· <button type=button data-all=shut>Collapse all</button> · <button type=button data-all=open>Expand all</button></span>`;
+const gctl = `<span class="meta gctl">· <button type=button></button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
 await writeFile(
   new URL("articles.html", out),
@@ -696,10 +698,9 @@ const postGroups: [string, string[]][] = [["Fiction", ["fiction"]], ["People", [
 for (const e of W.all) {
   if (!e.post) continue;
   const p = e.post, name = seriesOf.get(p.id), parts = name ? series.get(name)! : [], i = parts.indexOf(p);
-  const sibling = (q: Post | undefined, label: string) => (q ? ` <a href="${postHref(q.id)}">${label}</a>` : "");
   const topics = (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 10).map(([c]) => ofArticle.get(c.slug)!);
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part ${i + 1} of ${parts.length} in the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>.${[sibling(parts[i - 1], "‹ Previous"), sibling(parts[i + 1], "Next ›")].filter(Boolean).join(" ·")}</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${day(p.date)} · ${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}</p>${name ? `<p class=lead>Part of the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>: ${parts.map((q, n) => (q === p ? `<b>${esc(part(q.title, name) || String(n + 1))}</b>` : `<a href="${postHref(q.id)}">${esc(part(q.title, name) || String(n + 1))}</a>`)).join(", ")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
 <section class=related>${block("Overviews", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
 }
@@ -767,7 +768,7 @@ const most = (kinds: string[]) => W.all.filter((e) => kinds.includes(e.universe 
 await writeFile(new URL("random.html", out), shell("Random entry · ACOUPedia", `<header class="hero page" data-random><h1>Random entry</h1><p class=refintro>Picking an entry. Without JavaScript, <a href=all.html>browse all entries</a>.</p></header>`, "random.html"));
 await writeFile(new URL("random-post.html", out), shell("Random post · ACOUPedia", `<header class="hero page" data-random=post><h1>Random post</h1><p class=refintro>Picking a post. Without JavaScript, <a href=articles.html>browse all posts</a>.</p></header>`, "random-post.html"));
 const card = ([href, ic, t, d]: string[]) => `<a href="${href}"><b>${ic}${t}</b><span>${d}</span></a>`;
-await writeFile(new URL("overviews.html", out), shell("Overviews · ACOUPedia", `<header class="hero page"><h1>Overviews</h1><p class=refintro>The ${built.length} long pages. Each sums up what the blog says about one subject across all its posts.</p></header>
+await writeFile(new URL("overviews.html", out), shell("Overviews · ACOUPedia", `<header class="hero page"><h1>Overviews</h1><p class=refintro>Everything the blog says about a subject, gathered from all its posts into one page and cited sentence by sentence.</p></header>
 <div class=ovw><nav class=jump aria-label="On this page">${sections.filter((g) => byGroup.has(g)).map((g) => `<a href="#${slugify(g)}">${esc(g)} <span class=n>${byGroup.get(g)!.length}</span></a>`).join("")}</nav>
 ${sections.filter((g) => byGroup.has(g)).map((g) => `<h2 class=sub id=${slugify(g)}>${esc(g)}</h2><ul class="pages two">${byGroup.get(g)!.map((c) => `<li><a href="${c.slug}.html">${esc(c.title)}</a> <span class=meta>${plural(ofArticle.get(c.slug)!.posts.size, "post")}</span><p>${esc(c.summary)}</p></li>`).join("")}</ul>`).join("")}</div>`, "overviews.html"));
 await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home><header class=hero><h1><b>ACOUP</b>edia</h1>
@@ -780,7 +781,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 ].map(card).join("")}</nav>
 <h2>Encyclopedia</h2><nav class=cards>${[
   ["all.html", icons.entries, "All entries", "Browse and filter every person, place, event, term and work mentioned on the blog."],
-  ["overviews.html", icons.overview, "Overviews", `The ${built.length} long pages: what the blog says about a subject across all its posts, from Sparta to logistics.`],
+  ["overviews.html", icons.overview, "Overviews", `Sparta, logistics, the Fremen Mirage: ${built.length} subjects, each with everything the blog says about it on one page.`],
   ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, place, period and subject with its count, from Roman rulers to naval warfare."],
   ["contribute.html", icons.contribute, "Contribute", "Fix a page, report a mistake, suggest a subject, or read how the site is built."],
 ].map(card).join("")}</nav>

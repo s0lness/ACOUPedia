@@ -29,6 +29,7 @@ if (list && controls) {
     }
     if (count) count.textContent = String(n);
     controls.hidden = !heads().length;
+    controls.querySelector("button")!.textContent = heads().some((h) => !shut.has(h.dataset.key!)) ? "Collapse all" : "Expand all";
   };
   const toggle = (h: HTMLElement) => { if (!shut.delete(h.dataset.key!)) shut.add(h.dataset.key!); apply(); };
   list.addEventListener("click", (e) => {
@@ -40,10 +41,10 @@ if (list && controls) {
     if (e.key === "Enter" && h.tagName === "H2" && h.parentElement === list) toggle(h);
   });
   controls.addEventListener("click", (e) => {
-    const all = (e.target as Element).closest<HTMLElement>("button")?.dataset.all;
-    if (!all) return;
+    if (!(e.target as Element).closest("button")) return;
+    const open = heads().filter((h) => !shut.has(h.dataset.key!));
     shut.clear();
-    if (all === "shut") for (const h of heads()) shut.add(h.dataset.key!);
+    for (const h of open.length ? heads() : []) shut.add(h.dataset.key!);
     apply();
   });
   new MutationObserver(apply).observe(list, { childList: true });
