@@ -12,7 +12,7 @@ if (list) {
   const memo = <T>(m: Map<HTMLElement, T>, e: HTMLElement, make: () => T) => m.get(e) ?? m.set(e, make()).get(e)!;
   const text = (e: HTMLElement) => memo(texts, e, () => norm(e.querySelector("a, .voir")!.textContent!));
   const ids = (e: HTMLElement) => memo(idsOf, e, () => (e.dataset.ids ? e.dataset.ids.split(" ") : [e.querySelector<HTMLElement>("a[data-id]")!.dataset.id!]));
-  const facets = ["place", "period", "domain"] as const;
+  const facets = ["place", "period", "domain", "on"] as const;
   const tagged = (e: HTMLElement, d: string) => e.dataset[d]!.split(" ").filter(Boolean);
   const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = { d: (a, b) => b.dataset.d!.localeCompare(a.dataset.d!), a: (a, b) => a.dataset.k!.localeCompare(b.dataset.k!) };
   const el = (tag: string, cls: string, content: string | HTMLElement[]) => {
@@ -37,7 +37,7 @@ if (list) {
     const typed = () => (types.size ? [...types].flatMap(ofType) : posts);
     const fits = (e: HTMLElement, skip?: string) => facets.every((d) => d === skip || !bar.picked[d].size || tagged(e, d).some((x) => bar.picked[d].has(x)));
     const base = (e: HTMLElement) => ws.every((x) => text(e).includes(x)) && (!slug || (!!about && ids(e).some((i) => about!.has(i))));
-    const counts: Record<string, Map<string, number>> = { t: new Map(), place: new Map(), period: new Map(), domain: new Map() };
+    const counts: Record<string, Map<string, number>> = { t: new Map(), place: new Map(), period: new Map(), domain: new Map(), on: new Map() };
     for (const box of root.querySelectorAll<HTMLInputElement>(".dd[data-dim=t] input")) counts.t.set(box.value, ofType(box.value).filter((e) => fits(e) && base(e)).length);
     for (const e of typed()) if (base(e)) for (const d of facets) if (fits(e, d)) for (const x of tagged(e, d)) counts[d].set(x, (counts[d].get(x) ?? 0) + 1);
     bar.paint(counts, slug ? [[`About: ${title}`, () => { slug = ""; about = null; }]] : []);
