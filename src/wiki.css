@@ -64,7 +64,7 @@ h2[id], .related > h2, .reflist > h2, .artlist > h2 { padding-bottom: var(--s-1)
 h1, h2, .preview > b { text-wrap: balance; }
 p, .notes li span, .plist li { text-wrap: pretty; }
 .meta { color: var(--muted); font: var(--t-ui); white-space: nowrap; }
-.kicker, .drawer p, .results h2, .rec { font: var(--t-micro); letter-spacing: 0.04em; text-transform: uppercase; }
+.drawer p, .results h2, .rec { font: var(--t-micro); letter-spacing: 0.04em; text-transform: uppercase; }
 .navm, .ddm, .results, .preview { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--pop); }
 
 .bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--s-4); height: var(--bar); padding: 0 var(--gutter); background: var(--bg); }
@@ -137,7 +137,6 @@ p, .notes li span, .plist li { text-wrap: pretty; }
   .bar.searching .results h2 { margin: var(--s-3) var(--gutter) var(--s-1); }
 }
 
-.kicker { margin: 0 0 var(--s-1); }
 .aka { white-space: normal; margin: 0 0 var(--s-2); }
 .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); white-space: normal; margin: 0 0 var(--s-4); }
 .facts a, .aka a { text-underline-offset: 2px; }
@@ -145,6 +144,7 @@ p, .notes li span, .plist li { text-wrap: pretty; }
 @media (max-width: 40rem) {
   .facts .pills { display: flex; flex: 0 0 auto; gap: var(--s-2); width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .facts .pills::-webkit-scrollbar { display: none; }
+  .facts .pills .tag { order: var(--o); }
   .facts .sep { display: none; }
 }
 .aka a { color: var(--soft); }

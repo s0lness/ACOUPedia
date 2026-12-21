@@ -425,7 +425,7 @@ const hueOf = (period: string, world?: string) => {
   return top === "modern" || top === "medieval" ? top : sub.startsWith("roman") ? "roman" : sub === "greece" || sub === "hellenistic" ? "greek" : !sub && (world === "roman" || world === "greek") ? world : "other";
 };
 const periodHue = (e: Entity) => hueOf(whereOf(e)[1], e.world);
-const pill = (href: string, label: string, icon = "") => `<a class=tag href="${href}">${icon ? `<span class="${icon}">${label}</span>` : label}</a>`;
+const pill = (href: string, label: string, icon = "") => `<a class=tag style="--o:${label.replace(/<[^>]*>/g, "").length + (icon ? 2 : 0)}" href="${href}">${icon ? `<span class="${icon}">${label}</span>` : label}</a>`;
 const named = (place: string, period: string) => (place === "roman" && (split(period)[1] ?? "").startsWith("roman")) || (place === "greek" && split(period)[1] === "greece");
 const placePill = (base: string, v: string, periods: string[]) => (periods.some((x) => named(v, x)) ? "" : pill(`${base}?place=${v}`, whereLabel(v, placeLabel, subPlaceLabel)));
 const periodPill = (base: string, v: string, world?: string) => pill(`${base}?period=${v}`, whereLabel(v, epochLabel, epochSubs), `w w-${hueOf(v, world)}`);
@@ -763,7 +763,7 @@ for (const e of W.all) {
   const p = e.post, name = seriesOf.get(p.id), parts = name ? series.get(name)! : [], i = parts.indexOf(p);
   const topics = (subjectsOf.get(p.id) ?? []).filter(([, n]) => n >= 3).slice(0, 10).map(([c]) => ofArticle.get(c.slug)!);
   const here = (W.inPost.get(p.id) ?? []).filter((x) => !topics.includes(x)).sort(byName);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog post</p><h1>${esc(e.title)}</h1><p class="meta facts">${factLine(facetPills(postFacets(p)), [day(p.date), `${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}`])}</p>${name ? `<p class=lead>Part of the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>: ${parts.map((q, n) => (q === p ? `<b>${esc(part(q.title, name) || String(n + 1))}</b>` : `<a href="${postHref(q.id)}">${esc(part(q.title, name) || String(n + 1))}</a>`)).join(", ")}</p>` : ""}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1>${esc(e.title)}</h1><p class="meta facts">${factLine(facetPills(postFacets(p)), [day(p.date), `${typeLabel[typeOf(p)]}${guests[p.id] ? ` by ${esc(guests[p.id])}` : ""}`])}</p>${name ? `<p class=lead>Part of the series <a href="${serHref(name)}"><em>${esc(name)}</em></a>: ${parts.map((q, n) => (q === p ? `<b>${esc(part(q.title, name) || String(n + 1))}</b>` : `<a href="${postHref(q.id)}">${esc(part(q.title, name) || String(n + 1))}</a>`)).join(", ")}</p>` : ""}
 <blockquote class=excerpt>${esc(e.gloss)}</blockquote><p class=out><a href="${esc(p.link)}" data-id=${p.id}>Read the post on A Collection of Unmitigated Pedantry</a></p>
 <section class=related>${block("Overviews", topics)}${postGroups.map(([label, kinds]) => (label === "Works cited" ? bibliography : block)(label, here.filter((x) => kinds.includes(x.universe ? "fiction" : x.kind)))).join("")}${LF}</section>`)]);
 }
@@ -773,7 +773,7 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
-  pending.push([e, shell(`${e.title} · ACOUPedia`, `<p class="meta kicker">Blog series</p><h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">${factLine(facetPills(seriesFacets(e.title)), ["Series", `${e.parts.length} parts`, span(e)])}</p>${summary(esc(e.gloss))}
+  pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">${factLine(facetPills(seriesFacets(e.title)), ["Series", span(e)])}</p>${summary(esc(e.gloss))}
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
 <section class=related>${block("Overviews", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
 }
