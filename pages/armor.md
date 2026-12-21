@@ -22,7 +22,7 @@ Armor was costly: in 1304 a coat of mail made up most of the price of a Bruges m
 
 ## In fiction
 
-Devereaux argues that fictional armor evolves by copying other fictional designs rather than responding to threats {{971}}{{1029}}{{1155}}. Common errors include breastplates that stop high on the ribcage, unprotected bellies and pauldrons mounted on the upper arm {{1104}}{{1127}}{{1132}}. *Dungeons & Dragons* spread inventions such as studded leather, ring mail and splint armor as a complete suit {{725}}{{784}}{{796}}. He faults the costume armor of [[game-of-thrones]], [[dune]] and [[rings-of-power]] on these grounds {{24}}{{961}}{{563}}. [[tolkien]] imagined a world of mail and scale, before the advent of plate {{298}}{{1435}}.
+Devereaux argues that fictional armor evolves by copying other fictional designs rather than responding to threats {{971}}{{1029}}{{1155}}. Common errors include breastplates that stop high on the ribcage, unprotected bellies and pauldrons mounted on the upper arm {{762}}{{1104}}{{1127}}{{1132}}. *Dungeons & Dragons* spread inventions such as studded leather, ring mail and splint armor as a complete suit {{725}}{{784}}{{796}}. He faults the costume armor of [[game-of-thrones]], [[dune]] and [[rings-of-power]] on these grounds {{24}}{{961}}{{563}}. [[tolkien]] imagined a world of mail and scale, before the advent of plate {{298}}{{1435}}.
 
 ## Main posts
 

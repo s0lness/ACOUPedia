@@ -2,7 +2,7 @@
 summary: The historical debate over why European states pulled ahead globally between 1500 and 1800 and first industrialized.
 ---
 
-**"Why Europe?"** is Devereaux's preferred framing for the debate over the **Great Divergence**, the gap that opened between Europe and the rest of the world between 1500 and 1800 {{30}}{{103}}. He calls it perhaps the great debate of the period {{26}}. He holds that a divergence certainly happened, given European imperial expansion, and that the question is only what caused it {{42}}. The industrial revolution, which he treats as its decisive consequence, recurs across his writing.
+**"Why Europe?"** is Devereaux's preferred framing for the debate over the **Great Divergence**, the gap that opened between Europe and the rest of the world between 1500 and 1800 {{30}}{{103}}. He calls it perhaps the great debate of the period {{26}}. He holds that a divergence certainly happened, given European imperial expansion, and that the question is only what caused it {{42}}. The industrial revolution recurs across his writing.
 
 ## Explanations
 

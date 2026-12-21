@@ -22,7 +22,7 @@ Early La Tène swords were short with sharp points; in Gaul they grew longer and
 
 ## In fiction
 
-Devereaux criticizes the Uruk swords in the film version of [[helms-deep]] for lacking taper, balance and a thrusting point against mailed opponents {{110}}{{121}}{{122}}. He mocks sword-casting scenes in film {{90}}{{168}}. He notes the arakh's prominence among the [[dothraki]] is out of proportion with real steppe nomads, for whom swords were imported luxuries {{218}}{{219}}{{228}}.
+Devereaux criticizes the Uruk swords in the film version of [[helms-deep]] for lacking taper and a thrusting point against mailed opponents {{110}}{{121}}{{122}}. He mocks sword-casting scenes in film {{90}}{{168}}. He notes the arakh's prominence among the [[dothraki]] is out of proportion with real steppe nomads, for whom swords were imported luxuries {{218}}{{219}}{{228}}.
 
 ## Main posts
 

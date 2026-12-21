@@ -10,7 +10,7 @@ In the ancient Mediterranean, citizenship was generally a feature of self-govern
 
 ## The Roman system
 
-The Romans were much more open to new entrants but more comfortable with status distinctions within the citizenry {{171}}, and counted the votes of the wealthy more heavily {{47}}. Full citizens *optimo iure* could vote and in theory hold office; citizens *sine suffragio* had every right except political participation {{51}}{{52}}{{53}}. Below them stood Latins, [[socii]], foreigners and slaves {{174}}. Loyal allies could be 'upgraded' for their service {{54}}. Freed slaves of Roman masters became citizens with some disabilities {{175}}. Roman women were simply citizens and could pass citizenship to their children {{173}}. Citizens were marked by dress, the toga and the purple-striped tunic {{107}}{{125}}, and by Roman-style names {{194}}.
+The Romans were much more open to new entrants but more comfortable with status distinctions within the citizenry {{171}}, and counted the votes of the wealthy more heavily {{47}}. Full citizens *optimo iure* could vote and in theory hold office; citizens *sine suffragio* had every right except political participation {{51}}{{52}}{{53}}. Below them stood Latins, [[socii]], foreigners and slaves {{174}}. Loyal allies could be 'upgraded' for their service {{54}}. Freed slaves of Roman masters became citizens with some disabilities {{175}}. Roman women were simply citizens and could pass citizenship to their children {{173}}. Citizens were marked by dress, the toga {{107}}{{125}}, and by Roman-style names {{194}}.
 
 ## The Social War
 

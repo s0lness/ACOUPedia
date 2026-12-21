@@ -2,7 +2,7 @@
 summary: The global war of 1939-1945, which Devereaux treats through strategic bombing, chemical restraint, mass mobilization and its depiction in Hearts of Iron IV.
 ---
 
-The **Second World War** is the global conflict that Hitler precipitated in Europe in 1939 and that ended in 1945 {{102}}. In Devereaux's writing it recurs as a reference point for modern warfare: the failure of strategic bombing, the non-use of chemical weapons, the scale of industrial mobilization and the war crimes of the Axis. His longest treatment is a series on the strategy game *Hearts of Iron IV* {{151}}.
+The **Second World War** is the global conflict that Hitler precipitated in Europe in 1939 and that ended in 1945 {{102}}. In Devereaux's writing it recurs as a reference point for modern warfare: the failure of strategic bombing, the non-use of chemical weapons, the scale of industrial mobilization and the war crimes of the Axis. He devotes a series to the strategy game *Hearts of Iron IV* {{151}}.
 
 ## Conduct of the war
 

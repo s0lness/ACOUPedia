@@ -2,7 +2,7 @@
 summary: Ubisoft's series of historical action games, which Devereaux criticizes for pairing visual accuracy with a careless treatment of history.
 ---
 
-**Assassin's Creed** is a series of historically set video games by Ubisoft, most of them made by Ubisoft Montreal {{18}}. In Devereaux's writing it serves as an example of popular media that markets itself as rooted in history {{19}}. His longest treatment concerns *Assassin's Creed: Valhalla*, set in ninth-century Norway and England {{5}}.
+**Assassin's Creed** is a series of historically set video games by Ubisoft, most of them made by Ubisoft Montreal {{18}}. In Devereaux's writing it serves as an example of popular media that markets itself as rooted in history {{19}}. His one post devoted to the series concerns *Assassin's Creed: Valhalla*, set in ninth-century Norway and England {{5}}.
 
 ## Valhalla
 
