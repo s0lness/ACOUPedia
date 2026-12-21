@@ -621,7 +621,8 @@ const iconSheet: [string, string[]][] = [
   ["Tags: type of entry", [
     maskCard("k k-topic", "Topic", "Entry type tag"),
     maskCard("k k-person", "Person", "Entry type tag"),
-    maskCard("k k-place", "Place, people, state, institution", "Entry type tag for places, peoples and states, institutions", "Place"),
+    maskCard("k k-place", "Place, people, state", "Entry type tag for places, peoples and states", "Place"),
+    maskCard("k k-institution", "Institution", "Entry type tag for institutions"),
     maskCard("k k-event", "Event", "Entry type tag"),
     maskCard("k k-term", "Term", "Entry type tag, also Latin term, Greek term"),
     maskCard("k k-work", "Work", "Entry type tag for books, films, games"),
