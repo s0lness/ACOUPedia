@@ -427,7 +427,7 @@ const hueOf = (period: string, world?: string) => {
 const periodHue = (e: Entity) => hueOf(whereOf(e)[1], e.world);
 const pill = (href: string, label: string, icon = "") => `<a class=tag style="--o:${label.replace(/<[^>]*>/g, "").length + (icon ? 2 : 0)}" href="${href}">${icon ? `<span class="${icon}">${label}</span>` : label}</a>`;
 const named = (place: string, period: string) => (place === "roman" && (split(period)[1] ?? "").startsWith("roman")) || (place === "greek" && split(period)[1] === "greece");
-const placePill = (base: string, v: string, periods: string[]) => (periods.some((x) => named(v, x)) ? "" : pill(`${base}?place=${v}`, whereLabel(v, placeLabel, subPlaceLabel)));
+const placePill = (base: string, v: string, periods: string[]) => (periods.some((x) => named(v, x)) ? "" : pill(`${base}?place=${v}`, whereLabel(v, placeLabel, subPlaceLabel), "k k-pin"));
 const periodPill = (base: string, v: string, world?: string) => pill(`${base}?period=${v}`, whereLabel(v, epochLabel, epochSubs), `w w-${hueOf(v, world)}`);
 const domainPill = (base: string, v: string) => pill(`${base}?domain=${v}`, fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]], `k k-s-${split(v)[0]}`);
 const factLine = (pills: (string | false | undefined)[], rest: (string | false | undefined)[]) => {
@@ -438,7 +438,7 @@ const facts = (e: Entity) => factLine([
   pill(`all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}`, e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind], `k k-${hue[e.kind] ?? "none"}`),
   e.article && pill("overviews.html", "Overview"),
   e.universe && fictionLabel[e.kind] && pill("all.html?place=fiction", "Fictional", "k k-fiction"),
-  e.universe && pill(`all.html?place=fiction:${e.universe}`, esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe])),
+  e.universe && pill(`all.html?place=fiction:${e.universe}`, esc(e.universe === "other" && e.from ? e.from : W.universes[e.universe]), "k k-pin"),
   !scholars.has(e.role ?? "") && !e.universe && whereOf(e)[0] && whereOf(e)[0] !== "fiction" && placePill("all.html", whereOf(e)[0], [whereOf(e)[1]]),
   !scholars.has(e.role ?? "") && whereOf(e)[1] && periodPill("all.html", whereOf(e)[1], e.world),
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => domainPill("all.html", fieldOf(e, d) ? `${d}:${fieldOf(e, d)}` : d)),
@@ -568,8 +568,8 @@ const withTops = (vs: string[]) => [...new Set(vs.flatMap((v) => [split(v)[0], v
 const facetData = (f: typeof noFacets) => `data-place="${withTops(f.place)}" data-period="${withTops(f.period)}" data-domain="${withTops(f.domain)}" data-on="${[...new Set(f.about.map((v) => subKind(bySlug.get(v)!)))].join(" ")}"`;
 const aboutLabel: Record<string, string> = { screen: "About film and TV", game: "About games", novel: "About novels" };
 const facetPills = (f: typeof noFacets) => [
-  ...[...new Set(f.about.map((v) => subKind(bySlug.get(v)!)))].map((g) => pill(`articles.html?on=${g}`, aboutLabel[g]!)),
-  ...f.place.map((v) => (v.startsWith("fiction:") ? pill(`articles.html?place=${v}`, esc(W.universes[split(v)[1]!])) : placePill("articles.html", v, f.period))),
+  ...[...new Set(f.about.map((v) => subKind(bySlug.get(v)!)))].map((g) => pill(`articles.html?on=${g}`, aboutLabel[g]!, "k k-about")),
+  ...f.place.map((v) => (v.startsWith("fiction:") ? pill(`articles.html?place=${v}`, esc(W.universes[split(v)[1]!]), "k k-pin") : placePill("articles.html", v, f.period))),
   ...f.period.map((v) => periodPill("articles.html", v, f.place.find((x) => x === "roman" || x === "greek"))),
   ...f.domain.map((v) => domainPill("articles.html", v)),
 ];
