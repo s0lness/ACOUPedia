@@ -420,10 +420,11 @@ const span = (e: Entity) => {
   const ys = [...e.posts].map((id) => postById.get(id)?.date.slice(0, 4)).filter(Boolean).sort();
   return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : `${ys[0]}–${ys.at(-1)}`) : "";
 };
-const periodHue = (e: Entity) => {
-  const [top, sub = ""] = split(whereOf(e)[1]);
-  return top === "modern" || top === "medieval" ? top : sub.startsWith("roman") ? "roman" : sub === "greece" || sub === "hellenistic" ? "greek" : !sub && (e.world === "roman" || e.world === "greek") ? e.world : "other";
+const hueOf = (period: string, world?: string) => {
+  const [top, sub = ""] = split(period);
+  return top === "modern" || top === "medieval" ? top : sub.startsWith("roman") ? "roman" : sub === "greece" || sub === "hellenistic" ? "greek" : !sub && (world === "roman" || world === "greek") ? world : "other";
 };
+const periodHue = (e: Entity) => hueOf(whereOf(e)[1], e.world);
 const facts = (e: Entity) => [
   `<a class=tag href="all.html?kind=${e.kind}${subKind(e) ? `:${subKind(e)}` : ""}"><span class="k k-${hue[e.kind] ?? "none"}">${e.kind === "term" ? (e.origin === "coined" ? "Term coined by Devereaux" : e.lang && e.lang !== "English" ? `${esc(e.lang)} term` : "Term") : e.work ? (mediumLabel[e.work.medium] ?? "Work") : e.role ? roleLabel[e.role] : kindLabel[e.kind]}</span></a>`,
   e.article && `<a class=tag href="overviews.html">Overview</a>`,
@@ -555,7 +556,7 @@ const withTops = (vs: string[]) => [...new Set(vs.flatMap((v) => [split(v)[0], v
 const facetData = (f: typeof noFacets) => `data-place="${withTops(f.place)}" data-period="${withTops(f.period)}" data-domain="${withTops(f.domain)}"`;
 const facetTags = (f: typeof noFacets) => [
   ...f.place.map((v) => `<a class=tag href="articles.html?place=${v}">${esc(v.startsWith("fiction:") ? W.universes[split(v)[1]!] : whereLabel(v, placeLabel, subPlaceLabel))}</a>`),
-  ...f.period.map((v) => `<a class=tag href="articles.html?period=${v}">${whereLabel(v, epochLabel, epochSubs)}</a>`),
+  ...f.period.map((v) => `<a class=tag href="articles.html?period=${v}"><span class="w w-${hueOf(v, f.place.find((x) => x === "roman" || x === "greek"))}">${whereLabel(v, epochLabel, epochSubs)}</span></a>`),
   ...f.domain.map((v) => `<a class=tag href="articles.html?domain=${v}">${fieldLabel[split(v)[0]]?.[split(v)[1] ?? ""] ?? domainLabel[split(v)[0]]}</a>`),
 ].join(" ");
 const placeItems = Object.entries(placeLabel).map(([k, l]): [string, string, [string, string][]?] => [k, l, k === "fiction" ? Object.entries(W.universes) : subPlaceLabel[k] && Object.entries(subPlaceLabel[k])]);
