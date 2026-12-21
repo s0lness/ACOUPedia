@@ -614,6 +614,59 @@ const icons: Record<string, string> = {
 };
 const menu = (key: string, label: string, items: readonly MenuItem[]) => items.length === 1 ? `<label class="dd tog" data-dim=${key}><span class=box><input type=checkbox value=${items[0][0]}> <span class=l>${items[0][1]}</span><span class=n hidden></span></span></label>` : `<details class=dd data-dim=${key}><summary>${icons[label] ?? ""}<span class=lab>${label}</span><span class=one></span><span class=picked></span></summary><div class=ddm>${items.map(([v, t, subs]) => `<label><input type=checkbox value=${v}> <span class=l>${t}</span>${subs ? `<button type=button class=exp aria-expanded=false aria-label="Show ${t} by type">▸</button>` : ""} <span class=n></span></label>${subs ? `<div class=subs hidden>${subs.map(([sv, st]) => `<label><input type=checkbox value=${v}:${sv}> <span class=l>${st}</span> <span class=n></span></label>`).join("")}</div>` : ""}`).join("")}</div></details>`;
 const option = (name: string, label: string, items: readonly (readonly [string, string, 1?])[], start: string) => `<details class="dd arr" data-opt=${name} data-start="${start}"><summary>${icons[label] ?? ""}<i>${label}</i><span class=cur></span></summary><div class=ddm>${items.map(([k, l, up]) => `<button type=button data-v="${k}"${up ? " data-up=1" : ""}>${l[0].toUpperCase()}${l.slice(1)}</button>`).join("")}</div></details>`;
+const iconCard = (big: string, small: string, name: string, use: string) => `<li><span class=big>${big}</span><span><b>${name}</b><br><span class=meta>${use}</span></span><span class="meta facts">${small}</span></li>`;
+const maskCard = (cls: string, name: string, use: string, label = name) => iconCard(`<span class="${cls}"></span>`, `<a class=tag><span class="${cls}">${label}</span></a>`, name, use);
+const svgCard = (svg: string, name: string, use: string) => iconCard(svg, "", name, use);
+const iconSheet: [string, string[]][] = [
+  ["Tags: type of entry", [
+    maskCard("k k-topic", "Topic", "Entry type tag"),
+    maskCard("k k-person", "Person", "Entry type tag"),
+    maskCard("k k-place", "Place", "Entry type tag"),
+    maskCard("k k-event", "Event", "Entry type tag"),
+    maskCard("k k-term", "Term", "Entry type tag, also Latin term, Greek term"),
+    maskCard("k k-work", "Work", "Entry type tag for books, films, games"),
+    maskCard("k k-thing", "Thing", "Entry type tag for institutions, units, objects"),
+    maskCard("k k-fiction", "Fictional", "Extra tag on fictional people, places, events"),
+  ]],
+  ["Tags: posts", [
+    maskCard("k k-post", "Post type", "First tag of a post or series", "Essay"),
+    maskCard("k k-about", "About", "Post about a film, game or novel", "About film and TV"),
+  ]],
+  ["Tags: place", [maskCard("k k-pin", "Place", "Any place tag, real or fictional", "Roman world")]],
+  ["Tags: period", [
+    maskCard("w w-greek", "Greek periods", "Archaic and Classical Greece, Hellenistic, Antiquity on a Greek subject", "Hellenistic"),
+    maskCard("w w-roman", "Roman periods", "Roman Republic, Roman Empire, Late Antiquity, Antiquity on a Roman subject", "Roman Republic"),
+    maskCard("w w-other", "Antiquity elsewhere", "Prehistory and Antiquity outside Greece and Rome", "Antiquity"),
+    maskCard("w w-medieval", "Middle Ages", "Early, High and Late Middle Ages", "Middle Ages"),
+    maskCard("w w-modern", "Modern", "Early modern to today", "Modern"),
+  ]],
+  ["Tags: subject", [
+    maskCard("k k-s-military", "Military", "Every military subject", "Tactics and battle"),
+    maskCard("k k-s-politics", "Political and legal", "Every political subject", "Law and courts"),
+    maskCard("k k-s-society", "Economic and social", "Every economic or social subject", "Farming"),
+    maskCard("k k-s-religion", "Religious", "Every religious subject", "Gods and myths"),
+    maskCard("k k-s-scholarship", "Scholarly", "Every scholarly subject", "Method and theory"),
+  ]],
+  ["Filters", ["Type", "Place", "Period", "Subject", "About", "Sort", "Group"].map((k) => svgCard(icons[k]!, k, "Filter menu on All posts, All entries, Bibliography, Browse"))],
+  ["Navigation", [
+    svgCard(icons.start!, "Start here", "Menu and home"),
+    svgCard(icons.posts!, "All posts", "Menu and home"),
+    svgCard(icons.timeline!, "Timeline", "Menu and home"),
+    svgCard(icons.book!, "Bibliography", "Menu and home"),
+    svgCard(icons.entries!, "All entries", "Menu and home"),
+    svgCard(icons.overview!, "Overviews", "Menu and home"),
+    svgCard(icons.browse!, "Browse", "Menu and home"),
+    svgCard(icons.contribute!, "Contribute", "Menu and home"),
+    svgCard(icons.dice!, "Random entry, Random post", "Menu and home"),
+    svgCard(icons.glass!, "Clausewitz drinking game", "Menu and home"),
+    svgCard(icons.cat!, "Cats", "Menu and home"),
+    svgCard(glass, "Search", "Search field"),
+  ]],
+];
+await writeFile(
+  new URL("icons.html", out),
+  shell("Icons · ACOUPedia", `<h1>Icons</h1><style>.icons{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:var(--s-3)}.icons li{display:grid;grid-template-columns:3rem 1fr;gap:var(--s-1) var(--s-3);align-items:center;padding:var(--s-3);border:1px solid var(--line);border-radius:8px}.icons .big{font-size:2rem;line-height:1}.icons .big svg{width:2.3rem;height:2.3rem}.icons .big .k::before,.icons .big .w::before{margin:0}.icons .big .k{color:var(--k)}.icons .facts{grid-column:2;margin:0}.icons li>span{min-width:0}.icons .meta{white-space:normal}</style>${iconSheet.map(([t, cards]) => `<h2>${t}</h2><ul class=icons>${cards.join("")}</ul>`).join("")}`, "icons.html"),
+);
 const gctl = `<span class="meta gctl">· <button type=button></button></span>`;
 const artDefault = years.toReversed().map((y) => `<h2>${y}</h2><ul class=plist>${posts.filter((p) => p.date.startsWith(y)).toReversed().map(postItem).join("")}</ul>`).join("");
 await writeFile(
