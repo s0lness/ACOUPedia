@@ -830,9 +830,10 @@ for (const e of W.all) {
   const n = new Map<Entity, number>();
   for (const p of e.parts) for (const x of W.inPost.get(p.id) ?? []) if (!x.work) n.set(x, (n.get(x) ?? 0) + 1);
   const top = [...n].filter(([, k]) => k >= Math.min(2, e.parts!.length)).sort((a, b) => b[1] - a[1] || b[0].posts.size - a[0].posts.size).slice(0, 48).map(([x]) => x);
+  const cited = [...new Set(e.parts.flatMap((p) => W.inPost.get(p.id) ?? []))].filter((x) => x.kind === "work" && !x.universe);
   pending.push([e, shell(`${e.title} · ACOUPedia`, `<h1><em>${esc(e.title)}</em></h1>${also(e)}<p class="meta facts">${factLine([pill("articles.html?type=series", "Series", "k k-post"), ...facetPills(seriesFacets(e.title))], [span(e)])}</p>${summary(esc(e.gloss))}
 <ol class=partlist>${e.parts.map((p) => `<li><a href="${postHref(p.id)}" data-id=${p.id}>${esc(ofPost.get(p.id)!.title)}</a> <span class=meta>${day(p.date)}</span></li>`).join("")}</ol>
-<section class=related>${block("Overviews", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${LF}</section>`)]);
+<section class=related>${block("Overviews", top.filter((x) => x.article))}${block("Recurring names and terms", top.filter((x) => !x.article).sort(byName))}${bibliography("Works cited", cited)}${LF}</section>`)]);
 }
 
 const more = (e: Entity) => {

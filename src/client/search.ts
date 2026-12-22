@@ -63,7 +63,7 @@ export function rowLink(r: Row, cls: string): HTMLAnchorElement {
   t.className = "t";
   t.textContent = r[1];
   const k = document.createElement("span");
-  k.className = `meta k k-${r[7] & ARTICLE ? "topic" : (hue[r[2]] ?? "none")}`;
+  k.className = `meta k k-${r[7] & ARTICLE ? "topic" : (hue[r[2]] ?? "post")}`;
   k.textContent = meta(r);
   const g = document.createElement("span");
   g.className = "g";
@@ -96,12 +96,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form.search")) {
     if (input.value !== value) return;
     const hits = rank(all, q, ws);
     panel.replaceChildren();
-    for (const [label, test, max] of groups) {
-      const part = hits.filter(([x]) => test(x.row[2]));
-      if (!part.length) continue;
+    const parts = groups.map(([label, test, max]) => [label, hits.filter(([x]) => test(x.row[2])).slice(0, max)] as const).filter(([, part]) => part.length);
+    for (const [label, part] of parts.sort((a, b) => b[1][0][1] - a[1][0][1])) {
       const h = document.createElement("h2");
       h.textContent = label;
-      panel.append(h, ...part.slice(0, max).map(([x]) => rowLink(x.row, "r")));
+      panel.append(h, ...part.map(([x]) => rowLink(x.row, "r")));
     }
     const foot = document.createElement(hits.length ? "a" : "p");
     foot.className = "foot";
