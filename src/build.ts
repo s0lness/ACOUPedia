@@ -335,7 +335,7 @@ await writeFile(new URL("index.json", out), indexJson);
 const bundle = await Bun.build({ entrypoints: [Bun.fileURLToPath(new URL("src/client/main.ts", root))], minify: true, format: "iife" });
 const js = await bundle.outputs[0].text();
 await writeFile(new URL("wiki.js", out), js);
-jsVersion = Bun.hash(js + indexJson + shards.join()).toString(36);
+jsVersion = Bun.hash(js).toString(36);
 
 const LF = "<!--linked-from-->";
 const pending: [Entity, string][] = [];

@@ -68,7 +68,8 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - The first corpus was 405 posts; later posts are added one by one by `new-post.ts`. The first five (May 2019) were added after the others: their mentions carry the highest numbers in `mentions/*.json` and are sorted back by date at build time. The API embeds footnote numbers that change over time, so a fresh `fetch` never reproduces `site/` byte for byte. Do not commit `site/` from a fresh download.
 - Guest posts are listed in `guests` of `src/corpus.ts`. A sentence that cites one must name its author. A new guest post is one more line there.
 - A pattern that is too wide fills "Every mention" with unrelated sentences: narrow it with `only` or `skip`.
-- `wiki.css` and `wiki.js` are cached for hours: their address carries a fingerprint computed by the build.
+- `wiki.css` and `wiki.js` are cached for hours: their address carries a fingerprint computed by the build. Each fingerprint follows its own file only, so a data change rewrites the pages concerned while a change to the script or the styles rewrites all of them. The JSON files are revalidated at every load.
+- History holds `site/` only in its latest commits: the past versions were removed on 22/12/2026 (they weighed 800 MB), so an old commit shows the source and data change alone.
 - Jump links to a sentence are text fragments: Chrome, Edge and Safari only.
 - The build warns "no Main posts" for `clausewitz-drinking-game`: no post treats it at length.
 - Bret Devereaux's name links to his Bluesky wherever it appears (`linkBret`); the blog is named in full, never "acoup.blog", in the pages.
