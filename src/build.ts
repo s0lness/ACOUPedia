@@ -841,7 +841,7 @@ const more = (e: Entity) => {
 };
 const repo = "https://github.com/s0lness/ACOUPedia";
 const css = await read("src/wiki.css");
-const drawn = diagrams(css, Object.values(typeLabel).map((l) => l.replace(" part", "")));
+const drawn = diagrams(css, Object.entries(typeLabel).map(([k, l]) => [k, l.replace(" part", "")]));
 for (const [name, svg] of Object.entries(drawn)) await writeFile(new URL(`docs/${name}.svg`, root), `${standalone(svg, css)}\n`);
 await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header class="hero page"><h1>About</h1><p class=refintro>What ACOUPedia is for, how it works, and the choices behind it.</p></header>
 <article>

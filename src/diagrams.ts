@@ -1,6 +1,6 @@
 import { domainLabel, epochLabel, placeLabel } from "./entities";
 
-type Row = [icon: string, colour: string, label: string];
+type Row = [icon: string, colour: string, label: string, href: string];
 type Column = [title: string, note: string, width: number, rows: Row[]];
 
 const mono = (size: number, fill: string, weight = 400) => `font-family="var(--mono)" font-size="${size}" font-weight="${weight}" fill="var(--${fill})"`;
@@ -12,16 +12,15 @@ const iconsOf = (css: string) =>
     return [name!, { width: svg.match(/stroke-width="([\d.]+)"/)![1]!, body: svg.replace(/^<svg[^>]*>|<\/svg>$/g, "") }];
   }));
 
-const classification = (css: string, postTypes: string[]) => {
+const classification = (css: string, postTypes: [string, string][]) => {
   const icons = iconsOf(css);
-  const pins = (labels: string[]): Row[] => labels.map((l) => ["k-pin", "k-thing", l]);
-  const columns: Column[] = [
-    ["Type", "one per entry", 290, [["k-person", "k-person", "People"], ["k-person", "k-person", "Authors, artists and scholars"], ["k-place", "k-place", "Peoples and states"], ["k-place", "k-place", "Places"], ["k-institution", "k-place", "Institutions"], ["k-event", "k-event", "Wars and events"], ["k-fiction", "k-fiction", "Gods, myths and fiction"], ["k-thing", "k-thing", "Weapons, vehicles and ships"], ["k-term", "k-term", "Terms"], ["k-work", "k-work", "Works"], ["k-topic", "k-topic", "Topics"]]],
-    ["Place", "where", 276, pins(Object.values(placeLabel))],
-    ["Period", "when", 152, Object.entries(epochLabel).map(([k, l]): Row => [k === "medieval" || k === "modern" ? `w-${k}` : "w-other", k === "medieval" || k === "modern" ? `w-${k}` : "w-other", l])],
-    ["Subject", "what about", 212, Object.entries(domainLabel).map(([k, l]): Row => [`k-s-${k}`, "k-thing", l])],
-    ["Type of post", "one per post", 152, postTypes.map((l): Row => ["k-post", "k-thing", l])],
-    ["About", "the work examined", 172, [["k-about", "k-thing", "Film and TV"], ["k-about", "k-thing", "Games"], ["k-about", "k-thing", "Novels"]]],
+    const columns: Column[] = [
+    ["Type", "one per entry", 290, [["k-person", "k-person", "People", "all.html?kind=figure"], ["k-person", "k-person", "Authors, artists and scholars", "all.html?kind=author"], ["k-place", "k-place", "Peoples and states", "all.html?kind=state"], ["k-place", "k-place", "Places", "all.html?kind=place"], ["k-institution", "k-place", "Institutions", "all.html?kind=institution"], ["k-event", "k-event", "Wars and events", "all.html?kind=event"], ["k-fiction", "k-fiction", "Gods, myths and fiction", "all.html?kind=myth"], ["k-thing", "k-thing", "Weapons, vehicles and ships", "all.html?kind=thing"], ["k-term", "k-term", "Terms", "all.html?kind=term"], ["k-work", "k-work", "Works", "all.html?kind=work"], ["k-topic", "k-topic", "Topics", "all.html?kind=topic"]]],
+    ["Place", "where", 276, Object.entries(placeLabel).map(([k, l]): Row => ["k-pin", "k-thing", l, `all.html?place=${k}`])],
+    ["Period", "when", 152, Object.entries(epochLabel).map(([k, l]): Row => [k === "medieval" || k === "modern" ? `w-${k}` : "w-other", k === "medieval" || k === "modern" ? `w-${k}` : "w-other", l, `all.html?period=${k}`])],
+    ["Subject", "what about", 212, Object.entries(domainLabel).map(([k, l]): Row => [`k-s-${k}`, "k-thing", l, `all.html?domain=${k}`])],
+    ["Type of post", "one per post", 152, postTypes.map(([k, l]): Row => ["k-post", "k-thing", l, `articles.html?type=${k}`])],
+    ["About", "the work examined", 172, [["k-about", "k-thing", "Film and TV", "articles.html?on=screen"], ["k-about", "k-thing", "Games", "articles.html?on=game"], ["k-about", "k-thing", "Novels", "articles.html?on=novel"]]],
   ];
   const margin = 24, gap = 14, bar = 44, row = 27;
   const xs = columns.map((_, i) => margin + columns.slice(0, i).reduce((n, c) => n + c[2] + gap, 0));
@@ -36,7 +35,7 @@ const classification = (css: string, postTypes: string[]) => {
   };
   const cards = columns.map(([title, note, w, rows], i) => {
     const x = xs[i]!;
-    const lines = rows.map(([icon, colour, label], j) => `<g transform="translate(${x + 16} ${top + 66 + j * row})" fill="none" stroke="var(--${colour})" stroke-width="${icons.get(icon)!.width}" stroke-linecap="round" stroke-linejoin="round">${icons.get(icon)!.body}</g><text x="${x + 40}" y="${top + 78.5 + j * row}" ${mono(13, "fg")}>${label}</text>`).join("");
+    const lines = rows.map(([icon, colour, label, href], j) => `<a href="${href}"><g transform="translate(${x + 16} ${top + 66 + j * row})" fill="none" stroke="var(--${colour})" stroke-width="${icons.get(icon)!.width}" stroke-linecap="round" stroke-linejoin="round">${icons.get(icon)!.body}</g><text x="${x + 40}" y="${top + 78.5 + j * row}" ${mono(13, "fg")}>${label}</text></a>`).join("");
     return `<rect x="${x}" y="${top}" width="${w}" height="${tall}" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="${x + 16}" y="${top + 28}" ${mono(15, "fg", 600)}>${title}</text><text x="${x + 16}" y="${top + 45}" ${mono(11, "muted")}>${note.toUpperCase()}</text><path d="M${x + 16} ${top + 56}H${x + w - 16}" stroke="var(--line)"/>${lines}`;
   }).join("");
   return `${open(width, low + bar + margin, "The classification: an entry has a type, a place, a period and a subject; a post or series has a place, a period, a subject, a type of post and an About.")}${span(margin, 0, 3, "accent", "ENTRY", "a person, place, event, term or work the blog mentions")}${span(low, 1, 5, "k-thing", "POST OR SERIES", "what the blog publishes")}${cards}</svg>`;
@@ -71,7 +70,7 @@ const organization = () => {
   return `${open(x(2) + w + margin, y(1) + h + margin, "How the site is organized: a post is part of a series, mentions entries and cites works; a work is also an entry and is listed in the bibliography; some entries have an overview.")}${links}${drawn}</svg>`;
 };
 
-export const diagrams = (css: string, postTypes: string[]) => ({ classification: classification(css, postTypes), organization: organization() });
+export const diagrams = (css: string, postTypes: [string, string][]) => ({ classification: classification(css, postTypes), organization: organization() });
 
 export const standalone = (svg: string, css: string) => {
   const lines = css.split("\n");
