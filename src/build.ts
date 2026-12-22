@@ -857,12 +857,12 @@ await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header
 <h2 id=accuracy>Accuracy</h2>
 <p>An AI model can invent a fact or misfile an entry, so its output was checked in several rounds before and after publication.</p>
 <ul>
-<li><b>Quotes.</b> A script compares every quoted sentence word for word with the post it comes from, so an invented quote cannot be published.</li>
-<li><b>Definitions.</b> Every one-line definition was reread against its quotes, and 911 were corrected.</li>
-<li><b>Posts.</b> Each post was read in full twice to file it by place, period and subject. The second read changed 16 of them.</li>
-<li><b>Every page.</b> A review of all 8,400 pages in December 2026 reported 136 problems, each verified before it was fixed. The Old Gods of Westeros were typed as a weapon, and 22 books were filed under Religion because their title held the word “Myth”.</li>
-<li><b>Wikipedia links.</b> All 820 automatic matches were read one by one and 172 rejected: an archaeologist’s name had landed on an American football player.</li>
-<li><b>By hand.</b> The maintainer reads the pages and corrects what the checks miss.</li>
+<li><b>Quotes.</b> <a href="${repo}/blob/09ee1ccb00f/src/new-post.ts#L51" target=_blank rel=noopener>A script</a> compares every quoted sentence word for word with the post it comes from, so an invented quote cannot be published.</li>
+<li><b>Definitions.</b> Every one-line definition was reread against its quotes, and <a href="${repo}/commit/037ba4ab597" target=_blank rel=noopener>911 were corrected</a>.</li>
+<li><b>Posts.</b> Each post was read in full twice to file it by place, period and subject. The <a href="${repo}/commit/a1aa27f1866" target=_blank rel=noopener>first check</a> changed 25 of them and the <a href="${repo}/commit/2647a8605e6" target=_blank rel=noopener>second read</a> 16 more.</li>
+<li><b>Every page.</b> A review of all 8,400 pages in December 2026 reported 136 problems, each verified before <a href="${repo}/commit/79de20c3f64" target=_blank rel=noopener>it was fixed</a>. The Old Gods of Westeros were typed as a weapon, and 22 books were filed under Religion because their title held the word “Myth”.</li>
+<li><b>Wikipedia links.</b> All 820 automatic matches were read one by one and <a href="${repo}/commit/e4befc5837e" target=_blank rel=noopener>172 rejected</a>: an archaeologist’s name had landed on an American football player.</li>
+<li><b>By hand.</b> The maintainer reads the pages and corrects what the checks miss. Every change is in the <a href="${repo}/commits/main" target=_blank rel=noopener>public history</a>.</li>
 </ul>
 <p>Mistakes certainly remain. Every page ends with a link to report or fix one, and all help is welcome: see <a href="contribute.html">Contribute</a>.</p>
 <h2 id=choices>Some choices</h2>
