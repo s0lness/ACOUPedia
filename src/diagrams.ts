@@ -45,13 +45,13 @@ const classification = (css: string, postTypes: string[]) => {
 const organization = () => {
   const margin = 24, w = 290, h = 64, gapX = 96, gapY = 64;
   const x = (c: number) => margin + c * (w + gapX), y = (r: number) => margin + r * (h + gapY);
-  const boxes: [number, number, string, string, boolean][] = [
-    [0, 0, "Post", "what the blog publishes", false],
-    [1, 0, "Entry", "a gloss and every mention", true],
-    [2, 0, "Overview", "a long written page", false],
-    [0, 1, "Series", "posts published as one set", false],
-    [1, 1, "Work", "book, source, film or game", false],
-    [2, 1, "Bibliography", "every work cited", false],
+  const boxes: [number, number, string, string, boolean, string][] = [
+    [0, 0, "Post", "what the blog publishes", false, "articles.html"],
+    [1, 0, "Entry", "a gloss and every mention", true, "all.html"],
+    [2, 0, "Overview", "a long written page", false, "overviews.html"],
+    [0, 1, "Series", "posts published as one set", false, "articles.html?type=series"],
+    [1, 1, "Work", "book, source, film or game", false, "all.html?kind=work"],
+    [2, 1, "Bibliography", "every work cited", false, "bibliography.html"],
   ];
   const arrow = (x1: number, y1: number, x2: number, y2: number, dashed = false) => {
     const a = Math.atan2(y2 - y1, x2 - x1), tip = (d: number, s: number) => `${(x2 - 9 * Math.cos(a) + s * 4.5 * Math.sin(a) * d).toFixed(1)} ${(y2 - 9 * Math.sin(a) - s * 4.5 * Math.cos(a) * d).toFixed(1)}`;
@@ -67,7 +67,7 @@ const organization = () => {
     arrow(mid(1), y(1), mid(1), y(0) + h, true), label(mid(1) + 10, y(0) + h + gapY / 2 + 4, "is also an", "start"),
     arrow(x(1) + w, y(1) + h / 2, x(2), y(1) + h / 2), label(between(1), y(1) + h / 2 - 9, "listed in"),
   ].join("");
-  const drawn = boxes.map(([c, r, title, note, main]) => `<rect x="${x(c)}" y="${y(r)}" width="${w}" height="${h}" rx="10" fill="var(--surface)" stroke="var(--${main ? "accent" : "line"})"${main ? ' stroke-width="2"' : ""}/><text x="${x(c) + 18}" y="${y(r) + 27}" ${mono(15, main ? "accent" : "fg", 600)}>${title}</text><text x="${x(c) + 18}" y="${y(r) + 47}" ${mono(12, "muted")}>${note}</text>`).join("");
+  const drawn = boxes.map(([c, r, title, note, main, href]) => `<a href="${href}"><rect x="${x(c)}" y="${y(r)}" width="${w}" height="${h}" rx="10" fill="var(--surface)" stroke="var(--${main ? "accent" : "line"})"${main ? ' stroke-width="2"' : ""}/><text x="${x(c) + 18}" y="${y(r) + 27}" ${mono(15, main ? "accent" : "fg", 600)}>${title}</text><text x="${x(c) + 18}" y="${y(r) + 47}" ${mono(12, "muted")}>${note}</text></a>`).join("");
   return `${open(x(2) + w + margin, y(1) + h + margin, "How the site is organized: a post is part of a series, mentions entries and cites works; a work is also an entry and is listed in the bibliography; some entries have an overview.")}${links}${drawn}</svg>`;
 };
 
@@ -77,5 +77,5 @@ export const standalone = (svg: string, css: string) => {
   const lines = css.split("\n");
   const dark = lines.slice(lines.findIndex((l) => l.includes("--scheme: dark"))).slice(0, 3).join(" ");
   const values = new Map([...`${lines.slice(0, 4).join(" ")} ${dark}`.matchAll(/--([\w-]+): ([^;]+);/g)].map(([, k, v]) => [k!, v!.replace(/"/g, "'")]));
-  return svg.replace(/var\(--([\w-]+)\)/g, (_, k: string) => values.get(k)!);
+  return svg.replace(/<\/?a\b[^>]*>/g, "").replace(/var\(--([\w-]+)\)/g, (_, k: string) => values.get(k)!);
 };

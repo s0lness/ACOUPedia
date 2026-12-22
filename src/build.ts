@@ -108,8 +108,7 @@ const drinks: Drink[] = JSON.parse(await read("data/drinks.json"));
 const drinkSection = () => {
   const [first] = drinks, last = drinks.at(-1)!;
   const month = (d: string) => new Date(d).toLocaleString("en", { month: "long", year: "numeric" });
-  const items = drinks.map((d) => `<li><span class=meta>${d.date.slice(0, 4)}</span><span>“${bold(d.sentence, /\([^()]*drink[^()]*\)/gi)}”&nbsp;<a class=go href="${esc(d.jump)}" aria-label="Read in context"></a></span></li>`).join("");
-  return `<section class="mentions drinks"><h2 id="the-tally">The tally</h2><p>Played through the whole blog, the game comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Taken as shots of 4 cl, that is ${(drinks.length * 0.04).toFixed(1)} litres of spirits, about ${(drinks.length * 4 / 70).toFixed(1)} bottles; taken as 33 cl beers, ${Math.round(drinks.length * 0.33)} litres. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p><div class=post><span class=voir role=button tabindex=0 aria-expanded=false><span class=arrow>▸</span>All ${drinks.length} drinks</span><ul hidden>${items}</ul></div></section>`;
+  return `<section class=drinks><h2 id="the-tally">The tally</h2><p>Played through the whole blog, the game comes to <b>${drinks.length} drinks</b> in ${new Set(drinks.map((d) => d.post)).size} posts, from <a href="${esc(first.link)}" data-id=${first.post}>${esc(first.title.replace(/^Collections: /, ""))}</a> (${month(first.date)}) to ${month(last.date)}. Taken as shots of 4 cl, that is ${(drinks.length * 0.04).toFixed(1)} litres of spirits, about ${(drinks.length * 4 / 70).toFixed(1)} bottles; taken as 33 cl beers, ${Math.round(drinks.length * 0.33)} litres. Not every one is marked: of a glossary of military terms, the blog says “just be drinking for the whole glossary, more or less.”</p></section>`;
 };
 
 const nav: [string, [string, string][]][] = [
@@ -471,12 +470,11 @@ for (const c of built) {
   const notes = used.length ? `<h2 id=notes>Notes</h2><ol class=notes>${used.map((m, i) => `<li id=n${i + 1}><a class=back href=#c${i + 1}>${i + 1}</a><span>${bold(m.sentence, re)} <a class=src href="${esc(m.jump)}">${esc(m.title.replace(/\s+/g, " "))}, ${m.date.slice(0, 4)}</a></span></li>`).join("")}</ol>` : "";
   const seen = new Set<Entity>();
   for (const s of c.links) { const o = ofArticle.get(s); if (o) backlink(o, ent); }
-  const lead = linkify(ownWorks(linkBret(esc(c.summary)), ent), ent, seen);
   const body = linkify(render(text, c.slug, mentions), ent, seen);
   await writeFile(new URL(`m/${c.slug}.json`, out), JSON.stringify(Object.fromEntries([...Map.groupBy(c.mentionList, (m) => m.post)].map(([id, ms]) => [id, ms.map((m) => [m.n, m.sentence, m.jump])]))));
   pending.push([ent, shell(
       c.title,
-      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${summary(lead)}${mainLine(mainIds)}${toc(body + drinksHtml)}<article data-re="${esc(re.source)}" data-fl=${re.flags}>${body}</article>${drinksHtml}
+      `<h1>${tname(ent)}</h1>${also(ent)}<p class="meta facts">${facts(ent)}</p>${mainLine(mainIds)}${toc(body + drinksHtml)}<article data-re="${esc(re.source)}" data-fl=${re.flags}>${body}</article>${drinksHtml}
 <section class=related>${block("See also", seeAlso, "see-also")}
 ${LF}${notes}</section>
 <section class=mentions data-src="m/${c.slug}.json"><h2 id=every-mention>Every mention</h2>${allMentions(c.mentionList)}</section>`,
@@ -847,13 +845,26 @@ const drawn = diagrams(css, Object.values(typeLabel).map((l) => l.replace(" part
 for (const [name, svg] of Object.entries(drawn)) await writeFile(new URL(`docs/${name}.svg`, root), `${standalone(svg, css)}\n`);
 await writeFile(new URL("about.html", out), shell("About · ACOUPedia", `<header class="hero page"><h1>About</h1><p class=refintro>What ACOUPedia is for, how it works, and the choices behind it.</p></header>
 <article>
-<p>ACOUPedia is a reader’s companion to ${blog}, the blog where the historian ${bret} has written since 2019 about ancient and medieval warfare, farming, states, and the history behind films and games. Its posts are long and build on one another: an idea explained in one series comes back in ten others, years apart.</p>
-<p>This site gathers those threads. Every person, place, term and book the blog mentions has an entry, with the sentences where it appears and a link to each post. The recurring subjects have a longer overview. Use it to look something up and to find which post to read next.</p>
+<p>ACOUPedia is a reader’s companion to ${blog}, the blog where the historian ${bret} has written since 2019 about ancient and medieval warfare, farming, states, and the way films, games and novels treat history. Its posts are long and build on one another.</p>
+<p>This site is an encyclopedia of the blog, built like a wiki. Every person, place, term and book the blog mentions has an entry, with the sentences where it appears and a link to each post. The recurring subjects have a longer overview. Use it to look something up and to find which post to read next.</p>
 <figure class=diagram>${drawn.organization}</figure>
 <p>It is an unofficial fan project, maintained by <a href="https://sylve.org">Sylve Chevet</a> and not affiliated with ${bret}. Anyone can <a href="contribute.html">contribute</a>.</p>
 <h2 id=built>How it works</h2>
 <p>Posts are fetched from the blog’s public feed. For each post, the people, places, terms and works it mentions were extracted with AI assistance, each with a quote checked word for word against the original text. The overviews were drafted the same way from every sentence mentioning their subject, then edited by the maintainer.</p>
 <p>A single script turns all of it into plain HTML pages. There is no database and no server: the pages are static files hosted on Cloudflare Pages, rebuilt whenever the repository changes. The <a href="${repo}" target=_blank rel=noopener>repository</a> explains how to build the site locally.</p>
+<h2 id=ai>Why use AI</h2>
+<p>The blog holds ${posts.length} posts and about ${(Math.round(posts.reduce((n, p) => n + p.paragraphs.join(" ").split(/\s+/).length, 0) / 1e5) / 10).toLocaleString("en")} million words, roughly twice the length of the seven Harry Potter novels. Indexing every person, place, term and book in it by hand would take a team of volunteers years. AI assistance lets one person deliver a solid first version, which anyone can then correct and improve.</p>
+<h2 id=accuracy>Accuracy</h2>
+<p>An AI model can invent a fact or misfile an entry, so its output was checked in several rounds before and after publication.</p>
+<ul>
+<li><b>Quotes.</b> A script compares every quoted sentence word for word with the post it comes from, so an invented quote cannot be published.</li>
+<li><b>Definitions.</b> Every one-line definition was reread against its quotes, and 911 were corrected.</li>
+<li><b>Posts.</b> Each post was read in full twice to file it by place, period and subject. The second read changed 16 of them.</li>
+<li><b>Every page.</b> A review of all 8,400 pages in December 2026 reported 136 problems, each verified before it was fixed. The Old Gods of Westeros were typed as a weapon, and 22 books were filed under Religion because their title held the word “Myth”.</li>
+<li><b>Wikipedia links.</b> All 820 automatic matches were read one by one and 172 rejected: an archaeologist’s name had landed on an American football player.</li>
+<li><b>By hand.</b> The maintainer reads the pages and corrects what the checks miss.</li>
+</ul>
+<p>Mistakes certainly remain. Every page ends with a link to report or fix one, and all help is welcome: see <a href="contribute.html">Contribute</a>.</p>
 <h2 id=choices>Some choices</h2>
 <ul>
 <li><b>Only what the blog says.</b> An overview summarizes what ${bret} writes rather than making historical claims of its own. Every factual sentence cites a sentence from the blog, and nothing is added from outside it.</li>
