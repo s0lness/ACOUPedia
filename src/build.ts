@@ -928,7 +928,7 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
   ["browse.html", icons.browse, "Browse", "The whole classification on one page: every type, place, period and subject with its count, from Roman rulers to naval warfare."],
 ].map(card).join("")}</nav>
 <h2>Diversions</h2><nav class=cards>${[
-  ["random.html", icons.dice, "Random entry", "Open an entry at random."],
+  ["random.html", icons.dice, "Random entry", "Open an ACOUPedia entry at random."],
   ["random-post.html", icons.dice, "Random post", "Open a post of the blog at random."],
   ["clausewitz-drinking-game.html", icons.glass, "Clausewitz drinking game", `${drinks.length} drinks in ${new Set(drinks.map((d) => d.post)).size} posts so far.`],
   ["all.html?kind=cat", icons.cat, "Cats", "All the cats &amp; felines mentioned on the blog."],
