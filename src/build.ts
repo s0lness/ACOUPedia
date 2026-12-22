@@ -952,5 +952,5 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 <h2 class=sub>Overviews by theme</h2><div class=parts>${contents}</div>
 <h2 class=sub>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
 
-console.log(`${pending.length} pages, ${series.size} series`);
+console.log(`${pending.length} pages, ${seriesList.length} series`);
 for (const p of problems) console.log("  " + p);

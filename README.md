@@ -1,13 +1,13 @@
 # ACOUPedia
 
-**A wiki of the ideas, people, places, terms and books that come up on Bret Devereaux's history blog, [A Collection of Unmitigated Pedantry](https://acoup.blog/).**
+**An encyclopedia, built like a wiki, of the people, places, terms and books that come up on Bret Devereaux's history blog, [A Collection of Unmitigated Pedantry](https://acoup.blog/).**
 
 Live at https://acoup.sylve.org. It is an unofficial fan project, not affiliated with or endorsed by Bret Devereaux. Every page quotes his posts and links back to them; his text remains his.
 
 ## What is in it
 
 - About 120 overviews, long written pages on recurring subjects (the Fremen Mirage, the socii, Sparta, logistics).
-- About 7,000 short entries, one per person, place, event, term and work the blog mentions, each with the sentences where it appears.
+- About 7,900 short entries, one per person, place, event, term and work the blog mentions, each with the sentences where it appears.
 - A page per post and per series, a bibliography, a timeline, a browsable classification, and a search over everything.
 
 ## How it is organized
@@ -66,24 +66,28 @@ Open `site/index.html`, or serve `site/` with any static server.
 
 ```
 data/
-  concepts.json   the written articles: slug, title, theme, pattern that finds their mentions
+  concepts.json   the overviews: slug, title, theme, pattern that finds their mentions
   glosses.json    corrected one-line definitions
   aliases.json    merged entries and alternate names
   series.json     one-line summary per series
   images.json     photos shown on entries
   wikipedia.json  the Wikipedia article of each entry (with its -fix and -skip corrections)
   drinks.json     the Clausewitz drinking game tally
-pages/            one Markdown file per written article
-writing.md        how an article is written
-mentions/         every sentence of the blog matching each article (pins the citation numbers)
+pages/            one Markdown file per overview
+writing.md        how an overview is written
+mentions/         every sentence of the blog matching each overview (pins the citation numbers)
 extract/          per post, the people, places, terms and works it mentions, plus correction maps
 src/
   fetch.ts        downloads the posts
+  new-post.ts     checks and adds one new post
+  wikipedia.ts    looks up the Wikipedia article of each entry
   mentions.ts     builds mentions/
   entities.ts     merges everything into one table of pages
   build.ts        renders site/
   client/         search, filters, hover cards (bundled into site/wiki.js)
   wiki.css
+docs/             the two diagrams above, written by the build
+routines/         the brief of the daily pass that adds new posts
 site/             the generated site, as deployed
 ```
 
@@ -91,8 +95,8 @@ site/             the generated site, as deployed
 
 | To | Edit |
 |---|---|
-| Fix or extend a written article | `pages/<slug>.md`, following `writing.md` |
-| Add an article on a new subject | a line in `data/concepts.json`, then `bun src/mentions.ts` and a new `pages/<slug>.md` |
+| Fix or extend an overview | `pages/<slug>.md`, following `writing.md` |
+| Add an overview on a new subject | a line in `data/concepts.json`, then `bun src/mentions.ts` and a new `pages/<slug>.md` |
 | Fix the one-line definition of a short entry | `data/glosses.json` |
 | Merge two entries, or add another name for one | `data/aliases.json` |
 | Fix a category, a definition or a wrong merge in the short entries | the correction maps in `extract/` (`names-map.json`, `terms-map.json`) |
@@ -103,8 +107,12 @@ site/             the generated site, as deployed
 
 Pull requests are welcome. Leave `site/` out of them: it is rebuilt on merge, and a fresh download of the posts changes thousands of generated files. `AGENTS.md` describes how the engine works and what to watch for.
 
-Every page of the site ends with a link that opens its article in GitHub's editor, or a pre-filled issue for the short entries.
+Every page of the site ends with a link that opens its overview in GitHub's editor, or a pre-filled issue for the short entries.
+
+## AI and accuracy
+
+The entries were extracted and the overviews drafted with AI assistance, then checked in several rounds: every quote compared word for word with its post, every definition reread, every page reviewed. The [About page](https://acoup.sylve.org/about#accuracy) gives the figures and links each one to its commit. Mistakes remain, and corrections are welcome.
 
 ## Licence
 
-The code is under the MIT licence (`LICENSE`). The written articles in `pages/` are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like Wikipedia's text. Sentences quoted from the blog remain Bret Devereaux's.
+The code is under the MIT licence (`LICENSE`). The overviews in `pages/` are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like Wikipedia's text. Sentences quoted from the blog remain Bret Devereaux's.
