@@ -200,7 +200,7 @@ export function buildEntities(src: {
   const pages = all.filter((e) => e.kind !== "post" && e.kind !== "series").sort((a, b) => b.posts.size - a.posts.size);
   const exact = new Map<string, Entity>(), lower = new Map<string, Entity>();
   for (const e of pages) {
-    for (const form of e.forms) {
+    for (const form of [...e.forms, ...e.aka]) {
       const clean = form.replace(/^the /i, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
       const key = words(clean).map((m) => m[0]).join(" ");
       const single = !key.includes(" "), cased = /\p{Lu}/u.test(key);
