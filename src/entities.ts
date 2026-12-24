@@ -49,7 +49,7 @@ const surname = (by: string | null) => (by ?? "").split(/,| and | & |\(/)[0].tri
 const partOfName = (text: string, t: RegExpMatchArray[], i: number) => {
   const next = t[i + 1], prev = t[i - 1], end = t[i].index! + t[i][0].length;
   if (next && text.slice(end, next.index) === " " && /^\p{Lu}/u.test(next[0])) return true;
-  return !!prev && text.slice(prev.index! + prev[0].length, t[i].index) === " " && /^\p{Lu}/u.test(prev[0]) && !/(^|[.!?:;“"(]\s*)$/.test(text.slice(0, prev.index));
+  return !!prev && text.slice(prev.index! + prev[0].length, t[i].index) === " " && /^\p{Lu}/u.test(prev[0]) && !/[’']s$/.test(prev[0]) && !/(^|[.!?:;“"(]\s*)$/.test(text.slice(0, prev.index));
 };
 const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N}]+)*/gu)];
 

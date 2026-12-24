@@ -6,7 +6,7 @@ summary: Roman general who defeated Hannibal at Zama; Devereaux also discusses o
 
 ## Africanus
 
-After his father and uncle were killed commanding in Spain, Scipio held proconsular imperium as a private citizen from 210 to 206, the longest such irregular command Devereaux can name {{36}}. He stormed Carthago Nova in 209 by attacking on several vectors at once {{5}}, and set up a public armaments production center there {{19}}. Polybius describes his troops killing all they met in the city before pillaging {{1}}{{7}}. By returning the betrothed of the Celtiberian Allucius, he won an alliance and 1,400 cavalry {{59}}. The term cohort first appears in Polybius describing his maneuver at Ilipa in 206 {{25}}.
+After his father and uncle were killed commanding in Spain, Scipio held proconsular imperium as a private citizen from 210 to 206, the longest such irregular command Devereaux can name {{36}}. He stormed Carthago Nova in 209 by attacking on several vectors at once {{5}}, and set up a public armaments production center there {{19}}. Polybius describes his troops killing all they met in the city before pillaging {{1}}{{7}}. By returning the betrothed of Allucius, a Celtiberian, he won an alliance and 1,400 cavalry {{59}}. The term cohort first appears in Polybius describing his maneuver at Ilipa in 206 {{25}}.
 
 In 205 the Senate gave him Sicily with permission to cross to Africa but refused him a levy, so he raised volunteers, equipped through the [[socii]] {{23}}{{64}}. Volunteers flocked to him expecting a lucrative victory {{24}}. At Zama he recalled his pursuing hastati by trumpet and reformed his ranks, a rare ordered pause in battle {{85}}{{87}}. His second line of principes forced back the Carthaginian citizen line {{89}}.
 
