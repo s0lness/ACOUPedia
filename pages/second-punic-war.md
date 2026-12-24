@@ -2,7 +2,7 @@
 summary: Rome's second war with Carthage (218-201), the peak military effort of both states, which Devereaux uses as a benchmark for Roman and Carthaginian mobilization.
 ---
 
-The **Second Punic War** (218-201) was Rome's second all-consuming war with [[carthage]], begun by a dispute over the Spanish community of Saguntum {{53}}. It was fought on simultaneous fronts in Italy, Spain, Sicily, North Africa, Sardinia, Illyria and Greece, and represents the peak military output of either state {{158}}{{107}}. In Devereaux's writing it serves as the clearest view of both the Roman and the Carthaginian military systems {{150}}{{36}}.
+The **Second Punic War** (218-201), the second of the three Punic Wars, was Rome's second all-consuming war with [[carthage]], begun by a dispute over the Spanish community of Saguntum {{53}}. It was fought on simultaneous fronts in Italy, Spain, Sicily, North Africa, Sardinia, Illyria and Greece, and represents the peak military output of either state {{158}}{{107}}. In Devereaux's writing it serves as the clearest view of both the Roman and the Carthaginian military systems {{150}}{{36}}.
 
 ## Course
 
