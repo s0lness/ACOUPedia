@@ -2,7 +2,7 @@
 summary: The horse nomads of A Song of Ice and Fire, which Devereaux argues are built from Hollywood stereotypes rather than real steppe or Plains cultures.
 ---
 
-The **Dothraki** are the fictional horse-borne nomads of *A Song of Ice and Fire* and [[game-of-thrones]] {{38}}. George R.R. Martin describes them as an amalgam of steppe and plains cultures, including Mongols, Huns, Alans, Sioux and Cheyenne, "seasoned with a dash of pure fantasy" {{43}}{{9}}. In the four-part series "That Dothraki Horde," Devereaux tests that claim against Eurasian [[steppe-nomads]] and Great Plains Native Americans {{184}}{{45}}. He argues that the Dothraki are an amalgam of stereotypes about those cultures, not of the cultures themselves {{46}}.
+The **Dothraki** are the fictional horse-borne nomads of *A Song of Ice and Fire* and [[game-of-thrones]] {{38}}. George R.R. Martin describes them as an amalgam of steppe and plains cultures, including Mongols, Huns, Alans, Sioux and Cheyenne, "seasoned with a dash of pure fantasy" {{43}}{{9}}. In the four-part series "That Dothraki Horde," Devereaux tests that claim against Eurasian [[steppe-nomads]] and Great Plains Native Americans {{184}}{{45}}. He argues that the Dothraki are an amalgam of stereotypes about those cultures, not of the cultures themselves {{46}}. In his view the very idea of such an amalgam holds only at a superficial, stereotyped level {{291}}, because Plains and Steppe societies were very different in ecology, subsistence and social organization {{292}}{{293}}: Plains peoples lived off bison {{294}}, steppe nomads off horses and sheep {{295}}.
 
 ## Appearance
 

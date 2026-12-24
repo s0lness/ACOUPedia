@@ -8,6 +8,10 @@ The **Cult of the Badass** is a term Devereaux borrowed from a video critique of
 
 The [[fremen-mirage]], the Myth of Spartan Military Excellence and the [[universal-warrior]] are, in his account, forms of the cult {{27}}. Supporting it is the main modern ideological purpose of the Fremen Mirage {{14}}, which credits its "Fremen" with a superior willingness and capacity for violence that the cult turns into virtues {{15}}. Some modern writing on [[sparta]] recasts the Spartiates as modern dealers in violence, and *300* trades in this ideology openly {{13}}. The [[dothraki]] differ from real nomadic societies in embracing the cult completely {{16}}, replacing the workings of steppe rulership with the trope that they "only follow the strong" {{8}}.
 
+## Heinlein's Premise
+
+The cult's central tenet is what the critic Bob Case calls Heinlein's Premise, that violence is the supreme authority from which all other authority derives {{30}}. Devereaux rejects it as a description of real societies, which are complex webs of authority, most of it not reliant on violence {{31}}. Even among military aristocrats such as medieval knights there were many other forms of authority {{32}}. Kings and empires that try to rule by force alone typically fail rapidly {{33}}.
+
 ## Fascism
 
 Devereaux reads the cult against Eco's essay on Ur-Fascism {{22}}{{24}}. It shares the cult of tradition {{18}}, the rejection of modernism and the appeal to a frustrated class {{19}}, and a popular elitism that educates everyone to be a hero {{21}}. The elements of Ur-Fascism it lacks are, following Eco, largely necessary conclusions from its premises {{24}}. Devereaux calls it a gateway to authoritarian thinking based in violence {{26}}.

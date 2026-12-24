@@ -16,7 +16,7 @@ Taylor credits the book with re-centering battle in academic military history {{
 
 ## Criticism
 
-Michael Taylor, in a guest post, faults Keegan for dispensing too quickly with tactics, at both small-unit and grand-tactical level {{63}}{{65}}. Devereaux argues that Keegan's set-piece battle between field armies was rare and generally indecisive for most of human history {{14}}{{15}}, part of his case against the [[universal-warrior]] {{10}}{{11}}. *The Other Face of Battle* (2021) extends the model to three American battles across cultural divides {{27}}{{28}}.
+Michael Taylor, in a guest post, faults Keegan for dispensing too quickly with tactics, at both small-unit and grand-tactical level {{63}}{{65}}. He adds that the research of Marshall, one of Keegan's main theorists, has proved largely unscientific {{43}}{{129}}. He also sees some risk of overstating psychology {{130}}, since armies collapse as well from exhaustion, hunger or lack of ammunition {{131}}. Devereaux argues that Keegan's set-piece battle between field armies was rare and generally indecisive for most of human history {{14}}{{15}}, part of his case against the [[universal-warrior]] {{10}}{{11}}. *The Other Face of Battle* (2021) extends the model to three American battles across cultural divides {{27}}{{28}}.
 
 ## The Mask of Command
 

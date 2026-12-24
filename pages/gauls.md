@@ -2,7 +2,7 @@
 summary: The La Tène, Celtic-speaking peoples of Cisalpine and Transalpine Gaul and Anatolia, among Rome's chief non-state foes in Devereaux's writing.
 ---
 
-The **Gauls** are, in Devereaux's usage, the narrow group the Romans called *galli*: Celtic-language speakers with La Tène material culture living in Cisalpine and Transalpine Gaul, plus the Galatians of Anatolia {{291}}{{292}}. They were agrarian societies {{307}}{{459}} and, with the Celtiberians of [[iberia]], the non-state foes he studies in his book project on Roman mobilization {{213}}{{220}}.
+The **Gauls** are, in Devereaux's usage, the narrow group the Romans called *galli*: Celtic-language speakers with La Tène material culture living in Cisalpine and Transalpine Gaul, plus the Galatians of Anatolia {{291}}{{292}}. They were agrarian societies {{307}}{{459}} and, with the Celtiberians of [[iberia]], among Rome's non-state foes {{213}}.
 
 ## Terminology
 
@@ -10,25 +10,25 @@ The Greeks classified a broad swath of peoples from Anatolia to Spain as *keltoi
 
 ## Society
 
-A Gallic *civitas* was a non-state polity, not a state on par with the Roman Republic {{446}}. Its weak governing institutions sat at the civitas level {{475}}{{485}}, and assemblies voted by clashing weapons {{507}}. Ancient sources stress the clientelistic structure of Gallic society {{464}}, and Caesar describes the commons as held almost in the condition of slaves {{466}}. By the 50s BC [[big-men]] able to mobilize armies of clients were emerging, a normal stage in state formation {{337}}. Fortified hilltop towns, the oppida, enclosed elite homesteads and often open farmland {{10}}{{560}}.
+A Gallic *civitas* was a non-state polity, not a state on par with the Roman Republic {{446}}: its aristocrats wielded legitimate military force in their own right {{474}}. Its governing institutions were weak {{475}}{{485}}. Caesar describes the commons as held almost in the condition of slaves {{466}}. By the 50s BC [[big-men]] able to mobilize armies of clients were emerging {{337}}. Fortified hilltop towns, the oppida, enclosed elite homesteads {{10}}. Devereaux cautions that although the archaeology of pre-Roman Gaul is robust {{136}}, almost everything about its values and social organization is speculative {{749}}, for lack of literary sources before Greek and Roman contact {{137}}.
 
 ## Warfare
 
-The spear, not the sword, was the mandatory weapon of the Gallic warrior {{303}}, often with javelins {{308}}. Equipment was strongly stratified {{334}}: aristocrats, often mounted, wore metal helmets and mail and were among the best armored men on the ancient battlefield {{326}}{{327}}, while most warriors had little armor {{325}}{{683}}. The "naked Gaul" was largely a Greek and Roman literary and artistic trope {{316}}{{322}}. Infantry fought in close order {{349}}{{350}}, in battle lines comparable to the hoplite phalanx {{685}}. Devereaux reads the growth of Gallic [[tribal-armies]] as elites conscripting their peasants, not an opening of a warrior class {{339}}{{516}}. Gallic warfare "was not stupid" {{346}}: these armies could defeat Roman, Greek and Macedonian forces {{347}}{{536}}, and Gallic invaders killed Ptolemy Keraunos {{433}}{{588}}.
+The spear, not the sword, was the mandatory weapon of the Gallic warrior {{303}}. Equipment was strongly stratified {{334}}: aristocrats, often mounted, wore metal helmets and mail and were among the best armored men on the ancient battlefield {{326}}{{327}}, while most warriors had little armor {{325}}{{683}}. The "naked Gaul" was largely a Greek and Roman literary and artistic trope {{316}}{{322}}. Infantry fought in close order {{349}}{{350}}. Gallic armies tended to win in the first rush or come apart quickly {{352}}, which Greek authors blamed on cowardice and Devereaux on scant armor {{750}}. Elites seem to have raised forces through networks of clientage {{356}}. Devereaux reads the growth of Gallic [[tribal-armies]] as elites conscripting their peasants, not an opening of a warrior class {{339}}{{516}}. These armies could defeat Roman, Greek and Macedonian forces {{347}}{{536}}. Small polities punched far above their weight {{531}} by fielding a large proportion of their military-aged men {{516}}, but had little strategic depth {{540}} against a Republic more than ten times the size of the largest {{751}}.
 
 ## Relations with Rome
 
-The Gallic sack of Rome around 390 left a lasting *metus Gallicus* {{25}}{{26}}, and Rome was more ruthless toward Gauls than toward almost anyone else {{27}}{{146}}. Rome's hold on Cisalpine Gaul was disrupted when most of its Gauls joined [[hannibal]] {{33}}, and subdued their communities by 198 {{34}}. Unlike other Italian peoples, they were never incorporated as [[socii]] {{150}}. [[julius-caesar]]'s conquest of Gaul was extremely violent even by Roman standards {{51}} and seems to have verged on genocide {{207}}. Caesar later brought Gallic senators into the Senate, provoking complaints about their trousers {{158}}{{170}}. Following Woolf, Devereaux describes Roman Gaul as a cultural fusion rather than "Romanization" {{424}}{{426}}.
+The Gallic sack of Rome around 390 left a lasting *metus Gallicus* {{25}}{{26}}, and Rome was more ruthless toward Gauls than toward almost anyone else {{27}}{{146}}. Most Cisalpine Gauls joined [[hannibal]] {{33}}, and Rome subdued their communities by 198 {{34}}. Unlike other Italian peoples, they were never incorporated as [[socii]] {{150}}. [[julius-caesar]]'s conquest of Gaul was extremely violent even by Roman standards {{51}} and seems to have verged on genocide {{207}}. Following Woolf, Devereaux describes Roman Gaul as a cultural fusion rather than "Romanization" {{424}}{{426}}.
 
-Rome adopted almost the whole Gallic military panoply {{147}}{{386}}: mail, which the Gauls invented {{3}}{{141}}, the Montefortino helmet {{85}}, probably the pilum {{388}}, and the word *gladius*, a Proto-Celtic loanword {{404}}.
+Rome adopted almost the whole Gallic military panoply {{147}}{{386}}: mail, which the Gauls invented {{3}}{{141}}, and probably the pilum {{388}}.
 
 ## Mercenaries and allies
 
-[[carthage]] recruited Gallic mercenaries from the Battle of Himera onward {{661}}{{665}}, and Hellenistic armies drew heavily on Gauls, especially Galatians {{617}}{{618}}. Hannibal's Gauls in the [[second-punic-war]] were allies rather than mercenaries {{612}}{{676}}. Carthaginian commanders treated them as expendable, concentrating losses among them at Trasimene and Cannae {{688}}{{690}}.
+[[carthage]] recruited Gallic mercenaries from the Battle of Himera onward {{661}}{{665}}, and Hellenistic armies drew heavily on Gauls, especially Galatians {{617}}{{618}}. Hannibal's Gauls in the [[second-punic-war]] were allies rather than mercenaries {{612}}{{676}}. Carthaginian commanders treated them as expendable {{688}}.
 
 ## In the Fremen Mirage
 
-Caesar calls the Belgae the bravest Gauls because they are furthest from Roman territory {{43}}, a form of the [[fremen-mirage]]; yet the Arverni, closest to Mediterranean trade, came nearest to defeating him {{57}}. Modern nationalism turned Vercingetorix into a French hero {{75}} and imagined conquering "Celtic" warlords spreading across Europe {{81}}, though La Tène objects reached Britain through trade, not invasion {{86}}.
+Caesar calls the Belgae the bravest Gauls because they are furthest from Roman territory {{43}}, a form of the [[fremen-mirage]]; yet the Arverni, closest to Mediterranean trade, came nearest to defeating him {{57}}. Nationalists imagined conquering "Celtic" warlords {{81}}, but La Tène objects reached Britain through trade, not invasion {{86}}.
 
 ## Main posts
 

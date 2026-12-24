@@ -6,7 +6,7 @@ The **Marian reforms** are a supposed set of tactical, organizational and equipm
 
 ## The traditional narrative
 
-The narrative assumes a clear political program instituted in 107 by Marius, with wide-ranging impacts that set the form of the army into the imperial period {{25}}. Its root is one clear report: that in 107 Marius broke tradition by accepting volunteers from the proletarii {{33}}. Writers then attached to him all the changes from the "Polybian" to the "Caesarian" legion, reading too much into a few lines of Sallust and [[plutarch]] {{34}}. Devereaux notes that Plutarch loves just-so stories and is the main source for Marius' life {{36}}.
+The narrative assumes a clear political program instituted in 107 by Marius, with wide-ranging impacts that set the form of the army into the imperial period {{25}}. Devereaux explains its spread largely by gaps in the sources {{133}}. [[livy]] and [[polybius]] give out by the mid-second century, leaving little until the writings of [[julius-caesar]] {{134}}, whose army seems quite different {{135}}. The one thing clearly reported of Marius is that in 107 he broke tradition by accepting volunteers from the proletarii {{33}}. Writers then attached to him all the changes from the "Polybian" to the "Caesarian" legion, reading too much into a few lines of Sallust and [[plutarch]] {{34}}. Devereaux notes that Plutarch loves just-so stories and is the main source for Marius' life {{36}}.
 
 ## Point by point
 

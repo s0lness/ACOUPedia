@@ -18,7 +18,7 @@ As best Devereaux can tell, warrior-aristocracies cover the great majority of co
 
 ## Values and sources
 
-Devereaux reads three medieval sources on aristocratic values: Dhuoda, ‘Antarah ibn Shaddad and Bertran de Born {{65}}. The ideal Carolingian warrior-aristocrat was literate, pious, slow to anger, fearsome in battle and fearful in Church {{32}}. Bertran sings to fellow aristocrats defined by mounted combat, urging them to war {{37}}{{43}}. Even among them there were many forms of authority beyond violence {{55}}, which cuts against the [[cult-of-the-badass]]. He argues that military aristocrats were neither amateurs nor professionals at war {{68}}{{69}}.
+Devereaux reads three medieval sources on aristocratic values: Dhuoda, ‘Antarah ibn Shaddad and Bertran de Born {{65}}. The ideal Carolingian warrior-aristocrat was literate, pious, slow to anger, fearsome in battle and fearful in Church {{32}}. Bertran sings to fellow aristocrats defined by mounted combat, urging them to war {{37}}{{43}}. Both he and ‘Antarah hold that war improves a man {{141}}{{142}} and, within accepted bounds, is a positive good {{143}}{{144}}. Devereaux contrasts this with the modern view of war as at best a necessary evil {{145}}, and finds it easier to sustain where casualties are relatively low {{146}}. Even among these aristocrats there were many forms of authority beyond violence {{55}}, which cuts against the [[cult-of-the-badass]]. He argues that military aristocrats were neither amateurs nor professionals at war {{68}}{{69}}.
 
 ## Decline
 

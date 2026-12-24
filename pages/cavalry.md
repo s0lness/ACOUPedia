@@ -5,7 +5,7 @@ summary: Mounted troops, whose charges worked through fear rather than impact an
 
 ## Shock and morale
 
-Devereaux endorses John Keegan's view that the shock cavalry seeks "is really moral, not physical in character" {{35}}{{387}}. Horses are not battering rams {{37}}{{209}}. Infantry out of formation is extremely vulnerable to cavalry {{12}}. Cavalry formed either in tight lines or in looser formations, and European heavy horse generally charged in very tight lines {{164}}{{700}}. Cavalry needs open ground, and dense old-growth forest is a nearly absolute barrier to it {{7}}{{760}}. Successful charges tended to overreach, as when the Seleucid cavalry rode off the field at Magnesia {{14}}{{15}}; in guest posts, Michael Taylor calls over-pursuit a common error of the successor kings, made by Antiochus III at both Raphia and Magnesia {{397}}{{927}}.
+Devereaux endorses John Keegan's view that the shock cavalry seeks "is really moral, not physical in character" {{35}}{{387}}. Horses are not battering rams {{37}}{{209}}: riders aim to hit with the weapon, not the horse, ideally without stopping {{997}}, since a cavalryman at a stop is terribly vulnerable {{975}}. The lance is the classic cavalry weapon partly because it reaches past the horse's head {{998}}. Infantry out of formation is extremely vulnerable to cavalry {{12}}. To break up dense infantry, cavalry relies on the feint {{977}}: it charges, pretends to flee {{979}}, and wheels back on pursuers who have broken formation {{981}}{{982}}, as the Normans did at Hastings {{983}}. European heavy horse generally charged in very tight lines {{700}}. Cavalry needs open ground {{7}}{{760}}. Between two bodies of cavalry the mechanics are uncertain, but Devereaux thinks full-speed collisions were rare {{999}}: usually one side turned aside, or both slowed into a close press {{1000}} that favored the tighter formation {{1001}}. Successful charges tended to overreach {{14}}{{15}}; in guest posts, Michael Taylor calls over-pursuit a common error of the successor kings, made by Antiochus III at both Raphia and Magnesia {{397}}{{927}}.
 
 ## Origins and society
 
@@ -13,7 +13,7 @@ Steppe nomads were probably riding horses almost from their first domestication;
 
 ## Horse archers
 
-Horse archers close while shooting, then wheel away at about 50m in a maneuver called the caracole {{102}}{{103}}. Because they must get fairly close, they are vulnerable to missile fire and to sudden charges by melee cavalry {{249}}{{60}}. Successful Roman responses used heavy infantry as a protected base for missile troops, cavalry or artillery {{250}}. At Carrhae the Parthians trapped Crassus' legions between closing ranks against arrows and opening them against shock cavalry {{425}}{{426}}. [[war-elephants]] could block enemy cavalry because unaccustomed horses will not go near them {{499}}.
+Horse archers close while shooting, then wheel away at about 50m in a maneuver called the caracole {{102}}{{103}}. Because they must get fairly close, they are vulnerable to missile fire and to sudden charges by melee cavalry {{249}}{{60}}. Successful Roman responses used heavy infantry as a protected base for missile troops, cavalry or artillery {{250}}. [[war-elephants]] could block enemy cavalry because unaccustomed horses will not go near them {{499}}.
 
 ## Ancient armies
 
@@ -21,15 +21,15 @@ Hellenistic armies were cavalry-first armies, using the phalanx to create an ope
 
 ## Operations and logistics
 
-Agrarian cavalry could reach about 40 miles a day, and Mongol cavalry up to 60 {{4}}{{19}}. Small cavalry forces can move about three times as fast as infantry and outrace news of their coming {{127}}{{660}}. Cavalry made foraging far more effective, and a fortress with a cavalry detachment could deny an enemy forage {{328}}{{338}}. In a guest post, Michael Taylor notes that horses required large amounts of food, fodder and water {{911}}; the Romans seem to have allocated around 7kg of barley a day per cavalryman {{323}}.
+Agrarian cavalry could reach about 40 miles a day, and Mongol cavalry up to 60 {{4}}{{19}}. Small cavalry forces can move about three times as fast as infantry and outrace news of their coming {{127}}{{660}}. Cavalry made foraging far more effective, and a fortress with a cavalry detachment could deny an enemy forage {{328}}{{338}}. In a guest post, Michael Taylor notes that horses required large amounts of food, fodder and water {{911}}.
 
 ## Gunpowder era
 
-Slow-firing arquebusiers were highly vulnerable to cavalry {{268}}, and pike formations fought in squares because cavalry was mobile enough to strike them from any direction {{271}}. Firearms eventually pushed every other way of fighting off the battlefield save some light cavalry {{707}}. Many modern armored formations descend from cavalry formations {{282}}.
+Slow-firing arquebusiers were highly vulnerable to cavalry {{268}}. Firearms eventually pushed every other way of fighting off the battlefield save some light cavalry {{707}}.
 
 ## In fiction and games
 
-Devereaux criticizes [[strategy-games]] for cavalry that gallops around whole armies, where Alexander's cavalry broke and rolled up a flank {{727}}{{873}}, though he later describes Carthaginian cavalry looping around both flanks {{874}}. He faults [[gladiator]] for making cavalry the decisive Roman arm {{734}}{{751}}. He praises Peter Jackson's charges for revealing the cavalry and letting it form up before the impact {{375}}{{358}}, and treats the [[rohirrim]] as a well-fitted heavy cavalry culture {{898}}.
+Devereaux criticizes [[strategy-games]] for cavalry that gallops around whole armies, where Alexander's cavalry broke and rolled up a flank {{727}}{{873}}, though he later describes Carthaginian cavalry looping around both flanks {{874}}. He faults [[gladiator]] for making cavalry the decisive Roman arm {{734}}{{751}}. He treats the [[rohirrim]] as a well-fitted heavy cavalry culture {{898}}.
 
 ## Main posts
 

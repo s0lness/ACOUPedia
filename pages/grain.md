@@ -6,11 +6,11 @@ summary: Wheat and barley, the staple cereals of the pre-modern Mediterranean, o
 
 ## Crops
 
-Wheat is more nutritious and more valuable, while barley better resists bad weather and dry spells {{81}}. Barley was often grown on marginal land too poor for wheat {{27}} and needed less labor {{112}}. A iugerum of wheat yields 100 to 235kg of wheat equivalent net after seed, one of barley 75 to 175kg {{481}}{{482}}. Winter wheat, planted in autumn and harvested in early summer, was the most common in the ancient Mediterranean {{105}}{{109}}.
+Wheat is more nutritious and more valuable, while barley better resists bad weather and dry spells {{81}}. Barley was often grown on marginal land too poor for wheat {{27}} and needed less labor {{112}}. Winter wheat, planted in autumn and harvested in early summer, was the most common in the ancient Mediterranean {{105}}{{109}}.
 
 ## Harvest and storage
 
-Grain is harvested once a year but the family eats every day, so it must be stored and slowly consumed {{77}}{{78}}. The harvest took about a month and a half and was the most vulnerable moment of the year {{115}}{{116}}. Threshing, most often with flails, knocked the grain loose {{129}}{{132}}, and winnowing separated it from the chaff {{142}}{{144}}. Grain was stored and traded threshed but unmilled {{154}}{{285}}, kept cool, dry and out of sunlight, more often in sacks than in ceramic vessels {{156}}{{159}}. Much beyond a year its usability was doubtful {{88}}.
+Grain is harvested once a year but the family eats every day, so it must be stored and slowly consumed {{77}}{{78}}. The harvest took about a month and a half and was the most vulnerable moment of the year {{115}}{{116}}. Threshing, most often with flails, knocked the grain loose {{129}}{{132}}, and winnowing separated it from the chaff {{142}}{{144}}. Grain was stored and traded threshed but unmilled {{154}}{{285}}, kept cool, dry and out of sunlight, more often in sacks than in ceramic vessels {{156}}{{159}}. Much beyond a year its usability was doubtful {{88}}. Unmilled grain could be roasted or boiled into porridge {{161}}, but bread yields more nutrition {{163}}. Medieval lords commonly, though not universally, controlled the local mill {{175}}.
 
 ## Transport
 

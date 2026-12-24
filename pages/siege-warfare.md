@@ -12,13 +12,13 @@ Devereaux separates the siege, which assaults and stays, from the raid, which po
 
 ## Methods
 
-He distinguishes a "big army" siege package from a "small army" one {{323}}. The Neo-Assyrians of the [[ancient-near-east]] were among the most effective besiegers of antiquity, matched perhaps only by the Romans and Macedonians {{223}}. Such ancient armies used siege towers mainly as elevated firing platforms to suppress defenders, while the main assault more often came by sapping or earthwork ramps {{48}}{{49}}. Following Clifford Rogers, Devereaux distinguishes hasty assaults with ladders from deliberate assaults prepared with towers, sapping, shelters and catapults {{305}}. Mining under walls was extremely common from antiquity onward {{626}}.
+He distinguishes a "big army" siege package from a "small army" one {{323}}. The difference lies in labor, coordination and expertise {{47}}{{303}}: medieval armies mostly used ladders and towers rather than complex earthworks {{308}}. The Neo-Assyrians of the [[ancient-near-east]] were among the most effective besiegers of antiquity {{223}}. Large ancient armies used siege towers mainly as elevated firing platforms to suppress defenders, while the main assault more often came by sapping or earthwork ramps {{48}}{{49}}. Following Clifford Rogers, Devereaux distinguishes hasty assaults with ladders from deliberate assaults prepared with towers, sapping, shelters and catapults {{305}}. Hasty assaults usually failed, a low-risk gamble on ending the siege at once {{174}}{{175}}.
 
-A besieging army first fortified a camp, then circumvallated the town {{542}} and, where raiders or a relief army threatened, contravallated with a second, outward-facing ring of defenses {{561}}. Defenders sallied to destroy works, and a well executed sally could waste months of labor {{64}}{{165}}. Blockade was the final option {{271}}, but a large besieging army needed much food, so the defender often only had to outlast the attacker {{273}}{{275}}. Sieges were rarely won by new technology and usually by the methodical application of well known, often ancient techniques {{629}}.
+The hours or days of warning before a siege were crucial {{533}}: above all, the city gathered in the food of the countryside to outlast and starve the attacker {{535}}. A besieging army first fortified a camp, then circumvallated the town {{542}} and, where raiders or a relief army threatened, contravallated with a second, outward-facing ring of defenses {{561}}. Sallies against the works could waste months of labor {{64}}{{165}}. Blockade was the final option {{271}}, but a large besieging army needed much food, so the defender often only had to outlast the attacker {{273}}{{275}}. Sieges were rarely won by new technology and usually by the methodical application of well known, often ancient techniques {{629}}.
 
 ## Artillery and gunpowder
 
-Before effective gunpowder artillery in the fifteenth century, siege artillery was mostly a secondary supporting arm {{252}}, used to drive defenders off walls rather than demolish them {{177}}. Titus brought 340 torsion catapults to Jerusalem {{324}}, whereas building a single catapult was often a major event in a medieval siege {{325}}.
+Before effective gunpowder artillery in the fifteenth century, siege artillery was mostly a secondary supporting arm {{252}}, used to drive defenders off walls rather than demolish them {{177}}.
 
 Charles VIII's siege train of 1494 breached and sacked Mordano in a day {{333}}{{334}}. The bastion's oblique profile then made walls hard to batter down {{338}}, and sieges of trace italienne fortresses could last months or years {{354}}. Running this new big army playbook forced European states to develop [[state-capacity]] {{353}}. Rifled guns in the [[american-civil-war]] and later explosive shells reduced older forts quickly {{356}}{{358}}, and by the [[first-world-war]] static fortress defenses were on the wane {{364}}.
 
@@ -28,7 +28,7 @@ Greek [[hoplites]] were poor at siegecraft {{674}} and often threatened farmland
 
 ## In fiction
 
-His [[siege-of-gondor]] series remains his most popular {{294}}. He reads [[tolkien]] as framing that siege around morale and despair {{66}}{{71}}, while Saruman's assault at [[helms-deep]] was badly prepared {{185}}{{192}}. In [[rings-of-power]], the siege of Eregion lacks a fortified camp and circumvallation {{570}}{{583}}, and Adar has catapults only because Hollywood sieges have them {{606}}.
+He reads [[tolkien]] as framing the [[siege-of-gondor]] around morale and despair {{66}}{{71}}, while Saruman's assault at [[helms-deep]] was badly prepared {{185}}{{192}}. In [[rings-of-power]], the siege of Eregion lacks a fortified camp and circumvallation {{570}}{{583}}.
 
 ## Main posts
 

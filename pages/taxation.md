@@ -6,15 +6,15 @@ summary: State extraction of resources from producers, mostly farmers; Devereaux
 
 ## Taxes and rents
 
-Taxes and rents were often less distinct historically than they seem {{48}}; medieval manorial dues were both {{51}}. Their economic effect is similar: they force farmers to produce more to supply non-farmers {{52}}. A tithe of 10 percent was about as low as agricultural taxes went {{376}}. Where small farmers held political power, as in the Roman Republic, taxes stayed somewhat low; where the peasantry was disarmed, kings and temples taxed it down to subsistence {{372}}{{373}}. In Ptolemaic and Seleucid lands, taxes on indigenous farmers could reach 50 percent {{381}}. Devereaux suspects that political structures limiting extraction let Rome and the Greek poleis field heavy infantry from well-off peasants {{374}}. Highly productive regions tended to have higher taxes, not richer peasants {{378}}.
+Taxes and rents were often less distinct historically than they seem {{48}}; medieval manorial dues were both {{51}}. Their economic effect is similar: they force farmers to produce more to supply non-farmers {{52}}. Though extraction is often predatory, Devereaux argues, it can benefit society in the long term by feeding specialists {{463}}, and with more trade and monetization the same land and technology can support far more people {{464}}{{465}}. A tithe of 10 percent was about as low as agricultural taxes went {{376}}. Where small farmers held political power, as in the Roman Republic, taxes stayed somewhat low; where the peasantry was disarmed, kings and temples taxed it down to subsistence {{372}}{{373}}. In Ptolemaic and Seleucid lands, taxes on indigenous farmers could reach 50 percent {{381}}. Devereaux suspects that political structures limiting extraction let Rome and the Greek poleis field heavy infantry from well-off peasants {{374}}. Highly productive regions tended to have higher taxes, not richer peasants {{378}}.
 
 ## In kind and in coin
 
-The oldest and most common form was extraction in kind {{53}}. It is easy to set up but hard to move over long distances {{55}}. Taxing in coin forces farmers to sell grain, and paying soldiers with the proceeds creates a loop that monetizes the economy {{58}}{{59}}. Roman taxation monetized much of the Roman economy {{141}} and pushed provincials toward markets and urbanism {{331}}. The Ptolemies sold tax grain abroad for silver, while the Seleucids built market towns so peasants could pay in coin {{344}}{{415}}. Collecting taxes requires literate bureaucrats, which poorer kings could not afford, a catch-22 {{2}}{{424}}.
+The oldest and most common form was extraction in kind {{53}}. It is easy to set up but hard to move over long distances {{55}}. Taxing in coin forces farmers to sell grain, and paying soldiers with the proceeds creates a loop that monetizes the economy {{58}}{{59}}. Roman taxation monetized much of the Roman economy {{141}} and pushed provincials toward markets and urbanism {{331}}. The Ptolemies sold tax grain abroad for silver, while the Seleucids built market towns so peasants could pay in coin {{344}}{{415}}. Collecting taxes requires literate bureaucrats, which poorer kings could not afford, a catch-22 {{2}}{{424}}. Custom, weak administration and scarce coinage kept the cash revenues of many states limited {{430}}, so they shifted military costs onto individuals or communities {{431}}, which almost always meant devolving some political power too {{466}}.
 
 ## Tax farming
 
-One solution to the administrative burden was tax farming, selling the right to collect a tax to a private business {{426}}. It invited corruption, since the farmer profited from over-collecting {{428}}. The Roman Republic auctioned provincial taxes to companies of publicani through the censors {{67}}{{214}}{{216}}. These companies could be vast, with dozens of collection posts and armed guards {{257}}{{258}}. They were widely hated, the reason "tax collector" means sinner in the New Testament {{262}}, and became targets of the Asian Vespers {{288}}.
+One solution to the administrative burden was tax farming, selling the right to collect a tax to a private business {{426}}. It invited corruption, since the farmer profited from over-collecting {{428}}. The Roman Republic auctioned provincial taxes to companies of publicani through the censors {{67}}{{214}}{{216}}. They were widely hated {{262}} and became targets of the Asian Vespers {{288}}.
 
 ## Rome and the tributary empire
 
@@ -22,7 +22,7 @@ The normal ancient empire was a military-tributary complex: the center taxed the
 
 ## Other uses
 
-Devereaux argues that the dominant human experience of empire is being taxed by it {{22}}. Athenian power rested on tribute from its maritime empire {{14}}{{23}}. Armies also served to enforce tax collection: the Seleucids needed theirs for this as well as for war {{283}}, and troops on policing duty in antiquity were generally there to secure tribute {{284}}. He criticizes the Empire of the Elder Scrolls games, in Skyrim and Cyrodiil, for lacking an apparatus of extraction {{443}}{{447}}, and Martin's question about Aragorn's tax policy as misreading medieval rule {{63}}.
+Devereaux argues that the dominant human experience of empire is being taxed by it {{22}}. Athenian power rested on tribute from its maritime empire {{14}}{{23}}. Armies also served to enforce tax collection: the Seleucids needed theirs for this as well as for war {{283}}.
 
 ## Main posts
 

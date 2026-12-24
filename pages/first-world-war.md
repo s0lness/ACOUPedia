@@ -16,7 +16,7 @@ Devereaux ranks Luigi Cadorna as the worst general he knows {{73}}, with Conrad 
 
 ## Cost and meaning
 
-Of some eight million Frenchmen who served, 1,150,000 died in combat, not counting disease {{41}}; in all, around 4.5% of France's population died in the war {{42}}. Devereaux argues that by 1915 or 1916 no gains could have been worth continuing {{26}}, and that the worst decision of the war was having it at all {{110}}. He presents it as discrediting the ruling monarchies of the Great Powers while liberal governments proved equal to modern war {{187}}. The literary response to it produced the modern view of war as damage {{22}}{{38}}. Shell shock showed more lethargy than hypervigilance {{36}}.
+Of some eight million Frenchmen who served, 1,150,000 died in combat, not counting disease {{41}}; in all, around 4.5% of France's population died in the war {{42}}. Devereaux argues that by 1915 or 1916 no gains could have been worth continuing {{26}}, and that the worst decision of the war was having it at all {{110}}. Following Azar Gat, he argues that for the most developed economies industrialization had made war a losing proposition sometime before 1914 {{228}}{{62}}, but that societies kept habits and institutions formed when war still paid {{229}}; see [[why-europe]]. Europe's leaders walked into the war on those expectations {{64}}. He presents it as discrediting the ruling monarchies of the Great Powers while liberal governments proved equal to modern war {{187}}. The literary response to it produced the modern view of war as damage {{22}}{{38}}. Shell shock showed more lethargy than hypervigilance {{36}}.
 
 ## In literature and games
 

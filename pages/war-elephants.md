@@ -11,17 +11,17 @@ Devereaux argues that the main impact was psychological {{132}}, yet stories of 
 
 ## Logistics
 
-Devereaux calls elephants a [[logistics]] nightmare {{198}}. They reach adulthood after seventeen years and gestate for 18 to 22 months {{205}}, and are hard to breed in captivity, so the Seleucids depended on imported Indian elephants {{207}}{{208}}. An Asian elephant may need 135 to 300 kg of food a day {{217}}, 15 to 30 times a stable-fed horse {{218}}, plus massive amounts of water {{223}}. The 54 Seleucid elephants at Magnesia may have eaten as much as 1,000 cavalrymen {{221}}. The choice was between dozens of elephants and hundreds or thousands of cavalry {{239}}.
+Devereaux calls elephants a [[logistics]] nightmare {{198}}. They reach adulthood after seventeen years {{205}} and are hard to breed in captivity, so the Seleucids depended on imported Indian elephants {{207}}{{208}}. A large male may need 15 to 30 times the food of a stable-fed horse {{218}}, plus massive amounts of water {{223}}. The choice was between dozens of elephants and hundreds or thousands of cavalry {{239}}.
 
 ## Countermeasures and Rome
 
 The countermeasure was simple: light infantry in loose order avoided the charge and used javelins and slings, especially against the mahouts, to panic the animals {{252}}{{253}}{{255}}. [[vegetius]] sums it up in less than a paragraph {{251}}. Rome's elephant disasters come in the first half of the third century; afterwards elephants repeatedly fizzle against Roman armies {{245}}{{246}}. [[julius-caesar]] familiarized his horses with elephants and drilled his troops before Thapsus {{155}}{{379}}. Such tactics were cheap and effective, but only for well-trained infantry prepared in advance {{260}}{{261}}{{265}}. At Pydna, Perseus' specialized anti-elephant corps failed, which [[livy]] calls "a name without a use" {{430}}.
 
-Rome used elephants unevenly, mostly supplied by allies such as Numidia {{181}}{{184}}{{232}}, and let the system die once it controlled those regions {{230}}{{234}}. Later Romans classed elephants with scythed [[chariots]] as Hellenistic gimmicks {{72}}{{374}}. Devereaux applies the same reasoning to [[china]], which deliberately never adopted them {{269}}{{273}}.
+Rome used elephants unevenly, mostly supplied by allies such as Numidia {{181}}{{184}}{{232}}, and let the system die once it controlled those regions {{230}}{{234}}. Devereaux argues that the Romans judged cavalry and infantry a better use of resources {{240}}, since their most dangerous likely enemy, another Roman commander, already knew how to beat elephants {{263}}. Later Romans classed elephants with scythed [[chariots]] as Hellenistic gimmicks {{72}}{{374}}. Devereaux applies the same reasoning to [[china]], which deliberately never adopted them {{269}}{{273}}.
 
 ## Elephants and kings
 
-Following Trautmann's *Elephants and Kings* {{287}}, Devereaux ties the persistence of war elephants in India to kingship {{295}}. The elephant displaced the chariot as the vehicle of the [[warrior-aristocracy]] {{299}} and became a self-reinforcing symbol of royal power {{309}}. It spread into Southeast Asia with Indian-style kingship {{310}}, and states without kings rarely acquired elephants {{323}}. The same display appealed to Hellenistic monarchs {{316}}{{317}}; Seleucus I was nicknamed the Elephant King {{318}}. Carthage, a republic, is the one great exception {{325}}.
+Following Trautmann's *Elephants and Kings* {{287}}, Devereaux ties the persistence of war elephants in India to kingship {{295}}. The elephant displaced the chariot as the vehicle of the [[warrior-aristocracy]] {{299}} and became a self-reinforcing symbol of royal power {{309}}. It spread into Southeast Asia with Indian-style kingship {{310}}, and states without kings rarely acquired elephants {{323}}. The same display appealed to Hellenistic monarchs {{316}}{{317}}. Carthage, a republic, is the one great exception {{325}}.
 
 ## In fiction
 

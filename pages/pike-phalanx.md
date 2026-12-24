@@ -10,7 +10,7 @@ As Michael Taylor writes in a guest post, [[philip-ii]] built an army combining 
 
 ## Place in the army
 
-Devereaux argues that the phalanx was the backbone of a Hellenistic army but never its decisive arm {{54}}{{66}}. It pinned the enemy so that cavalry could exploit a gap or a flank {{31}}, and it was often less than half of the army {{71}}. Unlike the hoplite phalanx, it had maneuver sub-units {{60}}{{28}}. He rejects the view that it grew less flexible under Alexander's successors {{61}}, and holds that rough ground disadvantaged it without making it useless {{77}}.
+Devereaux argues that the phalanx was the backbone of a Hellenistic army but never its decisive arm {{54}}{{66}}. It pinned the enemy so that cavalry could exploit a gap or a flank {{31}}, and it was often less than half of the army {{71}}. Unlike the hoplite phalanx, it had maneuver sub-units {{60}}{{28}}. He rejects the view that it grew less flexible under Alexander's successors {{61}}, and holds that rough ground disadvantaged it without making it useless {{77}}. He also counts as a myth its weakness to archery and flanking {{103}}: shields, armor and the pikes themselves made it very resilient to missiles from the front {{104}}, while layers of medium and light infantry, connected to the cavalry on the wings, guarded its flanks {{105}} and made such an army very hard to outflank {{106}}.
 
 ## Against Rome
 

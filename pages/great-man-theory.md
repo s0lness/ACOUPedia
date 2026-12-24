@@ -14,6 +14,8 @@ Assuming that historical change always comes from super-capable leaders misses o
 
 The Annales school turned to "history from below" in contrast with elite-centered great-man history {{6}}{{10}}, an approach Devereaux says he leans towards {{8}}. Yet Braudel's major work still shows that Philip II matters {{10}}. He pairs the theory with the [[fremen-mirage]] as rubbish grand narratives in his reading of [[dune]] {{12}}.
 
+Devereaux does not reduce history to impersonal forces either. He holds that it is contingent, subject to forces large and small {{17}}, and that some individuals matter: Chinggis Khan could not have been replaced by any other Mongol warrior {{18}}. The so-called Great Men are hardly the only such individuals {{19}}, just the only ones we can see {{20}}.
+
 ## Main posts
 
 - {{2}}

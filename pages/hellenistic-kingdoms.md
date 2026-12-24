@@ -18,15 +18,15 @@ Devereaux argues that this hierarchy kept the kingdoms from mobilizing their pop
 
 ## Wars with Rome
 
-[[pyrrhus]] won two battles against Rome and fought a third to a draw with a Hellenistic-style army {{496}}, but never decisively defeated the Romans {{518}}. From 200 to 148 the Romans won every major land battle against a Hellenistic power {{290}}, across the [[macedonian-and-seleucid-wars]] and the Roman-Seleucid War {{495}}{{758}}. Devereaux credits the [[roman-legion]] with a tactical edge {{624}}, its attritional fighting being something the brittle Hellenistic armies could not tolerate {{521}}. After Magnesia the Seleucids, with no second army, began a long decline {{545}}{{593}}. After Pydna in 168 Rome abolished the Antigonid kingdom {{604}}{{623}}. Ptolemaic Egypt survived as a Roman client until Cleopatra {{140}}{{651}}, in his assessment the last of a line of ineffective rulers {{260}}.
+[[pyrrhus]] won two battles against Rome and fought a third to a draw with a Hellenistic-style army {{496}}, but never decisively defeated the Romans {{518}}. From 200 to 148 the Romans won every major land battle against a Hellenistic power {{290}}, across the [[macedonian-and-seleucid-wars]] and the Roman-Seleucid War {{495}}{{758}}. Following Arthur Eckstein, Devereaux holds that Rome was aggressive, but no more so than other states {{857}}. Without permanent embassies, coalitions against it were few and poorly coordinated {{858}}{{859}}, so Rome could face its rivals one at a time {{860}}. Devereaux credits the [[roman-legion]] with a tactical edge {{624}}, its attritional fighting being something the brittle Hellenistic armies could not tolerate {{521}}. After Magnesia the Seleucids, with no second army, began a long decline {{545}}{{593}}. After Pydna in 168 Rome abolished the Antigonid kingdom {{604}}{{623}}. Ptolemaic Egypt survived as a Roman client until Cleopatra {{140}}{{651}}, in his assessment the last of a line of ineffective rulers {{260}}.
 
 ## Ptolemaic Egypt
 
-The Ptolemies ruled Egypt from 323 to 31 BC as a Greek-speaking stratum installed above native society {{149}}{{199}}. Their court spoke Greek, and Cleopatra was the first of the dynasty to learn Egyptian {{216}}{{217}}. They promoted the syncretic cult of Serapis {{86}}{{153}}. Lacking local silver, they sold tax grain abroad to pay their soldiers in coin {{744}}{{748}}.
+The Ptolemies ruled Egypt as a Greek-speaking stratum installed above native society {{149}}{{199}}. Lacking local silver, they sold tax grain abroad to pay their soldiers in coin {{744}}{{748}}.
 
 ## Legacy
 
-Most Hellenistic arms and tactics were abandoned, but Hellenistic military theory survived in manuals down to [[byzantium]] {{658}}, and trappings of Hellenistic kingship entered the Roman imperial monarchy {{657}}. Devereaux finds that *Imperator: Rome*, among the [[strategy-games]], simulates the Hellenistic monarchies better than the Roman Republic {{699}}{{700}}.
+Most Hellenistic arms and tactics were abandoned, but Hellenistic military theory survived in manuals down to [[byzantium]] {{658}}. Devereaux finds that *Imperator: Rome*, among the [[strategy-games]], simulates the Hellenistic monarchies better than the Roman Republic {{699}}{{700}}.
 
 ## Main posts
 

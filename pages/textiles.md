@@ -6,21 +6,21 @@ summary: Pre-modern cloth production, dominated by hand spinning, which Devereau
 
 ## Fiber preparation
 
-Wool was sorted, scoured, combed or carded before spinning {{17}}{{20}}. Combed fibers made stronger yarn but wasted more material {{22}}. Some stages of production were generally done by men {{13}}, and larger concerns supplied workers with raw wool and paid them by piece through the putting-out system {{24}}{{178}}.
+Wool and linen were often the everyday fibers of the Near East and Europe, while cotton and silk were mostly expensive imports for the upper classes {{285}}{{286}}. Wool was sorted, scoured, combed or carded before spinning {{17}}{{20}}. Flax was retted to rot away all but the bast fibers {{287}}, then broken, scutched and combed {{288}}, mostly on the flax farm itself {{289}}. Some stages of production were generally done by men {{13}}, and larger concerns supplied workers with raw wool and paid them by piece through the putting-out system {{24}}{{178}}.
 
 ## Spinning
 
-In antiquity and much of the Middle Ages spinning was done by hand with distaff and spindle {{36}}. The spindle's whorl preserves rotational momentum, while the spinner drafts the fibers so that their scaling hooks together {{53}}{{54}}. The distaff made spinning portable, so a woman could take it almost anywhere {{75}}{{77}}. Spinning took around 85% of the labor time of textile production {{37}}{{148}}.
+In antiquity and much of the Middle Ages spinning was done by hand with distaff and spindle {{36}}. The distaff made spinning portable, so a woman could take it almost anywhere {{75}}{{77}}. Spinning took around 85% of the labor time of textile production {{37}}{{148}}.
 
 The spinning wheel, possibly invented in India or the Islamic world, reached Europe by 1280 {{80}}{{81}}. Early wheels produced yarn too weak for the warp, until the treadle wheel {{86}}{{87}}. Even the hand-turned wheel was about three times faster than hand spinning, and spinners' wages may have dropped by half {{91}}{{94}}.
 
-## Weaving
+## Weaving and finishing
 
-Weaving passes a single weft thread through many warp threads held on a loom {{101}}{{103}}. The warp-weighted loom was the standard loom of the Greeks and Romans {{119}}{{120}}, and its surviving loom weights let archaeologists locate weaving sites {{121}}. Horizontal frame looms spread into the Mediterranean in the tenth century and were common in Europe by the thirteenth {{129}}. Weaving took about 10 to 15% of production time and, unlike spinning, was not mobile {{237}}{{238}}.
+Weaving passes a single weft thread through many warp threads held on a loom {{101}}{{103}}. The warp-weighted loom was the standard loom of the Greeks and Romans {{119}}{{120}}. Weaving took about 10 to 15% of production time and, unlike spinning, was not mobile {{237}}{{238}}. Fulling, which cleaned and strengthened woolen cloth {{176}}, and dyeing were generally done outside the home by specialist workers {{290}}{{291}}. Devereaux stresses that even the lower classes wore bleached or dyed clothes, often in bright colors {{292}}.
 
-## Labor
+## Labor and trade
 
-Devereaux estimates that a household of five needed at least 2,220 hours a year of spinning and weaving {{4}}. Pre-spinning-wheel estimates come to roughly 90 hours of spinning and 12 of weaving per yard of fabric {{266}}. Girls began spinning as soon as they could manage a distaff {{212}}. Because spinning needed skill but little capital, and nearly all women were trained in it, its wages were low {{257}}{{258}}{{269}}. Columella expected the enslaved vilica to spin whenever she was not farming {{151}}.
+Devereaux estimates that a household of five needed at least 2,220 hours a year of spinning and weaving {{4}}. Pre-spinning-wheel estimates come to roughly 90 hours of spinning and 12 of weaving per yard of fabric {{266}}. He relays E.W. Barber's suggestion of why this was women's work in so many societies: spinning could be interrupted, moved and done while watching small children {{161}}. Because spinning needed skill but little capital, and nearly all women were trained in it, its wages were low {{257}}{{258}}{{269}}. They were lower even than unspecialized men's wages, which Devereaux attributes to structures of gender and power {{293}}. He calls textile production probably the largest sector of the pre-modern economy after agriculture {{294}}, and fabric perhaps its quintessential trade good {{295}}.
 
 ## Culture
 

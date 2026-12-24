@@ -6,7 +6,7 @@ The **war chariot** is a light, two-wheeled combat vehicle first developed on th
 
 ## Design and use
 
-Preserved Egyptian war chariots mass around 35kg, about a tenth of the props in *Exodus: Gods and Kings* {{42}}{{43}}. The cab was built light for speed, not armored {{45}}, with spoked wheels and a wide wheel-base to avoid tipping in turns {{44}}{{47}}. A chariot carried a trained commoner driver and the aristocratic warrior who owned it {{36}}, whose main weapons were the composite bow or javelins {{55}}. For all its expense, a chariot had the fire potential of a single foot archer {{57}}. Chariots were also frightening and could charge for morale effect {{58}}. Devereaux compares them to a technical, or to fighter jets used by autocrats for signalling {{61}}{{62}}.
+Preserved Egyptian war chariots mass around 35kg, about a tenth of the props in *Exodus: Gods and Kings* {{42}}{{43}}. The cab was built light for speed, not armored {{45}}, with spoked wheels and a wide wheel-base to avoid tipping in turns {{44}}{{47}}. A chariot carried a trained commoner driver and the aristocratic warrior who owned it {{36}}, whose main weapons were the composite bow or javelins {{55}}. For all its expense, a chariot had the fire potential of a single foot archer {{57}}. Chariots did not smash into infantry as films and games show {{38}}{{39}}, since their unarmored horses were in front {{111}}. They were skirmish platforms {{112}}: frightening, they could charge for morale effect {{58}}, then swerve aside if the enemy held {{113}}. Devereaux compares them to a technical, or to fighter jets used by autocrats for signalling {{61}}{{62}}.
 
 ## Aristocratic display
 

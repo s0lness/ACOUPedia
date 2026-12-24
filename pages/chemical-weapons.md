@@ -20,7 +20,7 @@ They have never fully gone away {{10}}{{14}}. The largest use since the First Wo
 
 ## Outlook
 
-States that refuse to give up landmines, cluster munitions or nuclear weapons are nevertheless dismantling their chemical stocks {{55}}, which Devereaux takes as a sign that effectiveness, not morality, decided the matter {{57}}. Devereaux concludes that an agent able to defeat protective equipment would bring chemical warfare back {{58}}.
+States that refuse to give up landmines, cluster munitions or nuclear weapons are nevertheless dismantling their chemical stocks {{55}}, which Devereaux takes as a sign that effectiveness, not morality, decided the matter {{57}}. He therefore holds that efforts to ban 'immoral' but effective weapons will likely never succeed {{66}}: weapons are banned only after they stop being useful to the great powers {{67}}. He also concludes that an agent able to defeat protective equipment would bring chemical warfare back {{58}}.
 
 ## Main posts
 

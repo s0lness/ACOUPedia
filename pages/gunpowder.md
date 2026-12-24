@@ -6,7 +6,7 @@ summary: Warfare with firearms and cannon, which Devereaux treats as a sharp bre
 
 ## Origins and spread
 
-The basic formula, roughly 75% saltpeter, 15% charcoal and 10% sulfur, is attested in China by 1040, and the first Chinese cannon appear in 1128 {{160}}{{161}}. Guns reach Europe around 1300, probably along routes opened by the Mongol unification of the steppe {{162}}{{144}}. By 1453 the Ottomans had a capable siege train, firing some 5,000 shots at the walls of Constantinople {{164}}{{165}}. Early iron cannon were built up with hoop-and-stave construction, prone to bursting {{55}}{{56}}, and Chinese cast copies of European guns could be superior to the originals {{58}}.
+The basic formula, roughly 75% saltpeter, 15% charcoal and 10% sulfur, is attested in China by 1040, and the first Chinese cannon appear in 1128 {{160}}{{161}}. Guns reach Europe around 1300, probably along routes opened by the Mongol unification of the steppe {{162}}{{144}}. By 1453 the Ottomans had a capable siege train, firing some 5,000 shots at the walls of Constantinople {{164}}{{165}}. Early iron cannon were built up with hoop-and-stave construction, prone to bursting {{55}}{{56}}.
 
 ## Why Europe
 
@@ -18,7 +18,7 @@ Thin, tall European castle walls were vulnerable to cannon in a way Chinese wall
 
 ## Lethality
 
-By the 15th century guns delivered far more impact energy than any bow {{15}}, and over time armor thick enough to stop their shots became impractically heavy {{387}}. Devereaux argues that gunpowder raised the lethality of battles themselves {{101}}: in North America and West Africa pitched battles vanished once firearms arrived {{99}}{{100}}. Musket wounds tended to destroy limbs rather than leave scars {{98}}. In West Africa, flintlocks tied state security to the slave trade {{109}}{{111}}.
+By the 15th century guns delivered far more impact energy than any bow {{15}}, and over time armor thick enough to stop their shots became impractically heavy {{387}}. Devereaux argues that gunpowder raised the lethality of battles themselves {{101}}: in North America and West Africa pitched battles vanished once firearms arrived {{99}}{{100}}. In the Old World, however, he notes that muskets brought no significant change in battlefield lethality, at least before the rifled musket {{80}}, and ancient casualty figures do not seem wildly different from modern ones in conventional pitched battles {{403}}. Musket wounds tended to destroy limbs rather than leave scars {{98}}. In West Africa, flintlocks tied state security to the slave trade {{109}}{{111}}.
 
 ## Drill and tactics
 

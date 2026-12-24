@@ -10,23 +10,23 @@ Morale is the collective belief in and enthusiasm for an armed force's mission {
 
 ## Combinations and failures
 
-The two can fail separately {{275}}. At First Bull Run, high morale and weak cohesion produced a panic, but the units reformed to fight again {{254}}{{256}}{{259}}. Low morale with high cohesion is the raw material of mutiny {{388}}{{461}}: in the French mutinies of 1917, morale failed but cohesion held, producing an army that would defend but not attack {{188}}. At Hastings the fyrd melted away while the huscarls held around Harold's body {{274}}. Devereaux criticizes strategy games, notably *Total War*, for treating morale as a binary between full obedience and rout {{215}}{{222}}{{225}}.
+The two can fail separately {{275}}. At First Bull Run, high morale and weak cohesion produced a panic, but the units reformed to fight again {{254}}{{256}}{{259}}. Low morale with high cohesion is the raw material of mutiny {{388}}{{461}}: in the French mutinies of 1917, morale failed but cohesion held, producing an army that would defend but not attack {{188}}. Highly cohesive men without a reason for loyalty tend to go rogue {{477}}, so Devereaux argues that frontier troops need a source of loyalty {{348}}, generally a future reward for the common soldier, such as salvation or retirement {{475}}{{476}}. He criticizes strategy games for treating morale as a binary between full obedience and rout {{215}}{{222}}{{225}}.
 
 ## Sources of cohesion
 
-Cohesion is unnatural and must be produced {{410}}, either in civilian society or 'in the ranks' {{411}}. Organic cohesion comes from small communities, as with Greek [[hoplites]] who had little drill {{416}}{{418}}, or from tight-knit groups such as a warrior class {{419}}{{420}}. It works only where society values military performance; peasant levies without that value often collapse {{423}}{{427}}. Manufactured cohesion comes from drill and shared hardship, which early modern European armies used to build it unintentionally {{138}}{{139}}{{247}}. He distinguishes primary-group cohesion from corporate identity cohesion, which lets professionals and mercenaries such as the Ten Thousand cohere with strangers {{441}}{{442}}{{449}}. He argues that drill-built cohesion is historically rare {{141}}{{142}}, and that some styles of war, such as 'scatter and regroup', make cohesion maladaptive {{145}}{{147}}.
+Cohesion is unnatural and must be produced {{410}}, either in civilian society or 'in the ranks' {{411}}. Organic cohesion comes from small communities, as with Greek [[hoplites]] who had little drill {{416}}{{418}}, or from tight-knit groups such as a warrior class {{419}}{{420}}. It works only where society values military performance; peasant levies without that value often collapse {{423}}{{427}}. Manufactured cohesion comes from drill and shared hardship, which early modern European armies used to build it unintentionally {{138}}{{139}}{{247}}. He distinguishes primary-group cohesion from corporate identity cohesion, which lets professionals and mercenaries cohere with strangers {{441}}{{442}}{{449}}. He argues that drill-built cohesion is historically rare {{141}}{{142}}, and that some styles of war, such as 'scatter and regroup', make cohesion maladaptive {{145}}{{147}}.
 
 ## On the battlefield
 
-Cavalry charges aim to break morale rather than trample formed infantry {{2}}{{3}}. Depth in a formation adds a morale-strengthening effect {{47}}{{336}}. In hoplite battle, the *othismos* was morale pressure, not physical pressure {{361}}{{362}}. Once anyone flees, cohesion collapse spreads rapidly {{368}}. Roman legions were built to grind down an enemy's morale over successive lines {{339}}{{340}}.
+Cavalry charges aim to break morale rather than trample formed infantry {{2}}{{3}}. Depth in a formation adds a morale-strengthening effect {{47}}{{336}}. In hoplite battle, the *othismos* was morale pressure, not physical pressure {{361}}{{362}}. Once anyone flees, cohesion collapse spreads rapidly {{368}}. Pre-modern armies generally seem to have fallen apart at or before 10% losses {{478}}, and units with weak cohesion or morale could collapse before or at contact {{280}}. Roman legions were built to grind down an enemy's morale over successive lines {{339}}{{340}}.
 
 ## Morale bombing
 
-Devereaux argues that bombing civilians to collapse their morale has failed repeatedly and tends to harden resolve {{128}}{{129}}{{306}}. He rates its success at once, at most, in Japan {{170}}, and says it "has never worked since in any war ever" {{472}}. See [[air-power]].
+Devereaux argues that bombing civilians to collapse their morale has failed repeatedly and tends to harden resolve {{128}}{{129}}{{306}}. He rates its success at once, at most, in Japan {{170}}. See [[air-power]].
 
 ## In fiction
 
-He contrasts [[tolkien]], who frames battles as contests of morale won by the conspicuous actions of leaders, with Peter Jackson's focus on weapon systems {{5}}{{29}}{{123}}. In [[helms-deep]], Saruman's vat-grown army lacks any social basis for cohesion {{83}}, while the cohesion of the [[rohirrim]] wins the battle {{122}}. Ibn Khaldun's *asabiyyah*, or clan cohesion, is in his reading only one kind of cohesion {{60}}{{62}}.
+He contrasts [[tolkien]], who frames battles as contests of morale won by the conspicuous actions of leaders, with Peter Jackson's focus on weapon systems {{5}}{{29}}{{123}}. In [[helms-deep]], Saruman's vat-grown army lacks any social basis for cohesion {{83}}, while the cohesion of the [[rohirrim]] wins the battle {{122}}.
 
 ## Main posts
 

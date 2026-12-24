@@ -10,7 +10,7 @@ Devereaux argues that [[herodotus]] writes about Greece even when he writes abou
 
 ## State and administration
 
-Darius I organized and expanded the Royal Road, the oldest well-attested road network, linking the royal capitals of Susa, Ekbatana and Persepolis with centers such as Sardis and Babylon {{84}}{{87}}{{89}}. Multiple regional capitals let the court move when needed {{94}}. The empire could supply large armies by sea over long distances, a mark of high [[state-capacity]] {{79}}. It dominated the Levantine coast with a strong navy {{172}}. Its population was roughly half that of the Roman Empire under Augustus {{91}}. Satrapies tended to drift into becoming hereditary {{117}}.
+Darius I organized and expanded the Royal Road, the oldest well-attested road network, linking the royal capitals with other centers {{84}}{{87}}{{89}}. By speeding messages and armies, the network let the king keep watch on his satraps and control the periphery {{179}}{{180}}. Multiple regional capitals let the court move when needed {{94}}. The empire could supply large armies by sea over long distances, a mark of high [[state-capacity]] {{79}}. It dominated the Levantine coast with a strong navy {{172}}. Its population was roughly half that of the Roman Empire under Augustus {{91}}. Satrapies tended to drift into becoming hereditary {{117}}.
 
 ## Army
 
