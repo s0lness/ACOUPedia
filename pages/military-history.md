@@ -12,15 +12,15 @@ The field works alongside anthropologists, archaeologists and political scientis
 
 ## History of the field
 
-Military history emerged from a desire to train military leaders, and its scope widened once political decision-making was no longer confined to a small elite {{87}}{{88}}. In a guest post, Michael Taylor describes the field at a nadir in the 1970s {{222}}: Germany, its prewar epicenter, rejected militarism after the Second World War {{223}}, and opposition to the Vietnam War discredited it in the United States {{224}}. The New Military History borrowed from social and cultural history {{226}} and sneered at battle narratives as "Drum and Trumpets" {{231}}. Keegan made battle respectable again for academic historians {{239}}, and Taylor considers himself in his debt {{240}}. Keegan also shaped [[western-way-of-war]] scholarship through Victor Davis Hanson {{235}}{{236}}.
+Military history emerged from a desire to train military leaders, and its scope widened once political decision-making was no longer confined to a small elite {{87}}{{88}}. In a guest post, Michael Taylor describes the field at a nadir in the 1970s {{222}}: Germany, its epicenter before the First World War, rejected militarism after the Second {{223}}, and opposition to the Vietnam War helped discredit it in the United States {{224}}. The New Military History borrowed from social and cultural history {{226}} and sneered at battle narratives as "Drum and Trumpets" {{231}}. Keegan made battle respectable again for academic historians {{239}}, and Taylor considers himself in his debt {{240}}. Keegan also shaped [[western-way-of-war]] scholarship through Victor Davis Hanson {{235}}{{236}}.
 
 ## Reputation
 
-The discipline is sometimes held in low regard by other historians {{61}}. It is often taken for an unsophisticated amateur field, a view fed by publishers of substandard works {{63}}, and neglected because its subject is uncomfortable {{64}}. Devereaux rejects the assumption that military historians study war because they like it {{31}}{{84}}, comparing them to doctors who study disease {{32}}{{91}}. He attributes outdated views of the Roman army among classicists to an aversion to military history in classical training {{255}}.
+The discipline is sometimes held in low regard by other historians {{61}}. It is often taken for an unsophisticated amateur field, a view fed by publishers of substandard works {{63}}, and neglected because its subject is uncomfortable {{64}}. Devereaux rejects the assumption that military historians study war because they like it {{31}}{{84}}, comparing them to doctors who study disease {{32}}{{91}}. He attributes outdated views of the Roman army among classicists in part to an aversion to military history in much classical training {{255}}.
 
 ## Purpose
 
-The knowledge the field produces underpins political and military decision-making {{86}}. Devereaux's courses ask students to apply it to contemporary security problems {{260}}, and ancient military history is read in the training of officers {{156}}. In a democracy, he tells students, it falls to citizens to tame the instinct for war {{276}}.
+The knowledge the field produces underpins political and military decision-making {{86}}. Devereaux's courses ask students to apply it to contemporary security problems {{260}}, and Michael Taylor notes in a guest post that ancient military history is often read in the training of officers {{156}}. In a democracy, he tells students, it falls to citizens to tame the instinct for war {{276}}.
 
 ## Civilians and veterans
 
@@ -28,7 +28,7 @@ Devereaux is a life-long civilian in a field where roughly half of academic prac
 
 ## Institutions
 
-The Society for Military History holds an annual meeting that Devereaux regularly attends {{184}}{{356}}. Its *Journal of Military History* has a large review section {{125}} but caps ancient warfare reviews at two or three per issue {{126}}. Professional military education is a significant part of the job market {{329}} and the main sustained federal support for the academic study of war {{331}}.
+The Society for Military History holds an annual meeting that Devereaux regularly attends {{184}}{{356}}. Its *Journal of Military History* has a large review section {{125}} but, judging by a run of issues Devereaux surveyed in 2021, seems to cap ancient warfare reviews at around two or three per issue {{126}}. Professional military education is a significant part of the job market {{329}} and the main sustained federal support for the academic study of war {{331}}.
 
 ## Main posts
 

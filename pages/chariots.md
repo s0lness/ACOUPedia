@@ -14,11 +14,11 @@ Egyptian art commonly omits the driver or shows him in miniature in favor of the
 
 ## Decline
 
-Chariots were expensive, and agrarian states could build more of them than nomads {{23}}. The war chariot practically vanished from Near Eastern battlefields in the early Iron Age, because [[cavalry]], especially horse archers, could do everything it did better with half the horses and men {{67}}. It survived as a prestige vehicle for kings {{68}}.
+Chariots were expensive, and agrarian states could build more of them than nomads {{23}}. The war chariot began to vanish from Near Eastern battlefields in the early Iron Age and was practically gone by the end of the 7th century BC, because [[cavalry]], especially horse archers, could do everything it did better with half the horses and men {{67}}. It survived as a prestige vehicle for kings {{68}}.
 
 ## Scythed chariots
 
-Scythed chariots came later, possibly under the Achaemenids, and put blades on wheels and cab to amplify the terror of the charge {{69}}{{70}}. They were specialty systems needing open, flat terrain {{71}}{{72}}, and the sources record notable failures against heavy infantry {{75}}. At Cunaxa the Greeks opened ranks to let them pass, as did [[alexander]] at Gaugamela {{76}}{{77}}, and at Magnesia Eumenes' light troops routed them {{94}}{{95}}. The Romans classed them with elephants as Hellenistic gimmick weapons {{80}}, and [[livy]] calls them "a useless mockery" of war {{81}}. Devereaux likens them to wunderwaffen more than tanks {{84}}.
+Scythed chariots came later, at a disputed date, possibly under the Achaemenids or in the Neo-Assyrian period, and put blades on wheels and cab to amplify the terror of the charge {{69}}{{70}}. They were specialty systems needing open, flat terrain {{71}}{{72}}, and the sources record notable failures against heavy infantry {{75}}. At Cunaxa the Greeks opened ranks to let them pass, as did [[alexander]] at Gaugamela {{76}}{{77}}, and at Magnesia Eumenes' light troops routed them {{94}}{{95}}. The Romans classed them with elephants as Hellenistic gimmick weapons {{80}}, and [[livy]] calls them "a useless mockery" of war {{81}}. Devereaux likens them to wunderwaffen more than tanks {{84}}.
 
 ## Racing
 

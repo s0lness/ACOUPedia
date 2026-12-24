@@ -2,7 +2,7 @@
 summary: Devereaux's first and most popular series, a military historian's reading of the siege of Minas Tirith in Jackson's Return of the King and Tolkien's book.
 ---
 
-The **Siege of Gondor** is a six-part series by Bret Devereaux taking a military historian's look at the siege of Minas Tirith in Peter Jackson's *Return of the King* {{1}}. It was the blog's first long series and set the mold for later ones {{131}}, and it remains his most read, alongside the [[helms-deep]] series {{98}}{{134}}{{146}}. He chose it because he expected to have positive things to say {{132}}, and closes by calling the film one of the most successful book adaptations, and the best fantasy adaptation {{125}}.
+The **Siege of Gondor** is a six-part series by Bret Devereaux taking a military historian's look at the siege of Minas Tirith in Peter Jackson's *Return of the King* {{1}}. It was the blog's first long series and set the mold for later ones {{131}}, and it remains his most read {{98}}{{134}}; he calls it and the [[helms-deep]] series the blog's all-time fan favorites {{146}}. He chose it because he expected to have positive things to say {{132}}, and closes by calling the film one of the most successful book adaptations, and the best fantasy adaptation {{125}}.
 
 ## Logistics and operations
 
@@ -14,7 +14,7 @@ Seven walled rings make Minas Tirith more fortified than any real city Devereaux
 
 ## Relief
 
-The [[rohirrim]] leave Dunharrow, nearly 200 miles away, on the day the enemy reaches the Pelennor, giving them about 48 hours in the film against five days in the books {{49}}{{50}}{{51}}{{53}}. Aragorn must defeat the corsairs fast enough to bring reinforcements by ship {{78}}. Devereaux judges the Witch King's campaign masterful, and its defeat a back-and-forth in which the heroes dismantle his contingency plans one by one {{106}}{{158}}.
+In the film, the [[rohirrim]] leave Dunharrow, nearly 200 miles away, on the day the enemy reaches the Pelennor, which gives them about 48 hours {{49}}{{50}}{{51}}; in the books Théoden has five days {{53}}. Aragorn must defeat the corsairs fast enough to bring reinforcements by ship {{78}}. Devereaux judges the Witch King's campaign masterful, and its defeat a back-and-forth in which the heroes dismantle his contingency plans one by one {{106}}{{158}}.
 
 ## Later use
 

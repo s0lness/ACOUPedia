@@ -16,7 +16,7 @@ The socii made up around half of each Roman army, sometimes more {{36}}{{74}}. I
 
 Recruitment was left to them. At the dilectus the consuls met allied representatives on the Capitoline and told each community how many men to send, according to the formula togatorum {{89}}{{90}}{{94}}. Each community raised, equipped and paid its own troops under its own commander and paymaster {{103}}{{105}}{{167}}, organized in cohorts {{118}}{{119}}. Rome supplied only their food, as a free gift {{174}}{{175}}.
 
-In battle the allied alae flanked the legions {{186}}{{97}}, under twelve Roman praefecti sociorum {{107}}, who picked out the elite extraordinarii {{108}}. By the third century allied units used the same equipment and methods as the legions and were interchangeable with them {{185}}{{211}}. Unlike subject troops in Achaemenid or Seleucid armies, they were no weak link {{190}}{{62}}. The socii navales supplied ships {{285}}{{331}}. Allied cohorts may have introduced the cohort into the [[roman-legion]] {{120}}{{123}}.
+In battle the allied alae flanked the legions {{186}}{{97}}, under twelve Roman praefecti sociorum {{107}}, who picked out the elite extraordinarii {{108}}. By the third century allied units used the same equipment and methods as the legions and were interchangeable with them {{185}}{{211}}. Unlike subject troops in Achaemenid or Seleucid armies, they were no weak link {{190}}{{62}}. The socii navales supplied ships {{285}}{{331}}. Devereaux reports Michael Taylor's suggestion that allied cohorts introduced the cohort into the [[roman-legion]] {{120}}, and places its complete replacement of the maniple most plausibly in the Social War {{123}}.
 
 ## Loyalty and revolt
 

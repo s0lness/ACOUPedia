@@ -10,7 +10,7 @@ The First Macedonian War (214-205) began when Philip V backed [[hannibal]], a su
 
 ## Magnesia
 
-Antiochus III fielded some 62,000 infantry and 12,000 cavalry, a peak Seleucid mobilization {{83}}{{93}}. His army included many non-Macedonian troops, among them Galatian cavalry, Dahae horse archers and scythed chariots {{46}}{{47}}{{13}}. Pergamene light infantry routed the chariots {{14}}. Antiochus repeated his mistake of Raphia, pursuing with his cavalry while his line collapsed {{34}}{{1}}. His auxiliaries fell apart while the Roman [[socii]] held {{10}}. After the defeat he ceded Anatolia, gave up his navy and paid a crippling indemnity {{91}}.
+Antiochus III fielded some 62,000 infantry and 12,000 cavalry, a peak Seleucid mobilization {{83}}{{93}}. His army included many non-Macedonian troops, among them Galatian cavalry, Dahae horse archers and scythed chariots {{46}}{{47}}{{13}}. Pergamene light infantry routed the chariots {{14}}. The Seleucid cavalry broke the Roman left, then charged off the field while the Romans won in the center and on the right {{1}}; in a guest post, Michael Taylor notes that Antiochus had made the same mistake at Raphia {{34}}. His auxiliaries fell apart while the Roman [[socii]] held {{10}}. After the defeat he ceded Anatolia, gave up his navy and paid a crippling indemnity {{91}}.
 
 ## Pydna
 
@@ -18,7 +18,7 @@ Perseus held a blocking position at the last bottleneck before central Macedon {
 
 ## Explaining Roman victory
 
-Devereaux argues that rough ground was not decisive: the three pitched battles took place on ground that was not extremely rough {{113}}. Cynoscephalae and Pydna turned on the flexibility of maniples as independent units {{114}}{{115}}. Beyond the tactical edge, Rome's broader military system gave operational and strategic advantages {{77}}. In 190 Rome had armies in Greece, Italy, Gaul, Spain, Sicily and Sardinia at once {{56}}, and could absorb a defeat like Cannae, while Antiochus had no second army {{90}}{{93}}. After Pydna Rome never again faced peer opponents in the East {{117}}.
+Against the popular focus on rough ground, Devereaux notes that Cynoscephalae, Magnesia and Pydna were fought on ground that was not extremely rough, and that it is not clear the terrain was purely decisive in any of them {{113}}. Cynoscephalae and Pydna turned on the flexibility of maniples as independent units {{114}}{{115}}. Beyond the tactical edge, Rome's broader military system gave operational and strategic advantages {{77}}. In 190 Rome had armies in Greece, Italy, Gaul, Spain, Sicily and Sardinia at once {{56}}, and could absorb a defeat like Cannae, while Antiochus had no second army {{90}}{{93}}. After Pydna Rome never again faced peer opponents in the East {{117}}.
 
 ## Main posts
 

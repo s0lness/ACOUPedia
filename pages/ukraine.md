@@ -6,7 +6,7 @@ The **Russo-Ukrainian War** is the conflict between Russia and Ukraine that Deve
 
 ## Causes
 
-Devereaux argues that the war happened because Vladimir Putin wanted it, in order to overthrow Ukraine's democratically elected government {{29}}. Putin's claim that Ukraine never had real statehood informs his stated war aims {{14}}{{16}}, and the Nazi pretext is a farce, President Zelenskyy being Jewish {{18}}. The offensive on Kyiv was absurdly excessive if the goal was only to secure the Donbas {{22}}. No diplomatic solution, including barring Ukraine from NATO, could have prevented the war {{21}}{{31}}, which is about Ukraine and Russia, not fundamentally about NATO {{57}}.
+Devereaux argues that the war happened because Vladimir Putin wanted it, in order to overthrow Ukraine's democratically elected government {{29}}. Putin's claim that Ukraine never had real statehood informs his stated war aims {{14}}{{16}}, and the Nazi pretext is a farce, President Zelenskyy being Jewish {{18}}. The offensive on Kyiv was absurdly excessive if the goal was only to secure the Donbas {{22}}. He finds it profoundly unlikely that any diplomatic solution, including barring Ukraine from NATO, could have prevented the war {{21}}{{31}}, which is about Ukraine and Russia, not fundamentally about NATO {{57}}.
 
 ## Protracted war
 
@@ -22,7 +22,7 @@ He treats the war as a clear example of the stability-instability paradox: nucle
 
 ## Support and negotiation
 
-Devereaux reads the aid to Ukraine as the work of a status quo coalition defending the rule that territory may not be acquired by conquest {{311}}{{312}}. He argues that supporting Ukraine is in the strategic interest of the United States and morally right {{336}}, and that NATO cannot simply impose a negotiated peace: Russia's minimum terms would have Ukraine surrender two of its largest cities {{321}}{{322}}, and Ukraine is an independent actor with agency {{328}}.
+Devereaux reads the aid to Ukraine as the work of a status quo coalition defending the rule that territory may not be acquired by conquest {{311}}{{312}}. He argued in September 2023 that supporting Ukraine is in the strategic interest of the United States and morally right {{336}}, and that NATO cannot simply impose a negotiated peace: Russia's minimum terms at that point appeared to require Ukraine to surrender two of its largest cities {{321}}{{322}}, and Ukraine is an independent actor with agency {{328}}.
 
 ## Casualties
 

@@ -2,7 +2,7 @@
 summary: Medieval religious wars in the Near East, used by Devereaux mainly through the First Crusade as a case study in tactics, sieges and logistics.
 ---
 
-The **Crusades** were military expeditions called by the Pope and at least nominally under his auspices {{8}}, dated by Devereaux to 1095-1291 {{85}}. In his writing the First Crusade (1096-1099) serves as a recurring case study for battle against horse archers, siege warfare and [[logistics]] {{11}}{{44}}{{112}}. By the time of the Crusades the political structures on both sides were broadly recognizable to each other {{85}}.
+The **Crusades** were military expeditions called by the Pope and nominally, but not in practice, under his auspices {{8}}, dated by Devereaux to 1095-1291 {{85}}. In his writing the First Crusade (1096-1099) serves as a recurring case study for battle against horse archers, siege warfare and [[logistics]] {{11}}{{44}}{{112}}. By the time of the Crusades the political structures on both sides were broadly recognizable to each other {{85}}.
 
 ## Battle against horse archers
 

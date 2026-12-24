@@ -6,11 +6,11 @@ summary: Roman general and dictator of 82 to 80 BC whose reforms Devereaux judge
 
 ## Rise and civil war
 
-After the Social War, Sulla held command for three consecutive years before turning his army on Rome in 88, when his enemies revoked his command against Mithridates {{38}}{{121}}. Nearly all of his officers deserted him over it {{124}}. In the East he defeated Pontic armies at Chaeronea and Orchomenos and sacked Athens {{77}}{{78}}, then made an incomplete peace with Mithridates in 85 to return to Rome {{80}}{{81}}. He landed in Italy in 83 and defeated the Marians at the Colline Gate in late 82 {{14}}{{130}}. In practice he replaced the Marian military junta with his own {{132}}.
+Because of the Social War, Sulla had been in command for three consecutive years, from 90 to 88, when he turned his army on Rome after his enemies revoked his command against Mithridates {{38}}{{121}}. Nearly all of his officers deserted him over it {{124}}. In the East he defeated Pontic armies at Chaeronea and Orchomenos and sacked Athens {{77}}{{78}}, then made an incomplete peace with Mithridates in 85 to return to Rome {{80}}{{81}}. He landed in Italy in 83 and defeated the Marians at the Colline Gate in late 82 {{14}}{{130}}. In practice he replaced the Marian military junta with his own {{132}}.
 
 ## Dictatorship
 
-Sulla had himself made dictator *rei publicae constituendae causa*, a new causa never used before {{19}}. The law broke with the traditional limits on the office's powers, scope and term {{131}}, and made his authority immune to the tribunes {{22}}. He secured his rule through proscriptions of 520 upper-class enemies {{135}}, including every official elected from 87 to 82 who had not defected {{136}}. He also butchered prisoners {{138}}. He resigned, held a consulship in 80 and retired, dying in 78 {{24}}{{145}}. His dictatorship provided the model that [[julius-caesar]] later reused {{28}}{{36}}; see [[roman-dictatorship]].
+Sulla had himself made dictator *rei publicae constituendae causa*, a new causa never used before {{19}}. The law broke with the traditional limits on the office's powers, scope and term {{131}}, and made his authority immune to the tribunes {{22}}. He secured his rule through proscriptions of 520 upper-class enemies {{135}}, including every official elected from 87 to 82 who had not defected {{136}}. He also butchered prisoners {{138}}. He had himself elected consul in 80, then resigned the dictatorship and retired, dying in 78 {{24}}{{145}}. His dictatorship provided the model that [[julius-caesar]] later reused {{28}}{{36}}; see [[roman-dictatorship]].
 
 ## The Sullan Republic
 
@@ -18,7 +18,7 @@ Devereaux, following Flower, treats Sulla's reforms as a novel form of republic 
 
 ## Assessment
 
-Devereaux grants that Sulla was handed difficult times largely created by the Marians {{196}}{{197}}. He calls him a sincere reactionary who believed in the Republic, and also brutal and cruel {{30}}. Sulla's purges wiped out a generation of political talent {{137}}, filling the Senate with mediocrities {{74}}{{158}}. He did not address repeated long commands, the mechanism that had made Marius and himself dangerous {{180}}, and left the Senate more reliant on such men {{181}}. Devereaux judges him a comprehensive failure who saved nothing {{114}}, and blames his reforms for much of Caesar's decision in 49 {{105}}. Ancient sources treat him as a villain {{34}}{{35}}, and he was regarded negatively even by Roman standards {{50}}{{51}}.
+Devereaux grants that Sulla was handed difficult times largely created by the Marians {{196}}{{197}}. He calls him a sincere reactionary who believed in the Republic, and also brutal and cruel {{30}}. Between them, the Marians and Sulla wiped out a generation of political talent {{137}}, and Sulla's rapid expansion of the thinned Senate filled it with mediocrities {{74}}{{158}}. He did not address repeated long commands, the mechanism that had made Marius and himself dangerous {{180}}, and left the Senate more reliant on such men {{181}}. Devereaux judges him a comprehensive failure who saved nothing {{114}}, and blames his reforms for much of Caesar's decision in 49 {{105}}. Ancient sources treat him as a villain {{34}}{{35}}, and he was regarded negatively even by Roman standards {{50}}{{51}}.
 
 ## Main posts
 

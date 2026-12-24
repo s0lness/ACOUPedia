@@ -6,7 +6,7 @@ The **universal warrior** is a term Devereaux borrows from one of its proponents
 
 ## Definition
 
-The claim is not meant literally {{6}}. It holds either that all combatants share a largely unchanging war experience, or that a universal set of warrior values, behaviors or attributes defines combatants across ages and kinds of armies {{7}}. Its appeal is a transcendent connection across generations, centuries and cultures {{8}}. Devereaux uses the author Steven Pressfield, in his *Warrior Archetype* videos and *Gates of Fire*, as the steel-man version of the argument {{3}}{{19}}.
+The claim is not meant literally {{6}}. It holds either that all combatants share a largely unchanging war experience, or that a universal set of warrior values, behaviors or attributes defines combatants across ages and kinds of armies {{7}}. Its appeal is a transcendent connection across generations, centuries and cultures {{8}}. Devereaux uses the *Warrior Archetype* videos of Steven Pressfield, author of *Gates of Fire*, as the steel-man version of the argument {{3}}{{19}}.
 
 ## Evidence
 

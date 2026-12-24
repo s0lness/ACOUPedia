@@ -14,7 +14,7 @@ Devereaux argues that public fascination with gladiators is out of proportion to
 
 ## *Gladiator* (2000)
 
-Devereaux enjoys the film but calls it historical gibberish {{109}}{{110}}. Its plot shares little beyond names with the history {{8}}. Its opening battle bears functionally no relationship to how Roman armies fought {{7}}{{115}}: it has massed archers and artillery {{30}}{{31}}, an onager centuries too early {{112}}, and fortifications unlike a [[marching-camps]] layout. He argues that its attention to visual signifiers of accuracy led viewers to assume the rest was researched, shaping two decades of depictions of the [[roman-legion]] {{113}}{{125}}{{130}}. It also imagines military and political leadership as separate classes, which Rome did not have {{120}}. Its pairing of Maximus, a real warrior, with Commodus, an emperor obsessed with the arena, is thematically grounded {{89}}{{90}}.
+Devereaux enjoys the film but calls it historical gibberish {{109}}{{110}}. Its plot shares little beyond names with the history {{8}}. Its opening battle bears functionally no relationship to how Roman armies fought {{7}}{{115}}: it has massed archers and artillery {{30}}{{31}}, an onager around 150 years too early {{112}}, and fortifications unlike a [[marching-camps]] layout {{132}}. He argues that its attention to visual signifiers of accuracy led viewers to assume the rest was researched, shaping two decades of depictions of the [[roman-legion]] {{113}}{{125}}{{130}}. It also imagines military and political leadership as separate classes, which Rome did not have {{120}}. Its pairing of Maximus, a real warrior, with Commodus, an emperor obsessed with the arena, is thematically grounded {{89}}{{90}}.
 
 ## *Gladiator II* (2024)
 

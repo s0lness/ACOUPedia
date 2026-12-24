@@ -14,7 +14,7 @@ In the book, Gandalf and Théoden first plan to meet the enemy in the field afte
 
 ## The assault
 
-The book's Hornburg had been recently repaired by Erkenbrand, while the film's looks old and poorly kept {{76}}{{79}}. Devereaux finds the film's defenses a rare weak point of Jackson's set team {{77}}. The Uruks should have anticipated enfilade fire from the projecting tower {{84}}. Saruman disperses his efforts, including his bomb, instead of concentrating on the Hornburg, the only place that matters {{89}}{{90}}{{91}}. More effort on low-tech [[siege-warfare]], training and planning would have put him in a better position {{88}}. Devereaux later cites the battle as an example of a hasty assault poorly handled {{139}}{{142}}.
+The book's Hornburg had been recently repaired by Erkenbrand, while the film's looks old and poorly kept {{76}}{{79}}. Devereaux finds the film's defenses a rare weak point of Jackson's set team {{77}}. The Uruks should have anticipated enfilade fire from the projecting tower {{84}}. In the film, Saruman disperses his efforts, including his bomb, instead of concentrating on the Hornburg, the only place that matters {{89}}{{90}}{{91}}. More effort on low-tech [[siege-warfare]], training and planning would have put him in a better position {{88}}. Devereaux later cites the battle as an example of a hasty assault poorly handled {{139}}{{142}}.
 
 ## The defenders
 
@@ -22,7 +22,7 @@ Rohan's army splits between the cavalry of the magnates and their retainers and 
 
 ## Book and film
 
-The battle fills a single chapter in the book but becomes the film's climax, enlarged in scope and given visible stakes by moving the people of Edoras into the fortress {{46}}{{47}}{{53}}. Devereaux sees in the film a strong temptation to make Saruman a second-film threat equal to the Siege of Gondor {{120}}. He treats Saruman's operational design as bad in ways that fit the character: overcomplicated, careless and driven by envy {{137}}.
+The battle fills a single chapter in the book but becomes the film's climax, enlarged in scope and given visible stakes by moving the people of Edoras into the fortress {{46}}{{47}}{{53}}. Devereaux thinks the temptation to build Saruman up into a second-film threat, and Helm's Deep into the equal of the Siege of Gondor, must have been intense {{120}}, but finds that the film keeps the essential Saruman, an overconfident amateur with over-intricate plans {{150}}. He treats Saruman's operational design as bad in ways that fit the character: overcomplicated, careless and driven by envy {{137}}.
 
 ## Main posts
 

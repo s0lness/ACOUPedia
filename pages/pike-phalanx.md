@@ -6,7 +6,7 @@ The **pike phalanx** is a deep close-order infantry formation armed with long pi
 
 ## Formation
 
-[[philip-ii]] built an army combining aristocratic heavy cavalry with pikemen recruited from the free peasantry {{96}}. The basic unit was the syntagma, a 16 by 16 block, so the phalanx stood 16 deep, double the typical hoplite depth {{58}}{{59}}. Devereaux argues that its roughly 90 cm file width was inherited from the [[hoplites]] {{37}}{{90}}. In the tightest order, the shields fill their usable arc and the sarissae of the first five ranks project through the intervals {{40}}{{43}}, making the formation very resistant to attack {{44}}. It is a pike-and-shield formation with no dedicated shield-bearers, unlike Hollywood depictions {{34}}{{46}}.
+As Michael Taylor writes in a guest post, [[philip-ii]] built an army combining aristocratic heavy cavalry with pikemen recruited from the free peasantry {{96}}. The basic unit was the syntagma, a 16 by 16 block, so the phalanx stood 16 deep, double the typical hoplite depth {{58}}{{59}}. Devereaux argues that its roughly 90 cm file width was inherited from the [[hoplites]] {{37}}{{90}}. In this order the sarissae of the first five ranks project through the intervals {{40}}. A tighter order, half as wide, was very resistant to attack, particularly by missiles {{44}}, but left the sarissae too little room to move freely {{43}}, so it was not the standard fighting formation {{102}}. It is a pike-and-shield formation with no dedicated shield-bearers, unlike Hollywood depictions {{34}}{{46}}.
 
 ## Place in the army
 

@@ -14,7 +14,7 @@ Devereaux argues that the Ottomans managed the transition Ibn Khaldun thought no
 
 ## Place in the European state system
 
-Devereaux holds that the Ottomans were always part of the European state system, even while belonging to others {{23}}. He counts them as a European power when observing that all great powers were European by about 1840 {{22}}. In discussing [[why-europe]], he notes with Parker that the Ottomans kept pace with the military revolution and fell behind only with the industrial revolution {{26}}. At times they kept up, at others fell behind, with conflict and fragmentation rather than culture as the key factor {{28}}.
+Devereaux holds that the Ottomans were always part of the European state system, even while belonging to others {{23}}. He counts them as a European power when observing that all great powers were European by about 1840 {{22}}. In discussing [[why-europe]], he notes with Parker that the Ottomans kept pace with the military revolution and fell behind only with the industrial revolution {{26}}. He also credits T. Andrade with showing, mainly from China, that China and the Ottomans at times kept up and at others fell behind, with conflict and fragmentation rather than culture as the key factor {{28}}.
 
 ## Slavery
 

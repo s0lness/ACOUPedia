@@ -18,7 +18,7 @@ In Devereaux's account, the scholarship now holds that the frontier peoples did 
 
 ## Modern myth
 
-Tacitus uses them as a mirror to criticize Roman moral decline, a common use of the [[fremen-mirage]] {{7}}. His *Germania* is a morality tale for Romans, and Devereaux warns that a modern reader seeking facts will likely be misled {{26}}{{27}}. Its claim that they scorned gold is belied by evidence of trade and fine metalwork {{22}}. Romantic nationalism in Germany, France and England later built origin myths on such ancient accounts {{29}}{{31}}{{33}}.
+Tacitus uses them as a mirror to criticize Roman moral decline, a common use of the [[fremen-mirage]] {{7}}. His *Germania* is a morality tale for Romans, and Devereaux warns that a modern reader seeking facts will likely be misled {{26}}{{27}}. Its claim that they scorned gold is belied by evidence of trade and fine metalwork {{22}}. Romantic nationalism in Germany and England later built origin myths on Germanic ancestors {{31}}{{33}}, while in France it favored a Gallic origin over a Germanic one {{29}}.
 
 ## Main posts
 

@@ -1,12 +1,12 @@
 ---
-summary: King of the Macedonians (r. 359-336), father of Alexander, whom Devereaux treats as the real architect of Alexander's army and victories.
+summary: King of the Macedonians (r. 359-336), father of Alexander, whom Devereaux treats as the builder of the army, tactics and officer corps Alexander inherited.
 ---
 
-**Philip II of Macedon** was King of the Macedonians from 359 to 336 and father of [[alexander]] {{21}}{{44}}. In Devereaux's writing he serves as the great military reformer whose army, tactics and officers Alexander inherited {{20}}{{36}}. The sources for his reign are sparse and scattered {{21}}.
+**Philip II of Macedon** was King of the Macedonians from 359 to 336 and father of [[alexander]] {{21}}{{44}}. In Devereaux's writing he serves as the military reformer whose army, tactics and officers Alexander inherited {{36}}{{40}}. The sources for his reign are sparse and scattered {{21}}.
 
 ## Military reforms
 
-Before Philip II the Macedonian army was hardly a top-tier force, and he made radical changes {{22}}{{24}}. His army combined heavy cavalry from the Macedonian aristocracy with heavy infantry pikemen recruited from the free peasantry {{59}}{{13}}. Its main infantry weapon was the sarisa of the [[pike-phalanx]] {{9}}. The army had more officers and a more sophisticated organization than earlier Greek forces {{10}}, and is generally assumed to have been trained at arms and in drill {{58}}. Aristotle, who lived for a time at his court, argued that mercenaries were superior to citizen militias because they trained {{57}}.
+Before Philip II the Macedonian army was hardly a top-tier force, and he made radical changes {{22}}{{24}}. The men of his phalanx were drawn from the Macedonian peasantry, while the elite served in the companion cavalry {{13}}. Its main infantry weapon was the sarisa of the [[pike-phalanx]] {{9}}. The army had more officers and a more sophisticated organization than earlier Greek forces {{10}}, and is generally assumed to have been trained at arms and in drill {{58}}. Aristotle, who lived for a time at his court, argued that mercenaries were superior to citizen militias because they trained {{57}}.
 
 ## Chaeronea
 

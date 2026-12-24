@@ -10,7 +10,7 @@ On the Norse, Devereaux argues that the evidence for female warriors is difficul
 
 ## Literature
 
-Éowyn draws on older traditions of legendary women warriors: the Amazons, Atalanta, Penthesilea and Camilla {{25}}, and the shield-maidens of Norse literature such as Lagertha and Hervor {{26}}. Devereaux notes that in the broad western tradition women warriors exist in literature largely to be defeated {{27}}{{28}}. [[plutarch]] relates that Onesicritus told the apocryphal story of [[alexander]] meeting Thalestris, Queen of the Amazons {{17}}.
+Éowyn draws on older traditions of legendary women warriors: the Amazons, Atalanta, Penthesilea and Camilla {{25}}, and the shield-maidens of Norse literature such as Lagertha and Hervor {{26}}. Devereaux notes that in the broad western tradition women warriors exist in literature largely to be defeated {{27}}{{28}}, and argues that Tolkien defies this tradition {{31}} by rewarding Éowyn, who wins renown and leaves with her life {{32}}. [[plutarch]] relates that Onesicritus told the apocryphal story of [[alexander]] meeting Thalestris, Queen of the Amazons {{17}}.
 
 ## Main posts
 

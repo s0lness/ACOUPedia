@@ -6,7 +6,7 @@ summary: The practice of commanding armies, which Devereaux argues was shaped in
 
 ## Constraints
 
-The "match-up" model of command assumes a general can observe the enemy force well enough to identify its units and their positions {{22}}. Pre-modern conditions make much of *Total War* and Hollywood generalship deeply uncertain and often impossible {{23}}. Generals worked "by reports", with very imperfect information {{46}}. Pre-gunpowder generals almost never adopted a pure coordination model of command {{30}}, and Devereaux concludes that almost none of that model was possible before gunpowder {{36}}.
+The "match-up" model of command assumes a general can observe the enemy force well enough to identify its units and their positions {{22}}. Pre-modern conditions make much of *Total War* and Hollywood generalship deeply uncertain and often impossible {{23}}. Generals worked "by reports", with very imperfect information {{46}}. Pre-gunpowder generals almost never adopted a pure coordination model of command {{30}}, and Devereaux concludes that almost none of the *Total War* model of active, unit-by-unit control was possible before gunpowder, or for some time after it {{36}}.
 
 ## Performance
 
@@ -14,11 +14,11 @@ Soldiers watch their general for signs that he matches their idea of a good gene
 
 ## Literary tropes
 
-Stripping an army's baggage to essentials was a common literary trope of effective generalship {{2}}{{40}}. Restricting the number of calones, the enslaved servants of Roman armies, was another {{38}}. Devereaux warns that these reports signify good generalship in a broad sense {{39}}, and that such measures predate Marius, which bears on the [[marian-reforms]] {{44}}. Preparing and springing a surprise on the enemy is a further standard topos {{34}}.
+Stripping an army's baggage to essentials was a common literary trope of effective generalship {{2}}{{40}}. Restricting the number of calones, the enslaved servants of Roman armies, was another {{38}}. Devereaux warns that these reports are tropes signifying good generalship in a broad sense {{39}}, though he supposes many Roman generals did take such measures {{61}}, which predate Marius and so bear on the [[marian-reforms]] {{44}}. Preparing and springing a surprise on the enemy is a further standard topos {{34}}.
 
 ## Assessments
 
-A Roman army did not need a genius in command, but it required a general who got much basic work done {{35}}. Devereaux considers Luigi Cadorna, Italian chief of staff in the [[first-world-war]], the worst general he knows of {{12}}. He reads Marcus Antonius's reckless temperament in his emotive generalship {{43}}. A guest post by Michael Taylor credits Alexander's generalship to his coup d'oeil, the ability to assess a situation at a glance and strike at the right moment {{57}}. In fiction, Devereaux contrasts the poor generalship of Saruman's host at [[helms-deep]] {{3}} with Théoden's workmanlike handling of his column {{1}}.
+A Roman army did not need a genius in command, but it required a general who got much basic work done {{35}}. Devereaux considers Luigi Cadorna, Italian chief of staff in the [[first-world-war]], the worst general he knows of {{12}}. He reads Marcus Antonius's reckless temperament in his emotive generalship {{43}}. A guest post by Michael Taylor credits Alexander's generalship to his coup d'oeil, the ability to assess a situation at a glance and strike at the right moment {{57}}. In fiction, Devereaux faults the poor generalship of Saruman's host at [[helms-deep]] {{3}} and contrasts Saruman, an overconfident amateur, with the workmanlike generalship of Théoden and Éomer {{59}}. In Peter Jackson's film he credits Théoden with keeping his column's baggage light {{1}}, but calls its scouting and escort arrangements unconscionably sloppy {{60}}.
 
 ## Main posts
 

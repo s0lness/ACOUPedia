@@ -18,7 +18,7 @@ Through Cyrus, his ideal ruler in the *Cyropaedia*, he says that close-combat ho
 
 ## The Ten Thousand
 
-His *Anabasis* records the Ten Thousand, recruited by Cyrus the Younger in 401 {{96}}{{99}}. Their campaigns are the most sustained study of classical Greek logistics {{60}}{{73}}, and they often had to make porridge or roast grain when they could not obtain flour {{74}}.
+His *Anabasis* records the Ten Thousand, recruited by Cyrus the Younger in 401 {{96}}{{99}}. Their campaigns are the subject of the most sustained study of classical Greek logistics, by J.W. Lee {{60}}{{73}}, and they often had to make porridge or roast grain when they could not obtain flour {{74}}.
 
 ## Other works
 

@@ -6,7 +6,7 @@ The **American Civil War** (1861-1865) was fought between the United States and 
 
 ## Causes and character
 
-Devereaux holds that Confederates themselves were explicit, in speeches, statements and letters, that they fought to defend [[slavery]] {{21}}{{22}}. He calls it a fundamentally liberal war, particularly by 1863, against an illiberal movement {{44}}, and the Confederacy a revolt against liberalism {{47}}. The economic dynamism of the United States gave it advantages in production and manpower {{48}}{{38}}, while its cause made foreign support for the Confederacy impossible to secure {{49}}. As the Confederacy crumbled, the price of enslaved people tracked confidence in Confederate victory {{41}}.
+Devereaux holds that Confederates themselves were explicit, in speeches, statements and letters, that they fought to defend [[slavery]] {{21}}{{22}}. He calls it a fundamentally liberal war, particularly by 1863, against an illiberal movement {{44}}, and the Confederacy a revolt against liberalism {{47}}. The economic dynamism of the United States gave it advantages in production and manpower {{48}}, while its cause made foreign support for the Confederacy impossible to secure {{49}}. As the Confederacy crumbled, the price of enslaved people tracked confidence in Confederate victory {{41}}.
 
 ## Logistics
 
@@ -22,7 +22,7 @@ Field artillery, even massed, was still not very powerful {{4}}. Rifled siege gu
 
 ## In media
 
-Films borrow the visual language of massed volleys from gunpowder warfare such as this war when depicting [[archery]] {{51}}{{53}}. In [[strategy-games]], *Victoria II* models it explicitly as a product of slavery {{19}}, while in *Victoria III* it tends to occur oddly or not at all {{34}}{{35}}.
+Films borrow the visual language of massed volleys from gunpowder warfare such as this war when depicting [[archery]] {{51}}{{53}}. In [[strategy-games]], *Victoria II* models it explicitly as a product of slavery {{19}}, while in *Victoria III*, in his first impressions at release, it occurred oddly or not at all {{34}}{{35}}.
 
 ## Main posts
 

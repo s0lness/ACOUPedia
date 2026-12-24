@@ -8,7 +8,7 @@ The **Gracchi** are the brothers Tiberius and Gaius Sempronius Gracchus, Roman r
 
 Their father, also Tiberius Sempronius Gracchus, was consul in 177 and 163 and censor in 169 {{19}}{{20}}. The younger Tiberius was born into wealth and influence and was no political outsider {{73}}{{76}}.
 
-Plutarch and Appian, the main sources, are both favorable to the brothers {{70}}. Plutarch, a moralizing biographer {{66}}, casts the brothers as parallels to Agis IV and Cleomenes III of [[sparta]] {{188}}. Appian presents the agrarian law as a traditional response to a crisis, which it was not {{67}}{{68}}. The other sources judge Gaius harshly {{156}}{{236}}.
+Plutarch and Appian, the main sources, are both favorable to Tiberius but diverge on Gaius {{155}}: Plutarch remains favorable, while Appian allows a more negative portrayal {{279}}. Plutarch, a moralizing biographer {{66}}, casts the brothers as parallels to Agis IV and Cleomenes III of [[sparta]] {{188}}. Appian presents the agrarian law as a traditional response to a crisis, which it was not {{67}}{{68}}. The other sources judge Gaius harshly {{156}}{{236}}.
 
 ## Tiberius Gracchus
 
@@ -26,7 +26,7 @@ Some scholars ascribe state-supplied equipment to Gaius, opening the way to the 
 
 ## Legacy
 
-After 133 the nature of the tribunate changed {{22}}, and later tribunes such as Saturninus and Sulpicius Rufus followed Gaius' example {{263}}. [[sulla]]'s reforms aimed to reverse a destabilization dating back to Tiberius {{3}}{{278}}. Devereaux writes that the brothers were "hammering the first nails into the Roman Republic's coffin" {{270}}. He presents his case as deliberately prosecutorial, against a classroom image of righteous reformers {{48}}{{54}}.
+After 133 the nature of the tribunate changed {{22}}, and later tribunes such as Saturninus and Sulpicius Rufus followed Gaius' example {{263}}. [[sulla]]'s reforms aimed to reverse a destabilization dating back to Tiberius {{3}}{{278}}. Devereaux writes that the brothers were "hammering the first nails into the Roman Republic's coffin" {{270}}. He presents his case as deliberately prosecutorial, against a classroom image of righteous reformers {{48}}, and far more negative than how he teaches or regards the brothers himself {{54}}.
 
 ## Main posts
 

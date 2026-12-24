@@ -18,7 +18,7 @@ The Neo-Assyrian Empire (911 to 609 BC) is one of the earliest states with good 
 
 ## Collapses
 
-The Neo-Assyrian Empire fell within fifteen years, from the largest empire yet to nothing by 612 {{72}}{{74}}. Devereaux uses it as a case of how revolt cascades once imperial power wanes {{75}}{{142}}. In the Late Bronze Age Collapse, from about 1220 to 1170, Greece and Anatolia were severely hit while Egypt and Mesopotamia declined without collapsing {{197}}{{198}}. The Hittite Empire was gone by about 1170 {{190}}. The Middle Assyrian Empire contracted but survived {{195}}, to reemerge as the Neo-Assyrian Empire in the ninth century {{209}}.
+The Neo-Assyrian Empire fell within fifteen years, from the largest empire yet to nothing by 612 {{72}}{{74}}. Devereaux uses it as a case of how revolt cascades once imperial power wanes {{75}}{{142}}. In the Late Bronze Age Collapse, from about 1220 to 1170, Greece and Anatolia were severely hit while Egypt and Mesopotamia declined without collapsing {{197}}{{198}}. The Hittite Empire was gone by about 1170 {{190}}. The Middle Assyrian Empire contracted but survived {{195}}{{207}}; its continuation, the Neo-Assyrian Empire, reasserted itself in the ninth century, dominating the Levant and even Egypt {{209}}.
 
 ## Main posts
 

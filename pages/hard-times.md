@@ -2,7 +2,7 @@
 summary: A modern meme claiming hardship breeds strong men and prosperity weak ones, treated on the blog as shorthand for the Fremen Mirage.
 ---
 
-"**Hard times create strong men**" is a popular meme, attributed to the novelist Michael Hopf, that continues "strong men create good times, and weak men create hard times" {{12}}{{13}}{{14}}. Devereaux uses it as the shorthand for the [[fremen-mirage]], the trope that hard times and hard lands produce moral purity and combat effectiveness while wealth and luxury produce moral decay and military weakness {{7}}. He argues that it is not true {{8}}.
+"**Hard times create strong men**" is a popular meme, attributed to the novelist Michael Hopf, that continues "Strong men create good times. Good times create weak men. And weak men create hard times" {{12}}{{13}}{{14}}{{27}}. Devereaux uses it as the shorthand for the [[fremen-mirage]], the trope that hard times and hard lands produce moral purity and combat effectiveness while wealth and luxury produce moral decay and military weakness {{7}}. He argues that it is not true {{8}}.
 
 ## Definition
 
@@ -14,7 +14,7 @@ Devereaux concludes that hard times were a poor substitute for large group sizes
 
 ## In fiction
 
-Frank Herbert intends the Fremen of [[dune]] as a purified form of the trope, harder even than the Sardaukar {{4}}. In Herbert's mind, the hard men made by Arrakis will inevitably triumph once Paul spurs them into action {{23}}. The Norse of [[assassins-creed]] *Valhalla* are hard men from a tough land and consequently better fighters {{18}}. *Gladiator II* sets the effeminate 'soft' men of the city against the hard men of violence {{22}}. The model is also implicit in the [[cult-of-the-badass]] {{20}}.
+Frank Herbert intends the Fremen of [[dune]] as a purified form of the trope, harder even than the Sardaukar {{4}}. In Herbert's mind, the hard men made by Arrakis will inevitably triumph once Paul spurs them into action {{23}}. The Norse of [[assassins-creed]] *Valhalla* are hard men from a tough land and consequently better fighters {{18}}. *Gladiator II* sets the effeminate 'soft' men of the city against the hard men of violence {{22}}. The idea in the [[cult-of-the-badass]] that ancient warrior values provide a blueprint for life is also implicit in the model {{20}}.
 
 ## Main posts
 

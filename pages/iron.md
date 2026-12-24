@@ -26,7 +26,7 @@ Steel could be made by carburizing the bloom inside the furnace or by cementatio
 
 ## Cast iron and crucible steel
 
-In [[china]], cast iron grew out of bronze-casting furnace techniques and supplanted bloomery production, probably in the last century BC {{72}}{{75}}. Devereaux argues that it was not radically cheaper or more efficient than the bloomery {{85}}. South Asian ironworkers knew the process but kept bloomery methods, as did Korea and Japan {{79}}{{80}}. Crucible steel used bloomery wrought iron as feed-stock {{87}}.
+In [[china]], cast iron grew out of bronze-casting furnace techniques and supplanted bloomery production, probably in the last century BC {{72}}{{75}}. Devereaux's tentative view, reasoned mostly from its limited spread, is that it was somewhat better than the bloomery but not radically cheaper, faster or more efficient {{85}}. South Asian ironworkers knew the process but kept bloomery methods, as did Korea and Japan {{79}}{{80}}. Crucible steel used bloomery wrought iron as feed-stock {{87}}.
 
 ## Main posts
 

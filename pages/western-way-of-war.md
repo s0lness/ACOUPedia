@@ -2,7 +2,7 @@
 summary: Victor Davis Hanson's cultural thesis of decisive Western warfare and his orthodox model of hoplite battle, both challenged on the blog.
 ---
 
-The ***Western Way of War*** is a 1989 book by Victor Davis Hanson, and the name of his broader thesis that Western military success flows from culture {{8}}{{27}}. The book restated the orthodox model of hoplite battle and opened the modern period of hoplite debates {{27}}{{35}}. Devereaux holds a modified orthodox view of the phalanx {{3}}, but argues that both the cultural thesis and many of Hanson's specific reconstructions fail.
+The ***Western Way of War*** is a 1989 book by Victor Davis Hanson {{27}}, and the name of his broader thesis that Western military success flows from culture {{8}}{{25}}. The book restated the orthodox model of hoplite battle and opened the modern period of hoplite debates {{27}}{{35}}. In 2019 Devereaux held a modified orthodox view of the phalanx {{3}}; in his later series on hoplites he rejects the strong form of both camps {{41}} and favors a midpoint {{42}}. He argues that both the cultural thesis and many of Hanson's specific reconstructions fail {{9}}{{34}}{{38}}.
 
 ## Cultural thesis
 
@@ -10,7 +10,7 @@ In *Carnage and Culture* (2001), Hanson attributes Western success to representa
 
 ## Hoplite model
 
-The book builds an idealized hoplite battle as a model {{4}}{{5}}. It descends from [[face-of-battle]]: John Keegan read early drafts and shaped Hanson's reconstruction {{15}}{{17}}{{35}}. Devereaux adds that Hanson seems unaware of Ardant du Picq, on whom Keegan's approach relies {{28}}. The model emphasizes the amateur [[citizen-soldiers]] nature of [[hoplites]] while keeping a rigid tactical system {{33}}. Hanson argued that the Corinthian helmet left hoplites barely able to see or hear, forcing a dense formation {{31}}.
+The book builds an idealized hoplite battle as a model {{4}}{{5}}. It replicates the approach of [[face-of-battle]] {{35}}; in a guest post, Michael Taylor notes that John Keegan read early drafts and shaped Hanson's reconstruction {{15}}{{17}}. Devereaux adds that Hanson seems unaware of Ardant du Picq, on whom Keegan's approach relies {{28}}. The model emphasizes the amateur [[citizen-soldiers]] nature of [[hoplites]] while keeping a rigid tactical system {{33}}. Hanson argued that the Corinthian helmet left hoplites barely able to see or hear, forcing a dense formation {{31}}.
 
 Devereaux rejects several of its claims. Formation collapse does not require Hanson's "gaps and tears" at the front {{34}}. The claim that hoplites fought a battle two years in three is the easiest position to dismiss {{38}}. The legally defined hoplite class was smaller and wealthier than the book's yeoman hoplite {{39}}, and Hanson's numbers contradict his own verbal picture of that class {{36}}. His view of agricultural devastation is too focused on capital {{29}}.
 

@@ -2,7 +2,7 @@
 summary: State extraction of resources from producers, mostly farmers; Devereaux treats it as the engine of pre-modern states, armies and empires.
 ---
 
-**Taxation and tribute** are the means by which pre-modern states and elites extracted resources from producers, overwhelmingly from agriculture {{375}}{{446}}. In Devereaux's writing they explain how states paid for armies, why empires existed and how the peasantry lived. He describes empire as a cycle in which taxes raised force and force raised taxes {{185}}.
+**Taxation and tribute** are the means by which pre-modern states and elites extracted resources from producers, overwhelmingly from agriculture {{375}}{{446}}. In Devereaux's writing they explain how states paid for armies, why empires existed and how the peasantry lived. He describes the major states that rivaled Rome as caught in a cycle in which taxes raised force and force raised taxes {{185}}.
 
 ## Taxes and rents
 
@@ -18,11 +18,11 @@ One solution to the administrative burden was tax farming, selling the right to 
 
 ## Rome and the tributary empire
 
-The normal ancient empire was a military-tributary complex: the center taxed the periphery and used the money to pay soldiers {{228}}{{30}}. Its efficiency was low, needing garrisons and bureaucrats {{229}}. Devereaux argues that Rome was unusual in imposing no tribute on the [[socii]] of Italy, taking soldiers instead {{223}}{{224}}{{279}}. In the provinces, Roman tribute evolved from army requisitions {{235}}{{151}}, often redirected existing royal taxes {{239}}, and was frequently devolved onto communities {{247}}. Tributum on citizens ended in 168 {{352}}. Because provincial taxes flowed to Rome alone, while the socii bore the cost of conquest, the system bred the tensions behind the [[gracchi]] and the Social War {{351}}{{459}}. Diocletian's reforms tied tenant farmers to the land for tax purposes {{112}}{{130}}. [[carthage]], by contrast, taxed its subjects and paid its soldiers from those taxes {{395}}.
+The normal ancient empire was a military-tributary complex: the center taxed the periphery and used the money to pay soldiers {{228}}{{30}}. Its efficiency was low, needing garrisons and bureaucrats {{229}}. Devereaux argues that Rome was unusual in imposing no tribute on the [[socii]] of Italy, taking soldiers instead {{223}}{{224}}{{279}}. In the provinces, Roman tribute evolved from army requisitions {{235}}{{151}}, often redirected existing royal taxes {{239}}, and was frequently devolved onto communities {{247}}. Tributum on citizens ended in 168 {{352}}. Provincial taxes flowed to Rome alone {{351}}, and from the [[gracchi]] on they paid for benefits restricted to citizens, which worsened the bargain of the socii {{353}} and fed the dispute over citizenship that led to the Social War {{459}}. Diocletian's reforms tied tenant farmers to the land for tax purposes {{112}}{{130}}. [[carthage]], by contrast, taxed its subjects and paid its soldiers from those taxes {{395}}.
 
 ## Other uses
 
-Devereaux argues that the dominant human experience of empire is being taxed by it {{22}}. Athenian power rested on tribute from its maritime empire {{14}}{{23}}. Armies were often needed less for war than to enforce tax collection {{283}}{{284}}. He criticizes fantasy settings for lacking an apparatus of extraction {{443}}{{447}}, and Martin's question about Aragorn's tax policy as misreading medieval rule {{63}}.
+Devereaux argues that the dominant human experience of empire is being taxed by it {{22}}. Athenian power rested on tribute from its maritime empire {{14}}{{23}}. Armies also served to enforce tax collection: the Seleucids needed theirs for this as well as for war {{283}}, and troops on policing duty in antiquity were generally there to secure tribute {{284}}. He criticizes the Empire of the Elder Scrolls games, in Skyrim and Cyrodiil, for lacking an apparatus of extraction {{443}}{{447}}, and Martin's question about Aragorn's tax policy as misreading medieval rule {{63}}.
 
 ## Main posts
 

@@ -6,7 +6,7 @@ summary: Farming aimed at the survival of the farming household, the way of life
 
 ## The household
 
-The typical unit is a large family on a small farm {{10}}, of about 3 to 8 acres {{11}}; Roman smallholdings ran around 5 to 10 iugera {{134}}. The average person lived in a household of roughly 6.5 people {{133}}. Households are almost always too large as units of labor for the land they own {{1}}{{158}}. Families divide farms among heirs and grow to the limit the farm can support, so most accumulate at the same basic minimum {{100}}{{101}}. Farms are nucleated into villages, since a single household is not a sustainable unit on its own {{132}}{{136}}. Women's work, such as textile production, was essential to the household's survival {{6}}{{175}}.
+The typical unit is a large family on a small farm {{10}}, of about 3 to 8 acres {{11}}; Roman smallholdings ran around 5 to 10 iugera {{134}}. By Devereaux's calculation from census data for Roman Egypt, the average person there lived in a household of roughly 6.5 people {{133}}. Households are almost always too large as units of labor for the land they own {{1}}{{158}}. Families divide farms among heirs and grow to the limit the farm can support, so most accumulate at the same basic minimum {{100}}{{101}}. Farms are nucleated into villages, since a single household is not a sustainable unit on its own {{132}}{{136}}. Women's work, such as textile production, was essential to the household's survival {{6}}{{175}}.
 
 ## Survival strategies
 

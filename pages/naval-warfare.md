@@ -6,7 +6,7 @@ summary: Warfare at sea in Devereaux's writing, from ancient oared warships and 
 
 ## Ancient warships
 
-The classical trireme was a ramming ship whose main weapon was speed {{48}}{{50}}{{51}}. Its crew of about 200 were almost all rowers, with no quarters and only a couple of days of supplies, hence coast-hopping {{123}}{{124}}. Following Murray, he describes a Hellenistic split in which triremes became light escorts while heavier polyremes formed the battle line {{203}}. The Roman naval tradition was Greek, relying on Greek specialists among the [[socii]] {{191}}{{192}}. By about 200 AD the Roman navy used smaller liburnians, from which medieval galleys derive {{198}}{{200}}. He calls ancient naval warfare non-Mahanian: Mahan's theories hold for sail and steam but break in the age of oars, showing them to be technologically contingent {{146}}{{147}}.
+The classical trireme was a ramming ship whose main weapon was speed {{48}}{{50}}{{51}}. Its crew of about 200 were almost all rowers, with no quarters and only a couple of days of supplies, hence coast-hopping {{123}}{{124}}. Following Murray, he describes a Hellenistic split in which triremes became light escorts while heavier polyremes formed the battle line {{203}}. The Greek names of specialist crew in the Roman navy suggest that its naval tradition was Greek and that it likely relied on Greek specialists among the [[socii]] {{191}}{{192}}. By about 200 AD the Roman navy used smaller liburnians, from which medieval galleys derive {{198}}{{200}}. He calls ancient naval warfare non-Mahanian: Mahan's theories hold for sail and steam but break in the age of oars, showing them to be technologically contingent {{146}}{{147}}.
 
 ## Navies in ancient wars
 
@@ -26,7 +26,7 @@ Broadside warships were among the historically distinctly European technologies,
 
 ## In fiction
 
-He applies the propulsion-and-armament principle to science fiction starships {{39}}{{42}}. The ships of [[rings-of-power]], packed like a trireme, would lack supplies for their voyage {{125}}, and ramming ships need oars, not sails {{131}}. The polyreme siege fleet of [[gladiator]] II is about two centuries too early {{201}}{{204}}.
+He applies the propulsion-and-armament principle to science fiction starships {{39}}{{42}}. The ships of [[rings-of-power]], packed like a trireme, would lack supplies for their voyage {{125}}, and ramming ships need oars, not sails {{131}}. The polyreme siege fleet of [[gladiator]] II belongs to an earlier age, about two centuries before the film's setting {{201}}{{204}}.
 
 ## Main posts
 

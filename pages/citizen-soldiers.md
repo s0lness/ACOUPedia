@@ -2,7 +2,7 @@
 summary: Armies drawn from a community's citizens, serving as a duty of membership, central to Devereaux's account of Roman, Greek and Carthaginian warfare.
 ---
 
-**Citizen soldiers** are men who serve in war as members of a civic community and return to civilian life afterward, as in the citizen militias of Greek poleis and the Roman Republic {{6}}{{20}}. Devereaux treats the citizen militia as closely related to the tribal levy, the same form derived from a differently organized society {{1}}. Both need relatively little organization or drill because they are rooted in civilian society {{1}}.
+**Citizen soldiers** are men who serve in war as members of a civic community and return to civilian life afterward, as in the citizen militias of Greek poleis and the Roman Republic {{6}}{{20}}. Devereaux treats the citizen militia as closely related to the tribal levy, the same form derived from a differently organized society {{1}}. Both can be effective with relatively little organization or drill because they are rooted in civilian society {{1}}, though some fighting styles, like that of the Middle Republic's legions, still demanded drill {{64}}.
 
 ## Cohesion
 
@@ -14,7 +14,7 @@ The Roman army of the early and middle Republic was a conscripted citizen militi
 
 ## Greece and Carthage
 
-Most Greek [[hoplites]] in citizen armies seem to have brought enslaved servants to carry their equipment {{12}}. Citizen soldiers remained the mainstay of polis forces in the Hellenistic period {{40}}. Aristotle held that [[mercenaries]] were superior because they actually trained {{36}}.
+Many Greek [[hoplites]] in citizen armies, possibly most, seem to have brought enslaved servants to carry their equipment {{12}}. Citizen soldiers remained the mainstay of polis forces in the Hellenistic period {{40}}. Aristotle held that [[mercenaries]] were superior because they actually trained {{36}}.
 
 [[polybius]] contrasts Rome's citizen soldiers with Carthage's supposedly mercenary armies, partly to urge Greeks of his own day to reform {{37}}{{58}}. Devereaux argues he obscures how similar the two systems were {{23}}. Carthaginian citizen armies were common in the fifth and fourth centuries {{44}}, and Carthage raised one at once against the mercenary revolt of 241 {{48}}. Devereaux suspects that they were later confined largely to North Africa {{49}}{{57}}.
 

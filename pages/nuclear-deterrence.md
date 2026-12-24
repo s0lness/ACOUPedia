@@ -6,7 +6,7 @@ summary: The theory that nuclear war is avoided only by a credible, survivable t
 
 ## Brodie and the logic of deterrence
 
-After 1945 the Western allies faced superior Soviet conventional forces in Europe and used American nuclear bombers to balance them {{69}}{{71}}. In *The Absolute Weapon* (1946), Brodie predicted that nuclear weapons would spread within years, that no defense would stop enough of them, and that superiority in numbers would not give strategic superiority {{75}}{{79}}{{81}}. Any attacker would fear a retaliation so destructive that no victory would be worth the price {{82}}. Strategy therefore turns to making sure nuclear weapons are not used {{83}}. American policy only slowly adopted this view; through the 1950s it focused on bomber fleets and the idea of winning a limited exchange {{85}}.
+After 1945 the Western allies faced superior Soviet conventional forces in Europe and used American nuclear bombers to balance them {{69}}{{71}}. In *The Absolute Weapon* (1946) {{75}}, Brodie predicted that nuclear weapons would spread within years {{81}}, that no defense would stop enough of them {{79}}, and that superiority in numbers would not guarantee strategic superiority {{80}}. Any attacker would fear a retaliation so destructive that no victory would be worth the price {{82}}. Strategy therefore turns to making sure nuclear weapons are not used {{83}}. American policy only slowly adopted this view; through the 1950s it focused on bomber fleets and the idea of winning a limited exchange {{85}}.
 
 ## Second strike and arsenal size
 

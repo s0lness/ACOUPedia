@@ -2,7 +2,7 @@
 summary: Phoenician city in North Africa and Rome's great rival, which Devereaux ranks as the second greatest military power of the ancient Mediterranean.
 ---
 
-**Carthage** was a Phoenician colony in modern Tunisia, founded between 800 and 750 BC, which grew into the dominant power of the western Mediterranean before Rome destroyed it in 146 {{138}}{{460}}{{492}}. Devereaux argues it was the second greatest military power the Mediterranean produced, eclipsed only by Rome {{431}}. It was the only power to challenge Rome on an even footing after the conquest of Italy {{433}}.
+**Carthage** was a Phoenician colony in modern Tunisia, founded between 800 and 750 BC {{138}}{{460}}, which was dominant in the western Mediterranean for centuries {{109}} before Rome destroyed it in 146 {{492}}. Devereaux argues it was the second greatest military power the Mediterranean produced, eclipsed only by Rome {{431}}. It was the only power to challenge Rome on an even footing after the conquest of Italy {{433}}.
 
 ## History
 
@@ -14,13 +14,13 @@ Carthage was a republic with a mixed constitution, as long-lived as Rome's {{25}
 
 ## Armies
 
-[[polybius]] described Carthage's armies as foreign [[mercenaries]], a picture Devereaux calls deceptive {{390}}{{850}}. Their backbone was paid conscripts levied from North African subjects, about 50,000 at the peak {{392}}{{620}}{{659}}. Numidian kings supplied cavalry, and Iberian vassals tied personally to the Barcids made up over a third of the army in 215 {{690}}{{720}}{{726}}. Gauls in the army of [[hannibal]] were mostly allies rather than hired troops {{776}}. Whereas Rome got allied soldiers free, Carthage taxed its subjects and paid its troops {{269}}. Carthaginian citizens served mainly as officers abroad, but fought in numbers when Africa was threatened {{288}}{{289}}{{550}}. Carthage never used a pike phalanx {{636}}.
+[[polybius]] described Carthage's armies as foreign [[mercenaries]], a picture Devereaux calls deceptive {{390}}{{850}}. Their backbone was paid conscripts levied from North African subjects, about 50,000 at the peak {{392}}{{620}}{{659}}. Numidian kings supplied cavalry, and Iberian vassals tied personally to the Barcids made up over a third of the army in 215 {{690}}{{720}}{{726}}. Gauls in the army of [[hannibal]] were mostly allies rather than hired troops {{776}}. Whereas Rome got allied soldiers free, Carthage taxed its subjects and paid its troops {{269}}. Carthaginian citizens fought abroad in the fifth and fourth centuries {{531}}{{532}}, but after the Battle of the Crimissus they served there mainly as officers, while still fighting in numbers when Africa was threatened {{288}}{{289}}{{550}}. Carthage never used a pike phalanx {{636}}.
 
 At its peak in 215 Carthage had about 165,000 men under arms, nearly matching Rome {{442}}{{524}}. It also fielded [[war-elephants]] regularly {{837}}. Its armies favored double envelopment with [[cavalry]], seen from Bagradas (255) to Hannibal's battles {{866}}{{869}}. Its system was more easily disrupted than Rome's: Spanish and Numidian vassals defected under pressure {{816}}{{892}}.
 
 ## Sources and reputation
 
-No Carthaginian literature survives, so its history was written by its enemies {{106}}{{577}}. Before 264 Carthage seems to lose battles while its empire keeps growing, which Devereaux attributes to the Sicilian Greek bias of Diodorus {{497}}{{500}}{{502}}. He rejects the stereotype of Carthaginians as peaceful, unmilitary merchants as a product of later prejudice {{504}}. He also suspects its long-serving generals would eventually have turned their armies against the republic, as Roman dynasts did {{732}}{{895}}. In his judgment, "Carthage got the closest, by far" to overcoming Rome {{899}}.
+No Carthaginian literature survives {{55}}, so its history was written by its enemies {{577}}. Before 264 Carthage seems to lose battles while its empire keeps growing, which Devereaux attributes to the Sicilian Greek bias of Diodorus {{497}}{{500}}{{502}}. He rejects the stereotype of Carthaginians as peaceful, unmilitary merchants as a product of later prejudice {{504}}. He also suspects its long-serving generals would eventually have turned their armies against the republic, as Roman dynasts did {{732}}{{895}}. In his judgment, "Carthage got the closest, by far" to overcoming Rome {{899}}.
 
 ## Main posts
 

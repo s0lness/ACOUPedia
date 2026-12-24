@@ -10,11 +10,11 @@ A tribal levy needs relatively little organization or drill to be effective, bec
 
 ## Against the state
 
-In Devereaux's account, state institutions proved far more capable than tribal organization of mobilizing an agrarian society's resources for war, so tribal societies in the path of expanding states were either subjugated or compelled to build state institutions themselves {{2}}. Among the [[gauls]], the peoples the Greeks and Romans labeled Celts were a host of smaller tribal societies without pan-Celtic institutions {{14}}. He suggests that later Gallic elites grew strong enough to conscript their peasants en masse into tribal levies {{15}}. The Carolingian army marked a transition from the tribal levies of the [[germanic-peoples]] toward a mounted aristocracy {{10}}.
+In Devereaux's account, state institutions proved far more capable than tribal organization of mobilizing an agrarian society's resources for war, so tribal societies in the path of expanding states were either subjugated or compelled to build state institutions themselves {{2}}. The peoples the Greeks and Romans labeled Celts or [[gauls]] were a host of smaller tribal societies without pan-Celtic institutions {{14}}. He suggests that later Gallic elites grew strong enough to conscript their peasants en masse into tribal levies {{15}}. The Carolingian army marked a transition from the tribal levies of the [[germanic-peoples]] toward a mounted aristocracy {{10}}.
 
 ## In fiction
 
-In [[helms-deep]], Saruman must co-opt the traditional leaders of the Dunlendings before he can raise their tribal levy as raiders {{4}}. That levy is insufficient to win alone and is subordinated to the Uruk-hai {{9}}.
+In the film version of [[helms-deep]], Saruman must co-opt the traditional leaders of the Dunlendings before he can raise their tribal levy as raiders {{4}}; in the book, that levy fights as part of his host {{8}}. That levy is insufficient to win alone and is subordinated to the Uruk-hai {{9}}.
 
 ## Main posts
 

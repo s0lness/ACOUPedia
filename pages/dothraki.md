@@ -10,7 +10,7 @@ Dothraki clothing is presented as simple, rugged leather, explicitly contrasted 
 
 ## Subsistence and culture
 
-Martin's Dothraki live almost entirely on horses, eating horsemeat and drinking fermented mare's milk {{92}}{{93}}. They hunt no large herds as Plains peoples hunted bison {{82}}{{96}}, and kill the sheep of the people they raid {{97}}. Devereaux concludes that their subsistence system replicates no historical nomadic system {{168}} and strips away everything but violence {{178}}.
+Martin's Dothraki live almost entirely on horses, eating horsemeat and drinking fermented mare's milk {{92}}{{93}}. They hunt no large herds as Plains peoples hunted bison {{82}}{{96}}, and kill the sheep of the people they raid {{97}}. Devereaux concludes that their subsistence system replicates no historical nomadic system {{168}}, and that Martin has stripped them of every part of steppe life except violence {{178}}.
 
 There is a single Dothraki culture across a territory as large as the southern Seven Kingdoms, with no ethnic divisions {{116}}{{119}}. They have almost no art or music {{124}}{{129}}{{169}}, follow only the strong {{140}}, and are said not to understand trade {{143}}, whereas real nomads were canny traders {{148}}. They are disproportionately associated with rape compared with other cultures in the books {{156}}{{158}}, and settle nearly all disputes by murder, which nomadic societies could not afford {{160}}{{167}}. Devereaux sees in their exaltation of strength the [[cult-of-the-badass]] {{142}}{{248}}.
 

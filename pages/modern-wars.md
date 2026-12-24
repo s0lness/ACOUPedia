@@ -22,7 +22,7 @@ Efforts to win from the air by breaking enemy will failed in Vietnam and Afghani
 
 ## As comparisons
 
-Early in the [[ukraine]], he judged that Russia faced a harder task than the United States had in Iraq and Afghanistan {{87}}{{140}}. In 2026 he compared Iran, 3.5 times larger than Iraq, to the half-million troops needed there {{185}}{{186}}. Opposition to the Vietnam War helped discredit [[military-history]] in the 1960s and 70s {{142}}.
+Early in the [[ukraine]], he warned that Russia's war might prove far more difficult than those the United States had struggled with in Iraq and Afghanistan {{87}}, and used Iraq, a smaller and less populous country, to judge the Russian force too small to overrun Ukraine {{140}}. In 2026 he compared Iran, 3.5 times larger than Iraq, to the half-million troops needed there {{185}}{{186}}. In a guest post, Michael Taylor writes that opposition to the Vietnam War helped discredit [[military-history]] in the United States in the 1960s and 70s {{142}}.
 
 ## Main posts
 

@@ -16,7 +16,7 @@ Because foragers were vulnerable, a nearby enemy army could prevent foraging wit
 
 ## Roman logistics
 
-Devereaux holds that the Roman reputation for logistical excellence was well earned {{508}}, while warning against overselling it: Rome faced the same constraints as everyone else {{512}}, and its edge over Hellenistic armies may have been marginal {{513}}. Most polis armies were logistically primitive {{514}}, and [[sparta]] never managed to sustain operations in Attica {{53}}{{56}}. The Roman career path gave generals logistical experience before command, as military tribunes leading foraging parties and as quaestors {{517}}{{447}}. Command of the sea let Rome move troops and supplies overseas {{521}}, and Roman armies rarely outran their logistical tethers {{518}}.
+Devereaux holds that the Roman reputation for logistical excellence was well earned {{508}}, while warning against overselling it: Rome faced the same constraints as everyone else {{512}}, and its edge over Hellenistic armies may have been marginal {{513}}, though it seems to have had a mild but significant edge over its opponents {{515}}. Most polis armies were logistically primitive {{514}}, and in the first phase of the Peloponnesian War [[sparta]] repeatedly failed to sustain operations in Attica {{53}}{{56}}. The Roman career path gave generals logistical experience before command, as military tribunes leading foraging parties and as quaestors {{517}}{{447}}. Command of the sea let Rome move troops and supplies overseas {{521}}, and Roman armies rarely outran their logistical tethers {{518}}.
 
 ## Steppe nomads
 

@@ -2,7 +2,7 @@
 summary: The Eastern Roman Empire, which Devereaux uses against the myth of Roman decline and as a model for Tolkien's Gondor.
 ---
 
-The **Byzantine Empire**, or Eastern Roman Empire, is the eastern half of the Roman state, which survived the fall of the West and lasted until 1453 {{11}}{{41}}. Devereaux calls it the Eastern Roman Empire by preference, since its people called themselves Romans {{45}}. In his writing it serves as evidence against narratives of continuous Roman decline, as a model for [[tolkien]]'s Gondor, and as a polity poorly served by [[strategy-games]] {{14}}{{108}}{{61}}.
+The **Byzantine Empire**, or Eastern Roman Empire, is the eastern half of the Roman state, which survived the fall of the West and lasted until 1453 {{11}}{{41}}. Devereaux uses both names, noting that the state is generally called Byzantine after Justinian but that its people called themselves Romans {{45}}. In his writing it serves as evidence against narratives of continuous Roman decline, as a model for [[tolkien]]'s Gondor, and as a polity poorly served by [[strategy-games]] {{14}}{{108}}{{61}}.
 
 ## Against decline
 

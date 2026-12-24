@@ -6,7 +6,7 @@ summary: Devereaux's account of what fortifications were for and how their desig
 
 ## Purpose
 
-Devereaux argues that fortifications aim to delay an attacker until a siege becomes impractical to sustain, not to stop him outright {{177}}. No wise designer aims at impenetrability {{239}}, and judging fortifications useless because none withstands every assault is a common mistake {{240}}. He traces that view to a misquotation of Patton, whose remark concerned only the Maginot Line {{224}}.
+Devereaux argues that fortifications aim to delay an attacker until a siege becomes impractical to sustain, not to stop him outright {{177}}. No wise designer aims at impenetrability {{239}}, and judging fortifications useless because none withstands every assault is a common mistake {{240}}. The view is often expressed through a misquotation of Patton {{413}}, whose remark concerned only the Maginot Line {{224}}.
 
 Control of a fortified center allows control of the surrounding countryside {{2}}{{226}}. A garrison with even a small mobile force makes foraging and administration around it nearly impossible for an invader {{93}}{{470}}, so a region had to be taken by reducing its castles one by one {{95}}. Far more towns and castles surrendered than were taken by storm, so fortification also shaped bargaining positions {{26}}{{314}}.
 

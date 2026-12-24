@@ -14,7 +14,7 @@ Devereaux argues that Anthony Snodgrass was right that the equipment emerged pie
 
 Hoplites fought in the phalanx, a close-order shield-wall formation {{253}}, the standard fighting style of the poleis by the time Greek warfare becomes visible {{8}}{{24}}. Its typical depth was eight, with much variation {{28}}{{179}}. Devereaux reconstructs a file width of about 90cm, the diameter of the shield, later inherited by the [[pike-phalanx]] {{186}}{{507}}. Each shield also covered the man to the left: "he carried his shield for the whole line" {{69}}{{80}}. [[thucydides]] records the resulting rightward drift {{188}}.
 
-The phalanx had few officers and almost no capacity to maneuver {{82}}{{216}}. Once the general ordered the advance he had little control, and Devereaux likens the formation to an unguided missile {{116}}{{119}}{{214}}. Allied contingents were ranked by honor from right to left {{106}}. Losses averaged about 10% killed, roughly 5% for victors and 14 to 15% for losers {{126}}{{665}}, and pursuit was limited {{543}}. Cohesion rested on neighbors standing together rather than on drill {{92}}{{223}}.
+Outside Sparta the phalanx had very few officers {{82}}, and it often had almost no capacity to maneuver {{216}}. Once the general ordered the advance he had little control, and Devereaux likens the formation to an unguided missile {{116}}{{119}}{{214}}. Among allied contingents the far right was the place of highest honor and the far left the second, with the others ranked from right to left {{106}}. Losses averaged about 10% killed, roughly 5% for victors and 14 to 15% for losers {{126}}{{665}}, and pursuit was limited {{543}}. Cohesion rested on neighbors standing together rather than on drill {{92}}{{223}}.
 
 ## The scholarly debate
 

@@ -10,13 +10,13 @@ The sources by his companions, including Ptolemy and Aristobulus, are lost; know
 
 ## Alexander the general
 
-Philip II built the army, the officer corps and the tactical system, and likely planned the invasion {{366}}{{367}}. Devereaux calls this tactical system Alexander-Battle: the phalanx holds the center and the wings stall, while Alexander leads the Companion [[cavalry]] through a gap where the enemy center meets a wing {{210}}{{215}}{{216}}. It appears under Philip at Chaeronea {{346}}{{353}}. Devereaux argues that Alexander's genius lay not in new ideas but in simple solutions his army could execute {{407}}{{408}}. He judges him an extremely skilled general {{418}}. In a guest post following Keegan, Michael Taylor describes Alexander's heroic leadership from the front, which suited Macedonian expectations and failed his imitators {{142}}{{143}}{{153}}.
+Philip II built the army, the officer corps and the tactical system {{366}} and likely left Alexander an invasion plan, though Devereaux suspects it aimed only at western Asia Minor, not the whole empire {{367}}. Devereaux calls this tactical system Alexander-Battle: the phalanx holds the center and the wings stall, while Alexander leads the Companion [[cavalry]] through a gap where the enemy center meets a wing {{210}}{{215}}{{216}}. It appears under Philip at Chaeronea {{346}}{{353}}. Devereaux argues that Alexander's genius lay not in new ideas but in simple solutions his army could execute {{407}}{{408}}. He judges him an extremely skilled general {{418}}. In a guest post following Keegan, Michael Taylor describes Alexander's heroic leadership from the front, which suited Macedonian expectations and failed his imitators {{142}}{{143}}{{153}}.
 
 Devereaux argues that Alexander's army was not necessarily better than later Hellenistic armies; it faced weaker opponents {{206}}. It had a glass jaw, dependent on low casualties because it lacked reserves {{707}}{{708}}. He doubts Alexander could reliably have beaten the armies at Raphia {{241}}, and in a counterfactual invasion of Italy predicts he would have become bogged down like [[pyrrhus]] {{696}}{{739}}. His [[logistics]] relied on cities surrendering in advance, enforced by exemplary brutality {{435}}{{437}}.
 
 ## Alexander the king
 
-He almost never returned to a conquered region, leaving Persian administration in place under new satraps {{429}}{{440}}. His roughly seventy cities were mostly military control centers {{444}}{{446}}. His legitimacy rested on six separate titles he never merged {{468}}{{469}}. Devereaux judges his choice of subordinates quite poor {{473}}: he appointed boyhood friends {{484}}, twice made the embezzler Harpalus his treasurer {{496}}{{498}}, and purged most of his eastern satraps {{548}}. The men he chose later exterminated his royal house {{520}}{{522}}. His attempt to fuse the Macedonian and Persian elites failed {{528}}{{553}}{{554}}.
+He almost never returned to a conquered region, leaving Persian administration in place under new satraps {{429}}{{440}}. He founded some seventy cities according to Plutarch, not all of which can be accounted for {{444}}; the great majority of those that can be located were military control centers {{446}}. His legitimacy rested on six separate titles he never merged {{468}}{{469}}. Devereaux judges his choice of subordinates quite poor {{473}}: he appointed boyhood friends {{484}}, twice made the embezzler Harpalus his treasurer {{496}}{{498}}, and purged most of his eastern satraps {{548}}. The men he chose later exterminated his royal house {{520}}{{522}}. His attempt to fuse the Macedonian and Persian elites failed {{528}}{{553}}{{554}}.
 
 ## Alexander the leader
 
@@ -24,7 +24,7 @@ He was clearly charismatic {{525}}. He murdered Cleitus in a drunken rage and ha
 
 ## Greatness
 
-The Romans first called him the Great {{610}}. Devereaux argues that the question of his greatness is a judgment on us more than on him {{604}}{{621}}. Beyond charisma and military skill, he finds almost nothing else {{624}}. He rejects Steven Pressfield's use of him as a warrior ideal, part of the [[cult-of-the-badass]] {{58}}{{61}}, and the [[great-man-theory]] view of such figures {{127}}.
+So far as is known, the Romans were the first to call him the Great {{610}}. Devereaux argues that the question of his greatness is a judgment on us more than on him {{604}}{{621}}. Beyond charisma and military skill, he finds almost nothing else {{624}}. He rejects Steven Pressfield's use of him as a warrior ideal, part of the [[cult-of-the-badass]] {{58}}{{61}}, and the [[great-man-theory]] view of such figures {{127}}.
 
 ## Main posts
 

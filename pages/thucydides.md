@@ -2,7 +2,7 @@
 summary: Athenian general and historian of the Peloponnesian War, read by Devereaux as a sophisticated political thinker and founder of IR realism.
 ---
 
-**Thucydides** (c. 460 to 400 BC) was an Athenian general, politician and historian who lived through and chronicled the [[peloponnesian-war]] {{23}}. In Devereaux's writing he serves as a source on [[sparta]] and [[hoplites]], as the origin of the realist theory of international relations, and as a model for the purpose of history {{64}}{{114}}{{102}}. Devereaux devoted a primary source essay to him, "A Trip Through Thucydides" {{21}}.
+**Thucydides** (c. 460 to 400 BC) was an Athenian general, politician and historian who lived through the [[peloponnesian-war]] and chronicled much of it, his history breaking off in 411 {{23}}. In Devereaux's writing he serves as a source on [[sparta]] and [[hoplites]], as the origin of the realist theory of international relations, and as a model for the purpose of history {{64}}{{114}}{{102}}. Devereaux devoted a primary source essay to him, "A Trip Through Thucydides" {{21}}.
 
 ## Life and perspective
 

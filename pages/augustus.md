@@ -14,11 +14,11 @@ He took the title princeps, which sounded republican while confirming his primac
 
 ## Military reform
 
-Devereaux argues that Augustus, not Marius, is the break in Roman military history, a military reformer of significant scale {{137}}{{150}}. Under him the army became a permanent, professional standing force {{123}}{{145}}. He established a treasury funded by a regular tax to pay discharge bonuses, solving the problem of the civil-war armies {{138}}{{140}}. The auxilia emerged as a formalized, permanent part of the army under his reign, forming about half of it by its end {{60}}{{143}}. He reduced the legions to 28 after Actium {{63}}. The legions settled permanently on the frontiers {{72}}.
+Devereaux argues that Augustus, not Marius, is the break in Roman military history, though not a clean one, and a military reformer of significant scale {{137}}{{150}}. Under him the army became a permanent, professional standing force {{123}}{{145}}. He established a treasury funded by a regular tax to pay discharge bonuses, solving the problem of the civil-war armies {{138}}{{140}}. The auxilia emerged as a formalized, permanent part of the army under his reign, forming about half of it by its end {{60}}{{143}}. He reduced the legions to 28 after Actium {{63}}. The legions settled permanently on the frontiers {{72}}.
 
 ## Other policies
 
-He fixed the number of grain recipients at 200,000 and placed Rome's bakers under a Praefectus Annonae {{26}}{{180}}. He built extensively in Rome and encouraged other elites to do the same {{177}}{{178}}. His reforms reduced the role of tax-farming companies {{29}}. Augustan literature mixes praise for him with deep discomfort about the recent past {{65}}.
+He fixed the number of grain recipients at 200,000 and placed Rome's bakers under a Praefectus Annonae {{26}}{{180}}. He built extensively in Rome and encouraged other elites to do the same {{177}}{{178}}. He completed administrative changes begun under Caesar that ended some of the largest tax contracts and the influence of the tax-farming companies {{29}}. Augustan literature mixes praise for him with deep discomfort about the recent past {{65}}.
 
 ## Main posts
 

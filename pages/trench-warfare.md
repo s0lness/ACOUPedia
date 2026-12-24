@@ -18,7 +18,7 @@ By the end of the war trench systems were in depth and elastic {{142}}{{143}}. G
 
 ## Pre-modern trenches
 
-Before gunpowder, armies dug ditches and trenches to block enemy movement, not to shelter in them {{14}}{{227}}. Pre-gunpowder armies could not generate the long-range fire that made sheltering trenches sensible {{15}}. Battlefields scarred with trench networks in fantasy media derive from the Western Front {{19}}. [[tolkien]], who served at the Somme, correctly uses trenches as obstacles in the [[siege-of-gondor]], a passage Devereaux reads as evoking the Western Front {{4}}{{6}}{{7}}.
+Before gunpowder, armies dug ditches and trenches to block enemy movement, not to shelter in them {{14}}{{227}}. Outside of sieges, pre-gunpowder armies could not generate the long-range fire that made sheltering trenches sensible {{15}}. Battlefields scarred with trench networks in fantasy media derive from the Western Front {{19}}. [[tolkien]], who served at the Somme, correctly uses trenches as obstacles in the [[siege-of-gondor]], a passage Devereaux reads as evoking the Western Front {{4}}{{6}}{{7}}.
 
 ## Main posts
 

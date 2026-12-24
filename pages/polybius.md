@@ -12,9 +12,9 @@ He came from Megalopolis, and his anti-Spartan stance shows in his treatment of 
 
 The sixth book gives a schematic outline of the Roman military system {{63}}{{64}}, placed in 216 {{20}}. Elizabeth Rawson suggested he worked from the notes of military tribunes of the [[second-punic-war]] {{93}}, and he notes things that had changed by his own day {{94}}. Devereaux and Michael Dobson hold that the description fits the early Second Punic War better than Polybius' own time {{95}}.
 
-He is the main source for the dilectus, Rome's system of [[levies]], with recruits selected tribe by tribe on the Capitoline {{69}}{{70}}, for the oath to the consuls {{75}}, and for the assignment of the youngest and poorest to the velites {{83}}. He records that mail was required of the first census class {{125}}, and is the only source for the pectoral {{320}}. Devereaux argues that his very brief description of it is an incomplete account of a fuller cuirass {{325}}{{334}}{{337}}. He gives the uniform layout of [[marching-camps]] {{42}} and the claim that Greeks shirk entrenching {{41}}.
+He is the main source for the dilectus, Rome's system of [[levies]], with recruits selected tribe by tribe on the Capitoline {{69}}{{70}}, for the oath to the consuls {{75}}, and for the assignment of the youngest and poorest to the velites {{83}}. He records that mail was required of the first census class {{125}}, and is the only source for the pectoral {{320}}. Devereaux argues that his very brief description of it is most likely an incomplete account of a fuller cuirass, though he sees two other possible readings {{325}}{{338}}{{340}}. He gives the uniform layout of [[marching-camps]] {{42}} and the claim that Greeks shirk entrenching {{41}}.
 
-For the [[pike-phalanx]], he is a contemporary observer {{173}}. His sarisa of 14 cubits matches Theophrastus once his military double-cubit is understood {{169}}{{171}}. His file width of three feet for both Macedonians and Romans has been explained by Peter Connolly and Michael Taylor {{149}}{{151}}{{158}}. His remark that rough terrain disrupts the phalanx {{195}} has been exaggerated in teaching {{196}}{{202}}.
+For the [[pike-phalanx]], he is a contemporary observer {{173}}. His sarisa of 14 cubits matches Theophrastus once his military double-cubit is understood {{169}}{{171}}. He gives the Macedonian file width as three feet, a rough measure that Peter Connolly explains as a double cubit {{149}}{{151}}. He seems to say that Roman spacing is the same and then that it is wider {{156}}; Michael Taylor resolves this by reading his figure for the Romans as tactical space, which gives a file of about 4.5 feet {{158}}. His remark that rough terrain disrupts the phalanx {{195}} has been exaggerated in teaching {{196}}{{202}}.
 
 ## The constitution
 
@@ -22,7 +22,7 @@ Polybius was the first, so far as is known, to apply the idea of the mixed const
 
 ## Reliability and bias
 
-His sense of military matters is strong compared with [[plutarch]] {{21}}, and his accounts of Sellasia and Cynoscephalae are preferred to later ones {{199}}{{218}}. His pro-Greek, anti-Egyptian bias colors his link between Raphia and the Great Revolt {{35}}{{175}}.
+His sense of military matters is strong compared with [[plutarch]] {{21}}, and his accounts of Sellasia and Cynoscephalae are preferred to later ones {{199}}{{218}}. Devereaux sees a pro-Greek, anti-Egyptian bias in his analysis of the Great Revolt, but thinks him fundamentally right to connect it to the arming of Egyptians for Raphia {{35}}{{175}}.
 
 Devereaux calls him the worst offender in fudging the definition of [[mercenaries]] {{302}}. He describes Carthage's armies as *misthophoroi*, accurate in the broad sense of wage-earners but implying the narrow sense of mercenaries {{304}}{{359}}. Devereaux argues this serves his case for [[citizen-soldiers]], which he seemingly wanted the Greeks to adopt {{307}}{{360}}, and that generations of scholars and textbooks have followed it {{259}}{{362}}.
 

@@ -14,9 +14,9 @@ In a guest post, Michael Taylor counts him among the most successful ancient com
 
 ## Other Scipiones
 
-Lucius Cornelius Scipio commanded at Magnesia, where his gamble that a river protected his left failed against Antiochus' cavalry {{9}}{{10}}{{55}}. Scipio Aemilianus was elected consul for 147 while underage and again for 134 while ineligible, both times by assemblies demanding him for a war over the Senate's objections {{30}}{{32}}{{39}}. He destroyed [[carthage]] and Numantia {{31}}{{34}}. Before Numantia he expelled camp servants and followers {{18}}, and when refused fresh troops he enlisted volunteers {{21}}. He was the chief backer of Tiberius Gracchus but approved of his killing {{68}}{{73}}. Scipio Nasica Serapio led the mob that killed Tiberius in 133 {{69}}{{83}}; see [[gracchi]].
+Lucius Cornelius Scipio commanded at Magnesia, where his gamble that a river protected his left failed against Antiochus' cavalry, though the Romans won the battle on the other side of the field {{9}}{{10}}{{55}}. Scipio Aemilianus was elected consul for 147 while underage and again for 134 while ineligible, both times by assemblies demanding him for a war over the Senate's objections {{30}}{{32}}{{39}}. He destroyed [[carthage]] and Numantia {{31}}{{34}}. Before Numantia he expelled camp servants and followers {{18}}, and when refused fresh troops he enlisted volunteers {{21}}. He was the chief backer of Tiberius Gracchus but approved of his killing {{68}}{{73}}. Scipio Nasica Serapio led the mob that killed Tiberius in 133 {{69}}{{83}}; see [[gracchi]].
 
-Devereaux argues that Aemilianus showed the patterns that later bore poisonous fruit: a general popular enough to defy the Senate, taking volunteers and holding office against custom or law {{93}}. He never made a disruptive play for power {{94}}. After [[sulla]], such careers became the rule {{96}}.
+Devereaux notes that modern historians often recognize in Aemilianus' career the patterns that later bore poisonous fruit: a general popular enough to defy the Senate, taking volunteers and holding office against custom or law {{93}}. He never made a disruptive play for power {{94}}. After [[sulla]], such careers became the rule {{96}}.
 
 ## Main posts
 

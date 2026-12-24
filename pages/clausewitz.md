@@ -6,7 +6,7 @@ summary: Prussian theorist of war, author of On War, whose trinity, friction and
 
 ## The trinity
 
-Clausewitz holds that war tends to escalate infinitely until one side runs out, and that three real-world factors restrain this escalation; these form his trinity {{78}}{{79}}{{80}}. The political object is the state's actual interest in a conflict, the foremost of the three, ruled by reason and calculation {{43}}{{45}}. Friction is the unpredictability of war, the tendency of a system to go wrong as it moves and fights {{1}}{{42}}. Will, sometimes translated as passion, is a people's willingness to sustain hardship to continue a conflict {{46}}{{82}}. Politicians manage the political object, generals manage friction with their genius, and will comes from the public {{81}}{{84}}{{71}}.
+Clausewitz holds that war tends to escalate infinitely until one side runs out, and that three real-world factors restrain, or in some cases enhance, this escalation; these form his trinity {{78}}{{79}}{{80}}. The political object is the state's actual interest in a conflict, the foremost of the three, ruled by reason and calculation {{43}}{{45}}. Friction is the unpredictability of war, the tendency of a system to go wrong as it moves and fights {{1}}{{42}}. Will, sometimes translated as passion, is a people's willingness to sustain hardship to continue a conflict {{46}}{{82}}. Politicians manage the political object, generals manage friction with their genius, and will comes from the public {{81}}{{84}}{{71}}.
 
 ## Concepts Devereaux uses
 

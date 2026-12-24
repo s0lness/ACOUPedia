@@ -14,11 +14,11 @@ Devereaux argues that Plutarch is weak on the battlefield: a life-long civilian 
 
 ## Sparta
 
-Plutarch wrote about [[sparta]] some 300 years after it had last been militarily relevant {{8}}, when it was little more than a tourist attraction {{9}}. Undergraduates are often given his Life of Lycurgus with little apparatus to question it {{68}}, though Plutarch himself says it is unreliable in its first paragraph {{208}}. He attributes Spartan equality to Lycurgus banishing money {{16}}. He describes the krypteia murdering helots {{24}} and calls it abominable, but his attempt to date it after 460 fails {{25}}. He presents as uniquely Spartan practices common to most Greek poleis {{48}}. Laconic aphorisms from him feed the modern [[cult-of-the-badass]] {{52}}{{53}}.
+Plutarch wrote about [[sparta]] some 300 years after it had last been militarily relevant {{8}}, when it was little more than a tourist attraction {{9}}. Undergraduates are often given his Life of Lycurgus with little apparatus to question it {{68}}, though Plutarch himself says it is unreliable in its first paragraph {{208}}. He attributes Spartan equality to Lycurgus banishing money {{16}}. He describes the krypteia murdering helots {{24}} and calls it abominable, but his attempt to date it after 460 fails {{25}}. He presents the disgrace attached to losing one's shield as distinctly Spartan, though it was common to most Greek poleis {{48}}. Laconic aphorisms from him feed the modern [[cult-of-the-badass]] {{52}}{{53}}.
 
 ## The Gracchi and Marius
 
-He and Appian are the main sources for the [[gracchi]] {{168}}, and both are quite favorable to them {{170}}. Devereaux argues that Plutarch fudges Gaius Gracchus' career to make it parallel those of Agis IV and Cleomenes III {{189}}, and deliberately misquotes Cicero on Gaius' dream {{186}}{{187}}. He is the main source for Marius and loves just-so stories {{84}}. His Marian pilum with a breaking wooden rivet has no archaeological support and was probably made up {{86}}{{88}}{{98}}, an example used against the [[marian-reforms]].
+He and Appian are the main sources for the [[gracchi]] {{168}}, and both are quite favorable to them {{170}}, though they diverge on Gaius {{178}}. Devereaux argues that Plutarch fudges Gaius Gracchus' career so that the brothers' careers parallel those of Agis IV and Cleomenes III {{189}}, and almost certainly deliberately misquotes Cicero on Gaius' dream {{186}}{{187}}. He is the main source for Marius and loves just-so stories {{84}}. His Marian pilum with a breaking wooden rivet has no archaeological support and was probably made up {{86}}{{88}}{{98}}, an example used against the [[marian-reforms]].
 
 ## Main posts
 

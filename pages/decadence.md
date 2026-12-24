@@ -14,11 +14,11 @@ Rome's name has become synonymous with decadence {{22}}, and the image of decade
 
 ## History of the trope
 
-The idea emerged from the self-criticism and self-definition of settled societies {{82}}. [[herodotus]] cast the Persians as the decadent society, with a gendered element {{39}}{{40}}. Romantic painters such as Thomas Cole and Thomas Couture made decadence a subject {{52}}{{53}}{{54}}. Ernst Moritz Arndt tied German purity to Roman degeneracy through racial mixing {{56}}. Orientalism then moved decadence onto the Near East and the Muslim world {{57}}{{83}}.
+The idea emerged from the self-criticism and self-definition of settled societies {{82}}. [[herodotus]] cast the Persians, at least by the time of Darius I and Xerxes, as the decadent society {{39}}, with a gendered element {{40}}. Romantic painters such as Thomas Cole and Thomas Couture made decadence a subject {{52}}{{53}}{{54}}. Ernst Moritz Arndt tied German purity to Roman degeneracy through racial mixing {{56}}. Orientalism then moved decadence onto the Near East and the Muslim world {{57}}{{83}}.
 
 ## In fiction and games
 
-In [[dune]], the Corrinos and Harkonnens serve as the decadent foil to the Fremen {{32}}{{132}}. [[assassins-creed]] *Valhalla* portrays tolerant Christians as decadently weak {{93}}. The [[dothraki]] are contrasted with civilized, if decadent, Westerosi {{98}}. *Gladiator II* represents Rome's decadence through queer-coded, effeminate men {{114}}{{115}}, though the real Caracalla was active and sane {{116}}{{117}}. Devereaux also discusses "bread and circuses" as a shorthand for Roman decadence {{124}}{{128}}. *Crusader Kings II* had a decadence mechanic that fragmented Islamic dynasties {{102}}{{103}}{{106}}.
+In [[dune]], the Corrinos and Harkonnens serve as the decadent foil to the Fremen {{32}}{{132}}. [[assassins-creed]] *Valhalla* portrays tolerant Christians as decadently weak {{93}}. The [[dothraki]] are contrasted with civilized, if decadent, Westerosi {{98}}. *Gladiator II* represents Rome's decadence through queer-coded, effeminate men {{114}}{{115}}, though the real Caracalla was active and sane {{116}}{{117}}. Devereaux criticizes the use of "bread and circuses" as a shorthand for Roman decadence {{127}}, because such arguments conflate very different periods of Roman history {{128}}. *Crusader Kings II* had a decadence mechanic meant to encourage the fragmentation of Islamic polities {{103}}, though in play they fragmented less than their historical parallels {{102}}; Devereaux finds the system far less satisfactory than its replacement in *Crusader Kings III* {{106}}.
 
 ## Main posts
 

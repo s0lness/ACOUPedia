@@ -10,7 +10,7 @@ The horse is native to the Steppe and was first domesticated there around 3,700 
 
 ## Way of war
 
-Each warrior rode with five to eight horses, living on the milk of lactating mares in a 'horse-string' logistics system {{198}}{{199}}{{201}}. Mongol armies could cover 60 miles a day {{4}}{{202}} and move hundreds of miles without lighting a fire, appearing without warning {{205}}{{207}}. The bow was by far the most important weapon {{256}}: a composite bow of wood, horn and sinew rivaling the longbow {{20}}{{257}}. Horse archers delivered close-range fire at the apex of a caracole before withdrawing {{16}}{{28}}, and much of their effect was psychological {{36}}{{93}}. Coordination came from hunting rather than formal drill {{334}}. All free adult males were warriors {{292}}{{293}}. Pastoralism is a low-density strategy, so nomads were almost always outnumbered {{217}}{{218}}{{286}}.
+Each warrior rode with five to eight horses, living on the milk of lactating mares in a 'horse-string' logistics system {{198}}{{199}}{{201}}. Mongol armies could cover 60 miles a day {{4}}{{202}} and move hundreds of miles without lighting a fire, appearing without warning {{205}}{{207}}. The bow was by far the most important weapon {{256}}: a composite bow with a wood core, a horn backing and a rigid end-piece, rivaling the longbow {{20}}{{257}}. Horse archers delivered close-range fire at the apex of a caracole before withdrawing {{16}}{{28}}, and much of their effect was psychological {{36}}{{93}}. Coordination came from hunting rather than formal drill {{334}}. All free adult males were warriors {{292}}{{293}}. Pastoralism is a low-density strategy, so nomads were almost always outnumbered {{217}}{{218}}{{286}}.
 
 ## Limits
 
@@ -18,7 +18,7 @@ Devereaux argues that horse archers were not the 'immortal' units of strategy ga
 
 ## The window
 
-The full Steppe package opened around 1000 BCE with true cavalry {{115}}{{116}}. Railroads and firearms closed it, and by about 1750 the Qing and the Russians had broken Steppe power {{117}}{{119}}{{121}}. Following Kenneth Chase, he notes that firearms were a poor answer to nomads, so Western Europe, shielded from the Steppe, embraced guns {{301}}{{303}}. Steppe warfare also supplied the Turkish slave soldiers of the mamluk system {{239}}{{341}}.
+The full Steppe package opened around 1000 BCE with true cavalry {{115}}{{116}}. Railroads and advanced firearms shut it for good {{117}}, but the balance of power shifted even earlier {{118}}: the Qing and the Russians broke Steppe power in the 18th century, and the window had closed by about 1750 {{119}}{{120}}{{121}}. He finds persuasive Kenneth Chase's point that firearms were a poor answer to nomads {{301}}, and reports, with reservations, Chase's thesis that Western Europe embraced guns because it was shielded from the Steppe {{303}}. Steppe warfare also supplied the Turkish slave soldiers of the mamluk system {{239}}{{341}}.
 
 ## In fiction
 

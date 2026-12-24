@@ -14,7 +14,7 @@ Devereaux calls the usual depiction on screen quite bad {{20}}. Film shield wall
 
 ## The hoplite phalanx
 
-Devereaux argues that the phalanx of [[hoplites]] should be treated as a species of shield wall, not as something unique {{55}}, "a shield wall with ancient Greek characteristics" {{90}}. The aspis and the Corinthian helmet suit shield-wall fighting {{57}}{{65}}{{67}}, which implies that a shield wall already existed when the panoply emerged in the eighth century {{58}}{{70}}. He rejects both the shoving *othismos* and the skirmishing hoplite of the strong heterodox school {{73}}{{96}}. He follows Paul Bardunias in seeing an Archaic hybrid, with a shield wall in front and skirmishers behind, followed by a more exclusively shock Classical phalanx {{80}}{{91}}{{92}}. The Macedonian [[pike-phalanx]] was an innovation on this traditional shield wall {{31}}.
+Devereaux argues that the phalanx of [[hoplites]] should be treated as a species of shield wall, not as something unique {{55}}, "a shield wall with ancient Greek characteristics" {{90}}. The aspis was designed for shield-wall fighting {{57}}{{65}}, which implies that a shield wall probably already existed when the panoply emerged in the eighth century {{58}}{{70}}. The Corinthian helmet suits it too, though he is less confident that it was developed for it {{67}}. He rejects both the shoving *othismos* and the skirmishing hoplite of the strong heterodox school {{73}}{{96}}. He follows Paul Bardunias in seeing an Archaic hybrid, with a shield wall in front and skirmishers behind, followed by a more exclusively shock Classical phalanx {{80}}{{91}}{{92}}. The Macedonian [[pike-phalanx]] was an innovation on this traditional shield wall {{31}}.
 
 ## Other examples
 

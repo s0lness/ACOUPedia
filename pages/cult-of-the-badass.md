@@ -6,7 +6,7 @@ The **Cult of the Badass** is a term Devereaux borrowed from a video critique of
 
 ## Related myths
 
-The [[fremen-mirage]], the Myth of Spartan Military Excellence and the [[universal-warrior]] are, in his account, forms of the cult {{27}}. Supporting it is the main modern ideological purpose of the Fremen Mirage, which turns a superior willingness and capacity for violence into virtues {{14}}{{15}}. Some modern writing on [[sparta]] recasts the Spartiates as modern dealers in violence, and *300* trades in this ideology openly {{13}}. The [[dothraki]] differ from real nomadic societies in embracing the cult completely {{16}}, replacing the workings of steppe rulership with the trope that they "only follow the strong" {{8}}.
+The [[fremen-mirage]], the Myth of Spartan Military Excellence and the [[universal-warrior]] are, in his account, forms of the cult {{27}}. Supporting it is the main modern ideological purpose of the Fremen Mirage {{14}}, which credits its "Fremen" with a superior willingness and capacity for violence that the cult turns into virtues {{15}}. Some modern writing on [[sparta]] recasts the Spartiates as modern dealers in violence, and *300* trades in this ideology openly {{13}}. The [[dothraki]] differ from real nomadic societies in embracing the cult completely {{16}}, replacing the workings of steppe rulership with the trope that they "only follow the strong" {{8}}.
 
 ## Fascism
 

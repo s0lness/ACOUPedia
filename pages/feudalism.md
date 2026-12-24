@@ -6,7 +6,7 @@ summary: A catch-all term criticized for conflating two distinct medieval system
 
 ## Terminology
 
-In popular discourse and high school classrooms, feudalism is a catch-all for both relationships {{8}}. Peasants did not hold fiefs and did not enter vassalage agreements, the *feodum* that gives the term its name {{9}}. The popular 'pyramid chart' of feudal society wrongly implies that lords related to vassals and to peasants in the same terms {{57}}. In his impression, experts in medieval economics and politics prefer 'manorialism' and 'vassalage' {{10}}. The combined definition comes from Marc Bloch's *Feudal Society* (1939), a foundational classic {{19}}{{63}}. Devereaux also cites Elizabeth Brown's "The Tyranny of a Construct" {{47}}.
+In popular discourse and high school classrooms, feudalism is a catch-all for both relationships {{8}}. Peasants did not hold fiefs and did not enter vassalage agreements, the *feodum* that gives the term its name {{9}}. The popular 'pyramid chart' of feudal society wrongly implies that lords related to vassals and to peasants in the same terms {{57}}. In his impression, experts in medieval economics and politics prefer 'manorialism' and 'vassalage' {{10}}. The combined definition comes from Marc Bloch's *Feudal Society* (1939), a foundational classic {{19}}{{63}}. The term has been largely in ill repute among medieval historians since E.A.R. Brown's "The Tyranny of a Construct" (1974) {{47}}.
 
 ## The myth of stability
 

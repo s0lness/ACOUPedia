@@ -12,10 +12,10 @@ The narrative assumes a clear political program instituted in 107 by Marius, wit
 
 - Recruitment: Marius did not break the Roman levy but continued the tradition of taking volunteers in a crisis {{88}}. Popular generals had called for volunteers since 205 {{58}}. He probably did so because the Senate diverted levy manpower to the Cimbric War {{61}}, and later used a normally levied army {{60}}{{62}}. Conscription continued for decades after him {{89}}.
 - Cohorts: no source credits Marius with the cohort {{82}}. His armies used them, but they had been tried before, especially in Spain {{86}}{{87}}.
-- Equipment: Gaius Gracchus, not Marius, may have shifted equipment to state expense {{51}}{{52}}. Plutarch's story of a redesigned pilum with a breaking wooden rivet does not fit the archaeological pila {{38}}{{39}}{{40}}.
+- Equipment: no ancient source credits Marius with shifting equipment to state expense {{52}}, and Devereaux also rejects the theory that Gaius Gracchus did so {{131}}, seeing at most a gradual change {{132}}. Plutarch's story of a redesigned pilum with a breaking wooden rivet does not fit the archaeological pila {{38}}{{39}}{{40}}.
 - Standards: the eagle predates Marius {{43}}. Elevating it may be the one thing he actually did {{94}}.
 - "Marius' mules": making soldiers carry their own baggage and cook their own food was a commonplace of good [[generalship]] {{47}}{{95}}. His own commander Metellus did the same in 109 {{48}}.
-- Citizenship and veterans: the claim that he made citizenship a regular reward for non-citizen soldiers is not in the sources {{77}}. He granted it to only a handful of men {{74}}. Regular discharge bonuses and land came under [[augustus]] {{90}}{{91}}.
+- Citizenship and veterans: the claim that he made citizenship a regular reward for non-citizen soldiers is not in the sources {{77}}. Only a handful of grants by him are attested {{74}}: two cohorts, about 1,000 men out of an army of 32,000 {{75}}, and a very small number of other veterans of the [[socii]] {{76}}. Regular discharge bonuses and land came under [[augustus]] {{90}}{{91}}.
 - Cavalry and light infantry: no source says he abolished the equites and velites {{92}}. Citizen cavalry is attested into the 90s BC {{70}}.
 
 ## Alternative account

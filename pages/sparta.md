@@ -6,7 +6,7 @@ summary: Classical Greek polis that Devereaux treats as a brutal slave society w
 
 ## Sources
 
-Sparta produced almost no literature {{31}}. Knowledge of it comes from [[herodotus]], [[thucydides]], [[xenophon]], Aristotle and [[plutarch]] {{32}}, for whom Sparta was a mirror held up to Athenian democracy {{34}}. Each places the ideal Sparta in an earlier age {{289}}, a credulous tradition named *le mirage spartiate* by François Ollier in 1933 {{290}}. Devereaux treats the lawgiver Lycurgus as unhistorical {{321}} and discusses the state as it existed from c. 680 to 371 {{325}}.
+Sparta produced almost no literature {{31}}. Knowledge of it comes from [[herodotus]], [[thucydides]], [[xenophon]], Aristotle and [[plutarch]] {{32}}; for the last four, Sparta was a mirror held up to Athenian democracy {{33}}{{34}}. Each places Spartan equality in an earlier age {{289}}; the credulous acceptance of their guesses and moral judgments by later readers was named *le mirage spartiate* by François Ollier in 1933 {{290}}. Devereaux treats the lawgiver Lycurgus as unhistorical {{321}} and discusses the state as it existed from c. 680 to 371 {{325}}.
 
 ## Society
 
@@ -18,7 +18,7 @@ Wealth disparities among spartiates are attested in every period {{417}}. Those 
 
 ## Government
 
-Sparta had two hereditary kings {{518}}, five ephors elected annually {{93}}, a gerousia of 30 {{1064}}, and an assembly that could only vote yes or no on proposals put to it {{1072}}. In practice the ephors and gerousia held power {{95}}{{97}}. Devereaux argues that its stability came from steadily excluding poor spartiates {{559}}.
+Sparta had two hereditary kings {{518}}, five ephors elected annually {{93}}, a gerousia of 30 {{1064}}, and an assembly that could only vote yes or no on proposals put to it {{1072}}. In practice the ephors and gerousia held power {{95}}{{97}}. Devereaux argues that much of its apparent stability came from excluding helots and perioikoi and, one by one, the poor spartiates {{559}}.
 
 ## Military record
 

@@ -2,7 +2,7 @@
 summary: Wheat and barley, the staple cereals of the pre-modern Mediterranean, on which Devereaux builds his accounts of peasant life, army supply and urban food.
 ---
 
-**Grain** in Devereaux's writing means wheat and barley taken together {{70}}, the staple cereals of the Mediterranean agricultural mix that is his research focus {{15}}. Where they were the primary crop, they provided the majority of calories for the vast majority of people {{65}}. He treats grain as the base of [[subsistence-farming]], on which all other production relied {{199}}, and holds that cereal agriculture and textiles together made up close to three quarters of pre-industrial economic activity {{393}}.
+**Grain** in Devereaux's series on bread means wheat and barley taken together {{70}}, the staple cereals of the Mediterranean agricultural mix that is his research focus {{15}}; elsewhere he also counts maize and rice among the staple grains {{255}}. Where they were the primary crop, they provided the majority of calories for the vast majority of people {{65}}. He treats grain as the base of [[subsistence-farming]], on which all other production relied {{199}}, and holds that cereal agriculture and textiles together made up close to three quarters of pre-industrial economic activity {{393}}.
 
 ## Crops
 
@@ -10,7 +10,7 @@ Wheat is more nutritious and more valuable, while barley better resists bad weat
 
 ## Harvest and storage
 
-Grain is harvested once a year but the family eats every day, so it must be stored and slowly consumed {{77}}{{78}}. The harvest took about a month and a half and was the most vulnerable moment of the year {{115}}{{116}}. Threshing, most often with flails, knocked the grain loose {{129}}{{132}}, and winnowing separated it from the chaff {{142}}{{144}}. Grain was stored and traded threshed but unmilled {{154}}{{285}}, kept cool, dry and out of sunlight, more often in sacks than in sealed vessels {{156}}{{159}}. Much beyond a year its usability was doubtful {{88}}.
+Grain is harvested once a year but the family eats every day, so it must be stored and slowly consumed {{77}}{{78}}. The harvest took about a month and a half and was the most vulnerable moment of the year {{115}}{{116}}. Threshing, most often with flails, knocked the grain loose {{129}}{{132}}, and winnowing separated it from the chaff {{142}}{{144}}. Grain was stored and traded threshed but unmilled {{154}}{{285}}, kept cool, dry and out of sunlight, more often in sacks than in ceramic vessels {{156}}{{159}}. Much beyond a year its usability was doubtful {{88}}.
 
 ## Transport
 

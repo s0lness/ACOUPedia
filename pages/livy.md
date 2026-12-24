@@ -1,5 +1,5 @@
 ---
-summary: Roman historian of the first century BC, author of the Ab Urbe Condita and Devereaux's main source for the Middle Republic.
+summary: Roman historian of the first century BC, author of the Ab Urbe Condita and, with Polybius, one of Devereaux's main sources for the Middle Republic.
 ---
 
 **Livy** (Titus Livius) is a Roman historian, author of the *Ab Urbe Condita* {{12}}{{70}}. He wrote in the first century BC using sources now lost, including parts of [[polybius]] that do not survive {{91}}. In Devereaux's writing he is, with Polybius, the main source for Roman military activity in the early second century {{105}}, and the reason the years from 218 to 167 are unusually well documented {{176}}{{347}}.
@@ -20,7 +20,7 @@ His account of early Rome is weaker. Livy is open that early Roman history is fu
 
 ## Founding legends
 
-Livy's history and Vergil's *Aeneid* shaped the official version of Rome's origins {{12}}, though the legends themselves are older {{15}}. Livy presents Rome as founded on fratricide, conquest, rape and sacrilege {{32}}, softening only some episodes, notably the Sabine women {{25}}{{33}}. Devereaux reads this darkness as a response to the civil violence of Livy's adult life {{34}}{{62}}. Livy imagines the first Romans as a fusion of many peoples {{38}}{{39}}, a picture archaeology largely confirms, except for the Trojans {{42}}{{43}}.
+Livy's history and Vergil's *Aeneid* shaped the official version of Rome's origins {{12}}, though the legends themselves are older {{15}}. Livy presents Rome as founded on fratricide, conquest, rape and sacrilege {{32}}, softening only some episodes, notably the Sabine women {{25}}{{33}}. Devereaux reads this darkness as a response to the civil violence of Livy's adult life {{34}}{{62}}. Livy imagines the first Romans as a fusion of many peoples {{38}}{{39}}, a picture the evidence largely confirms, though perhaps for the end of the sixth century rather than the middle of the eighth {{43}}, and except for the Trojans {{42}}.
 
 ## Evidence for the Republic
 

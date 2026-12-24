@@ -10,11 +10,11 @@ Devereaux describes Rohan as a complex, non-state agrarian and pastoralist polit
 
 ## Cohesion at Helm's Deep
 
-The army draws its cohesion from civilian social structures rather than professional institutions {{147}}. In a small aristocracy, no rider can doubt that cowardice will be noticed by friends and family {{148}}. Bound by vertical and horizontal social ties, the Rohirrim regroup around their leaders after every setback {{206}}, clumping into small shield walls {{208}}. Devereaux concludes that the Ents win the war but the cohesion of the Rohirrim wins the battle {{209}}. In battle they sing poetry instead of giving speeches, like Anglo-Saxon warriors {{192}}{{195}}. He contrasts their [[morale]] with that of Saruman's host, which falls apart at the first reverse {{198}}.
+The army draws its cohesion from civilian social structures rather than professional institutions {{147}}. In a small aristocracy, no rider can doubt that cowardice will be noticed by friends and family {{148}}. Bound by vertical and horizontal social ties, the Rohirrim regroup around their leaders after every setback {{206}}, clumping into small shield walls {{208}}. Devereaux concludes that the Ents win the war but the cohesion of the Rohirrim wins the battle {{209}}. In the books they sing poetry in battle instead of giving speeches, like Anglo-Saxon warriors {{192}}{{195}}. He contrasts their [[morale]] with that of Saruman's host, which falls apart at the first reverse {{198}}.
 
 ## Cavalry
 
-The Rohirrim are stirrup-using armored heavy [[cavalry]] who should fight in tight lines {{96}}. All of them should use spears as their primary weapon {{107}}. In the films they rarely carry their shields or lower their spears, for safety reasons on set {{108}}{{111}}{{112}}. Their large warhorses must be stall-fed rather than grazed {{69}}. As an agrarian people they would have few or no horse archers {{48}}.
+The Rohirrim are stirrup-using armored heavy [[cavalry]] who should fight in tight lines {{96}}. All of them should use spears as their primary weapon {{107}}. In the films they rarely carry their shields or lower their spears, which Devereaux suspects was for safety reasons on set {{108}}{{111}}{{112}}. Their large warhorses must be stall-fed rather than grazed {{69}}. As an agrarian people they would have few or no horse archers {{48}}.
 
 ## The Ride at the Pelennor
 

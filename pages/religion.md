@@ -14,7 +14,7 @@ Rituals were meant to produce concrete, usually earthly results {{171}}{{239}}. 
 
 ## Gods and divination
 
-Polytheistic gods existed within the world as powerful members of the community rather than outside creation {{254}}{{258}}{{301}}. Divination was a conversation with the gods rather than a way of seeing the future {{249}}{{250}}. The most important Roman form was haruspicy, reading the entrails of sacrificed animals, with Etruscan expertise held in highest regard {{268}}{{269}}{{276}}. Most religious activity concerned small gods, such as the Roman household Lares and Penates, rather than the great gods of state cult {{178}}{{307}}{{312}}. Because the system rested on knowledge of what worked, it readily borrowed foreign gods and rituals, a process called syncretism {{285}}{{286}}{{296}}.
+Polytheistic gods existed within the world as powerful members of the community rather than outside creation {{254}}{{258}}{{301}}. Divination was a conversation with the gods rather than a way of seeing the future {{249}}{{250}}. Perhaps the most important Roman form was haruspicy, reading the entrails of sacrificed animals, with Etruscan expertise held in highest regard {{268}}{{269}}{{276}}. Most religious activity consisted of small rituals for everyday concerns rather than the state cult of the great gods {{178}}{{307}}, and small gods such as the Roman household Lares and Penates could be approached with modest offerings {{312}}. Because the system rested on knowledge of what worked, it readily borrowed foreign gods and rituals, a process called syncretism {{285}}{{286}}{{296}}.
 
 ## Religion and the state
 
@@ -26,7 +26,7 @@ Rome generally left local religion alone {{737}}, but suppressed druidic religio
 
 ## Medieval religion and war
 
-Devereaux describes medieval Europe as soaked through with religion, shaping politics and daily life {{367}}{{368}}. Religious wars were the most destructive medieval and early modern conflicts, because religious protections for non-combatants did not apply to heretics or infidels {{9}}{{11}}{{16}}.
+Devereaux describes medieval Europe as soaked through with religion, shaping politics and daily life {{367}}{{368}}. Religious wars were the most destructive medieval conflicts {{13}}, and religious protections for non-combatants did not apply to heretics or infidels {{11}}. In the sixteenth and seventeenth centuries, religious hatred was part of the reason wars such as the Thirty Years War were so destructive {{15}}{{16}}.
 
 ## In fiction
 

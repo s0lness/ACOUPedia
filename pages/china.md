@@ -28,7 +28,7 @@ Pre-Han farms of about 100 mu in northern China matched Roman smallholdings in s
 
 ## Modern China
 
-Devereaux calls the People's Republic an empire rather than a nation-state {{203}}{{204}}, and says its policy in Xinjiang looks like genocide and ethnic cleansing {{175}}. He also discusses Mao's theory of protracted war {{243}}{{253}}, the PRC's small arsenal in [[nuclear-deterrence]] {{259}}, and the limits of its navy {{356}}{{368}}.
+Devereaux calls the People's Republic an empire rather than a nation-state {{203}}{{204}}, and says its policy in Xinjiang looks like genocide and ethnic cleansing {{175}}. He also discusses Mao's theory of protracted war {{243}}{{253}}, the PRC's small arsenal in [[nuclear-deterrence]] {{259}}, and the limits of its navy {{359}}{{368}}.
 
 ## Main posts
 

@@ -14,11 +14,11 @@ The ten tribunes of the plebs, created in 494, could block a magistrate by physi
 
 ## Cursus honorum
 
-Offices formed a career ladder: quaestor, aedile, tribune of the plebs, praetor, consul {{134}}. This was custom, part of the *mos maiorum*, more than law {{202}}. With eight quaestors, six praetors and two consuls, it was an elimination contest {{223}}{{248}}, with the consulship normally open only at 42 {{410}}{{463}}. Devereaux argues that it worked as an apprenticeship system for training commanders {{418}}{{523}}.
+Offices formed a career ladder: quaestor, then aedile or, for plebeians, tribune of the plebs, then praetor and consul {{134}}{{209}}. This was custom, part of the *mos maiorum*, more than law {{202}}. With eight quaestors, six praetors and two consuls, it was an elimination contest {{223}}{{248}}, with the consulship normally open only at 42 {{410}}{{463}}. Devereaux argues that it worked as an apprenticeship system for training commanders {{418}}{{523}}.
 
 ## Assemblies
 
-None of Rome's key officials were appointed; all were elected by the people {{467}}. The comitia centuriata assembled the citizens as an army, in 193 centuries set by the census {{150}}{{157}}. It elected magistrates with imperium and alone could declare war or make peace {{152}}{{375}}, and its structure devalued the votes of poorer Romans {{159}}{{185}}. The comitia tributa, voting by tribes in an order drawn by lot, passed most legislation {{161}}{{168}}. The concilium plebis, convened by the tribunes, passed plebiscites {{182}}. No assembly deliberated: each voted up or down on business a magistrate put before it {{170}}{{171}}. Assemblies could still defy the Senate, rejecting war with Philip V in 200 and electing Scipio Aemilianus consul while underage {{187}}{{191}}{{192}}.
+None of Rome's key officials were appointed; all were elected by the people {{467}}. The comitia centuriata assembled the citizens as an army, in 193 centuries set by the census {{150}}{{157}}. It elected magistrates with imperium and alone could declare war or make peace {{152}}{{375}}, and its structure devalued the votes of poorer Romans {{159}}{{185}}. The comitia tributa, voting by tribes in an order drawn by lot, passed most legislation {{161}}{{168}}. The concilium plebis, convened by the tribunes, passed plebiscites {{182}}. No assembly deliberated: each voted up or down on business a magistrate put before it {{170}}{{171}}. Assemblies usually followed the Senate {{591}} but could defy it: they elected Scipio Aemilianus consul while underage {{191}}{{192}}, and at first refused war with Philip V in 200 {{187}}, until the Senate promised not to enroll unwilling veterans {{590}}.
 
 ## Senate
 

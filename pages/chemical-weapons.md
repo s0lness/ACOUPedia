@@ -16,11 +16,11 @@ Devereaux argues that the [[modern-system]] has few, if any, uses for chemical w
 
 In the Second World War everyone expected chemical use but never found an advantageous occasion {{31}}, despite the war being existential {{32}}. Both Cold War superpowers stockpiled them with ambivalence {{34}}. The United States treated them as a step on a [[nuclear-deterrence]] escalation ladder {{35}} until Nixon adopted a no-first-use policy in 1969 {{36}}. Soviet planners later downgraded and abandoned their program {{40}}, concluding that the weapons offered no real advantage {{41}}{{42}}. Israel developed a program but never found a battlefield use {{43}}.
 
-They have never fully gone away {{10}}{{14}}. The largest use since the First World War was by Saddam Hussein's Iraq {{12}}. In Syria, a war of static sieges, the regime used them as terror against besieged civilians {{46}}, which Devereaux reads as a consequence of weakness {{51}}. Such terror bombing hardened resolve rather than producing surrender {{63}}. Giulio Douhet had imagined bomber fleets gassing civilian centers {{62}}{{64}}. Japan experimented with them on civilians and prisoners in China {{65}}.
+They have never fully gone away {{10}}{{14}}. The largest use since the First World War was by Saddam Hussein's Iraq {{12}}. In Syria, a war of static sieges, the regime used them as terror against besieged civilians {{46}}. Devereaux reads this as a consequence of the regime's weakness {{47}}{{48}}, as with Iraq's use of gas against Iran {{51}}. Such terror bombing hardened resolve rather than producing surrender {{63}}. Giulio Douhet had imagined bomber fleets gassing civilian centers {{62}}{{64}}. Japan experimented with them on civilians and prisoners in China {{65}}.
 
 ## Outlook
 
-States that refuse to sign treaties are still dismantling their stocks {{55}}. Devereaux concludes that an agent able to defeat protective equipment would bring chemical warfare back {{58}}.
+States that refuse to give up landmines, cluster munitions or nuclear weapons are nevertheless dismantling their chemical stocks {{55}}, which Devereaux takes as a sign that effectiveness, not morality, decided the matter {{57}}. Devereaux concludes that an agent able to defeat protective equipment would bring chemical warfare back {{58}}.
 
 ## Main posts
 

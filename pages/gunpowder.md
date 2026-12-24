@@ -14,19 +14,19 @@ Devereaux surveys the debate over why Europeans perfected firearms invented in C
 
 ## Fortification
 
-Thin, tall European castle walls were vulnerable to cannon in a way Chinese walls were not {{168}}{{170}}. The answer was the trace italienne or star fort: low, earth-backed walls and angled bastions mounting cannon and muskets {{172}}{{173}}{{180}}. Sieges of bastion fortresses could last months or years {{131}}. Industrial rifled guns and explosive shells later made such forts obsolete {{198}}{{204}}. See [[fortification]] and [[siege-warfare]].
+Thin, tall European castle walls were vulnerable to cannon in a way Chinese walls were not {{168}}{{170}}. The answer was the trace italienne or star fort: low, earth-backed walls and angled bastions mounting cannon and muskets {{172}}{{173}}{{180}}. Sieges of bastion fortresses could last months or years {{131}}. Explosive shells later overcame such forts {{193}}{{204}}, and rifled guns in turn reduced the polygonal forts that succeeded them {{198}}. See [[fortification]] and [[siege-warfare]].
 
 ## Lethality
 
-By the 15th century guns delivered far more impact energy than any bow, and the most effective armor became too heavy to resist them {{15}}{{387}}. Devereaux argues that gunpowder raised the lethality of battles themselves {{101}}: in North America and West Africa pitched battles vanished once firearms arrived {{99}}{{100}}. Musket wounds tended to destroy limbs rather than leave scars {{98}}. In West Africa, flintlocks tied state security to the slave trade {{109}}{{111}}.
+By the 15th century guns delivered far more impact energy than any bow {{15}}, and over time armor thick enough to stop their shots became impractically heavy {{387}}. Devereaux argues that gunpowder raised the lethality of battles themselves {{101}}: in North America and West Africa pitched battles vanished once firearms arrived {{99}}{{100}}. Musket wounds tended to destroy limbs rather than leave scars {{98}}. In West Africa, flintlocks tied state security to the slave trade {{109}}{{111}}.
 
 ## Drill and tactics
 
-Pike and shot formations shifted over time until the shot dominated, and the bayonet finally made musketeers their own pikemen {{221}}{{214}}; see [[pike-phalanx]]. Volley fire caught on in Europe with the countermarch, associated with Maurice of Nassau {{225}}. Devereaux, following Wayne Lee, argues that relentless European musket drill was a product of aristocratic contempt for peasant soldiers, not a necessity: the Janissaries used firearms well without it {{91}}{{241}}. Gunpowder armies both demanded and allowed more battlefield coordination {{237}}.
+Pike and shot formations shifted over time until the shot dominated, and the bayonet finally made musketeers their own pikemen {{221}}{{214}}; see [[pike-phalanx]]. Volley fire caught on in Europe with the countermarch, associated with Maurice of Nassau {{225}}. Devereaux, following Wayne Lee, argues that relentless European musket drill was a product of aristocratic contempt for peasant soldiers, not a necessity {{85}}{{241}}: the Janissaries used firearms well without it {{91}}. Gunpowder armies both demanded and allowed more battlefield coordination {{237}}.
 
 ## Distorting lens
 
-Devereaux argues that many fictional tropes import gunpowder warfare into earlier settings: the order to "fire," archers felling ranks in volleys, catapults standing in for cannon, and dense shoulder-to-shoulder lines {{357}}{{319}}{{334}}. The Roman lines of *Gladiator* are 18th-century musket formations {{365}}{{368}}. Nineteenth-century German scholars likewise modelled hoplite warfare on their own gunpowder warfare {{372}}{{386}}; see [[hoplites]].
+Devereaux argues that many fictional tropes import gunpowder warfare into earlier settings {{357}}: the order to "fire" {{359}}, archers felling ranks in volleys {{319}}, catapults standing in for cannon {{334}}, and dense shoulder-to-shoulder lines {{365}}. The Roman lines of *Gladiator* are 18th-century musket formations {{365}}{{368}}. Nineteenth-century German scholars likewise modelled hoplite warfare on their own gunpowder warfare {{372}}{{386}}; see [[hoplites]].
 
 ## Main posts
 

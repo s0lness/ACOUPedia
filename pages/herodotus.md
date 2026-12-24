@@ -14,7 +14,7 @@ Devereaux argues that Herodotus manufactured the Spartan reputation rather than 
 
 ## The Fremen Mirage
 
-He contrasts the wealthy Persian empire of Darius I with the nomadic Scythians {{55}}. Their mobility and scorched earth defeat the Persian invasion {{57}}, which he credits to their tough morality and fighting skill {{58}}. Persians who had been hard under Cyrus II are softened by luxury {{59}}{{70}}. For Herodotus, success in fighting was the chief proof of manliness {{71}}. Hartog showed that the Scythian invasion is made to parallel the later invasion of Greece {{62}}. Devereaux stresses that these characterizations are not accurate {{75}}. Herodotus never visited Persia or Scythia, and his Scythians are agrarian one moment and nomadic the next {{64}}{{76}}. [[julius-caesar]], Sallust and [[tacitus]] reuse the same mold {{79}}{{80}}{{84}}.
+He contrasts the wealthy Persian empire of Darius I with the nomadic Scythians {{55}}. In his telling the Persian invasion fails, though modern historians tend to see a messy draw {{56}}; the Scythians win by mobility and scorched earth {{57}}, which he credits partly to their tough morality and regard for fighting skill {{58}}. Persians who had been hard under Cyrus II are softened by luxury {{59}}{{70}}. For Herodotus, success in fighting was the chief proof of manliness {{71}}. Hartog showed that the Scythian invasion is made to parallel the later invasion of Greece {{62}}. Devereaux stresses that these characterizations are not accurate {{75}}. Herodotus never visited Persia or Scythia, and his Scythians are agrarian one moment and nomadic the next {{64}}{{76}}. [[julius-caesar]], Sallust and [[tacitus]] reuse the same mold {{79}}{{80}}{{84}}.
 
 ## Reliability
 
