@@ -24,7 +24,7 @@ Sparta had two hereditary kings {{518}}, five ephors elected annually {{93}}, a 
 
 Spartans used the same equipment as other Greek [[hoplites]] {{588}}. Their command was somewhat better than other phalanxes {{611}} and they alone show evidence of formation drill {{1192}}, but there is little evidence of training at arms {{620}}{{1189}}. Of about forty battles from 500 to 323, Sparta won 18.5 and lost 18 {{634}}{{645}}{{646}}, a record Devereaux calls profoundly average {{655}}.
 
-Its greatest asset was the perception of excellence {{659}}, codified by Herodotus {{664}}, who praises the 300 at [[thermopylae]] while omitting the other Laconians {{676}}. Spartan logistics were dismal, as the failed invasions of Attica in the [[peloponnesian-war]] show {{719}}{{721}}. Sparta alienated its allies {{752}}, took money from [[persia]] to defeat Athens {{792}}, and held hegemony less than a decade {{773}}. Defeat by Thebes at Leuctra in 371 freed the Messenian helots {{643}}{{809}}.
+Its greatest asset was the perception of excellence {{659}}, codified by Herodotus {{664}}, who praises the 300 at [[thermopylae]] while omitting the other Laconians {{676}}. Spartan logistics were dismal, as the failed invasions of Attica in the [[peloponnesian-war]] show {{719}}{{721}}. Sparta alienated its allies {{752}}, took money from [[persia]] to defeat Athens {{792}}, and held hegemony less than a decade {{773}}. Defeat by Thebes at Leuctra in 371 freed the Messenian helots {{643}}{{809}}. Hellenistic Sparta was a much more normal polis, though still a large one {{1139}}.
 
 ## Modern image
 

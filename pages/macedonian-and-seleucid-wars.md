@@ -6,7 +6,7 @@ The **Macedonian and Seleucid Wars** are Rome's four Macedonian Wars against the
 
 ## The wars
 
-The First Macedonian War (214-205) began when Philip V backed [[hannibal]], a sub-theater of the [[second-punic-war]] with no major engagements {{66}}{{145}}. The Second (200-197) ended at Cynoscephalae and left Philip in power but pruned back to Macedon proper {{61}}{{64}}{{96}}. The Roman-Seleucid War (192-188) against Antiochus III was the largest, decided at Magnesia in 190 {{94}}. The Third (171-168) ended at Pydna, after which Rome for the first time abolished one of the successor states of [[alexander]] {{95}}{{112}}. Macedonia became a province in 147 after the Fourth Macedonian War (150-148) {{35}}.
+The First Macedonian War (214-205) began when Philip V backed [[hannibal]], a sub-theater of the [[second-punic-war]] with no major engagements {{66}}{{145}}. The Second Macedonian War (200-197) ended at Cynoscephalae and left Philip in power but pruned back to Macedon proper {{61}}{{64}}{{96}}. The Roman-Seleucid War (192-188) against Antiochus III was the largest, decided at Magnesia in 190 {{94}}. The Third Macedonian War (171-168) ended at Pydna, after which Rome for the first time abolished one of the successor states of [[alexander]] {{95}}{{112}}. Macedonia became a province in 147 after the Fourth Macedonian War (150-148) {{35}}.
 
 ## Magnesia
 
