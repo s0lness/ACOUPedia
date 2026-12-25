@@ -1,7 +1,7 @@
 import { jumpLink } from "../corpus";
 import { filterBar, options } from "./menus";
 import { paintRead } from "./read";
-import { near, norm } from "./search";
+import { near, norm } from "./recherche";
 
 type Quote = [text: string, ref: string, recommended?: number];
 type Data = { posts: Record<string, [title: string, date: string, link: string]>; hits: [post: number, ...Quote][][] };

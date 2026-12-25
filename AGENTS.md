@@ -50,7 +50,7 @@ One object: the page. `src/entities.ts` merges articles, names, terms, works, po
 - See also: cosine over shared posts, with a bonus for the same world, for a target with an article, and for a name present in a quote.
 - Browse (`browse.html`): the filter tree of All entries (kind, place, period, domain) printed whole with counts, each branch a link to the filtered view. There is one classification; the old `list-*` addresses redirect to the matching filter.
 - Search: `site/index.json` (one row per page) feeds the field in the bar and All entries. Loaded on demand: hover cards (`site/p/<first letter>.json`), the sentences of "Every mention" (`site/m/<slug>.json`), the posts of a subject for the About filter (`site/a/<first letter>.json`).
-- Search tolerates typos: when nothing matches, `rank` in `search.ts` falls back to titles within one or two edits ("cesar", "thucidides").
+- Search tolerates typos: when nothing matches, `rank` in `search.ts` falls back to titles within one or two edits ("cesar", "thucidides"). The matching itself is `src/client/recherche.ts`, a copy of `kit/recherche.ts` in the playbook: change it there, never here.
 - Phones (under 40rem): every section (article sections, See also, Linked from, Notes, Every mention) starts collapsed under the lead, except "In the posts", Wikipedia style (`folds.ts`, `hidden=until-found`); no table of contents; links navigate directly, only citation numbers open a card.
 - Every entity page ends with `suggest()`: GitHub's editor on `pages/<slug>.md` for an article, a pre-filled issue otherwise.
 - `site/404.html`: unknown addresses get a real 404 (without it Cloudflare Pages serves the home page with status 200). It carries `<base href=/>` so a deep wrong path still finds its styles.

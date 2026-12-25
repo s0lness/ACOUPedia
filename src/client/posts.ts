@@ -1,5 +1,6 @@
 import { filterBar, options } from "./menus";
-import { load, norm } from "./search";
+import { norm } from "./recherche";
+import { load } from "./search";
 
 const list = document.querySelector<HTMLElement>(".artlist");
 if (list) {

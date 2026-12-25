@@ -1,6 +1,7 @@
 import { filterBar, options } from "./menus";
 import { paintRead } from "./read";
-import { load, norm, rank, rowLink, type Row } from "./search";
+import { norm } from "./recherche";
+import { load, rank, rowLink, type Row } from "./search";
 
 const root = document.querySelector<HTMLElement>(".browse");
 if (root) {
