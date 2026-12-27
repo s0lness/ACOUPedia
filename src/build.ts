@@ -446,7 +446,7 @@ const facts = (e: Entity) => factLine([
   ...domainsOf(e).filter((d) => domainLabel[d]).map((d) => domainPill("all.html", fieldOf(e, d) ? `${d}:${fieldOf(e, d)}` : d)),
 ], [
   e.work?.recommended && "recommended",
-  `<a href="#${e.article ? "every-mention" : "in-the-posts"}">${plural(e.posts.size, "post")}</a>`,
+  `<a href="${e.article ? "#every-mention" : e.hits.some((h) => postById.has(h.post)) ? "#in-the-posts" : `articles.html?about=${e.slug}`}">${plural(e.posts.size, "post")}</a>`,
   (["figure", "author", "state", "place", "institution", "event", "myth", "thing"].includes(e.kind) || (e.kind === "term" && e.origin === "foreign")) && wikipedia[e.slug] && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikipedia[e.slug].replace(/ /g, "_"))}">Wikipedia</a>`,
 ]);
 const also = (e: Entity) => {
@@ -954,4 +954,6 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 <h2 class=sub>Most cited</h2><div class=parts>${([["People", ["figure"]], ["Authors, artists and scholars", ["author"]], ["Peoples and places", ["state", "place"]], ["Wars and events", ["event"]], ["Terms", ["term"]], ["Works", ["work"]], ["Fiction", ["fiction"]]] as [string, string[]][]).map(([label, kinds]) => `<section><h2>${label}</h2><ul>${most(kinds).map((e) => `<li>${link(e)}</li>`).join("")}</ul></section>`).join("")}</div></div>`, "index.html"));
 
 console.log(`${pending.length} pages, ${seriesList.length} series`);
+for (const p of posts) if (!p.paragraphs.length) problems.push(`posts/${p.id}.json: no paragraph`);
 for (const p of problems) console.log("  " + p);
+if (problems.some((p) => p !== "clausewitz-drinking-game: no Main posts")) process.exitCode = 1;

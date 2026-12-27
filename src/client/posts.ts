@@ -57,7 +57,8 @@ if (list) {
   const act = () => { save(); render(); };
   const bar = filterBar(root, act), opt = options(root, act);
 
-  if (params.get("type") === "series") bar.picked.t.add("series");
+  const type = params.get("type");
+  if (type && [...root.querySelectorAll<HTMLInputElement>(".dd[data-dim=t] input")].some((box) => box.value === type)) bar.picked.t.add(type);
   q.value = params.get("q") ?? "";
   q.addEventListener("input", act);
   const hash = decodeURIComponent(location.hash.slice(1)), target = hash ? series.find((e) => e.dataset.series === hash) : undefined;

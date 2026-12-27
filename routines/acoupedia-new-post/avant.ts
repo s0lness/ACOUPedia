@@ -4,6 +4,11 @@ import { join } from "node:path";
 const root = join(import.meta.dir, "..", "..");
 const run = (...cmd: string[]) => Bun.spawnSync(cmd, { cwd: root, stdout: "pipe", stderr: "pipe" });
 
+const unpushed = run("git", "rev-list", "origin/main..HEAD");
+if (unpushed.exitCode !== 0 || unpushed.stdout.toString().trim()) {
+  console.error("commits of acoup-wiki are not pushed: git push origin main");
+  process.exit(3);
+}
 const fetched = run(process.execPath, "src/fetch.ts", "--new");
 if (fetched.exitCode !== 0) {
   console.error(fetched.stderr.toString());

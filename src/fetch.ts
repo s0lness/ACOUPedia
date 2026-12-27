@@ -19,7 +19,8 @@ await mkdir(out, { recursive: true });
 let count = 0;
 for (let page = 1; ; page++) {
   const res = await fetch(`https://acoup.blog/wp-json/wp/v2/posts?per_page=${onlyNew ? 10 : 100}&page=${page}&_fields=id,date,link,title,content`);
-  if (!res.ok) break;
+  if (page > 1 && res.status === 400) break;
+  if (!res.ok) throw new Error(`acoup.blog answered ${res.status}`);
   const batch: Raw[] = await res.json();
   if (!batch.length) break;
   for (const p of batch) {
