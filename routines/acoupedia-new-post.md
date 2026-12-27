@@ -6,7 +6,7 @@ Start with `git status --short`. If anything other than `nul` shows, stop: the a
 
 ## 1. Read the post
 
-`posts/<id>.json` holds the title, date, link and paragraphs. Read all of it. If the post says it is written by a guest, add a line `<id>: "<author>"` to `guests` in `src/corpus.ts`.
+`posts/<id>.json` holds the title, date, link, paragraphs and `notes` (the footnotes, where he often cites his sources). Read all of it, notes included. If the post says it is written by a guest, add a line `<id>: "<author>"` to `guests` in `src/corpus.ts`.
 
 ## 2. Extract
 
@@ -16,7 +16,7 @@ Write `extract/<id>.json`:
 { "post": 38576, "works": [], "names": [], "terms": [] }
 ```
 
-Each row carries a `quote`: a passage of the post copied character for character (same curly quotes, same dashes), 8 to 40 words, from a single paragraph, in which the row's subject appears. A subject treated at several places gets one row per place worth quoting (three at most), each with its own quote and the same identifying fields.
+Each row carries a `quote`: a passage of the post copied character for character (same curly quotes, same dashes), 8 to 40 words, from a single paragraph or note, in which the row's subject appears. A subject treated at several places gets one row per place worth quoting (three at most), each with its own quote and the same identifying fields.
 
 - `works`: every book, article, ancient text, film, series, game, novel, document, podcast or site the post cites, uses or discusses. `kind`: book, ancient, article, game, film, fiction (novel), tv, document, other. `title` as a bibliography would print it (for an ancient text the usual English title: "Histories", "Life of Crassus"). `author` full name or null. `year` of first publication or null, never a guess. `period`: what the work is about, one of roman-republic, roman-empire, greece, hellenistic, late-antiquity, near-east, prehistory, medieval, early-modern, 19th-century, world-wars, contemporary, transhistorical, fiction. `topics`: slugs of `data/concepts.json` the citation serves, possibly none. `stance`: uses, mentions, recommends (he tells the reader to read, watch or play it), critiques. `ref`: the passage cited ("25.1-3", a page number) or null.
 - `names`: every person, people or state, place, institution, battle, war, fictional character or fictional people that the post names. `type`: person, people, place, institution, battle, war, character, fictional-people, pet, other. `name` in its usual English form. `desc`: under 12 words, what it is, no verb needed ("Roman orator and consul"). `period` as above. `work`: for a fictional name, the work it belongs to, else null. `depth`: discussed (the post says something about it) or mentioned (named in passing).

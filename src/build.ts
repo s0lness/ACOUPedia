@@ -229,6 +229,7 @@ const listed = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} an
 const moved: Record<string, string> = JSON.parse(await read("extract/redirects.json"));
 const W = buildEntities({
   held: Object.keys(moved),
+  addresses: JSON.parse(await read("extract/addresses.json")),
   authors,
   placeOf: (w) => {
     const world = periodWorld[w.period];
@@ -956,4 +957,5 @@ await writeFile(new URL("index.html", out), shell("ACOUPedia", `<div class=home>
 console.log(`${pending.length} pages, ${seriesList.length} series`);
 for (const p of posts) if (!p.paragraphs.length) problems.push(`posts/${p.id}.json: no paragraph`);
 for (const p of problems) console.log("  " + p);
+await writeFile(new URL("../extract/addresses.json", import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(W.addresses).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");
 if (problems.some((p) => p !== "clausewitz-drinking-game: no Main posts")) process.exitCode = 1;

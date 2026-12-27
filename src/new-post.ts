@@ -41,7 +41,7 @@ async function add(id: number) {
   const post = await json<Post>(`posts/${id}.json`);
   if (!existsSync(new URL(`extract/${id}.json`, root))) throw new Error(`extract/${id}.json is missing`);
   const extract = await json<Record<string, Record<string, unknown>[]> & { post: number }>(`extract/${id}.json`);
-  const text = flat(post.paragraphs.join(" ")), slugs = new Set((await json<Concept[]>("data/concepts.json")).map((c) => c.slug)), errors: string[] = [];
+  const text = flat([...post.paragraphs, ...(post.notes ?? [])].join(" ")), slugs = new Set((await json<Concept[]>("data/concepts.json")).map((c) => c.slug)), errors: string[] = [];
   if (extract.post !== id) errors.push(`"post" must be ${id}`);
   for (const [section, checks] of Object.entries(fields)) {
     if (!Array.isArray(extract[section])) { errors.push(`"${section}" must be a list`); continue; }

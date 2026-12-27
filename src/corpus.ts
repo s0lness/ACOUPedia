@@ -1,4 +1,4 @@
-export type Post = { id: number; date: string; link: string; title: string; paragraphs: string[] };
+export type Post = { id: number; date: string; link: string; title: string; paragraphs: string[]; notes?: string[] };
 export type Concept = { slug: string; title: string; group: string; match: string; only?: string; skip?: string; kind?: string; role?: string; world?: string; period?: string };
 export type Mention = { n: number; post: number; title: string; date: string; link: string; para: number; sentence: string; jump: string };
 

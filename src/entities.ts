@@ -51,11 +51,12 @@ const partOfName = (text: string, t: RegExpMatchArray[], i: number) => {
   if (next && text.slice(end, next.index) === " " && /^\p{Lu}/u.test(next[0])) return true;
   return !!prev && text.slice(prev.index! + prev[0].length, t[i].index) === " " && /^\p{Lu}/u.test(prev[0]) && !/[’']s$/.test(prev[0]) && !/(^|[.!?:;“"(]\s*)$/.test(text.slice(0, prev.index));
 };
+const addressKey = (e: Entity, suffix: string) => `${e.post ? e.post.id : e.title}|${e.kind}|${suffix}`;
 const words = (s: string) => [...s.matchAll(/[\p{L}\p{N}]+(?:[’'\-.][\p{L}\p{N}]+)*/gu)];
 
 export function buildEntities(src: {
   articles: Article[]; names: Name[]; terms: Term[]; works: Work[]; posts: Post[]; series: [string, Post[]][];
-  aliases: Record<string, string>; held: string[]; authors: Authors; placeOf: (w: Work) => [string, string] | undefined; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
+  aliases: Record<string, string>; addresses: Record<string, string>; held: string[]; authors: Authors; placeOf: (w: Work) => [string, string] | undefined; warn: (problem: string) => void; isForeign: (t: Term) => boolean; workGloss: (w: Work) => string; seriesGloss: (name: string) => string; postTitle: (p: Post) => string; postGloss: (p: Post) => string;
 }) {
   const all: Entity[] = [];
   const byKey = new Map<string, Entity>();
@@ -156,13 +157,20 @@ export function buildEntities(src: {
 
   const taken = new Set([...reserved, ...src.held, ...src.articles.map((a) => a.slug)]);
   const rank = (e: Entity) => (late.has(e) ? 4 : e.kind === "post" ? 3 : e.kind === "series" ? 2 : e.kind === "work" ? 1 : 0);
-  for (const e of all.filter((x) => !x.slug).sort((a, b) => rank(a) - rank(b) || b.posts.size - a.posts.size || a.title.localeCompare(b.title))) {
+  const suffix = (e: Entity) => (e.work ? slugify(surname(e.work.by) || e.work.medium) : e.from ? slugify(e.from).slice(0, 30) : e.post ? e.post.date.slice(0, 4) : qualifier[e.kind]);
+  const addresses: Record<string, string> = {};
+  const settle = (e: Entity, slug: string) => { taken.add(slug); e.slug = slug; addresses[addressKey(e, suffix(e))] = slug; };
+  const queue = all.filter((x) => !x.slug).sort((a, b) => rank(a) - rank(b) || b.posts.size - a.posts.size || a.title.localeCompare(b.title));
+  for (const e of queue) {
+    const kept = src.addresses[addressKey(e, suffix(e))];
+    if (kept && !taken.has(kept)) settle(e, kept);
+  }
+  for (const e of queue.filter((x) => !x.slug)) {
     const base = slugify(e.title).slice(0, 80).replace(/-+$/, "") || "page";
-    const q = e.work ? slugify(surname(e.work.by) || e.work.medium) : e.from ? slugify(e.from).slice(0, 30) : e.post ? e.post.date.slice(0, 4) : qualifier[e.kind];
+    const q = suffix(e);
     let slug = taken.has(base) || base.startsWith("list-") ? `${base}-${q}` : base;
     for (let i = 2; taken.has(slug); i++) slug = `${base}-${q}-${i}`;
-    taken.add(slug);
-    e.slug = slug;
+    settle(e, slug);
   }
   for (const e of all) for (const [t, cat] of e.was ?? []) redirects.push([slugify(t).slice(0, 80).replace(/-+$/, ""), e], [`${slugify(t).slice(0, 80).replace(/-+$/, "")}-${qualifier[cat as Kind] ?? "name"}`, e]);
   for (const e of all) for (const t of e.work?.was ?? []) redirects.push([slugify(t).slice(0, 80).replace(/-+$/, ""), e], [`${slugify(t).slice(0, 80).replace(/-+$/, "")}-${slugify(surname(e.work!.by) || e.work!.medium)}`, e]);
@@ -259,5 +267,5 @@ export function buildEntities(src: {
       .map(([o]) => o);
   }
 
-  return { all, lists, universes, find, inPost, redirects: redirects.filter(([from], i) => !taken.has(from) && redirects.findIndex((r) => r[0] === from) === i) };
+  return { all, addresses, lists, universes, find, inPost, redirects: redirects.filter(([from], i) => !taken.has(from) && redirects.findIndex((r) => r[0] === from) === i) };
 }
