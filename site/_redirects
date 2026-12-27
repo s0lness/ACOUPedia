@@ -345,6 +345,10 @@
 /the-biggs-name /the-biggs 301
 /harold-ii /harold-godwinson 301
 /harold-ii-person /harold-godwinson 301
+/2026-iran-war /iran-war-2026 301
+/2026-iran-war-event /iran-war-2026 301
+/us-war-with-iran-2026 /iran-war-2026 301
+/us-war-with-iran-2026-event /iran-war-2026 301
 /destruction-of-jerusalem-70-ad /sieges-of-jerusalem 301
 /destruction-of-jerusalem-70-ad-event /sieges-of-jerusalem 301
 /harkonnens /harkonnen 301
@@ -354,10 +358,6 @@
 /atreides /house-atreides 301
 /atreides-fiction /house-atreides 301
 /caracalla-person /caracalla 301
-/2026-iran-war /iran-war-2026 301
-/2026-iran-war-event /iran-war-2026 301
-/us-war-with-iran-2026 /iran-war-2026 301
-/us-war-with-iran-2026-event /iran-war-2026 301
 /night-s-watch-fiction /night-s-watch 301
 /battle-of-the-loot-train /battle-of-the-gold-road-loot-train-battle 301
 /battle-of-the-loot-train-fiction /battle-of-the-gold-road-loot-train-battle 301
@@ -366,6 +366,10 @@
 /gallia-cisalpina-place /cisalpine-gaul 301
 /third-battle-of-ypres-passchendaele /battle-of-passchendaele-third-ypres 301
 /third-battle-of-ypres-passchendaele-event /battle-of-passchendaele-third-ypres 301
+/scs-aia /scs-aia-joint-annual-meeting 301
+/scs-aia-institution /scs-aia-joint-annual-meeting 301
+/society-for-classical-studies-archaeological-institute-of-america /scs-aia-joint-annual-meeting 301
+/society-for-classical-studies-archaeological-institute-of-america-institution /scs-aia-joint-annual-meeting 301
 /lannister-army-fiction /lannister-army 301
 /nazi-germany-people /nazi-germany 301
 /civil-rights-movement-event /civil-rights-movement 301
@@ -418,10 +422,6 @@
 /house-of-habsburg-people /habsburgs 301
 /nsdap-nazi-party /nazi-party 301
 /nsdap-nazi-party-institution /nazi-party 301
-/scs-aia /scs-aia-joint-annual-meeting 301
-/scs-aia-institution /scs-aia-joint-annual-meeting 301
-/society-for-classical-studies-archaeological-institute-of-america /scs-aia-joint-annual-meeting 301
-/society-for-classical-studies-archaeological-institute-of-america-institution /scs-aia-joint-annual-meeting 301
 /provincia-macedonia /macedonia-province 301
 /provincia-macedonia-place /macedonia-province 301
 /us-military /united-states-military 301
