@@ -15,7 +15,7 @@ const titles = new Map(concepts.map((c) => [c.slug, c.title]));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const problems: string[] = [];
 const cssVersion = Bun.hash(await read("src/wiki.css")).toString(36);
-const site = "https://acoup.sylve.org";
+const site = "https://acoupedia.sylve.org";
 const bret = '<a href="https://bsky.app/profile/bretdevereaux.bsky.social">Bret Devereaux</a>';
 const blog = '<a href="https://acoup.blog/">A Collection of Unmitigated Pedantry</a>';
 const linkBret = (html: string) => html.replace(/Bret Devereaux/g, bret);

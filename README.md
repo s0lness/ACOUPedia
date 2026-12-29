@@ -2,7 +2,7 @@
 
 **An encyclopedia, built like a wiki, of the people, places, terms and books that come up on Bret Devereaux's history blog, [A Collection of Unmitigated Pedantry](https://acoup.blog/).**
 
-Live at https://acoup.sylve.org. It is an unofficial fan project, not affiliated with or endorsed by Bret Devereaux. Every page quotes his posts and links back to them; his text remains his.
+Live at https://acoupedia.sylve.org. It is an unofficial fan project, not affiliated with or endorsed by Bret Devereaux. Every page quotes his posts and links back to them; his text remains his.
 
 ## What is in it
 
@@ -111,7 +111,7 @@ Every page of the site ends with a link that opens its overview in GitHub's edit
 
 ## AI and accuracy
 
-The entries were extracted and the overviews drafted with AI assistance, then checked in several rounds: every quote compared word for word with its post, every definition reread, every page reviewed. The [About page](https://acoup.sylve.org/about#accuracy) gives the figures and links each one to its commit. Mistakes remain, and corrections are welcome.
+The entries were extracted and the overviews drafted with AI assistance, then checked in several rounds: every quote compared word for word with its post, every definition reread, every page reviewed. The [About page](https://acoupedia.sylve.org/about#accuracy) gives the figures and links each one to its commit. Mistakes remain, and corrections are welcome.
 
 ## Licence
 
