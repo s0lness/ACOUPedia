@@ -1,6 +1,6 @@
 # acoup-wiki
 
-An encyclopedia of Bret Devereaux's blog (acoup.blog), built like a wiki from its posts. Live at https://acoupedia.sylve.org. Every page quotes his sentences and links to the post; his text remains his.
+An encyclopedia of Bret Devereaux's blog (acoup.blog), built like a wiki from its posts. Live at https://acoupedia.sylve.org; the old address, acoup.sylve.org, redirects there (redirect rule on the sylve.org Cloudflare zone, 29/12/2026). Every page quotes his sentences and links to the post; his text remains his.
 
 ## Run
 
